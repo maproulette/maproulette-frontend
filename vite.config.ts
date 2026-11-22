@@ -103,9 +103,24 @@ function runtimeEnv(): Plugin {
           })
         },
       }
+      // In production Caddy routes /api/v3 to v3 on the same host, but a local
+      // v3 has its own port. v3 refuses cookie-authenticated writes unless the
+      // Origin is on its ALLOWED_ORIGINS, so we lie to it.
+      const v3Target = env.VITE_API_V3_URL || target
+      const v3: ProxyOptions = {
+        target: v3Target,
+        changeOrigin: true,
+        configure: (proxy) => {
+          proxy.on('proxyReq', (proxyReq) => {
+            proxyReq.setHeader('origin', new URL(v3Target).origin)
+          })
+        },
+      }
       return {
         server: {
           proxy: {
+            // Vite takes the first matching entry, so this has to come before /api
+            '/api/v3/': v3,
             '/api': http,
             '/auth': http,
             '/ws': { target, changeOrigin: true, ws: true },
