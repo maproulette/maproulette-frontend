@@ -21,6 +21,7 @@
     "check:fix": "tsc && biome check --write",
     "check:force": "tsc && biome check --write --unsafe",
     "generate:api-types": "openapi-typescript http://localhost:9000/assets/swagger.json -o src/types/openApiTypes.ts && npm run format -- src/types/openApiTypes.ts",
+    "generate:api-v3-types": "openapi-typescript http://localhost:9001/api/v3/openapi.json -o src/types/openApiV3Types.ts && npm run format -- src/types/openApiV3Types.ts",
     "tokens:build": "style-dictionary build --config style-dictionary.config.mjs && npm run format -- src/styles/tokens.gen.css src/styles/tokens.gen.ts",
     "explore": "source-map-explorer --only-mapped --no-border-checks 'dist/**/*.js'",
     "test": "vitest run",

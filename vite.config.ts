@@ -280,6 +280,7 @@ export default defineConfig({
         'src/types/User.ts',
         'src/types/WebSocket.ts',
         'src/types/openApiTypes.ts',
+        'src/types/openApiV3Types.ts',
         // Vite rewrites this template-literal dynamic import into a glob-based
         // lookup at build time, so v8 can never attribute an invocation back
         // to this source line even though it's genuinely exercised by
