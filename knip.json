@@ -3,6 +3,7 @@
   "entry": ["style-dictionary.config.mjs"],
   "ignoreIssues": {
     "src/types/openApiTypes.ts": ["exports", "types"],
+    "src/types/openApiV3Types.ts": ["exports", "types"],
     "src/components/ui/**": ["exports", "types"]
   }
 }
