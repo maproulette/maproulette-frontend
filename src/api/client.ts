@@ -1,4 +1,5 @@
-import ky from 'ky'
+import ky, { type AfterResponseHook } from 'ky'
+import { type Problem, ProblemError } from '@/lib/apiError'
 
 export const apiBaseUrl = (window.env.VITE_API_BASE_URL || 'http://127.0.0.1:9000').replace(
   /\/+$/,
@@ -11,6 +12,31 @@ let unauthorizedHandler: (() => void) | undefined
 export const setUnauthorizedHandler = (handler: (() => void) | undefined) => {
   unauthorizedHandler = handler
 }
+
+const onUnauthorized: AfterResponseHook = (_request, _options, response) => {
+  if (response.status === 401) unauthorizedHandler?.()
+}
+
+export const apiV3Request = ky.create({
+  prefixUrl: `${apiBaseUrl}/api/v3`,
+  credentials: 'include',
+  timeout: 60000,
+  retry: {
+    limit: 0,
+  },
+  hooks: {
+    afterResponse: [onUnauthorized],
+    beforeError: [
+      async (error) => {
+        if (!error.response.headers.get('content-type')?.startsWith('application/problem+json')) {
+          return error
+        }
+        const problem = (await error.response.clone().json()) as Problem
+        return new ProblemError(error, problem)
+      },
+    ],
+  },
+})
 
 export const apiRequest = ky.extend({
   prefixUrl: apiBaseUrl,
@@ -30,11 +56,7 @@ export const apiRequest = ky.extend({
         }
       },
     ],
-    afterResponse: [
-      (_request, _options, response) => {
-        if (response.status === 401) unauthorizedHandler?.()
-      },
-    ],
+    afterResponse: [onUnauthorized],
   },
 })
 

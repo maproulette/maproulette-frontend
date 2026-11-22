@@ -1,10 +1,41 @@
 import { HTTPError } from 'ky'
 
+// For NDJSON uploads, line and key say which feature is bad, and pointer
+// points into that feature rather than the whole body.
+interface ProblemEntry {
+  message: string
+  pointer?: string
+  parameter?: string
+  line?: number
+  key?: string
+}
+
+/** The RFC 9457 problem document that v3 sends with every error. */
+export interface Problem {
+  type: string
+  title: string
+  status: number
+  detail?: string
+  errors?: ProblemEntry[]
+  request_id?: string
+}
+
+export class ProblemError extends HTTPError {
+  readonly problem: Problem
+
+  constructor(error: HTTPError, problem: Problem) {
+    super(error.response, error.request, error.options)
+    this.name = 'ProblemError'
+    this.problem = problem
+  }
+}
+
 /**
- * Extracts the backend's `{status: "KO", message: "..."}` error body from a
- * failed ky request, if present.
+ * The message the backend sent with a failed request, if it sent one. v3
+ * sends a problem document, and v2 sends `{status: "KO", message: "..."}`.
  */
 export const getApiErrorMessage = async (error: unknown): Promise<string | undefined> => {
+  if (error instanceof ProblemError) return error.problem.detail ?? error.problem.title
   if (!(error instanceof HTTPError)) return undefined
 
   try {
