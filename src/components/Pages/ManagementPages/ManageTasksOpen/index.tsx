@@ -10,7 +10,6 @@ import { SuperAdminGuard } from '@/lib/SuperAdminGuard'
 
 /**
  * Simple "Open task by ID" page. Linked from Manage home Tasks card.
- * Enter a task ID to view or edit the task in the manage flow.
  */
 export const ManageTasksOpen = () => {
   const { t } = useIntl()
@@ -27,27 +26,12 @@ export const ManageTasksOpen = () => {
     navigate({ to: '/tasks/$taskId', params: { taskId: String(taskId) } })
   }
 
-  const handleEdit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!isValidId) return
-    navigate({ to: '/manage/task/$taskId/edit', params: { taskId: String(taskId) } })
-  }
-
   return (
     <SuperAdminGuard>
       <div className="mx-auto h-full max-w-xl overflow-auto px-4">
-        <div className="mb-6">
-          <h1 className="mb-2 font-bold text-base text-fg">
-            {t({ id: 'common.tasks', defaultMessage: 'Tasks' })}
-          </h1>
-          <p className="text-fg-muted">
-            {t({
-              id: 'manageTasksOpen.description',
-              defaultMessage:
-                'Open a task by ID to view details or edit it (name, instructions, status, etc.).',
-            })}
-          </p>
-        </div>
+        <h1 className="mb-6 font-bold text-base text-fg">
+          {t({ id: 'common.tasks', defaultMessage: 'Tasks' })}
+        </h1>
 
         <Card>
           <CardHeader>
@@ -84,9 +68,6 @@ export const ManageTasksOpen = () => {
               <div className="flex flex-wrap gap-3">
                 <Button type="submit" disabled={!isValidId}>
                   {t({ id: 'manageTasksOpen.viewTask', defaultMessage: 'View task' })}
-                </Button>
-                <Button type="button" variant="outline" disabled={!isValidId} onClick={handleEdit}>
-                  {t({ id: 'common.editTask', defaultMessage: 'Edit task' })}
                 </Button>
               </div>
             </form>

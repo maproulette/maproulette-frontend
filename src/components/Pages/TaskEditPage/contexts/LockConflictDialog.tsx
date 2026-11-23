@@ -91,7 +91,10 @@ export const LockConflictDialog = ({ conflict, onOpenChange, onConfirm, busy }: 
           </Button>
           <Button onClick={onConfirm} disabled={busy}>
             {busy
-              ? t({ id: 'taskEditPage.lockConflictDialog.switching', defaultMessage: 'Switching…' })
+              ? t({
+                  id: 'taskEditPage.lockConflictDialog.switching',
+                  defaultMessage: 'Switching...',
+                })
               : t({
                   id: 'taskEditPage.lockConflictDialog.confirm',
                   defaultMessage: 'Release other lock & continue',

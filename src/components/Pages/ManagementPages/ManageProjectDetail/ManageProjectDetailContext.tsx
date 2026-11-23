@@ -59,8 +59,6 @@ export interface ManageProjectDetailContextType {
 
   // Modal state
   cloneChallenge: (challenge: { id: number; name: string } | null) => void
-  rebuildModalChallenge: Challenge | null
-  setRebuildModalChallenge: (challenge: Challenge | null) => void
   deleteChallengeId: number | null
   setDeleteChallengeId: (id: number | null) => void
   deleteProjectConfirm: boolean
@@ -77,7 +75,6 @@ export interface ManageProjectDetailContextType {
   toggleChallengeEnabled: (challenge: Challenge) => void
   togglePaused: (challengeId: number, paused: boolean) => void
   archiveChallenge: (challengeId: number, isArchived: boolean) => void
-  rebuildChallenge: (challengeId: number) => void
 }
 
 const ManageProjectDetailContext = createContext<ManageProjectDetailContextType | undefined>(
@@ -101,7 +98,6 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
   const [searchQuery, setSearchQuery] = useState('')
   const [deleteProjectConfirm, setDeleteProjectConfirm] = useState(false)
   const [managersModalOpen, setManagersModalOpen] = useState(false)
-  const [rebuildModalChallenge, setRebuildModalChallenge] = useState<Challenge | null>(null)
   const [deleteChallengeId, setDeleteChallengeId] = useState<number | null>(null)
   const [onlyDiscoverable, setOnlyDiscoverable] = useState(false)
   const [onlyArchived, setOnlyArchived] = useState(false)
@@ -274,14 +270,6 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
     [navigate, projectId]
   )
 
-  const rebuildChallenge = useCallback(
-    (challengeId: number) => {
-      const challenge = challenges?.find((c) => c.id === challengeId)
-      if (challenge) setRebuildModalChallenge(challenge)
-    },
-    [challenges]
-  )
-
   const editSelectedChallenges = useCallback(() => {
     if (selectedChallengeIds.size === 0) return
     navigate({
@@ -319,8 +307,6 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
       clearChallengeSelection,
       editSelectedChallenges,
       cloneChallenge,
-      rebuildModalChallenge,
-      setRebuildModalChallenge,
       deleteChallengeId,
       setDeleteChallengeId,
       deleteProjectConfirm,
@@ -335,7 +321,6 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
       toggleChallengeEnabled,
       togglePaused,
       archiveChallenge,
-      rebuildChallenge,
     }),
     [
       projectId,
@@ -358,7 +343,6 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
       clearChallengeSelection,
       editSelectedChallenges,
       cloneChallenge,
-      rebuildModalChallenge,
       deleteChallengeId,
       deleteProjectConfirm,
       managersModalOpen,
@@ -370,7 +354,6 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
       toggleChallengeEnabled,
       togglePaused,
       archiveChallenge,
-      rebuildChallenge,
     ]
   )
 

@@ -110,7 +110,10 @@ export const ChallengesList = () => {
           <SearchBar
             value={searchQuery}
             onChange={setSearchQuery}
-            placeholder={t({ id: 'common.searchChallenges', defaultMessage: 'Search challenges…' })}
+            placeholder={t({
+              id: 'common.searchChallenges',
+              defaultMessage: 'Search challenges...',
+            })}
             className="w-full sm:max-w-xs"
           />
           <FilterToggle

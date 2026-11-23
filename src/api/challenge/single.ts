@@ -4,6 +4,7 @@ import {
   type QueryKey,
   queryOptions,
   useMutation,
+  useMutationState,
   useQueryClient,
 } from '@tanstack/react-query'
 import type {
@@ -14,9 +15,10 @@ import type {
   ChallengeStatsResponse,
   ChallengeTaskMarkersResponse,
 } from '@/types/Challenge'
+import type { components } from '@/types/openApiV3Types'
 import type { Task } from '@/types/Task'
 import type { ManagingTeam } from '@/types/Team'
-import { apiRequest } from '../client'
+import { apiRequest, apiV3Request } from '../client'
 import { projectKeys } from '../project'
 import { taskKeys } from '../task/keys'
 
@@ -431,9 +433,7 @@ export const useCreateChallenge = () => {
     }) => {
       const { id: _, ...challengeDataWithoutId } = challengeData
       // Everything the form assembled is passed through as-is; only the
-      // fields the backend requires on create get a default filled in. An
-      // allowlist here would silently drop task-data fields like
-      // remoteGeoJson, leaving the challenge with no source to build from.
+      // fields the backend requires on create get a default filled in.
       const body: Record<string, unknown> = {
         ...challengeDataWithoutId,
         parent: projectId,
@@ -518,54 +518,7 @@ export const useUpdatePriorities = () => {
   })
 }
 
-export const useUploadGeoJSON = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({
-      challengeId,
-      geoJSONFile,
-      options,
-    }: {
-      challengeId: number
-      geoJSONFile: File
-      options?: {
-        lineByLine?: boolean
-        removeUnmatched?: boolean
-        dataOriginDate?: string
-        skipSnapshot?: boolean
-      }
-    }) => {
-      const searchParams: Record<string, string> = {
-        lineByLine: String(options?.lineByLine ?? false),
-        removeUnmatched: String(options?.removeUnmatched ?? false),
-        skipSnapshot: String(options?.skipSnapshot ?? true),
-      }
-      if (options?.dataOriginDate) {
-        searchParams.dataOriginDate = options.dataOriginDate
-      }
-
-      const formData = new FormData()
-      formData.append('json', geoJSONFile)
-
-      return apiRequest
-        .put(`api/v2/challenge/${challengeId}/addFileTasks`, {
-          body: formData,
-          searchParams,
-          timeout: false,
-        })
-        .json<void>()
-    },
-    onSuccess: (_data, variables) => {
-      // Invalidate challenge task markers since tasks changed
-      queryClient.invalidateQueries({
-        queryKey: ['challenge', 'taskMarkers', variables.challengeId],
-      })
-      queryClient.invalidateQueries({ queryKey: ['challenge', 'stats', variables.challengeId] })
-    },
-  })
-}
-
-export const refreshChallenge = async (
+const refreshChallenge = async (
   challengeId: number,
   queryClient: QueryClient,
   { includeTaskMarkers = true }: { includeTaskMarkers?: boolean } = {}
@@ -648,29 +601,44 @@ export const usePauseChallenge = () => {
   })
 }
 
-export const useRebuildChallenge = () => {
+export type UploadSummary = components['schemas']['UploadSummary']
+
+const uploadTasksKey = ['challenge', 'uploadTasks']
+
+/** Replaces a challenge's tasks with an upload body from `taskUploadBody` or `encodeTasks`. */
+export const useUploadTasks = () => {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({
-      challengeId,
-      removeUnmatched,
-      skipSnapshot,
-    }: {
-      challengeId: number
-      removeUnmatched?: boolean
-      skipSnapshot?: boolean
-    }) => {
-      const searchParams: Record<string, string> = {}
-      if (removeUnmatched !== undefined) searchParams.removeUnmatched = String(removeUnmatched)
-      if (skipSnapshot !== undefined) searchParams.skipSnapshot = String(skipSnapshot)
-      return apiRequest
-        .put(`api/v2/challenge/${challengeId}/rebuild`, { searchParams, timeout: false })
-        .json<void>()
-    },
-    onSettled: (_, _error, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['challenge', variables.challengeId] })
-      queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-      queryClient.invalidateQueries({ queryKey: ['challenge', 'stats', variables.challengeId] })
+    mutationKey: uploadTasksKey,
+    mutationFn: ({ challengeId, body }: { challengeId: number; body: Blob }) =>
+      apiV3Request
+        .put(`challenges/${challengeId}/tasks`, {
+          body,
+          headers: { 'content-type': 'application/x-ndjson', 'content-encoding': 'gzip' },
+          timeout: false,
+        })
+        .json<UploadSummary>(),
+    onSuccess: (_data, { challengeId }) => {
+      void refreshChallenge(challengeId, queryClient)
+      void queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
     },
   })
+}
+
+/**
+ * The error from the latest upload to a challenge, if it failed. Mutations
+ * outlive the component that ran them, so the tasks page can show why an
+ * upload made while creating the challenge failed.
+ */
+export const useLastUploadError = (challengeId: number): Error | null => {
+  const states = useMutationState({
+    filters: {
+      mutationKey: uploadTasksKey,
+      predicate: (m) =>
+        (m.state.variables as { challengeId?: number } | undefined)?.challengeId === challengeId,
+    },
+    select: (m) => m.state,
+  })
+  const last = states.at(-1)
+  return last?.status === 'error' ? last.error : null
 }

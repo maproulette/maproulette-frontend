@@ -22,18 +22,17 @@ import { ChangesetFieldsSection } from './ChangesetFieldsSection'
 import {
   buildFormValues,
   type ChallengeFormValues,
-  isChallengeSourceEditable,
   makeChallengeFormSchema,
 } from './challengeFormSchema'
 import { ProjectPickerField } from './ProjectPickerField'
 import { TaskDataSection } from './TaskDataSection'
-import { TaskFieldsSection } from './TaskFieldsSection'
 
 export type { ChallengeFormValues } from './challengeFormSchema'
 
 export const ChallengeForm = () => {
   const { t } = useIntl()
-  const { challenge, initialValues, projectId, onSubmit, onCancel } = useChallengeFormContext()
+  const { challenge, newTasks, initialValues, projectId, onSubmit, onCancel, onBack } =
+    useChallengeFormContext()
   const { user } = useAuthContext()
   const isEdit = !!challenge
   const [pickerOpen, setPickerOpen] = useState(false)
@@ -54,12 +53,6 @@ export const ChallengeForm = () => {
     values,
     resetOptions: { keepDirtyValues: true },
   })
-
-  const dataSource = form.watch('dataSource')
-  // The data source can be set while creating, or while an existing challenge
-  // still has no tasks (matching MR3). Once tasks are built from it, it's shown
-  // read-only — regenerating tasks is done via Rebuild Tasks instead.
-  const sourceReadOnly = isEdit && !isChallengeSourceEditable(challenge)
 
   const serverError = form.formState.errors.root?.serverError?.message
   // The form is taller than its scroll box, so a field marked invalid can sit
@@ -155,11 +148,7 @@ export const ChallengeForm = () => {
 
           <ChangesetFieldsSection isEdit={isEdit} />
 
-          <TaskDataSection
-            dataSource={dataSource}
-            challenge={challenge}
-            sourceReadOnly={sourceReadOnly}
-          />
+          <TaskDataSection challenge={challenge} newTasks={newTasks} />
 
           <OwnerTeamSection
             description={t({
@@ -175,8 +164,6 @@ export const ChallengeForm = () => {
           />
 
           <BasemapFields />
-
-          <TaskFieldsSection dataSource={dataSource} />
 
           {!isEdit && <AgreementSection />}
         </FormSectionGroup>
@@ -196,7 +183,12 @@ export const ChallengeForm = () => {
             <AlertDescription>{serverError}</AlertDescription>
           </Alert>
         )}
-        <div className="mt-4 flex shrink-0 items-center justify-end gap-3 border-line border-t pt-4">
+        <div className="mt-4 flex shrink-0 items-center gap-3 border-line border-t pt-4">
+          {onBack && (
+            <Button type="button" variant="outline" onClick={onBack}>
+              {t({ id: 'common.back', defaultMessage: 'Back' })}
+            </Button>
+          )}
           {/* A field marked invalid can sit well outside the scrolled view, so
             the count sits by the submit button and names them on demand. */}
           {fieldErrors.length > 0 && (
@@ -204,7 +196,7 @@ export const ChallengeForm = () => {
               <PopoverTrigger asChild>
                 <button
                   type="button"
-                  className="mr-auto flex items-center gap-1.5 text-danger text-xs underline-offset-2 hover:underline"
+                  className="flex items-center gap-1.5 text-danger text-xs underline-offset-2 hover:underline"
                 >
                   <CircleAlert className="h-3.5 w-3.5 shrink-0" />
                   {t(
@@ -243,7 +235,7 @@ export const ChallengeForm = () => {
               </PopoverContent>
             </Popover>
           )}
-          <Button type="button" variant="outline" onClick={onCancel}>
+          <Button type="button" variant="outline" onClick={onCancel} className="ml-auto">
             {t({ id: 'common.cancel', defaultMessage: 'Cancel' })}
           </Button>
           <Button type="submit" disabled={formSubmitDisabled(form.formState)}>

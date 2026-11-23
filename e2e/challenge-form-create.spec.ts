@@ -91,7 +91,7 @@ test('a custom basemap stores its tile template', async ({ page, request, projec
   await fillRequiredFields(page, uniqueName('e2e-custom-basemap'))
 
   await expect(page.getByLabel('Custom basemap URL')).toHaveCount(0)
-  await pickOption(page, 'Challenge basemap', 'Custom tile layer…')
+  await pickOption(page, 'Challenge basemap', 'Custom tile layer...')
   await page.getByLabel('Custom basemap URL').fill(template)
 
   const id = await submitAndReadId(page)

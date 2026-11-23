@@ -160,7 +160,7 @@ export const PreviewMap = ({
           <Spinner size="sm" />
           {t({
             id: 'taskPrioritizationPage.previewMap.updatingPreview',
-            defaultMessage: 'Updating preview…',
+            defaultMessage: 'Updating preview...',
           })}
         </div>
       )}

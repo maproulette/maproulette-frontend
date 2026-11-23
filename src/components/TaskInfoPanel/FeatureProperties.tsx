@@ -154,7 +154,7 @@ export const FeatureProperties = ({
   } = useQuery({ ...osmElementOptions(osmRef), enabled: open && !!osmRef })
   const osmTags = useMemo(() => (osmElement ? tagsFromOsmElement(osmElement) : {}), [osmElement])
   const osmStatus = osmLoading
-    ? t({ id: 'common.loading', defaultMessage: 'Loading…' })
+    ? t({ id: 'common.loading', defaultMessage: 'Loading...' })
     : osmFailed
       ? t({
           id: 'taskInfoPanel.properties.osmTagsFailed',

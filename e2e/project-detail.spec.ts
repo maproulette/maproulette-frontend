@@ -82,7 +82,7 @@ test('the challenge filters on a project narrow the list and the Shown count', a
   await expect(stat(page, 'Shown')).toHaveText('1')
   await page.getByRole('button', { name: 'Archived', exact: true }).click()
 
-  await page.getByPlaceholder('Search challenges…').fill(undiscoverable.name)
+  await page.getByPlaceholder('Search challenges...').fill(undiscoverable.name)
   await expect(row(undiscoverable.name)).toBeVisible()
   await expect(row(discoverable.name)).toBeHidden()
   await expect(stat(page, 'Shown')).toHaveText('1')
@@ -174,7 +174,7 @@ test('the public project page totals completion across its challenges', async ({
   await expect(row(halfDone.name)).toBeVisible()
 
   await page.getByRole('button', { name: 'Show completed', exact: true }).click()
-  await page.getByPlaceholder('Search challenges…').fill(finished.name)
+  await page.getByPlaceholder('Search challenges...').fill(finished.name)
   await expect(row(finished.name)).toBeVisible()
   await expect(row(halfDone.name)).toBeHidden()
 })

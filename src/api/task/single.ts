@@ -141,36 +141,6 @@ export const useSkipTask = () => {
   })
 }
 
-export const useUpdateTask = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: async ({ taskId, body }: { taskId: number; body: TaskGetResponse }) => {
-      const cached = queryClient.getQueryData<TaskGetResponse>(taskKeys.task(taskId))
-      const updatedTask = await apiRequest
-        .put(`api/v2/task/${taskId}`, { json: body })
-        .json<TaskGetResponse>()
-      return { updatedTask, oldStatus: cached?.status ?? null, cached }
-    },
-    onSuccess: ({ updatedTask, oldStatus, cached }, { taskId }) => {
-      queryClient.setQueryData<TaskGetResponse>(taskKeys.task(taskId), {
-        ...updatedTask,
-        lockedBy: cached?.lockedBy,
-        lockBundledTasks: cached?.lockBundledTasks,
-      })
-      queryClient.invalidateQueries({ queryKey: taskKeys.history(taskId) })
-      if (updatedTask?.parent) {
-        patchChallengeTaskMarker(queryClient, updatedTask.parent, taskId, {
-          status: updatedTask.status ?? undefined,
-          priority: updatedTask.priority,
-        })
-        if (updatedTask.status !== oldStatus) {
-          invalidateChallengeAggregates(queryClient, updatedTask.parent)
-        }
-      }
-    },
-  })
-}
-
 /**
  * Set a task's status. `completionResponses` holds the mapper's answers to
  * the form fields in the challenge's instructions; the backend stores them on

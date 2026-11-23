@@ -32,7 +32,7 @@ export const makeTeamFormSchema = (t: TranslateFn) =>
       )
       .optional(),
     avatarURL: z
-      .url(t({ id: 'teams.form.invalidUrl', defaultMessage: 'Must be a valid URL' }))
+      .url(t({ id: 'common.invalidUrl', defaultMessage: 'Must be a valid URL' }))
       .optional()
       .or(z.literal('')),
   })

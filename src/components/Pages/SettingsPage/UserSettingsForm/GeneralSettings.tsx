@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { UseFormReturn } from 'react-hook-form'
+import { DEFAULT_OVERPASS_URL } from '@/api/overpass'
 import { BASEMAP_CURRENT, CHALLENGE_BASEMAP } from '@/components/Map/basemap'
 import { DocsLink } from '@/components/shared/DocsLink'
 import { FieldGroup, FieldLegend, FieldSet } from '@/components/ui/Field'
@@ -177,7 +178,7 @@ export const GeneralSettings = ({
                     <SelectItem value={String(CHALLENGE_BASEMAP.custom)}>
                       {t({
                         id: 'settings.general.basemapCustom',
-                        defaultMessage: 'Custom tile layer…',
+                        defaultMessage: 'Custom tile layer...',
                       })}
                     </SelectItem>
                   </SelectContent>
@@ -219,6 +220,28 @@ export const GeneralSettings = ({
             )}
           />
         )}
+        <FormField
+          control={form.control}
+          name="overpassUrl"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>
+                {t({ id: 'settings.general.overpassUrlLabel', defaultMessage: 'Overpass server' })}
+              </FormLabel>
+              <FormControl>
+                <Input type="url" placeholder={DEFAULT_OVERPASS_URL} {...field} />
+              </FormControl>
+              <FormDescription>
+                {t({
+                  id: 'settings.general.overpassUrlDescription',
+                  defaultMessage:
+                    'MapRoulette sends your Overpass queries here when you create or update challenges.',
+                })}
+              </FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         {children}
       </FieldGroup>
       <FieldSubmit isSubmitting={form.formState.isSubmitting} isDirty={form.formState.isDirty} />

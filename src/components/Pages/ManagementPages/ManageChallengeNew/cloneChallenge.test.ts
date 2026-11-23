@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Challenge } from '@/types/Challenge'
-import {
-  buildCloneFormValues,
-  clonedChallengeSettings,
-  commentOutClonedOverpassQuery,
-} from './cloneChallenge'
+import { buildCloneFormValues, clonedChallengeSettings } from './cloneChallenge'
 
 const source = {
   id: 5,
@@ -32,7 +28,7 @@ const source = {
 } as unknown as Challenge
 
 describe('buildCloneFormValues', () => {
-  it('prefills the form from the source with the Overpass query commented out and a blank name', () => {
+  it('prefills the form from the source with a blank name', () => {
     const values = buildCloneFormValues(source, 9)
     expect(values).toMatchObject({
       projectId: 9,
@@ -43,14 +39,9 @@ describe('buildCloneFormValues', () => {
       category: 'buildings',
       additionalKeywords: 'roofs',
       checkinComment: 'Fix #maproulette',
-      dataSource: 'overpass',
-      overpassQL: commentOutClonedOverpassQuery('way[highway];'),
-      localGeoJSON: null,
-      remoteGeoJSON: '',
       ownerTeamId: 8,
       automatedEditsCodeAgreement: false,
     })
-    expect(values.overpassQL).toContain('THIS IS THE QUERY OF THE CHALLENGE YOU CLONED')
   })
 
   it('keeps the source project when no target project is given', () => {
@@ -59,14 +50,13 @@ describe('buildCloneFormValues', () => {
 })
 
 describe('clonedChallengeSettings', () => {
-  it('copies settings the form does not edit and defaults the Overpass target type to none', () => {
+  it('copies settings the form does not edit', () => {
     expect(clonedChallengeSettings(source)).toEqual({
       enabled: false,
       featured: true,
       paused: true,
       highPriorityRule: '{"condition":"AND","rules":[]}',
       defaultPriority: 1,
-      overpassTargetType: 'none',
       defaultZoom: 16,
       exportableProperties: 'name',
     })

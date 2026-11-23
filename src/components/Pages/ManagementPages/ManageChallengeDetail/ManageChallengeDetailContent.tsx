@@ -11,13 +11,9 @@ import {
   Target,
   Users,
 } from 'lucide-react'
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import { challengeOptions, challengeStatsOptions, useUpdateChallenge } from '@/api/challenge'
 import { ChallengeStatusIndicator } from '@/components/Pages/ManagementPages/ManageChallengeDetail/ChallengeStatusIndicator'
-import {
-  getChallengeSourceType,
-  RebuildTasksDialog,
-} from '@/components/Pages/ManagementPages/shared/RebuildTasksDialog'
 import { VisibilityToggle } from '@/components/Pages/ManagementPages/shared/VisibilityToggle'
 import { ChallengeTaxonomy } from '@/components/shared/ChallengeTaxonomy'
 import { MarkdownContent } from '@/components/shared/MarkdownContent'
@@ -144,7 +140,7 @@ const ChallengeStats = ({
   if (isLoading) {
     return (
       <p className="text-fg-muted text-sm">
-        {t({ id: 'common.loading', defaultMessage: 'Loading…' })}
+        {t({ id: 'common.loading', defaultMessage: 'Loading...' })}
       </p>
     )
   }
@@ -235,7 +231,6 @@ export const ManageChallengeDetailContent = () => {
   const { data: challengeData, isLoading: isLoadingChallenge } = useQuery(
     challengeOptions(Number(challengeId))
   )
-  const [rebuildOpen, setRebuildOpen] = useState(false)
   const { user } = useAuthContext()
   const canSetFeatured = isSuperUser(user)
   const updateChallengeMutation = useUpdateChallenge()
@@ -408,10 +403,14 @@ export const ManageChallengeDetailContent = () => {
                       variant="outline"
                       size="sm"
                       className="w-full justify-start gap-2 rounded-full"
-                      onClick={() => setRebuildOpen(true)}
+                      asChild
                     >
-                      <Hammer className="h-4 w-4" />
-                      {t({ id: 'common.rebuildTasks', defaultMessage: 'Rebuild tasks' })}
+                      <Link to="/manage/challenge/$challengeId/tasks" params={{ challengeId }}>
+                        <Hammer className="h-4 w-4" />
+                        {(challengeData.completionMetrics?.total ?? 0) === 0
+                          ? t({ id: 'common.addTasks', defaultMessage: 'Add tasks' })
+                          : t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
+                      </Link>
                     </Button>
                   )}
 
@@ -443,24 +442,12 @@ export const ManageChallengeDetailContent = () => {
 
                   {!isLoadingChallenge && challengeData?.id && (
                     <div className="pt-2">
-                      <ChallengeStatusIndicator
-                        challenge={challengeData}
-                        challengeId={challengeData.id}
-                      />
+                      <ChallengeStatusIndicator challenge={challengeData} />
                     </div>
                   )}
                 </div>
               </div>
             </div>
-            {challengeData?.id != null && (
-              <RebuildTasksDialog
-                open={rebuildOpen}
-                onOpenChange={setRebuildOpen}
-                challengeId={challengeData.id}
-                sourceType={getChallengeSourceType(challengeData)}
-                taskBundleIdProperty={challengeData.taskBundleIdProperty}
-              />
-            )}
             <DrawerPortalTarget />
           </div>
         </aside>

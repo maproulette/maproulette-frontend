@@ -66,6 +66,7 @@
     "ky": "^1.11.0",
     "lucide-react": "^0.544.0",
     "maplibre-gl": "^5.24.0",
+    "osmtogeojson": "^3.0.0-beta.5",
     "qrcode": "^1.5.4",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",

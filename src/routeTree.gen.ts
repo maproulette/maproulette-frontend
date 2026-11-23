@@ -63,8 +63,8 @@ import { Route as AppManageChallengeChallengeIdIndexRouteImport } from './routes
 import { Route as AppBrowseProjectsProjectIdIndexRouteImport } from './routes/_app/browse/projects/[$projectId]/index'
 import { Route as AppBrowseChallengesChallengeIdIndexRouteImport } from './routes/_app/browse/challenges/[$challengeId]/index'
 import { Route as AppAdminProjectProjectIdIndexRouteImport } from './routes/_app/admin/project/[$projectId]/index'
-import { Route as AppManageTaskTaskIdEditRouteImport } from './routes/_app/manage/task/[$taskId]/edit'
 import { Route as AppManageProjectProjectIdEditRouteImport } from './routes/_app/manage/project/[$projectId]/edit'
+import { Route as AppManageChallengeChallengeIdTasksRouteImport } from './routes/_app/manage/challenge/[$challengeId]/tasks'
 import { Route as AppManageChallengeChallengeIdPrioritizationRouteImport } from './routes/_app/manage/challenge/[$challengeId]/prioritization'
 import { Route as AppManageChallengeChallengeIdEditRouteImport } from './routes/_app/manage/challenge/[$challengeId]/edit'
 import { Route as AppAdminProjectProjectIdEditRouteImport } from './routes/_app/admin/project/[$projectId]/edit'
@@ -370,16 +370,17 @@ const AppAdminProjectProjectIdIndexRoute =
     path: '/admin/project/$projectId/',
     getParentRoute: () => AppRouteRoute,
   } as any)
-const AppManageTaskTaskIdEditRoute = AppManageTaskTaskIdEditRouteImport.update({
-  id: '/edit',
-  path: '/edit',
-  getParentRoute: () => AppManageTaskTaskIdRouteRoute,
-} as any)
 const AppManageProjectProjectIdEditRoute =
   AppManageProjectProjectIdEditRouteImport.update({
     id: '/edit',
     path: '/edit',
     getParentRoute: () => AppManageProjectProjectIdRouteRoute,
+  } as any)
+const AppManageChallengeChallengeIdTasksRoute =
+  AppManageChallengeChallengeIdTasksRouteImport.update({
+    id: '/tasks',
+    path: '/tasks',
+    getParentRoute: () => AppManageChallengeChallengeIdRouteRoute,
   } as any)
 const AppManageChallengeChallengeIdPrioritizationRoute =
   AppManageChallengeChallengeIdPrioritizationRouteImport.update({
@@ -549,8 +550,8 @@ export interface FileRoutesByFullPath {
   '/admin/project/$projectId/edit': typeof AppAdminProjectProjectIdEditRoute
   '/manage/challenge/$challengeId/edit': typeof AppManageChallengeChallengeIdEditRoute
   '/manage/challenge/$challengeId/prioritization': typeof AppManageChallengeChallengeIdPrioritizationRoute
+  '/manage/challenge/$challengeId/tasks': typeof AppManageChallengeChallengeIdTasksRoute
   '/manage/project/$projectId/edit': typeof AppManageProjectProjectIdEditRoute
-  '/manage/task/$taskId/edit': typeof AppManageTaskTaskIdEditRoute
   '/admin/project/$projectId': typeof AppAdminProjectProjectIdIndexRoute
   '/browse/challenges/$challengeId': typeof AppBrowseChallengesChallengeIdIndexRoute
   '/browse/projects/$projectId': typeof AppBrowseProjectsProjectIdIndexRoute
@@ -619,8 +620,8 @@ export interface FileRoutesByTo {
   '/admin/project/$projectId/edit': typeof AppAdminProjectProjectIdEditRoute
   '/manage/challenge/$challengeId/edit': typeof AppManageChallengeChallengeIdEditRoute
   '/manage/challenge/$challengeId/prioritization': typeof AppManageChallengeChallengeIdPrioritizationRoute
+  '/manage/challenge/$challengeId/tasks': typeof AppManageChallengeChallengeIdTasksRoute
   '/manage/project/$projectId/edit': typeof AppManageProjectProjectIdEditRoute
-  '/manage/task/$taskId/edit': typeof AppManageTaskTaskIdEditRoute
   '/admin/project/$projectId': typeof AppAdminProjectProjectIdIndexRoute
   '/browse/challenges/$challengeId': typeof AppBrowseChallengesChallengeIdIndexRoute
   '/browse/projects/$projectId': typeof AppBrowseProjectsProjectIdIndexRoute
@@ -697,8 +698,8 @@ export interface FileRoutesById {
   '/_app/admin/project/$projectId/edit': typeof AppAdminProjectProjectIdEditRoute
   '/_app/manage/challenge/$challengeId/edit': typeof AppManageChallengeChallengeIdEditRoute
   '/_app/manage/challenge/$challengeId/prioritization': typeof AppManageChallengeChallengeIdPrioritizationRoute
+  '/_app/manage/challenge/$challengeId/tasks': typeof AppManageChallengeChallengeIdTasksRoute
   '/_app/manage/project/$projectId/edit': typeof AppManageProjectProjectIdEditRoute
-  '/_app/manage/task/$taskId/edit': typeof AppManageTaskTaskIdEditRoute
   '/_app/admin/project/$projectId/': typeof AppAdminProjectProjectIdIndexRoute
   '/_app/browse/challenges/$challengeId/': typeof AppBrowseChallengesChallengeIdIndexRoute
   '/_app/browse/projects/$projectId/': typeof AppBrowseProjectsProjectIdIndexRoute
@@ -775,8 +776,8 @@ export interface FileRouteTypes {
     | '/admin/project/$projectId/edit'
     | '/manage/challenge/$challengeId/edit'
     | '/manage/challenge/$challengeId/prioritization'
+    | '/manage/challenge/$challengeId/tasks'
     | '/manage/project/$projectId/edit'
-    | '/manage/task/$taskId/edit'
     | '/admin/project/$projectId'
     | '/browse/challenges/$challengeId'
     | '/browse/projects/$projectId'
@@ -845,8 +846,8 @@ export interface FileRouteTypes {
     | '/admin/project/$projectId/edit'
     | '/manage/challenge/$challengeId/edit'
     | '/manage/challenge/$challengeId/prioritization'
+    | '/manage/challenge/$challengeId/tasks'
     | '/manage/project/$projectId/edit'
-    | '/manage/task/$taskId/edit'
     | '/admin/project/$projectId'
     | '/browse/challenges/$challengeId'
     | '/browse/projects/$projectId'
@@ -922,8 +923,8 @@ export interface FileRouteTypes {
     | '/_app/admin/project/$projectId/edit'
     | '/_app/manage/challenge/$challengeId/edit'
     | '/_app/manage/challenge/$challengeId/prioritization'
+    | '/_app/manage/challenge/$challengeId/tasks'
     | '/_app/manage/project/$projectId/edit'
-    | '/_app/manage/task/$taskId/edit'
     | '/_app/admin/project/$projectId/'
     | '/_app/browse/challenges/$challengeId/'
     | '/_app/browse/projects/$projectId/'
@@ -1332,19 +1333,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminProjectProjectIdIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
-    '/_app/manage/task/$taskId/edit': {
-      id: '/_app/manage/task/$taskId/edit'
-      path: '/edit'
-      fullPath: '/manage/task/$taskId/edit'
-      preLoaderRoute: typeof AppManageTaskTaskIdEditRouteImport
-      parentRoute: typeof AppManageTaskTaskIdRouteRoute
-    }
     '/_app/manage/project/$projectId/edit': {
       id: '/_app/manage/project/$projectId/edit'
       path: '/edit'
       fullPath: '/manage/project/$projectId/edit'
       preLoaderRoute: typeof AppManageProjectProjectIdEditRouteImport
       parentRoute: typeof AppManageProjectProjectIdRouteRoute
+    }
+    '/_app/manage/challenge/$challengeId/tasks': {
+      id: '/_app/manage/challenge/$challengeId/tasks'
+      path: '/tasks'
+      fullPath: '/manage/challenge/$challengeId/tasks'
+      preLoaderRoute: typeof AppManageChallengeChallengeIdTasksRouteImport
+      parentRoute: typeof AppManageChallengeChallengeIdRouteRoute
     }
     '/_app/manage/challenge/$challengeId/prioritization': {
       id: '/_app/manage/challenge/$challengeId/prioritization'
@@ -1485,6 +1486,7 @@ declare module '@tanstack/react-router' {
 interface AppManageChallengeChallengeIdRouteRouteChildren {
   AppManageChallengeChallengeIdEditRoute: typeof AppManageChallengeChallengeIdEditRoute
   AppManageChallengeChallengeIdPrioritizationRoute: typeof AppManageChallengeChallengeIdPrioritizationRoute
+  AppManageChallengeChallengeIdTasksRoute: typeof AppManageChallengeChallengeIdTasksRoute
   AppManageChallengeChallengeIdIndexRoute: typeof AppManageChallengeChallengeIdIndexRoute
 }
 
@@ -1494,6 +1496,8 @@ const AppManageChallengeChallengeIdRouteRouteChildren: AppManageChallengeChallen
       AppManageChallengeChallengeIdEditRoute,
     AppManageChallengeChallengeIdPrioritizationRoute:
       AppManageChallengeChallengeIdPrioritizationRoute,
+    AppManageChallengeChallengeIdTasksRoute:
+      AppManageChallengeChallengeIdTasksRoute,
     AppManageChallengeChallengeIdIndexRoute:
       AppManageChallengeChallengeIdIndexRoute,
   }
@@ -1523,13 +1527,11 @@ const AppManageProjectProjectIdRouteRouteWithChildren =
   )
 
 interface AppManageTaskTaskIdRouteRouteChildren {
-  AppManageTaskTaskIdEditRoute: typeof AppManageTaskTaskIdEditRoute
   AppManageTaskTaskIdIndexRoute: typeof AppManageTaskTaskIdIndexRoute
 }
 
 const AppManageTaskTaskIdRouteRouteChildren: AppManageTaskTaskIdRouteRouteChildren =
   {
-    AppManageTaskTaskIdEditRoute: AppManageTaskTaskIdEditRoute,
     AppManageTaskTaskIdIndexRoute: AppManageTaskTaskIdIndexRoute,
   }
 

@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import {
   Archive,
@@ -16,17 +15,12 @@ import {
   User,
 } from 'lucide-react'
 import { useState } from 'react'
-import { challengeOptions } from '@/api/challenge'
 import {
   ArchiveButton,
   DiscoverableButton,
   PauseButton,
   PinButton,
 } from '@/components/Pages/ManagementPages/shared/QuickActionButtons'
-import {
-  getChallengeSourceType,
-  RebuildTasksDialog,
-} from '@/components/Pages/ManagementPages/shared/RebuildTasksDialog'
 import { ChallengeCard } from '@/components/shared/ChallengeCard'
 import { ClearManageFiltersButton } from '@/components/shared/ClearManageFiltersButton'
 import { EntityGrid } from '@/components/shared/EntityGrid'
@@ -85,8 +79,6 @@ export const ManageChallengesContent = () => {
     toggleChallengeEnabled,
     togglePaused,
     archiveChallenge,
-    rebuildChallengeId,
-    setRebuildChallengeId,
   } = useManageChallengesContext()
 
   const [showPanel, setShowPanel] = useState(true)
@@ -170,12 +162,15 @@ export const ManageChallengesContent = () => {
               </DropdownMenuItem>
             )}
             {challenge.id != null && (
-              <DropdownMenuItem
-                onClick={() => setRebuildChallengeId(challenge.id)}
-                className="flex cursor-pointer items-center gap-2"
-              >
-                <Hammer className="h-4 w-4" />
-                {t({ id: 'common.rebuildTasks', defaultMessage: 'Rebuild tasks' })}
+              <DropdownMenuItem asChild>
+                <Link
+                  to="/manage/challenge/$challengeId/tasks"
+                  params={{ challengeId: String(challenge.id) }}
+                  className="flex cursor-pointer items-center gap-2"
+                >
+                  <Hammer className="h-4 w-4" />
+                  {t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
+                </Link>
               </DropdownMenuItem>
             )}
             <DropdownMenuItem
@@ -378,32 +373,6 @@ export const ManageChallengesContent = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      {rebuildChallengeId != null && (
-        <ChallengeRebuildDialog
-          challengeId={rebuildChallengeId}
-          onClose={() => setRebuildChallengeId(null)}
-        />
-      )}
     </div>
-  )
-}
-
-const ChallengeRebuildDialog = ({
-  challengeId,
-  onClose,
-}: {
-  challengeId: number
-  onClose: () => void
-}) => {
-  const { data: challenge } = useQuery(challengeOptions(challengeId))
-  if (!challenge) return null
-  return (
-    <RebuildTasksDialog
-      open
-      onOpenChange={(open) => !open && onClose()}
-      challengeId={challengeId}
-      sourceType={getChallengeSourceType(challenge)}
-      taskBundleIdProperty={challenge.taskBundleIdProperty}
-    />
   )
 }

@@ -53,8 +53,6 @@ export interface ManageChallengesContextType {
   toggleChallengeEnabled: (challenge: ChallengeListing) => void
   togglePaused: (challenge: ChallengeListing) => void
   archiveChallenge: (challenge: ChallengeListing) => void
-  rebuildChallengeId: number | null
-  setRebuildChallengeId: (id: number | null) => void
 }
 
 const PAGE_SIZE = 20
@@ -71,7 +69,6 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
   const [onlyOwned, setOnlyOwned] = useState(false)
   const [onlyPinned, setOnlyPinned] = useState(false)
   const [deleteChallengeId, setDeleteChallengeId] = useState<number | null>(null)
-  const [rebuildChallengeId, setRebuildChallengeId] = useState<number | null>(null)
 
   // API queries
   const debouncedSearchQuery = useDebouncedValue(searchQuery)
@@ -218,8 +215,6 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
       toggleChallengeEnabled,
       togglePaused,
       archiveChallenge,
-      rebuildChallengeId,
-      setRebuildChallengeId,
     }),
     [
       challenges,
@@ -239,7 +234,6 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
       toggleChallengeEnabled,
       togglePaused,
       archiveChallenge,
-      rebuildChallengeId,
     ]
   )
 

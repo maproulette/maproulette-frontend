@@ -7,6 +7,7 @@ import { Form } from '@/components/ui/Form'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
 import { pluginsEnabled } from '@/contexts/PluginContext'
 import { useIntl } from '@/i18n'
+import { overpassUrl, withOverpassUrl } from '@/lib/overpassServer'
 import type { User, UserSettings } from '@/types/User'
 import {
   basemapSettings,
@@ -27,10 +28,13 @@ export const UserSettingsForm = ({ user }: { user: User }) => {
 
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(makeFormSchema(t)),
-    defaultValues: getDefaultValues(user.settings, locale),
+    defaultValues: {
+      ...getDefaultValues(user.settings, locale),
+      overpassUrl: overpassUrl(user.properties),
+    },
   })
 
-  const onSubmit = async (values: SettingsFormValues) => {
+  const onSubmit = async ({ overpassUrl: server = '', ...values }: SettingsFormValues) => {
     try {
       await Promise.all([
         updateSettingsMutation.mutateAsync({
@@ -40,6 +44,9 @@ export const UserSettingsForm = ({ user }: { user: User }) => {
             ...values,
             ...basemapSettings(values, user.settings),
           } as unknown as UserSettings,
+          ...(server !== overpassUrl(user.properties) && {
+            properties: withOverpassUrl(user.properties, server),
+          }),
         }),
         subscriptions.isDirty ? subscriptions.save() : null,
       ])

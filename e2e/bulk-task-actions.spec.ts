@@ -35,7 +35,7 @@ test('selected tasks can be given a new status, leaving the rest alone', async (
   await expect(page.getByText('2 selected')).toBeVisible()
 
   await page.getByRole('button', { name: 'Change status' }).click()
-  await page.getByRole('menuitem', { name: 'Pick a status…' }).click()
+  await page.getByRole('menuitem', { name: 'Pick a status...' }).click()
 
   const dialog = page.getByRole('dialog', { name: 'Change task status' })
   await dialog.getByRole('combobox').click()

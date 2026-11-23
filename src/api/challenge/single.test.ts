@@ -15,10 +15,8 @@ import {
   useArchiveChallenge,
   useCreateChallenge,
   usePauseChallenge,
-  useRebuildChallenge,
   useRemoveChallengeKeywords,
   useUpdateChallenge,
-  useUploadGeoJSON,
 } from './single'
 
 afterEach(() => {
@@ -181,10 +179,7 @@ describe('getChallengeTagsBatch', () => {
   })
 })
 
-type ChallengeDraft = Omit<Partial<Challenge>, 'dataOriginDate'> & {
-  localGeoJSON?: string
-  dataOriginDate?: string
-}
+type ChallengeDraft = Partial<Challenge>
 
 describe('useCreateChallenge', () => {
   it('applies defaults for omitted fields and omits extra keys when unset', async () => {
@@ -215,8 +210,6 @@ describe('useCreateChallenge', () => {
       overpassQL: '',
       overpassTargetType: '',
     })
-    expect(body).not.toHaveProperty('localGeoJSON')
-    expect(body).not.toHaveProperty('dataOriginDate')
     expect(body).not.toHaveProperty('id')
 
     expect(queryClient.getQueryData(['challenge', 30])).toEqual(created)
@@ -240,8 +233,7 @@ describe('useCreateChallenge', () => {
       enabled: false,
       featured: true,
       overpassQL: 'way[highway]',
-      localGeoJSON: '{"type":"FeatureCollection","features":[]}',
-      dataOriginDate: '2024-05-01',
+      ownerTeamId: 7,
     }
     result.current.mutate({ projectId: 2, challengeData: draft as unknown as Partial<Challenge> })
 
@@ -259,34 +251,8 @@ describe('useCreateChallenge', () => {
       featured: true,
       overpassQL: 'way[highway]',
       overpassTargetType: '',
-      localGeoJSON: draft.localGeoJSON,
-      dataOriginDate: draft.dataOriginDate,
-    })
-  })
-
-  // A remote URL is the challenge's only task source: dropping it here leaves
-  // the backend nothing to build tasks from, so the challenge comes up empty.
-  it('sends the remote GeoJSON URL and the owning team so the backend can build from them', async () => {
-    const created = { id: 32 } as unknown as Challenge
-    const fetchMock = stubFetch(new Response(JSON.stringify(created), { status: 200 }))
-
-    const { result } = renderHook(() => useCreateChallenge(), {
-      wrapper: queryClientWrapper(),
-    })
-
-    const draft: ChallengeDraft = {
-      name: 'Remote Challenge',
-      remoteGeoJson: 'https://example.com/tasks.geojson',
       ownerTeamId: 7,
-    }
-    result.current.mutate({ projectId: 3, challengeData: draft as unknown as Partial<Challenge> })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    const [request] = fetchMock.mock.calls[0]
-    const body = await request.clone().json()
-    expect(body.remoteGeoJson).toBe('https://example.com/tasks.geojson')
-    expect(body.ownerTeamId).toBe(7)
+    })
   })
 })
 
@@ -328,69 +294,6 @@ describe('usePreviewPriorities', () => {
     const [request] = fetchMock.mock.calls[0]
     const body = await request.clone().json()
     expect(body).toEqual({})
-  })
-})
-
-describe('useUploadGeoJSON', () => {
-  it('uploads a GeoJSON file with default options', async () => {
-    const fetchMock = stubFetch(new Response('null', { status: 200 }))
-    const queryClient = createTestQueryClient()
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-
-    const { result } = renderHook(() => useUploadGeoJSON(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-
-    const file = new File(['{"type":"FeatureCollection","features":[]}'], 'tasks.geojson', {
-      type: 'application/geo+json',
-    })
-    result.current.mutate({ challengeId: 70, geoJSONFile: file })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    const [request] = fetchMock.mock.calls[0]
-    expect(request.method).toBe('PUT')
-    const url = new URL(request.url)
-    expect(url.pathname).toContain('/api/v2/challenge/70/addFileTasks')
-    expect(url.searchParams.get('lineByLine')).toBe('false')
-    expect(url.searchParams.get('removeUnmatched')).toBe('false')
-    expect(url.searchParams.get('skipSnapshot')).toBe('true')
-    expect(url.searchParams.has('dataOriginDate')).toBe(false)
-
-    const formData = await request.clone().formData()
-    expect((formData.get('json') as File).name).toBe('tasks.geojson')
-
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['challenge', 'taskMarkers', 70] })
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['challenge', 'stats', 70] })
-  })
-
-  it('honors provided options including dataOriginDate', async () => {
-    const fetchMock = stubFetch(new Response('null', { status: 200 }))
-
-    const { result } = renderHook(() => useUploadGeoJSON(), {
-      wrapper: queryClientWrapper(),
-    })
-
-    const file = new File(['{}'], 'tasks.geojson')
-    result.current.mutate({
-      challengeId: 71,
-      geoJSONFile: file,
-      options: {
-        lineByLine: true,
-        removeUnmatched: true,
-        skipSnapshot: false,
-        dataOriginDate: '2024-06-01',
-      },
-    })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    const [request] = fetchMock.mock.calls[0]
-    const url = new URL(request.url)
-    expect(url.searchParams.get('lineByLine')).toBe('true')
-    expect(url.searchParams.get('removeUnmatched')).toBe('true')
-    expect(url.searchParams.get('skipSnapshot')).toBe('false')
-    expect(url.searchParams.get('dataOriginDate')).toBe('2024-06-01')
   })
 })
 
@@ -646,63 +549,5 @@ describe('optimistic challenge toggles', () => {
 
     releaseResponse()
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
-  })
-})
-
-describe('useRebuildChallenge', () => {
-  it('rebuilds a challenge without extra search params when none are provided', async () => {
-    const fetchMock = stubFetch(new Response('null', { status: 200 }))
-    const queryClient = createTestQueryClient()
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-
-    const { result } = renderHook(() => useRebuildChallenge(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-
-    result.current.mutate({ challengeId: 110 })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    const [request] = fetchMock.mock.calls[0]
-    expect(request.method).toBe('PUT')
-    const url = new URL(request.url)
-    expect(url.pathname).toContain('/api/v2/challenge/110/rebuild')
-    expect([...url.searchParams.keys()]).toEqual([])
-
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['challenge', 110] })
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['project', 'challenges'] })
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['challenge', 'stats', 110] })
-  })
-
-  it('includes removeUnmatched and skipSnapshot when provided', async () => {
-    const fetchMock = stubFetch(new Response('null', { status: 200 }))
-
-    const { result } = renderHook(() => useRebuildChallenge(), {
-      wrapper: queryClientWrapper(),
-    })
-
-    result.current.mutate({ challengeId: 111, removeUnmatched: true, skipSnapshot: false })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    const [request] = fetchMock.mock.calls[0]
-    const url = new URL(request.url)
-    expect(url.searchParams.get('removeUnmatched')).toBe('true')
-    expect(url.searchParams.get('skipSnapshot')).toBe('false')
-  })
-
-  it('refreshes the challenge when the rebuild fails', async () => {
-    stubFetch(new Response('{"status":"KO","message":"Overpass is busy"}', { status: 400 }))
-    const queryClient = createTestQueryClient()
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-
-    const { result } = renderHook(() => useRebuildChallenge(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-
-    result.current.mutate({ challengeId: 112 })
-
-    await waitFor(() => expect(result.current.isError).toBe(true))
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['challenge', 112] })
   })
 })
