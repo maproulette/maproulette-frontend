@@ -47,7 +47,6 @@ interface ChallengesTableViewProps {
   onTogglePaused: (challengeId: number, paused: boolean) => void
   onClone: (challenge: { id: number; name: string }) => void
   onArchive: (challengeId: number, isArchived: boolean) => void
-  onRebuild: (challengeId: number) => void
   onDelete: (challengeId: number) => void
 }
 
@@ -59,7 +58,6 @@ export const ChallengesTableView = ({
   onTogglePaused,
   onClone,
   onArchive,
-  onRebuild,
   onDelete,
 }: ChallengesTableViewProps) => {
   const { t } = useIntl()
@@ -246,12 +244,15 @@ export const ChallengesTableView = ({
                           </DropdownMenuItem>
                         )}
                         {challenge.id != null && (
-                          <DropdownMenuItem
-                            onClick={() => onRebuild(challenge.id)}
-                            className="flex cursor-pointer items-center gap-2"
-                          >
-                            <Hammer className="h-4 w-4" />
-                            {t({ id: 'common.rebuildTasks', defaultMessage: 'Rebuild tasks' })}
+                          <DropdownMenuItem asChild>
+                            <Link
+                              to="/manage/challenge/$challengeId/tasks"
+                              params={{ challengeId: String(challenge.id) }}
+                              className="flex cursor-pointer items-center gap-2"
+                            >
+                              <Hammer className="h-4 w-4" />
+                              {t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
+                            </Link>
                           </DropdownMenuItem>
                         )}
                         {challenge.id != null && (

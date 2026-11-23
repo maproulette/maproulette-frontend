@@ -171,7 +171,7 @@ const EXPECTATIONS: Record<string, Expectation> = {
   },
   './_app/admin/project/[$projectId]/challenge/[$challengeId]/task/[$taskId]/edit.tsx': {
     legacyPath: '/admin/project/3/challenge/7/task/9/edit',
-    to: '/manage/task/$taskId/edit',
+    to: '/tasks/$taskId',
     params: { taskId: '9' },
   },
   './_app/admin/project/[$projectId]/challenge/[$challengeId]/task/[$taskId]/inspect.tsx': {

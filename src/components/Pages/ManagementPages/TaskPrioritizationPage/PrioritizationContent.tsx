@@ -128,7 +128,7 @@ export const PrioritizationContent = ({ challengeId, challengeName }: Props) => 
               aria-disabled={!isDirty || mutation.isPending}
             >
               {mutation.isPending
-                ? t({ id: 'common.saving', defaultMessage: 'Saving…' })
+                ? t({ id: 'common.saving', defaultMessage: 'Saving...' })
                 : t({ id: 'common.save', defaultMessage: 'Save' })}
             </Button>
           </div>

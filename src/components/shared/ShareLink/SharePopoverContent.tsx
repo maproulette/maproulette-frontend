@@ -113,7 +113,7 @@ export const SharePopoverContent = ({ url, title, description }: Props) => {
             className="flex-1"
           >
             <Share2 className="size-4" aria-hidden="true" />{' '}
-            {t({ id: 'shareLink.popover.shareVia', defaultMessage: 'Share via…' })}
+            {t({ id: 'shareLink.popover.shareVia', defaultMessage: 'Share via...' })}
           </Button>
         )}
       </div>

@@ -257,7 +257,7 @@ export const useEditorLaunch = (task: Task) => {
             t(
               {
                 id: 'taskEditPage.taskActions.editorButton.sendingTaskTo',
-                defaultMessage: 'Sending task to {editor}…',
+                defaultMessage: 'Sending task to {editor}...',
               },
               { editor: editorLabel }
             )

@@ -4,8 +4,25 @@ const gzip = (blob: Blob): Promise<Blob> =>
   new Response(blob.stream().pipeThrough(new CompressionStream('gzip'))).blob()
 
 /** Prepares a request body for v3's PUT /challenges/:id/tasks endpoint */
-const encodeTasks = (features: Feature[]): Promise<Blob> =>
+export const encodeTasks = (features: Feature[]): Promise<Blob> =>
   gzip(new Blob(features.map((f) => `${JSON.stringify(f)}\n`)))
+
+const parse = (text: string): { type?: unknown; features?: unknown } | undefined => {
+  try {
+    return JSON.parse(text)
+  } catch {
+    return undefined
+  }
+}
+
+// The features of a FeatureCollection or a lone Feature, or undefined for
+// anything else (most likely NDJSON)
+const documentFeatures = (text: string): Feature[] | undefined => {
+  const doc = parse(text)
+  if (doc?.type === 'FeatureCollection' && Array.isArray(doc.features)) return doc.features
+  if (doc?.type === 'Feature') return [doc as Feature]
+  return undefined
+}
 
 /**
  * The task upload body for a GeoJSON file. v3 only takes NDJSON, so a
@@ -13,16 +30,21 @@ const encodeTasks = (features: Feature[]): Promise<Blob> =>
  * else is sent as-is.
  */
 export const taskUploadBody = async (file: File): Promise<Blob> => {
-  let doc: { type?: unknown; features?: unknown }
-  try {
-    doc = JSON.parse(await file.text())
-  } catch {
-    // Most likely NDJSON
-    return gzip(file)
-  }
-  if (doc?.type === 'FeatureCollection' && Array.isArray(doc.features)) {
-    return encodeTasks(doc.features)
-  }
-  if (doc?.type === 'Feature') return encodeTasks([doc as Feature])
-  return gzip(file)
+  const features = documentFeatures(await file.text())
+  return features ? encodeTasks(features) : gzip(file)
+}
+
+/**
+ * The features in a GeoJSON file, for a preview. Lines that aren't features
+ * are skipped, since v3 reports those properly when the file's uploaded.
+ */
+export const previewFeatures = async (file: File): Promise<Feature[]> => {
+  const text = await file.text()
+  return (
+    documentFeatures(text) ??
+    (text
+      .split('\n')
+      .map(parse)
+      .filter((item) => item?.type === 'Feature') as Feature[])
+  )
 }

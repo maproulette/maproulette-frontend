@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import { type RefObject, useMemo } from 'react'
+import { type RefObject, useMemo, useState } from 'react'
+import { TaskStatusDialog } from '@/components/Pages/ManagementPages/shared/TaskStatusDialog'
 import { TASK_STATUS_MESSAGES } from '@/components/Pages/ManagementPages/taskStatusLabels'
 import { Button } from '@/components/ui/Button'
 import { Checkbox } from '@/components/ui/Checkbox'
@@ -34,6 +35,7 @@ export const ChallengeTasksExplorerTaskTable = ({
 }) => {
   const { t } = useIntl()
   const { selectedTask, setSelectedTask, sortField, sortDesc, cycleSort } = useExplorerContext()
+  const [editing, setEditing] = useState<TaskMarker | null>(null)
   const sortFor = (field: SortField) =>
     sortField === field ? (sortDesc ? 'desc' : 'asc') : (false as const)
 
@@ -186,10 +188,20 @@ export const ChallengeTasksExplorerTaskTable = ({
                           {t({ id: 'common.view', defaultMessage: 'View' })}
                         </Link>
                       </Button>
-                      <Button variant="outline" size="sm" className="h-7 px-2" asChild>
-                        <Link to="/manage/task/$taskId/edit" params={{ taskId: String(marker.id) }}>
-                          {t({ id: 'common.edit', defaultMessage: 'Edit' })}
-                        </Link>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-7 px-2"
+                        onClick={() => setEditing(marker)}
+                        aria-label={t(
+                          {
+                            id: 'manageChallengeDetail.tasksExplorer.changeStatusLabel',
+                            defaultMessage: 'Change status of task {id}',
+                          },
+                          { id: marker.id }
+                        )}
+                      >
+                        {t({ id: 'common.edit', defaultMessage: 'Edit' })}
                       </Button>
                     </div>
                   </TableCell>
@@ -201,6 +213,14 @@ export const ChallengeTasksExplorerTaskTable = ({
       </Table>
       {/* Infinite scroll sentinel */}
       {hasMore && <div ref={sentinelRef} className="h-1" />}
+      {editing && (
+        <TaskStatusDialog
+          open
+          onOpenChange={(open) => !open && setEditing(null)}
+          taskIds={[editing.id]}
+          initialStatus={editing.status}
+        />
+      )}
     </div>
   )
 }

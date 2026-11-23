@@ -2,17 +2,16 @@ import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useMemo } from 'react'
+import { toast } from 'sonner'
 import {
   challengeOptions,
   challengeTagsOptions,
   useCreateChallenge,
-  useDeleteChallenge,
   useRemoveChallengeKeywords,
   useUpdateChallenge,
-  useUploadGeoJSON,
 } from '@/api/challenge'
+import { useTaskUpload } from '@/components/Pages/ManagementPages/ChallengeTasks/useTaskUpload'
 import type { ChallengeFormValues } from '@/components/Pages/ManagementPages/ManageChallengeNew/ChallengeForm'
-import { isChallengeSourceEditable } from '@/components/Pages/ManagementPages/ManageChallengeNew/challengeFormSchema'
 import { removedKeywords } from '@/components/Pages/ManagementPages/ManageChallengeNew/challengeKeywords'
 import {
   buildCloneFormValues,
@@ -20,15 +19,28 @@ import {
 } from '@/components/Pages/ManagementPages/ManageChallengeNew/cloneChallenge'
 import { buildChallengeSubmission } from '@/contexts/challengeSubmission'
 import { useIntl } from '@/i18n'
+import type { TaskFeature } from '@/lib/overpassTasks'
+import { encodeTasks, taskUploadBody } from '@/lib/taskFile'
 import type { Challenge } from '@/types/Challenge'
+
+/**
+ * A new challenge's tasks, from the step before the form: the results of an
+ * Overpass query, or a GeoJSON file.
+ */
+export type NewChallengeTasks =
+  | { kind: 'overpass'; query: string; tasks: TaskFeature[] }
+  | { kind: 'geojson'; file: File; featureCount: number }
 
 interface ChallengeFormContextType {
   challenge?: Challenge
+  newTasks?: NewChallengeTasks | null
   initialValues?: ChallengeFormValues
   projectId?: number
   isLoading: boolean
   onSubmit: (values: ChallengeFormValues) => Promise<void>
   onCancel: () => void
+  /** Back to the previous step of creating a challenge. */
+  onBack?: () => void
 }
 
 const ChallengeFormContext = createContext<ChallengeFormContextType | undefined>(undefined)
@@ -50,10 +62,15 @@ export const CreateChallengeFormProvider = ({
   children,
   projectId,
   cloneFromChallengeId,
+  newTasks,
+  onBack,
 }: {
   children: ReactNode
   projectId?: number
   cloneFromChallengeId?: number
+  /** Null only while the form is hidden, before the step that picks them. */
+  newTasks: NewChallengeTasks | null
+  onBack: () => void
 }) => {
   const navigate = useNavigate()
   const { t } = useIntl()
@@ -65,8 +82,7 @@ export const CreateChallengeFormProvider = ({
     [cloneSource, projectId]
   )
   const createChallengeMutation = useCreateChallenge()
-  const uploadGeoJSONMutation = useUploadGeoJSON()
-  const deleteChallengeMutation = useDeleteChallenge()
+  const { uploadTasks, openChallenge, openTasks } = useTaskUpload()
 
   const onSubmit = useCallback(
     async (values: ChallengeFormValues) => {
@@ -80,12 +96,13 @@ export const CreateChallengeFormProvider = ({
         )
       }
 
-      const { challengeData, localGeoJSONUpload } = await buildChallengeSubmission(
-        values,
-        true,
-        true,
-        cloneSource
-      )
+      if (!newTasks) throw new Error('There are no tasks to create the challenge with')
+      const challengeData = buildChallengeSubmission(values, true, cloneSource)
+      if (newTasks.kind === 'overpass') challengeData.overpassQL = newTasks.query
+      const body =
+        newTasks.kind === 'overpass'
+          ? await encodeTasks(newTasks.tasks)
+          : await taskUploadBody(newTasks.file)
 
       const newChallenge = await createChallengeMutation.mutateAsync({
         projectId: selectedProjectId,
@@ -94,47 +111,22 @@ export const CreateChallengeFormProvider = ({
           : challengeData,
       })
 
-      if (newChallenge.id && localGeoJSONUpload) {
-        try {
-          await uploadGeoJSONMutation.mutateAsync({
-            challengeId: newChallenge.id,
-            geoJSONFile: localGeoJSONUpload.file,
-            options: {
-              lineByLine: localGeoJSONUpload.lineByLine,
-              dataOriginDate: localGeoJSONUpload.dataOriginDate,
-            },
-          })
-        } catch (error) {
-          await deleteChallengeMutation.mutateAsync(newChallenge.id).catch((cleanupError) => {
-            console.error(
-              `Failed to delete challenge ${newChallenge.id} after task upload failure`,
-              cleanupError
-            )
-          })
-          throw error
-        }
-      }
-
-      if (newChallenge.id) {
-        navigate({
-          to: '/manage/challenge/$challengeId',
-          params: { challengeId: String(newChallenge.id) },
-        })
+      // A failed upload leaves the challenge empty rather than deleting it, so
+      // the user can fix the file and upload it from the tasks page, which
+      // shows why it failed.
+      if (await uploadTasks(newChallenge.id, body)) {
+        openChallenge(newChallenge.id)
       } else {
-        navigate({
-          to: '/manage/project/$projectId',
-          params: { projectId: selectedProjectId.toString() },
-        })
+        toast.error(
+          t({
+            id: 'challengeForm.uploadFailed',
+            defaultMessage: "The challenge was created, but its tasks couldn't be uploaded.",
+          })
+        )
+        openTasks(newChallenge.id)
       }
     },
-    [
-      createChallengeMutation,
-      deleteChallengeMutation,
-      navigate,
-      uploadGeoJSONMutation,
-      t,
-      cloneSource,
-    ]
+    [createChallengeMutation, uploadTasks, openChallenge, openTasks, t, cloneSource, newTasks]
   )
 
   const onCancel = useCallback(() => {
@@ -146,8 +138,16 @@ export const CreateChallengeFormProvider = ({
   }, [navigate, projectId])
 
   const value = useMemo<ChallengeFormContextType>(
-    () => ({ initialValues, projectId, isLoading: isLoadingCloneSource, onSubmit, onCancel }),
-    [initialValues, projectId, isLoadingCloneSource, onSubmit, onCancel]
+    () => ({
+      newTasks,
+      initialValues,
+      projectId,
+      isLoading: isLoadingCloneSource,
+      onSubmit,
+      onCancel,
+      onBack,
+    }),
+    [newTasks, initialValues, projectId, isLoadingCloneSource, onSubmit, onCancel, onBack]
   )
 
   return <ChallengeFormContext.Provider value={value}>{children}</ChallengeFormContext.Provider>
@@ -164,16 +164,10 @@ export const EditChallengeFormProvider = ({
   const { challenge, isLoading } = useChallengeWithKeywords(challengeId)
   const updateChallengeMutation = useUpdateChallenge()
   const removeKeywordsMutation = useRemoveChallengeKeywords()
-  const uploadGeoJSONMutation = useUploadGeoJSON()
 
   const onSubmit = useCallback(
     async (values: ChallengeFormValues) => {
-      const { challengeData, localGeoJSONUpload } = await buildChallengeSubmission(
-        values,
-        false,
-        isChallengeSourceEditable(challenge),
-        challenge
-      )
+      const challengeData = buildChallengeSubmission(values, false, challenge)
 
       const removed = removedKeywords(challenge?.tags ?? [], challengeData.tags ?? [])
       if (removed.length > 0) {
@@ -185,30 +179,12 @@ export const EditChallengeFormProvider = ({
         updates: challengeData,
       })
 
-      if (localGeoJSONUpload) {
-        await uploadGeoJSONMutation.mutateAsync({
-          challengeId,
-          geoJSONFile: localGeoJSONUpload.file,
-          options: {
-            lineByLine: localGeoJSONUpload.lineByLine,
-            dataOriginDate: localGeoJSONUpload.dataOriginDate,
-          },
-        })
-      }
-
       navigate({
         to: '/manage/challenge/$challengeId',
         params: { challengeId: String(challengeId) },
       })
     },
-    [
-      challenge,
-      challengeId,
-      navigate,
-      removeKeywordsMutation,
-      updateChallengeMutation,
-      uploadGeoJSONMutation,
-    ]
+    [challenge, challengeId, navigate, removeKeywordsMutation, updateChallengeMutation]
   )
 
   const onCancel = useCallback(() => {

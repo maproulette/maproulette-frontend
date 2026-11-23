@@ -35,7 +35,7 @@ test('the save button stays disabled until something changes', async ({ memberPa
   const basemap = page.getByRole('combobox', { name: 'Default Basemap' })
   const original = (await basemap.textContent())?.trim() ?? ''
 
-  await pick(page, 'Default Basemap', 'Custom tile layer…')
+  await pick(page, 'Default Basemap', 'Custom tile layer...')
   await expect(submit).toBeEnabled()
 
   await pick(page, 'Default Basemap', original)
@@ -68,14 +68,14 @@ test('the default editor and basemap are saved and shown again after a reload', 
   )
 
   const customUrl = `https://example.com/tiles/${Date.now()}/{z}/{x}/{y}.png`
-  await pick(page, 'Default Basemap', 'Custom tile layer…')
+  await pick(page, 'Default Basemap', 'Custom tile layer...')
   await page.getByLabel('Custom Basemap URL').fill(customUrl)
   await save(page)
   expect((await storedSettings(memberRequest)).defaultBasemapId).toBe(customUrl)
 
   await page.reload()
   await expect(page.getByRole('combobox', { name: 'Default Basemap' })).toHaveText(
-    'Custom tile layer…',
+    'Custom tile layer...',
     { timeout: 20_000 }
   )
   await expect(page.getByLabel('Custom Basemap URL')).toHaveValue(customUrl)

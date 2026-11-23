@@ -280,7 +280,7 @@ export const TeamForm = ({ team }: Props) => {
                   <FormControl>
                     <Input
                       type="url"
-                      placeholder="https://…"
+                      placeholder="https://..."
                       {...field}
                       onChange={(e) => {
                         field.onChange(e)

@@ -76,7 +76,10 @@ export const LockConflictModal = ({
           </Button>
           <Button onClick={onConfirm} disabled={busy}>
             {busy
-              ? t({ id: 'taskEditPage.lockConflictModal.unlocking', defaultMessage: 'Unlocking…' })
+              ? t({
+                  id: 'taskEditPage.lockConflictModal.unlocking',
+                  defaultMessage: 'Unlocking...',
+                })
               : t({
                   id: 'taskEditPage.lockConflictModal.confirm',
                   defaultMessage: 'Unlock and continue',

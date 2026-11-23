@@ -146,7 +146,7 @@ export const ChallengeTasksExplorerControls = () => {
           {isLoading
             ? t({
                 id: 'manageChallengeDetail.tasksExplorer.loadingTasks',
-                defaultMessage: 'Loading tasks…',
+                defaultMessage: 'Loading tasks...',
               })
             : t(
                 {

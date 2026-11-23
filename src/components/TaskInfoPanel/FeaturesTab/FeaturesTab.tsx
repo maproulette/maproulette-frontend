@@ -105,7 +105,7 @@ const TaskFeatures = ({
                   },
                   { count: featureCount }
                 )
-              : t({ id: 'common.loading', defaultMessage: 'Loading…' })}
+              : t({ id: 'common.loading', defaultMessage: 'Loading...' })}
           </span>
           <ChevronDown
             className={cn(
@@ -163,7 +163,7 @@ const TaskFeatures = ({
                     id: 'taskInfoPanel.features.noFeatures',
                     defaultMessage: 'This task carries no features.',
                   })
-                : t({ id: 'common.loading', defaultMessage: 'Loading…' })}
+                : t({ id: 'common.loading', defaultMessage: 'Loading...' })}
             </p>
           ) : (
             groups.map((group) => (

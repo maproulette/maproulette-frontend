@@ -1,8 +1,4 @@
 import {
-  getChallengeSourceType,
-  RebuildTasksDialog,
-} from '@/components/Pages/ManagementPages/shared/RebuildTasksDialog'
-import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -24,12 +20,10 @@ import { MoveChallengeModal } from '../MoveChallengeModal'
 import { useManageProjectDetailContext } from './ManageProjectDetailContext'
 import { ProjectManagersPanel } from './ProjectManagersPanel'
 
-/** Modals and confirmation dialogs used by the project detail page (move/rebuild/delete). */
+/** Modals and confirmation dialogs used by the project detail page (move/delete). */
 export const ProjectDetailDialogs = () => {
   const { t } = useIntl()
   const {
-    rebuildModalChallenge,
-    setRebuildModalChallenge,
     deleteChallengeId,
     setDeleteChallengeId,
     confirmDeleteChallenge,
@@ -65,16 +59,6 @@ export const ProjectDetailDialogs = () => {
           </div>
         </DialogContent>
       </Dialog>
-
-      {rebuildModalChallenge?.id != null && (
-        <RebuildTasksDialog
-          open={!!rebuildModalChallenge}
-          onOpenChange={(open) => !open && setRebuildModalChallenge(null)}
-          challengeId={rebuildModalChallenge.id}
-          sourceType={getChallengeSourceType(rebuildModalChallenge)}
-          taskBundleIdProperty={rebuildModalChallenge.taskBundleIdProperty}
-        />
-      )}
 
       <AlertDialog
         open={deleteChallengeId != null}

@@ -13,7 +13,6 @@ import {
   useRefreshLock,
   useSkipTask,
   useUnlockTask,
-  useUpdateTask,
   useUpdateTaskStatus,
 } from './single'
 
@@ -243,84 +242,6 @@ describe('useSkipTask', () => {
   })
 })
 
-describe('useUpdateTask', () => {
-  it('updates the task, invalidates aggregates on status change, and patches the marker', async () => {
-    const updated = makeTask({ id: 1, parent: 10, status: 2, priority: 1 })
-    stubFetch(new Response(JSON.stringify(updated), { status: 200 }))
-    const queryClient = createTestQueryClient()
-    queryClient.setQueryData(['task', 1], makeTask({ id: 1, status: 1 }))
-    queryClient.setQueryData(['challenge', 'taskMarkers', 10], {
-      markers: [{ id: 1, status: 1, priority: 0 }],
-    })
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-
-    const { result } = renderHook(() => useUpdateTask(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-
-    result.current.mutate({ taskId: 1, body: makeTask({ id: 1, status: 2, priority: 1 }) })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    expect(queryClient.getQueryData(['task', 1])).toEqual(updated)
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['task', 'history', 1] })
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['challenge', 10] })
-    const markers = queryClient.getQueryData<{
-      markers: Array<{ id: number; status: number; priority: number }>
-    }>(['challenge', 'taskMarkers', 10])
-    expect(markers?.markers[0]).toEqual({ id: 1, status: 2, priority: 1 })
-  })
-
-  it('does not invalidate aggregates when the status is unchanged, and defaults a null status to undefined on the marker patch', async () => {
-    const updated = makeTask({ id: 1, parent: 10, status: null, priority: 1 })
-    stubFetch(new Response(JSON.stringify(updated), { status: 200 }))
-    const queryClient = createTestQueryClient()
-    queryClient.setQueryData(['task', 1], makeTask({ id: 1, status: null }))
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-
-    const { result } = renderHook(() => useUpdateTask(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-
-    result.current.mutate({ taskId: 1, body: makeTask({ id: 1, status: null }) })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    expect(invalidateSpy).not.toHaveBeenCalledWith({ queryKey: ['challenge', 10] })
-  })
-
-  it('skips the marker patch entirely when the updated task has no parent', async () => {
-    const updated = makeTask({ id: 1, parent: 0, status: 2 })
-    stubFetch(new Response(JSON.stringify(updated), { status: 200 }))
-    const queryClient = createTestQueryClient()
-
-    const { result } = renderHook(() => useUpdateTask(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-
-    result.current.mutate({ taskId: 1, body: makeTask({ id: 1, status: 2 }) })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    expect(queryClient.getQueryData(['task', 1])).toEqual(updated)
-  })
-
-  it('treats a missing cache entry as a null previous status', async () => {
-    const updated = makeTask({ id: 5, parent: 20, status: 2 })
-    stubFetch(new Response(JSON.stringify(updated), { status: 200 }))
-    const queryClient = createTestQueryClient()
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-
-    const { result } = renderHook(() => useUpdateTask(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-
-    result.current.mutate({ taskId: 5, body: makeTask({ id: 5, status: 2 }) })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['challenge', 20] })
-  })
-})
-
 describe('useUpdateTaskStatus', () => {
   it('builds a query string with opaque plugin queryParams and falls back to a GET when the PUT has no JSON body', async () => {
     const finalTask = makeTask({ id: 1, parent: 10, status: 2 })
@@ -525,27 +446,6 @@ describe('task lock state in the cache', () => {
     expect(queryClient.getQueryData<TaskGetResponse>(['task', 1])).toMatchObject({
       lockedBy: null,
       lockBundledTasks: [],
-    })
-  })
-
-  it('keeps the lock when the task itself is edited', async () => {
-    stubFetch(new Response(JSON.stringify(makeTask({ id: 1, priority: 2 })), { status: 200 }))
-    const queryClient = createTestQueryClient()
-    queryClient.setQueryData(
-      ['task', 1],
-      makeTask({ id: 1, lockedBy: 42, lockBundledTasks: [1, 2] })
-    )
-
-    const { result } = renderHook(() => useUpdateTask(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-    result.current.mutate({ taskId: 1, body: makeTask({ id: 1, priority: 2 }) })
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    expect(queryClient.getQueryData<TaskGetResponse>(['task', 1])).toMatchObject({
-      priority: 2,
-      lockedBy: 42,
-      lockBundledTasks: [1, 2],
     })
   })
 })

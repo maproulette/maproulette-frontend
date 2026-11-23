@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { projectOptions } from '@/api/project'
+import { TaskStatusDialog } from '@/components/Pages/ManagementPages/shared/TaskStatusDialog'
 import { useChallengeContext } from '@/components/Pages/TaskEditPage/contexts/ChallengeContext'
 import {
   EDITABLE_STATUSES,
@@ -90,6 +91,7 @@ export const TaskInfoHeader = ({
   const { showView } = usePanelViewContext()
   const { recommended, markDescriptionRead } = useDescriptionRecommendation()
   const [shareOpen, setShareOpen] = useState(false)
+  const [statusOpen, setStatusOpen] = useState(false)
 
   const challengeDescription = challengeDescriptionText(challenge)
   const projectDescription = projectDescriptionText(project)
@@ -103,9 +105,6 @@ export const TaskInfoHeader = ({
   // (including plugin-unlocked revision flows)
   const canEdit = isAuthenticated && isLocked && isEditable
   const canSkip = EDITABLE_STATUSES.includes(status)
-  // Editing the task's own record (name, instructions, geometry) is a challenge
-  // manager's job, and is reached from the overflow menu rather than a page of
-  // its own.
   const canManageTask = canManageChallenge(user, challenge)
 
   const showActionRow = showActions && canEdit
@@ -166,15 +165,16 @@ export const TaskInfoHeader = ({
                   {t({ id: 'common.shareTask', defaultMessage: 'Share task' })}
                 </DropdownMenuItem>
                 {canManageTask && (
-                  <DropdownMenuItem asChild>
-                    <Link
-                      to="/manage/task/$taskId/edit"
-                      params={{ taskId: String(task.id) }}
-                      className="flex cursor-pointer items-center gap-2"
-                    >
-                      <Pencil className="size-4" />
-                      {t({ id: 'common.editTask', defaultMessage: 'Edit task' })}
-                    </Link>
+                  <DropdownMenuItem
+                    className="flex cursor-pointer items-center gap-2"
+                    onSelect={() => setStatusOpen(true)}
+                  >
+                    <Pencil className="size-4" />
+                    {t({
+                      id: 'common.changeStatus',
+                      defaultMessage: 'Change status',
+                      description: "Opens a dialog to set a task's status",
+                    })}
                   </DropdownMenuItem>
                 )}
               </DropdownMenuContent>
@@ -283,6 +283,14 @@ export const TaskInfoHeader = ({
           />
         </DialogContent>
       </Dialog>
+      {canManageTask && (
+        <TaskStatusDialog
+          open={statusOpen}
+          onOpenChange={setStatusOpen}
+          taskIds={[task.id]}
+          initialStatus={status}
+        />
+      )}
 
       {/* Action zone: Skip + Editor (only when user can edit) */}
       {showActionRow && (

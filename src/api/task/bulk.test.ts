@@ -1,133 +1,48 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createTestQueryClient, queryClientWrapper } from '@/test/queryClient'
+import { queryClientWrapper } from '@/test/queryClient'
 import { renderHook } from '@/test/renderHook'
 import { waitFor } from '@/test/waitFor'
-import { useBulkArchiveTasks, useBulkDeleteTasks, useBulkUpdateTaskStatus } from './bulk'
-
-// `.clone()` gives each concurrent fetch its own readable body stream — several
-// of these mutations fire multiple requests in parallel against the same
-// stubbed response, and a shared Response's body can only be consumed once.
-function stubFetch(response: Response) {
-  const fetchMock = vi.fn(async (_request: Request) => response.clone())
-  vi.stubGlobal('fetch', fetchMock)
-  return fetchMock
-}
+import { useBulkUpdateTaskStatus } from './bulk'
 
 afterEach(() => {
   vi.unstubAllGlobals()
 })
 
 describe('useBulkUpdateTaskStatus', () => {
-  it('PUTs the full tasks with the new status and cleared review fields in one batch update', async () => {
-    const fetchMock = vi.fn(async (request: Request) => {
-      const path = new URL(request.url).pathname
-      const match = path.match(/^\/api\/v2\/task\/(\d+)$/)
-      if (match) {
-        const id = Number(match[1])
-        return new Response(
-          JSON.stringify({
-            id,
-            name: `task ${id}`,
-            parent: 9,
-            status: 1,
-            cooperativeWork: { a: id },
-          }),
-          { status: 200 }
-        )
-      }
-      return new Response('', { status: 200 })
-    })
+  it('sets each task status with its own request', async () => {
+    const fetchMock = vi.fn(async (_request: Request) => new Response(null, { status: 204 }))
     vi.stubGlobal('fetch', fetchMock)
-    const queryClient = createTestQueryClient()
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-
     const { result } = renderHook(() => useBulkUpdateTaskStatus(), {
-      wrapper: queryClientWrapper(queryClient),
+      wrapper: queryClientWrapper(),
     })
 
     result.current.mutate({ taskIds: [1, 2], status: 0 })
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    expect(result.current.data).toEqual({ taskIds: [1, 2] })
-    const put = fetchMock.mock.calls
-      .map(([request]) => request)
-      .find((request) => request.method === 'PUT')
-    expect(put).toBeDefined()
-    expect(new URL((put as Request).url).pathname).toBe('/api/v2/tasks')
-    const reset = {
-      status: 0,
-      mappedOn: null,
-      reviewStatus: null,
-      reviewRequestedBy: null,
-      reviewedBy: null,
-      reviewedAt: null,
-    }
-    expect(await (put as Request).clone().json()).toEqual([
-      { id: '1', name: 'task 1', parent: 9, cooperativeWork: { a: 1 }, ...reset },
-      { id: '2', name: 'task 2', parent: 9, cooperativeWork: { a: 2 }, ...reset },
+    const requests = fetchMock.mock.calls.map(([request]) => [
+      request.method,
+      new URL(request.url).pathname,
     ])
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['task'] })
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['challenge'] })
+    expect(requests).toEqual([
+      ['PUT', '/api/v2/task/1/0'],
+      ['PUT', '/api/v2/task/2/0'],
+    ])
   })
 
-  it('surfaces a rejection when a status update request fails', async () => {
-    stubFetch(new Response('', { status: 500 }))
+  it('fails when any request fails', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (request: Request) =>
+        request.url.endsWith('/2/3') ? new Response('', { status: 403 }) : new Response('')
+      )
+    )
     const { result } = renderHook(() => useBulkUpdateTaskStatus(), {
       wrapper: queryClientWrapper(),
     })
 
-    result.current.mutate({ taskIds: [1], status: 3 })
+    result.current.mutate({ taskIds: [1, 2], status: 3 })
 
     await waitFor(() => expect(result.current.isError).toBe(true))
-  })
-})
-
-describe('useBulkDeleteTasks', () => {
-  it('DELETEs the given task ids and returns the bulk delete result', async () => {
-    const deleteResult = { requested: 2, deleted: 1 }
-    const fetchMock = stubFetch(new Response(JSON.stringify(deleteResult), { status: 200 }))
-    const queryClient = createTestQueryClient()
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-
-    const { result } = renderHook(() => useBulkDeleteTasks(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-
-    result.current.mutate([1, 2])
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    expect(result.current.data).toEqual(deleteResult)
-    const [request] = fetchMock.mock.calls[0]
-    expect((request as Request).method).toBe('DELETE')
-    expect(new URL((request as Request).url).pathname).toBe('/api/v2/tasks')
-    expect(await (request as Request).clone().json()).toEqual({ taskIds: [1, 2] })
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['task'] })
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['challenge'] })
-  })
-})
-
-describe('useBulkArchiveTasks', () => {
-  it('PUTs the archived flag for the given task ids and invalidates task/challenge queries', async () => {
-    const fetchMock = stubFetch(new Response('', { status: 200 }))
-    const queryClient = createTestQueryClient()
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-
-    const { result } = renderHook(() => useBulkArchiveTasks(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-
-    result.current.mutate({ taskIds: [7], archived: true })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    const [request] = fetchMock.mock.calls[0]
-    expect((request as Request).method).toBe('PUT')
-    expect(new URL((request as Request).url).pathname).toBe('/api/v2/tasks/archive')
-    expect(await (request as Request).clone().json()).toEqual({ taskIds: [7], archived: true })
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['task'] })
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['challenge'] })
   })
 })

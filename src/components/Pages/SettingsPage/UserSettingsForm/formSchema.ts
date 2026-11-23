@@ -46,6 +46,11 @@ export const makeFormSchema = (t: TranslateFn) =>
       leaderboardOptOut: z.boolean().optional(),
       theme: z.number().min(0).max(2).optional(),
       disableTaskConfirm: z.boolean().optional(),
+      // Saved in the user's properties, not their settings
+      overpassUrl: z
+        .url(t({ id: 'common.invalidUrl', defaultMessage: 'Must be a valid URL' }))
+        .optional()
+        .or(z.literal('')),
     })
     // Allow plugin-contributed settings fields (e.g. from getUserSettingsFields)
     .loose()

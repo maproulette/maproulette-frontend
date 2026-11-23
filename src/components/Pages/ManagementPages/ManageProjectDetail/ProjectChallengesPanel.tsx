@@ -35,7 +35,6 @@ export const ProjectChallengesPanel = () => {
     togglePaused: onTogglePaused,
     cloneChallenge: onClone,
     archiveChallenge: onArchive,
-    rebuildChallenge: onRebuild,
     setDeleteChallengeId: onDelete,
   } = useManageProjectDetailContext()
 
@@ -47,7 +46,10 @@ export const ProjectChallengesPanel = () => {
           <SearchBar
             value={searchQuery}
             onChange={setSearchQuery}
-            placeholder={t({ id: 'common.searchChallenges', defaultMessage: 'Search challenges…' })}
+            placeholder={t({
+              id: 'common.searchChallenges',
+              defaultMessage: 'Search challenges...',
+            })}
             className="w-full sm:max-w-xs"
           />
           <FilterToggle
@@ -93,7 +95,6 @@ export const ProjectChallengesPanel = () => {
               onTogglePaused={onTogglePaused}
               onClone={onClone}
               onArchive={onArchive}
-              onRebuild={onRebuild}
               onDelete={onDelete}
             />
           ) : (
@@ -141,7 +142,6 @@ export const ProjectChallengesPanel = () => {
                         onTogglePaused={onTogglePaused}
                         onClone={onClone}
                         onArchive={onArchive}
-                        onRebuild={onRebuild}
                         onDelete={onDelete}
                       />
                     }

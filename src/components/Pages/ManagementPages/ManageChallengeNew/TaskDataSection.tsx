@@ -1,25 +1,18 @@
+import { Link } from '@tanstack/react-router'
+import { Button } from '@/components/ui/Button'
 import { FormSection } from '@/components/ui/FormSection'
+import { Textarea } from '@/components/ui/Textarea'
+import type { NewChallengeTasks } from '@/contexts/ChallengeFormContext'
 import { useIntl } from '@/i18n'
 import type { Challenge } from '@/types/Challenge'
-import type { ChallengeFormValues } from './challengeFormSchema'
-import { DataSourceFields } from './DataSourceFields'
-import { TaskDataReadOnly } from './TaskDataReadOnly'
 
 interface TaskDataSectionProps {
-  dataSource: ChallengeFormValues['dataSource']
   challenge?: Challenge
-  // The data source can be set while creating, or while an existing challenge
-  // still has no tasks. Once tasks are built from it, it's shown read-only
-  // here (matching MR3) — regenerating tasks is done via Rebuild Tasks
-  // instead.
-  sourceReadOnly: boolean
+  newTasks?: NewChallengeTasks | null
 }
 
-export const TaskDataSection = ({
-  dataSource,
-  challenge,
-  sourceReadOnly,
-}: TaskDataSectionProps) => {
+/** Where the challenge's tasks come from. They're picked, and later updated, on their own pages. */
+export const TaskDataSection = ({ challenge, newTasks }: TaskDataSectionProps) => {
   const { t } = useIntl()
 
   return (
@@ -28,23 +21,58 @@ export const TaskDataSection = ({
         id: 'manageChallengeNew.challengeForm.taskDataTitle',
         defaultMessage: 'Task data',
       })}
-      description={
-        sourceReadOnly
-          ? t({
-              id: 'manageChallengeNew.challengeForm.taskDataReadOnlyDescription',
-              defaultMessage:
-                'The data source is set when the challenge is created. To regenerate tasks from updated data, use Rebuild Tasks when managing the challenge.',
-            })
-          : t({
-              id: 'manageChallengeNew.challengeForm.taskDataDescription',
-              defaultMessage: 'Choose how you want to provide task data for this challenge.',
-            })
-      }
     >
-      {sourceReadOnly ? (
-        <TaskDataReadOnly dataSource={dataSource} challenge={challenge} />
-      ) : (
-        <DataSourceFields dataSource={dataSource} />
+      {newTasks && (
+        <p className="text-sm">
+          {newTasks.kind === 'overpass'
+            ? t(
+                {
+                  id: 'manageChallengeNew.challengeForm.overpassTaskCount',
+                  defaultMessage:
+                    '{count, plural, one {# task} other {# tasks}} from your Overpass query.',
+                },
+                { count: newTasks.tasks.length }
+              )
+            : t(
+                {
+                  id: 'manageChallengeNew.challengeForm.fileTaskCount',
+                  defaultMessage:
+                    '{count, plural, one {# feature} other {# features}} from {name}.',
+                },
+                { count: newTasks.featureCount, name: newTasks.file.name }
+              )}
+        </p>
+      )}
+
+      {challenge && (
+        <div className="space-y-3">
+          {challenge.overpassQL ? (
+            <Textarea
+              readOnly
+              value={challenge.overpassQL}
+              aria-label={t({
+                id: 'manageChallengeNew.challengeForm.overpassQueryReadOnlyLabel',
+                defaultMessage: 'Overpass query',
+              })}
+              className="min-h-32 resize-none bg-muted font-mono text-sm"
+            />
+          ) : (
+            <p className="text-fg-muted text-sm">
+              {t({
+                id: 'manageChallengeNew.challengeForm.fileTasksReadOnly',
+                defaultMessage: 'The tasks come from a GeoJSON file.',
+              })}
+            </p>
+          )}
+          <Button type="button" variant="outline" asChild>
+            <Link
+              to="/manage/challenge/$challengeId/tasks"
+              params={{ challengeId: String(challenge.id) }}
+            >
+              {t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
+            </Link>
+          </Button>
+        </div>
       )}
     </FormSection>
   )

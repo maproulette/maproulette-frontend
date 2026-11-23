@@ -101,11 +101,11 @@ export const EditSelectedChallengesButton = () => {
           className="h-8 w-8 shrink-0 rounded-full"
           onClick={clearChallengeSelection}
           title={t({
-            id: 'manageProjectDetail.challengeSelection.clear',
+            id: 'common.clearSelection',
             defaultMessage: 'Clear selection',
           })}
           aria-label={t({
-            id: 'manageProjectDetail.challengeSelection.clear',
+            id: 'common.clearSelection',
             defaultMessage: 'Clear selection',
           })}
         >

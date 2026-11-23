@@ -337,7 +337,7 @@ export const BulkEditForm = () => {
                       <SelectItem value={BASEMAP_CUSTOM}>
                         {t({
                           id: 'manageChallengeNew.challengeForm.basemapCustom',
-                          defaultMessage: 'Custom tile layer…',
+                          defaultMessage: 'Custom tile layer...',
                         })}
                       </SelectItem>
                     </SelectContent>

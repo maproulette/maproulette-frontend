@@ -22,7 +22,6 @@ const CLONED_SETTINGS = [
   'mediumPriorityBounds',
   'mediumPriorityRule',
   'minZoom',
-  'overpassTargetType',
   'paused',
   'preferredReviewTags',
   'presets',
@@ -35,9 +34,6 @@ const CLONED_SETTINGS = [
   'updateTasks',
 ] as const
 
-export const commentOutClonedOverpassQuery = (overpassQL: string) =>
-  `/*\nTHIS IS THE QUERY OF THE CHALLENGE YOU CLONED PLEASE ADAPT BEFORE USING TO AVOID CREATING DUPLICATE TASKS\n\n${overpassQL}\n*/`
-
 export const buildCloneFormValues = (
   source: Challenge,
   projectId: number | undefined
@@ -47,10 +43,6 @@ export const buildCloneFormValues = (
     ...values,
     projectId: projectId ?? values.projectId,
     name: '',
-    overpassQL: source.overpassQL ? commentOutClonedOverpassQuery(source.overpassQL) : '',
-    remoteGeoJSON: '',
-    dataOriginDate: '',
-    localGeoJSON: null,
     automatedEditsCodeAgreement: false,
   }
 }
@@ -60,9 +52,6 @@ export const clonedChallengeSettings = (source: Challenge): Record<string, unkno
   const settings: Record<string, unknown> = {}
   for (const key of CLONED_SETTINGS) {
     if (record[key] !== undefined && record[key] !== null) settings[key] = record[key]
-  }
-  if (source.overpassQL && !settings.overpassTargetType) {
-    settings.overpassTargetType = 'none'
   }
   return settings
 }
