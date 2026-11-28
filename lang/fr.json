@@ -1893,7 +1893,7 @@
     "string": "Échec de l'enregistrement du projet. Veuillez réessayer."
   },
   "manageProjectNew.projectForm.teamDescription": {
-    "string": "Une équipe facultative pouvant posséder le défi. Toute personne qui gère cette équipe peut le gérer, et l'image de l'équipe devient l'illustration figurant sur sa fiche."
+    "string": "Une équipe facultative pouvant posséder le défi. Toute personne qui gère cette équipe peut l'exécuter, et l'image de l'équipe devient l'illustration figurant sur sa fiche."
   },
   "manageProjectNew.projectForm.teamNoneAvailable": {
     "string": "Vous ne gérer aucune équipe pour l'instant. Seuls les propriétaires administrateurs et gestionnaires peuvent leur associer un projet."
