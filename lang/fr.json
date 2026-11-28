@@ -1638,7 +1638,7 @@
     "string": "Paramètres de la tâche"
   },
   "manageChallengeNew.challengeForm.teamDescription": {
-    "string": "Une équipe facultative pouvant posséder le défi. Toute personne qui gérée cette équipe peut le modifier, et l'image de l'équipe devient l'illustration figurant sur sa fiche."
+    "string": "Une équipe facultative pouvant posséder le défi. Toute personne qui gère cette équipe peut le modifier, et l'image de l'équipe devient l'illustration figurant sur sa fiche."
   },
   "manageChallengeNew.challengeForm.teamNoneAvailable": {
     "string": "Vous ne gérez aucune équipe pour l'instant. Seuls les propriétaires administrateurs et gestionnaires peuvent leur associer un défi."
@@ -1788,13 +1788,13 @@
     "string": "{count, plural, one {Éditer # défi} many {Éditer # défis} other {Éditer # défis}}"
   },
   "manageChallengesBulkEdit.form.warningDescription": {
-    "string": "Any field you fill in replaces that field's current value on every selected challenge, and you can't see here what you are overwriting. Fields you leave blank keep each challenge's own value."
+    "string": "Toute information que vous saisissez dans un champ remplace la valeur actuelle de ce champ pour tous les défis sélectionnés, et vous ne pouvez pas voir ici ce que vous êtes en train de remplacer. Les champs que vous laissez vides conservent la valeur propre à chaque défi."
   },
   "manageChallengesBulkEdit.form.warningTitle": {
-    "string": "Filled-in fields overwrite each challenge"
+    "string": "Les champs renseignés écrasent chaque défi"
   },
   "manageChallengesBulkEdit.pageDescription": {
-    "string": "Change several challenges in this project at once"
+    "string": "Changer plusieurs défis de ce projet d'un coup."
   },
   "manageChallengesBulkEdit.pageTitle": {
     "string": "Défi d'édition groupée"
@@ -1806,10 +1806,10 @@
     "string": "{count, plural, =0 {Edit selected challenges} un {Edit # selected challenge} autre {Edit # selected challenges}}"
   },
   "manageProjectDetail.challengeSelection.noneSelected": {
-    "string": "Select challenges in the list to edit them together"
+    "string": "Sélectionnez plusieurs défis dans la liste pour les modifier simultanément"
   },
   "manageProjectDetail.challengeSelection.selectAll": {
-    "string": "Sélectionner tous les défis"
+    "string": "Sélectionnez tous les défis"
   },
   "manageProjectDetail.challengeSelection.selectChallenge": {
     "string": "Selectionner {name}"
@@ -1821,7 +1821,7 @@
     "string": "Créer un défi"
   },
   "manageProjectDetail.content.deleteProjectDescription": {
-    "string": "Le projet et tous ses défis et ses tâches vont être supprimés. Cette action ne peut pas être annulée."
+    "string": "Cela va supprimer le projet et tous ses défis et ses tâches. Cette action ne peut pas être annulée."
   },
   "manageProjectDetail.content.disableProject": {
     "string": "Désactiver le projet"
@@ -1830,7 +1830,7 @@
     "string": "Activer le projet"
   },
   "manageProjectDetail.content.playbookDocsLink": {
-    "string": "Open project management docs"
+    "string": "Ouvrir les documents relatifs à la gestion du projet"
   },
   "manageProjectDetail.content.viewProjectPage": {
     "string": "Voir la page du projet"
@@ -1860,16 +1860,16 @@
     "string": "Une courte description du projet"
   },
   "manageProjectNew.projectForm.descriptionPlaceholder": {
-    "string": "Donnez une description du projet…"
+    "string": "Expliquez en quoi consiste ce projet..."
   },
   "manageProjectNew.projectForm.detailsSectionTitle": {
     "string": "Détails du projet"
   },
   "manageProjectNew.projectForm.displayNameDescription": {
-    "string": "Le nom affiché montré aux utilisateurs"
+    "string": "Le nom d'affichage visible par les utilisateurs"
   },
   "manageProjectNew.projectForm.displayNameLabel": {
-    "string": "Nom affiché"
+    "string": "Nom d'affichage"
   },
   "manageProjectNew.projectForm.displayNamePlaceholder": {
     "string": "Mon projet"
@@ -1881,7 +1881,7 @@
     "string": "Mettre en avant ce projet en En vedette"
   },
   "manageProjectNew.projectForm.nameDescription": {
-    "string": "Un identifiant unique pour le projet (en minuscule, sans espaces)"
+    "string": "Un identifiant unique pour le projet"
   },
   "manageProjectNew.projectForm.nameLabel": {
     "string": "Nom du projet"
@@ -1893,7 +1893,7 @@
     "string": "Échec de l'enregistrement du projet. Veuillez réessayer."
   },
   "manageProjectNew.projectForm.teamDescription": {
-    "string": "An optional team to own this project. Everyone who manages that team can run it, and the team's image becomes the picture on its card."
+    "string": "Une équipe facultative pouvant posséder le défi. Toute personne qui gère cette équipe peut le gérer, et l'image de l'équipe devient l'illustration figurant sur sa fiche."
   },
   "manageProjectNew.projectForm.teamNoneAvailable": {
     "string": "Vous ne gérer aucune équipe pour l'instant. Seuls les propriétaires administrateurs et gestionnaires peuvent leur associer un projet."
