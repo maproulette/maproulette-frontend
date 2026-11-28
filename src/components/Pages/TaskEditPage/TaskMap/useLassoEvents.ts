@@ -12,7 +12,7 @@ import { getTasksInPolygon } from './lassoUtils'
 import { useTaskEditMapContext } from './TaskEditMapContext'
 
 /**
- * Binds mouse event listeners for lasso drawing on the map canvas.
+ * Binds pointer event listeners for lasso drawing on the map canvas.
  * Reads/writes lasso state from TaskMapContext.
  * Must be called from a component that has access to markers data.
  */
@@ -69,14 +69,14 @@ export const useLassoEvents = () => {
     markersRef.current = markers
   }, [markers])
 
-  const isMouseDownRef = useRef(false)
+  const activePointerIdRef = useRef<number | null>(null)
   const pointsRef = useRef<[number, number][]>([])
   const drawingModeRef = useRef(drawingMode)
   useEffect(() => {
     drawingModeRef.current = drawingMode
   }, [drawingMode])
 
-  // Handle the lasso drawing with mouse events
+  // Handle the lasso drawing with pointer events
   useEffect(() => {
     if (!mapRef.current || !drawingMode) return
 
@@ -84,26 +84,29 @@ export const useLassoEvents = () => {
     if (!map) return
 
     const canvas = map.getCanvas()
+    const previousTouchAction = canvas.style.touchAction
+    canvas.style.touchAction = 'none'
+    map.dragPan.disable()
 
-    const getCanvasCoords = (e: MouseEvent): { x: number; y: number } => {
+    const getCanvasCoords = (e: PointerEvent): { x: number; y: number } => {
       const rect = canvas.getBoundingClientRect()
       return { x: e.clientX - rect.left, y: e.clientY - rect.top }
     }
 
-    const handleMouseDown = (e: MouseEvent) => {
-      if (!drawingModeRef.current || e.button !== 0) return
+    const handlePointerDown = (e: PointerEvent) => {
+      if (!drawingModeRef.current || e.button !== 0 || activePointerIdRef.current !== null) return
 
-      isMouseDownRef.current = true
+      activePointerIdRef.current = e.pointerId
+      canvas.setPointerCapture(e.pointerId)
       const coords = getCanvasCoords(e)
       const lngLat = map.unproject([coords.x, coords.y])
       pointsRef.current = [[lngLat.lng, lngLat.lat]]
       setLassoPolygon([[lngLat.lng, lngLat.lat]])
       setIsDrawing(true)
-      map.dragPan.disable()
     }
 
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!isMouseDownRef.current || !drawingModeRef.current) return
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerId !== activePointerIdRef.current || !drawingModeRef.current) return
 
       const coords = getCanvasCoords(e)
       const lngLat = map.unproject([coords.x, coords.y])
@@ -121,11 +124,23 @@ export const useLassoEvents = () => {
       setLassoPolygon([...pointsRef.current])
     }
 
-    const handleMouseUp = () => {
-      if (!isMouseDownRef.current || !drawingModeRef.current) return
+    const resetDrawing = () => {
+      pointsRef.current = []
+      setLassoPolygon(null)
+      setIsDrawing(false)
+      setDrawingMode(null)
+    }
 
-      isMouseDownRef.current = false
-      map.dragPan.enable()
+    const handlePointerCancel = (e: PointerEvent) => {
+      if (e.pointerId !== activePointerIdRef.current) return
+      activePointerIdRef.current = null
+      resetDrawing()
+    }
+
+    const handlePointerUp = (e: PointerEvent) => {
+      if (e.pointerId !== activePointerIdRef.current || !drawingModeRef.current) return
+
+      activePointerIdRef.current = null
 
       if (pointsRef.current.length >= 3) {
         const closedPolygon: GeoJSON.Polygon = {
@@ -173,21 +188,21 @@ export const useLassoEvents = () => {
         }
       }
 
-      // Reset drawing state
-      pointsRef.current = []
-      setLassoPolygon(null)
-      setIsDrawing(false)
-      setDrawingMode(null)
+      resetDrawing()
     }
 
-    canvas.addEventListener('mousedown', handleMouseDown)
-    window.addEventListener('mousemove', handleMouseMove)
-    window.addEventListener('mouseup', handleMouseUp)
+    canvas.addEventListener('pointerdown', handlePointerDown)
+    canvas.addEventListener('pointermove', handlePointerMove)
+    canvas.addEventListener('pointerup', handlePointerUp)
+    canvas.addEventListener('pointercancel', handlePointerCancel)
 
     return () => {
-      canvas.removeEventListener('mousedown', handleMouseDown)
-      window.removeEventListener('mousemove', handleMouseMove)
-      window.removeEventListener('mouseup', handleMouseUp)
+      canvas.removeEventListener('pointerdown', handlePointerDown)
+      canvas.removeEventListener('pointermove', handlePointerMove)
+      canvas.removeEventListener('pointerup', handlePointerUp)
+      canvas.removeEventListener('pointercancel', handlePointerCancel)
+      activePointerIdRef.current = null
+      canvas.style.touchAction = previousTouchAction
       if (map.dragPan) map.dragPan.enable()
     }
   }, [mapRef, drawingMode, setDrawingMode, setIsDrawing, setLassoPolygon, setSelectedTaskIds])
