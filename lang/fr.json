@@ -1515,7 +1515,7 @@
     "string": "Bing; survey"
   },
   "manageChallengeNew.challengeForm.createErrorTitle": {
-    "string": "Impossible de créer le défi"
+    "string": "Le défi est impossible à créer"
   },
   "manageChallengeNew.challengeForm.createSuccessToast": {
     "string": "Défi créé avec succès"
@@ -1608,55 +1608,55 @@
     "string": "J'ai une URL vers les données au format GeoJSON."
   },
   "manageChallengeNew.challengeForm.remoteGeoJSONReadOnlyBody": {
-    "string": "Remote URLs cannot be edited here. Use Rebuild Tasks when managing your challenge to re-download the GeoJSON and refresh your tasks."
+    "string": "Les URL distantes ne peuvent pas être modifiées ici. Utilisez la Reconstruction des tâches lorsque vous gérez votre défi pour re-télécharger le GeoJSON et réactualiser vos tâches."
   },
   "manageChallengeNew.challengeForm.saveErrorToast": {
     "string": "Échec de l'enregistrement du défi. Veuillez réessayer"
   },
   "manageChallengeNew.challengeForm.taskBundleIdPropertyDescription": {
-    "string": "The feature property to treat as a bundle id. Features sharing a value become a single task with multiple features; features without the property stay as separate tasks. Leave blank for one task per feature."
+    "string": "La fonctionnalité propriété est à considérer comme un regroupement d'id. Les éléments partageant une valeur deviennent une tâche simple avec plusieurs éléments ; les éléments sans la propriété restent des tâches séparées. Laissez ce champ vide pour avoir une tâche par élément."
   },
   "manageChallengeNew.challengeForm.taskBundleIdPropertyLabel": {
     "string": "Identifiant du groupe de tâches"
   },
   "manageChallengeNew.challengeForm.taskBundleIdPropertyOverpassWarning": {
-    "string": "Grouping features into one task is not available for Overpass queries. Choose a GeoJSON source to use it."
+    "string": "Le regroupement d'éléments en une tâche n'est pas possible pour les requêtes Overpass. Choisissez une source GeoJSON pour l'utiliser."
   },
   "manageChallengeNew.challengeForm.taskDataDescription": {
-    "string": "Choose how you want to provide task data for this challenge."
+    "string": "Choisissez comment vous voulez fournir les données de tâches pour ce défi."
   },
   "manageChallengeNew.challengeForm.taskDataReadOnlyDescription": {
-    "string": "The data source is set when the challenge is created. To regenerate tasks from updated data, use Rebuild Tasks when managing the challenge."
+    "string": "La source de données est définie lors de la création du défi. Pour regénérer les tâches à partir de nouvelles données, utilisez la Reconstruction de tâches quand vous gérez le défi."
   },
   "manageChallengeNew.challengeForm.taskDataTitle": {
-    "string": "Donnée de la tâche"
+    "string": "Données de tâche"
   },
   "manageChallengeNew.challengeForm.taskSettingsDescription": {
-    "string": "How tasks in this challenge are identified and grouped."
+    "string": "Comment les tâches dans ce défi pour identifiées et groupées."
   },
   "manageChallengeNew.challengeForm.taskSettingsTitle": {
     "string": "Paramètres de la tâche"
   },
   "manageChallengeNew.challengeForm.teamDescription": {
-    "string": "An optional team to own this challenge. Everyone who manages that team can edit it, and the team's image becomes the picture on its card."
+    "string": "Une équipe facultative pouvant posséder le défi. Toute personne qui gérée cette équipe peut le modifier, et l'image de l'équipe devient l'illustration figurant sur sa fiche."
   },
   "manageChallengeNew.challengeForm.teamNoneAvailable": {
-    "string": "Vous ne gérer aucune équipe pour l'instant. Seuls les propriétaires administrateurs et gestionnaires peuvent leur associer un défi."
+    "string": "Vous ne gérez aucune équipe pour l'instant. Seuls les propriétaires administrateurs et gestionnaires peuvent leur associer un défi."
   },
   "manageChallengeNew.challengeForm.updateButton": {
     "string": "Mettre à jour le défi"
   },
   "manageChallengeNew.challengeForm.updateErrorTitle": {
-    "string": "Échec de la mise à jour du défi"
+    "string": "Le défi est impossible à mettre à jour"
   },
   "manageChallengeNew.challengeForm.updateSuccessToast": {
     "string": "Défi mis à jour avec succès"
   },
   "manageChallengeNew.challengeForm.validation.agreementRequired": {
-    "string": "You must read and accept the Automated Edits code of conduct"
+    "string": "Vous devez lire et accepter le Code de conduite des Modifications automatisées."
   },
   "manageChallengeNew.challengeForm.validation.checkinCommentRequired": {
-    "string": "Un commentaire de groupe de modifications est nécessaire."
+    "string": "Un commentaire de groupe de modifications est nécessaire"
   },
   "manageChallengeNew.challengeForm.validation.checkinSourceRequired": {
     "string": "Une source de groupe de modifications est nécessaire"
@@ -1671,13 +1671,13 @@
     "string": "Veuillez envoyer un fichier GeoJSON"
   },
   "manageChallengeNew.challengeForm.validation.nameMinLength": {
-    "string": "Un nom de défi doit être d'au moins 3 caractères"
+    "string": "Le nom du défi doit être d'au moins 3 caractères"
   },
   "manageChallengeNew.challengeForm.validation.overpassRequired": {
     "string": "Une requête Overpass est nécessaire"
   },
   "manageChallengeNew.challengeForm.validation.remoteGeoJSONRequired": {
-    "string": "Une URL vers un GeoJSON est nécessaire"
+    "string": "Une URL de GeoJSON est nécessaire"
   },
   "manageChallenges.content.bulkEditingLink": {
     "string": "Défi d'édition groupée"
@@ -1686,7 +1686,7 @@
     "string": "Guide de création des défis"
   },
   "manageChallenges.content.taskPriorityRulesLink": {
-    "string": "Task Priority Rules"
+    "string": "Règles de priorité des tâches"
   },
   "manageChallengesBulkEdit.confirm.cancel": {
     "string": "Annuler la modification"
@@ -1704,7 +1704,7 @@
     "string": "Confirmer l'édition groupée"
   },
   "manageChallengesBulkEdit.context.saveError": {
-    "string": "Le défi n'a pas pu être enregistré."
+    "string": "Le défi est impossible à enregistrer."
   },
   "manageChallengesBulkEdit.context.saveSuccess": {
     "string": "{count, plural, one {# défi mis-à-jour} many {# défis mis-à-jour} other {# défis mis-à-jour}}"
@@ -1728,7 +1728,7 @@
     "string": "Priorités"
   },
   "manageChallengesBulkEdit.form.additionalKeywordsDescription": {
-    "string": "Comma-separated. Replaces each challenge's additional keywords; its category is kept."
+    "string": "Séparés par des virgules. Remplace les mots-clés supplémentaires de chaque défi ; sa catégorie est conservée."
   },
   "manageChallengesBulkEdit.form.backToProject": {
     "string": "Retourner vers {project}"
@@ -1743,13 +1743,13 @@
     "string": "Annuler"
   },
   "manageChallengesBulkEdit.form.dataOriginDateDescription": {
-    "string": "The date the task data was sourced."
+    "string": "Date à laquelle les données relatives à la tâche ont été collectées."
   },
   "manageChallengesBulkEdit.form.discoveryTitle": {
     "string": "Découverte et exports"
   },
   "manageChallengesBulkEdit.form.exportablePropertiesDescription": {
-    "string": "Comma-separated task properties to include in CSV and GeoJSON exports."
+    "string": "Propriétés des tâches séparées par des virgules à inclure dans les exports au format CSV et GeoJSON."
   },
   "manageChallengesBulkEdit.form.failureNoneSaved": {
     "string": "Aucun défi n'a été modifié."
@@ -1758,16 +1758,16 @@
     "string": "Enregistré avant l'erreur : {names}. Rien d'autre n'a été changé."
   },
   "manageChallengesBulkEdit.form.failureTitle": {
-    "string": "\"{name}\" ne peux pas être enregistré"
+    "string": "\"{name}\" est impossible à enregistrer"
   },
   "manageChallengesBulkEdit.form.instructionDescription": {
     "string": "Le Markdown est supporté."
   },
   "manageChallengesBulkEdit.form.noChallenges": {
-    "string": "Choisir au moins un défi à éditer"
+    "string": "Choisir au moins un défi à modifier"
   },
   "manageChallengesBulkEdit.form.noChanges": {
-    "string": "Remplir au moins un champ à modifier"
+    "string": "Remplissez au moins un champ pour effectuer la modification"
   },
   "manageChallengesBulkEdit.form.noneSelected": {
     "string": "Aucun défi n'a été sélectionné. Retournez au projet et sélectionnez les défis à modifier."
@@ -1776,7 +1776,7 @@
     "string": "Retirer {name} de cette modification"
   },
   "manageChallengesBulkEdit.form.replacePriorities": {
-    "string": "Replace the default priority and all three priority rules. Location bounds are kept."
+    "string": "Remplacer la priorité par défaut et les trois règles de priorités. Les limites de localisation sont conservées."
   },
   "manageChallengesBulkEdit.form.review": {
     "string": "Vérifiez les changements"
@@ -1953,7 +1953,7 @@
     "string": "Seuls les créateurs de défis et les admins peuvent éditer les tâches."
   },
   "manageTaskEdit.index.loadErrorDescription": {
-    "string": "Cette tâche ne peut être chargée. Il est possible qu'elle ait été supprimée."
+    "string": "Cette tâche est impossible à charger. Il est possible qu'elle ait été supprimée."
   },
   "manageTaskEdit.index.loadErrorTitle": {
     "string": "Tâche non trouvée"
@@ -2445,7 +2445,7 @@
     "string": "If you request emails below, they will be sent here."
   },
   "settings.notifications.loadError": {
-    "string": "Les préférences de notification ne peuvent pas être chargés"
+    "string": "Les préférences de notification n'ont pas pu être chargées"
   },
   "settings.notifications.loading": {
     "string": "Chargement des préférences de notification..."
