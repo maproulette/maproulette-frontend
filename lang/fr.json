@@ -1923,7 +1923,7 @@
     "string": "Le GeoJSON doit être un JSON valide"
   },
   "manageTaskEdit.form.geoJSONRequired": {
-    "string": "Le GeoJSON est obligatoire"
+    "string": "Le GeoJSON est nécessaire"
   },
   "manageTaskEdit.form.geoJsonDescription": {
     "string": "GeoJSON pour cette tâche (point, ligne ou polygone). Doit être un JSON valide."
@@ -1935,7 +1935,7 @@
     "string": "Instructions spécifiques à cette tâche (remplacera les instructions du défi)"
   },
   "manageTaskEdit.form.namePlaceholder": {
-    "string": "Nom de Tâche"
+    "string": "Nom de la tâche"
   },
   "manageTaskEdit.form.nameTooShort": {
     "string": "{min, plural, one {Le nom doit comporter au moins 1 caractère} many {Le nom doit comporter au moins # caractères} other {Le nom doit comporter au moins # caractères}}"
@@ -1950,7 +1950,7 @@
     "string": "Mise à jour de la tâche réussi"
   },
   "manageTaskEdit.index.accessDeniedDescription": {
-    "string": "Seuls les créateurs de défis et les admins peuvent éditer les tâches."
+    "string": "Seuls les gestionnaires de défis et les admins peuvent éditer les tâches."
   },
   "manageTaskEdit.index.loadErrorDescription": {
     "string": "Cette tâche est impossible à charger. Il est possible qu'elle ait été supprimée."
@@ -1962,16 +1962,16 @@
     "string": "Détails de la tâche"
   },
   "manageTasksOpen.cardDescription": {
-    "string": "Saisir l'ID d'une tâche ci-dessous. Vous pouvez trouver l'ID d'une tâche en traitant une tâche (dans l'URL ou l'en-tête) ou depuis vos tâches enregistrées/verrouillées du tableau de bord"
+    "string": "Vous pouvez trouver l'ID d'une tâche dans l'URL ou dans l'en-tête lorsque vous travaillez dessus."
   },
   "manageTasksOpen.description": {
     "string": "Ouvrez une tâche par son ID pour voir ses détails ou le modifier (nom, instructions, statut, etc.)."
   },
   "manageTasksOpen.findChallenge": {
-    "string": "Or go to <projects>Projects</projects> or <challenges>Challenges</challenges> to find a challenge, then browse it to open a task and get its ID from the URL."
+    "string": "Ou aller à <projects>Projet</projects> ou <challenges>Défis</challenges> pour trouver un défi, puis parcourez le afin d'ouvrir une tâche et récupérer son ID à partir de l'URL."
   },
   "manageTasksOpen.taskIdLabel": {
-    "string": "Id de la tâche"
+    "string": "ID de la tâche"
   },
   "manageTasksOpen.taskIdPlaceholder": {
     "string": "par ex. 12345"
@@ -1980,7 +1980,7 @@
     "string": "Voir la tâche"
   },
   "managementPages.actionErrors.challengeArchive": {
-    "string": "Impossible de mettre à jour le statut des archives"
+    "string": "Impossible de mettre à jour le statut d'archive"
   },
   "managementPages.actionErrors.challengeDelete": {
     "string": "Impossible de supprimer le défi."
@@ -1995,7 +1995,7 @@
     "string": "Impossible d'enregistrer vos modifications"
   },
   "managementPages.bulkActionsToolbar.archive": {
-    "string": "Archives"
+    "string": "Archiver"
   },
   "managementPages.bulkActionsToolbar.archiveError": {
     "string": "Impossible d'archiver les tâches"
@@ -2052,19 +2052,19 @@
     "string": "Documentation"
   },
   "managementPages.rebuildTasksDialog.dataOriginDate": {
-    "string": "Date data was sourced (optional)"
+    "string": "Date d'obtention des données (optionnel)"
   },
   "managementPages.rebuildTasksDialog.descriptionDefault": {
     "string": "Reconstruire la tâche du défi depuis la source de donnée."
   },
   "managementPages.rebuildTasksDialog.introLocal": {
-    "string": "La reconstruction vous permettra d'envoyer un nouveau fichier local avec les dernières données GeoJSON, et de régénérer les tâches du défi :"
+    "string": "La reconstruction vous permettra d'envoyer un nouveau fichier local avec les dernières données GeoJSON, et de reconstruire les tâches du défi :"
   },
   "managementPages.rebuildTasksDialog.introOverpass": {
-    "string": "La reconstruction relancera la requête Overpass et régénérera les tâches du défi avec les dernières données :"
+    "string": "La reconstruction relancera la requête Overpass et reconstruira les tâches du défi avec les dernières données :"
   },
   "managementPages.rebuildTasksDialog.introRemote": {
-    "string": "Rebuilding will re-download the GeoJSON data from the challenge's remote URL and rebuild the challenge tasks with the latest data:"
+    "string": "La reconstruction retéléchargera les données GeoJSON avec l'URL distante du défi et reconstruira les tâches du défi avec les dernières données :"
   },
   "managementPages.rebuildTasksDialog.learnMore": {
     "string": "En savoir plus"
@@ -2076,10 +2076,10 @@
     "string": "Si vous ne retirez pas d'abord les tâches incomplètes, elles seront laissées telles-quelles, au risque de conserver des tâches déjà résolues en dehors de Maproulette"
   },
   "managementPages.rebuildTasksDialog.listRemoveIncomplete": {
-    "string": "If you choose to first remove incomplete tasks (below), existing <strong>incomplete</strong> tasks will first be removed"
+    "string": "Si vous choisissez de supprimer d'abord les tâches inachevées (ci-dessous), les tâches <strong>inachevées</strong> existantes seront supprimées en premier"
   },
   "managementPages.rebuildTasksDialog.listUpdated": {
-    "string": "Existing tasks included in the latest data will be updated"
+    "string": "Les tâches existantes incluses dans les dernières données seront mises à jour"
   },
   "managementPages.rebuildTasksDialog.newGeoJsonFile": {
     "string": "Nouveau fichier GeoJSON"
@@ -2091,13 +2091,13 @@
     "string": "Reconstruction…"
   },
   "managementPages.rebuildTasksDialog.removeIncomplete": {
-    "string": "Supprimer d'abord les tâches incomplètes"
+    "string": "Supprimez d'abord les tâches incomplètes"
   },
   "managementPages.rebuildTasksDialog.title": {
     "string": "Reconstruire les tâches du défi"
   },
   "managementPages.rebuildTasksDialog.warning": {
-    "string": "Avertissement : La reconstruction peut entraîner une duplication des tâches si vos identifiants de fonctions ne sont pas configurés correctement ou si la comparaison des anciennes données avec les nouvelles n'aboutit pas. Cette opération ne peut pas être annulée !"
+    "string": "La reconstruction peut entraîner une duplication des tâches si les ID des éléments ne correspondent pas, ou si les anciennes et les nouvelles données ne peuvent pas être mises en correspondance."
   },
   "managers.addFailed": {
     "string": "Impossible d'ajouter ce gestionnaire"
@@ -2133,7 +2133,7 @@
     "string": "Nom de l'équipe"
   },
   "managers.teamsDescription": {
-    "string": "Ce que chaque personne peut faire ici dépend de leur rôle dans l'équipe : les propriétaires et administrateurs gèrent l'équipe, les gestionnaires peuvent l'éditer et les simples équipiers n'ont aucune action possible."
+    "string": "Les propriétaires et les administrateurs de l'équipe disposent d'un accès administrateur, tandis que les responsables de l'équipe disposent d'un accès en écriture. Les autres membres de l'équipe n'ont aucun accès."
   },
   "map.controls.mapSettings": {
     "string": "Paramètres de carte"
@@ -2190,7 +2190,7 @@
     "string": "Impossible de désactiver le regroupement à ce niveau de zoom."
   },
   "map.taskMarkers.clusterToggle.label": {
-    "string": "Regrouper les marqueurs"
+    "string": "Regroupement des marqueurs"
   },
   "map.taskPicker.heading": {
     "string": "{count, plural, one {1 tâche ici} many {# tâches ici} other {# tâches ici}}"
@@ -2199,19 +2199,19 @@
     "string": "Tâches à cet endroit"
   },
   "map.taskPicker.more": {
-    "string": "{count, plural, one {# tâche supplémentaire non-listée} many {# tâches supplémentaires non-listées} other {# tâches supplémentaires non-listées}}"
+    "string": "{count, plural, one {# tâche supplémentaire non-listée} many {# tâches supplémentaires non-listées} other {# tâches supplémentaires non listées}}"
   },
   "moveChallengeModal.description": {
-    "string": "Choose a project to move \"{challengeName}\" to. The challenge will be removed from the current project."
+    "string": "Choisissez un projet vers lequel déplacer \"{challengeName}\". Le défi sera supprimé du projet actuel."
   },
   "moveChallengeModal.moveError": {
-    "string": "Échec du déplacement du défi. Il se peut que vous n'ayez pas l'autorisation d'aller à ce projet."
+    "string": "Échec du déplacement du défi. Il est possible que vous n'ayez pas l'autorisation de déplacer ce projet."
   },
   "moveChallengeModal.title": {
     "string": "Déplacer le défi"
   },
   "notificationSubscriptions.field.challengeCompleted.description": {
-    "string": "When a challenge you manage or worked on is completed"
+    "string": "Lorsqu'un défi que vous gérez ou sur lequel vous avez travaillé est terminé"
   },
   "notificationSubscriptions.field.challengeCompleted.label": {
     "string": "Défi terminé"
@@ -2220,7 +2220,7 @@
     "string": "Lorsque quelqu'un vous @mentionne dans un commentaire"
   },
   "notificationSubscriptions.field.system.description": {
-    "string": "Annonces publiées par MapRoulette elle-même"
+    "string": "Annonces publiées par MapRoulette lui-même"
   },
   "notificationSubscriptions.field.system.label": {
     "string": "Messages sytèmes"
@@ -2229,7 +2229,7 @@
     "string": "Invitations d'équipe et modifications des appartenances aux équipes"
   },
   "notificationSubscriptions.level.digestEmail": {
-    "string": "Notifier et envoyer un récapitulatif journalier"
+    "string": "Notifier et envoyer un résumé quotidien"
   },
   "notificationSubscriptions.level.ignore": {
     "string": "Ignorer"
@@ -2640,7 +2640,7 @@
     "string": "Signalements du défi"
   },
   "superAdminGuard.accessDenied.message": {
-    "string": "Vous n'êtes pas autorisé à accéder à cette section. Des droits de super admin sont requis."
+    "string": "Vous n'êtes pas autorisé à accéder à cette section. Des droits de super admin sont nécessaire."
   },
   "superAdminGuard.accessDenied.title": {
     "string": "Accès refusé"
