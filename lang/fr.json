@@ -1638,7 +1638,7 @@
     "string": "Paramètres de la tâche"
   },
   "manageChallengeNew.challengeForm.teamDescription": {
-    "string": "Une équipe facultative pouvant posséder le défi. Toute personne qui gère cette équipe peut le modifier, et l'image de l'équipe devient l'illustration figurant sur sa fiche."
+    "string": "Une équipe facultative pouvant posséder le défi. Toute personne qui gère cette équipe peut le modifier, et l'image d'équipe devient l'illustration figurant sur sa fiche."
   },
   "manageChallengeNew.challengeForm.teamNoneAvailable": {
     "string": "Vous ne gérez aucune équipe pour l'instant. Seuls les propriétaires administrateurs et gestionnaires peuvent leur associer un défi."
@@ -1893,7 +1893,7 @@
     "string": "Échec de l'enregistrement du projet. Veuillez réessayer."
   },
   "manageProjectNew.projectForm.teamDescription": {
-    "string": "Une équipe facultative pouvant posséder le défi. Toute personne qui gère cette équipe peut l'exécuter, et l'image de l'équipe devient l'illustration figurant sur sa fiche."
+    "string": "Une équipe facultative pouvant posséder le défi. Toute personne qui gère cette équipe peut l'exécuter, et l'image d'équipe devient l'illustration figurant sur sa fiche."
   },
   "manageProjectNew.projectForm.teamNoneAvailable": {
     "string": "Vous ne gérer aucune équipe pour l'instant. Seuls les propriétaires administrateurs et gestionnaires peuvent leur associer un projet."
@@ -3321,7 +3321,7 @@
     "string": "Travailler sur plusieurs tâches"
   },
   "taskMap.multiTaskPanel.workingOnTasks": {
-    "string": "{count, plural, one {Travaillant sur une tâche} many {Travaillant sur # tâches} other {Travaillant sur # tâches}}"
+    "string": "{count, plural, one {Travaillant sur une tâche} many {Travaillant sur # tâches} other {Travaille sur # tâches}}"
   },
   "taskMap.settings.markers": {
     "string": "Marqueurs de la tâche"
@@ -3345,7 +3345,7 @@
     "string": "Annuler le dessin"
   },
   "taskMap.shortcuts.exitMultiTask": {
-    "string": "Sortir du mode multi-tâche"
+    "string": "Quitter le mode multi-tâche"
   },
   "taskMap.shortcuts.startDrawing": {
     "string": "Commencer à dessiner pour ajouter des tâches"
@@ -3375,22 +3375,22 @@
     "string": "Supprimer la forme actuellement sélectionnée"
   },
   "taskPrioritizationPage.boundsDrawControl.drawPolygonAriaLabel": {
-    "string": "Draw polygon for {tier} priority"
+    "string": "Dessiner le polygon pour la priorité {tier}"
   },
   "taskPrioritizationPage.boundsDrawControl.drawRectangleAriaLabel": {
-    "string": "Draw rectangle for {tier} priority"
+    "string": "Dessiner le rectangle pour la priorité {tier}"
   },
   "taskPrioritizationPage.boundsDrawControl.helpIdle": {
-    "string": "Pan and zoom the map. Pick a tool to draw or edit this tier’s bounds."
+    "string": "Déplacez et zoomez sur la carte. Choisissez un outil pour tracer ou modifier les limites de ce palier de priorité."
   },
   "taskPrioritizationPage.boundsDrawControl.helpPolygon": {
-    "string": "Click to drop each vertex; double-click or press Enter to finish. Use this for any non-rectangular area."
+    "string": "Cliquez pour placer chaque sommet ; double-cliquez ou appuyez sur Entrée pour terminer. Utilisez cette méthode pour toute zone non rectangulaire."
   },
   "taskPrioritizationPage.boundsDrawControl.helpRectangle": {
-    "string": "Click and drag to draw an axis-aligned rectangle."
+    "string": "Cliquez et faites glisser pour dessiner un rectangle aligné sur les axes."
   },
   "taskPrioritizationPage.boundsDrawControl.helpSelect": {
-    "string": "Click a shape to select it, then drag a vertex to reshape, a midpoint to insert a new vertex, or the whole shape to move it. Right-click a vertex to delete it."
+    "string": "Cliquez sur une forme pour la sélectionner, puis faites glisser un sommet pour en modifier la forme, cliquez sur un point au milieu d'un segment pour insérer un nouveau sommet, ou cliquez sur la forme entière pour la déplacer. Faites un clic droit sur un sommet pour le supprimer."
   },
   "taskPrioritizationPage.boundsDrawControl.pan": {
     "string": "Déplacer"
@@ -3417,10 +3417,10 @@
     "string": "Ignorer"
   },
   "taskPrioritizationPage.content.docsLink": {
-    "string": "Fonctionnement des règles de priorité"
+    "string": "Comment fonctionnent les règles de priorité"
   },
   "taskPrioritizationPage.content.rulesHint": {
-    "string": "{name} — rules run top-down; the first tier to match wins."
+    "string": "{name} — les règles s’appliquent de haut en bas ; le premier palier qui correspond l’emporte."
   },
   "taskPrioritizationPage.content.saveError": {
     "string": "Impossible d'enregistrer les priorités"
@@ -3432,10 +3432,10 @@
     "string": "Priorité par défaut"
   },
   "taskPrioritizationPage.index.loadError": {
-    "string": "Impossible de charger le défi"
+    "string": "Impossible de charger le défi."
   },
   "taskPrioritizationPage.previewMap.updatingPreview": {
-    "string": "Mise à jour de l'aperçu..."
+    "string": "Mise à jour de l'aperçu…"
   },
   "taskPrioritizationPage.tierWarningBadges.matchesAll": {
     "string": "Tout faire correspondre"
@@ -3459,10 +3459,10 @@
     "string": "Règle"
   },
   "taskPropertyQueryBuilder.ruleGroup.and": {
-    "string": "et"
+    "string": "ET"
   },
   "taskPropertyQueryBuilder.ruleGroup.or": {
-    "string": "ou"
+    "string": "OU"
   },
   "taskPropertyQueryBuilder.ruleGroup.removeGroup": {
     "string": "Supprimer le groupe"
@@ -3471,7 +3471,7 @@
     "string": "Valeurs séparées par une virgule"
   },
   "taskPropertyQueryBuilder.ruleLeaf.propertyPlaceholder": {
-    "string": "Propriété"
+    "string": "propriété"
   },
   "taskPropertyQueryBuilder.ruleLeaf.removeRule": {
     "string": "Retirer la règle"
@@ -3498,7 +3498,7 @@
     "string": "En cours d'utilisation"
   },
   "teamImages.deleteDisabledReason": {
-    "string": "Seul un admin d'équipe ou la personne en attente de vérification de l'image peut supprimer cela"
+    "string": "Seul un administrateur d'équipe, ou la personne en attente de la vérification de l'image, peut supprimer cela"
   },
   "teamImages.deleteError": {
     "string": "Impossible de supprimer l'image"
@@ -3510,13 +3510,13 @@
     "string": "Image retirée"
   },
   "teamImages.description": {
-    "string": "L'image que cette équipe peut ajouter à ses défis. Une équipe a une seule image. Chacun dans l'équipe peut demander son remplacement. Une fois qu'un super-administrateur a approuvé cette demande, elle remplace alors l'image précédente dans tous les challenges qui l'utilisent."
+    "string": "L'image que cette équipe peut ajouter sur ses défis. Une équipe a une seule image. Chacun dans l'équipe peut demander son remplacement. Une fois qu'un super admin a approuvé cette demande, elle remplace alors l'image précédente dans tous les challenges qui l'utilisent."
   },
   "teamImages.empty": {
     "string": "Cette équipe n'a pas d'image de défi pour l'instant."
   },
   "teamImages.fileHint": {
-    "string": "PNG, JPEG, WebP ou GIF, jusqu'à {max}MB. Les images carrées rendent le mieux."
+    "string": "PNG, JPEG, WebP ou GIF, jusqu'à {max}Mo. Les images carrées sont celles qui rendent le mieux."
   },
   "teamImages.fileLabel": {
     "string": "Fichier image"
@@ -3525,7 +3525,7 @@
     "string": "Image du défi"
   },
   "teamImages.loadError": {
-    "string": "Impossible de charger l'image de l'équipe"
+    "string": "Impossible de charger cette image d'équipe"
   },
   "teamImages.nameLabel": {
     "string": "Nom (optionnel)"
@@ -3540,7 +3540,7 @@
     "string": "En attente de vérification"
   },
   "teamImages.pendingReplaces": {
-    "string": "Si un super-admin l'approuve, cela remplace l'image utilisée ci-dessous."
+    "string": "Si un super admin l'approuve, cela remplace l'image utilisée ci-dessous."
   },
   "teamImages.rejectedHeading": {
     "string": "Non approuvé"
@@ -3555,13 +3555,13 @@
     "string": "Cette équipe dispose déjà d'une image en attente de vérification. Retirez-la avant d'en demander une autre."
   },
   "teamImages.requestError": {
-    "string": "Impossible de soumettre l'image"
+    "string": "Impossible d'envoyer l'image"
   },
   "teamImages.requestSuccess": {
-    "string": "Image envoyée — un super-admin la vérifiera avant de pouvoir l'utiliser"
+    "string": "Image envoyée — un super admin la vérifiera avant de pouvoir l'utiliser"
   },
   "teamImages.requestedBy": {
-    "string": "Demandé par {name}"
+    "string": "Demandé par <link>{name}</link>"
   },
   "teamImages.requestedByUnknown": {
     "string": "Le demandeur n'est plus disponible"
@@ -3591,13 +3591,13 @@
     "string": "Supprimer cette équipe ?"
   },
   "teams.detail.deleteDisabledReason": {
-    "string": "Seul un propriétaire de l'équipe peut le supprimer"
+    "string": "Seul un propriétaire de l'équipe peut la supprimer"
   },
   "teams.detail.deleteError": {
     "string": "Impossible de supprimer l'équipe"
   },
   "teams.detail.deleteSuccess": {
-    "string": "Équipe supprimé"
+    "string": "Équipe supprimée"
   },
   "teams.detail.inviteButton": {
     "string": "Inviter"
@@ -3609,31 +3609,31 @@
     "string": "Une équipe nécessite au moins un propriétaire. Rendez quelqu'un d'autre propriétaire avant de retirer celui-ci."
   },
   "teams.detail.memberCount": {
-    "string": "{count, plural, one {# équipier} many {# équipiers} other {# équipiers}}"
+    "string": "{count, plural, one {# équipier} many {# équipiers} other {# membres}}"
   },
   "teams.detail.memberRemoveError": {
-    "string": "Impossible de supprimer l'équipier"
+    "string": "Impossible de supprimer le membre"
   },
   "teams.detail.memberRemoveSuccess": {
-    "string": "Équipier supprimé"
+    "string": "Membre supprimé"
   },
   "teams.detail.noChallengesDescription": {
     "string": "Aucun défi n'a été attribué à cette équipe pour l'instant."
   },
   "teams.detail.noChallengesTitle": {
-    "string": "Aucun Défi"
+    "string": "Aucun défi"
   },
   "teams.detail.noMembers": {
-    "string": "Cette équipe n'a aucun équipier pour l'instant."
+    "string": "Cette équipe n'a aucun membre pour l'instant."
   },
   "teams.detail.noProjectsDescription": {
-    "string": "Aucun role sur un projet n'a encore été assigné à cette équipe"
+    "string": "Cette équipe ne s'est vu attribuer aucun rôle dans aucun projet."
   },
   "teams.detail.noProjectsTitle": {
-    "string": "Pas de projets"
+    "string": "Aucun projet"
   },
   "teams.detail.removeMemberAriaLabel": {
-    "string": "Retirer un équipier"
+    "string": "Retirer un membre"
   },
   "teams.detail.roleUpdateError": {
     "string": "Impossible de mettre à jour le rôle"
@@ -3711,7 +3711,7 @@
     "string": "Invitation envoyée"
   },
   "teams.inviteMember.title": {
-    "string": "Inviter un équipier"
+    "string": "Inviter un membre"
   },
   "teams.newTeam.title": {
     "string": "Créer une équipe"
