@@ -159,7 +159,7 @@
     "string": "Faire un don"
   },
   "appLayout.header.nav.exploreChallenges": {
-    "string": "Découvrir des défis"
+    "string": "Explorer les défis"
   },
   "appLayout.header.nav.learn": {
     "string": "Apprendre (en)"
@@ -1779,7 +1779,7 @@
     "string": "Remplacer la priorité par défaut et les trois règles de priorités. Les limites de localisation sont conservées."
   },
   "manageChallengesBulkEdit.form.review": {
-    "string": "Vérifiez les changements"
+    "string": "Vérifiez les modifications"
   },
   "manageChallengesBulkEdit.form.saving": {
     "string": "Enregistrement de {saved} sur {total}"
@@ -2235,7 +2235,7 @@
     "string": "Ignorer"
   },
   "notificationSubscriptions.level.immediateEmail": {
-    "string": "Notifier et envoyer un email immédiatement"
+    "string": "Notifier et envoyer un mail immédiatement"
   },
   "notificationSubscriptions.level.noEmail": {
     "string": "Notifier dans l'appli"
@@ -2244,7 +2244,7 @@
     "string": "Aucune notification pour l'instant"
   },
   "notifications.empty.unread": {
-    "string": "Aucune notification non-lue"
+    "string": "Aucune notification non lue"
   },
   "notifications.item.challengeComment": {
     "string": "<b>{user}</b> a commenté sur <b>{challenge}</b>"
@@ -2280,7 +2280,7 @@
     "string": "Impossible de marquer les notifications comme lues : {message}"
   },
   "notifications.toast.markUnreadFailed": {
-    "string": "Impossible de marquer les notifications comme non-lues : {message}"
+    "string": "Impossible de marquer les notifications comme non lues : {message}"
   },
   "notificationsPage.deleteConfirm.description": {
     "string": "Cette action est définitive."
@@ -2301,7 +2301,7 @@
     "string": "Sélectionner la notification"
   },
   "notificationsPage.item.unread": {
-    "string": "Non-lu"
+    "string": "Non lu"
   },
   "notificationsPage.selectAll": {
     "string": "Sélectionner toutes les notifications"
@@ -2322,7 +2322,7 @@
     "string": "Équipe"
   },
   "pluginErrorBoundary.consoleDetails": {
-    "string": "Details were written to the browser console."
+    "string": "Des détails ont été affichées dans la console du navigateur."
   },
   "pluginErrorBoundary.contribution": {
     "string": "contribution : {contributionId}"
@@ -2331,10 +2331,10 @@
     "string": "Réessayer"
   },
   "pluginErrorBoundary.title": {
-    "string": "Échec de l'affichage du plugin"
+    "string": "L'affichage du plugin à échoué"
   },
   "pluginErrorBoundary.titleWithSource": {
-    "string": "Échec du plugin {source}"
+    "string": "Le plugin {source} à échoué"
   },
   "plugins.errors.loadPluginFailed": {
     "string": "Échec du chargement du plugin : {error}"
@@ -2343,7 +2343,7 @@
     "string": "Échec du chargement des préférences du plugin"
   },
   "plugins.errors.notAuthenticated": {
-    "string": "Non-authentifié.e"
+    "string": "Non authentifié.e"
   },
   "plugins.errors.registerFailed": {
     "string": "Échec de l'enregistrement du plugin"
@@ -2355,19 +2355,19 @@
     "string": "Admin"
   },
   "projectRoles.adminDescription": {
-    "string": "Contrôle complet, y compris de gestion des autres gestionnaires"
+    "string": "Contrôle complet, y compris la gestion des autres gestionnaires"
   },
   "projectRoles.read": {
     "string": "Lire"
   },
   "projectRoles.readDescription": {
-    "string": "Voir le projets et ses défis"
+    "string": "Voir le projet et ses défis"
   },
   "projectRoles.write": {
-    "string": "Écrire"
+    "string": "Écriture"
   },
   "projectRoles.writeDescription": {
-    "string": "Créer et modifier des défis"
+    "string": "Créer et modifier les défis"
   },
   "settings.account.saveError": {
     "string": "Échec de la mise à jour des paramètres utilisateur"
@@ -2382,7 +2382,7 @@
     "string": "Couche de tuiles personnalisée…"
   },
   "settings.general.basemapDescription": {
-    "string": "Choose the default map background for your tasks."
+    "string": "Choisissez le fond de carte par défaut pour vos tâches."
   },
   "settings.general.basemapDocsLink": {
     "string": "Apprenez-en plus sur les fond de calques"
@@ -2394,7 +2394,7 @@
     "string": "Fond de carte par défaut"
   },
   "settings.general.basemapPlaceholder": {
-    "string": "Choisir un fond de carte par défaut"
+    "string": "Choisissez un fond de carte par défaut"
   },
   "settings.general.customBasemapLabel": {
     "string": "URL du fond de carte personnalisé"
@@ -2436,13 +2436,13 @@
     "string": "Général"
   },
   "settings.notifications.description": {
-    "string": "Déterminez les notifications MapRoulette que vous souhaitez recevoir et indiquez si vous souhaitez recevoir un courriel vous informant de la notification (immédiatement ou sous forme de résumé quotidien)."
+    "string": "Choisissez les notifications que vous souhaitez recevoir, et indiquez si vous souhaitez également les recevoir par mail (immédiatement ou sous forme de résumé quotidien)."
   },
   "settings.notifications.docsLink": {
     "string": "Apprenez-en plus sur les notifications et les mails"
   },
   "settings.notifications.emailDescription": {
-    "string": "If you request emails below, they will be sent here."
+    "string": "Si vous demandez à recevoir des mails ci-dessous, ils vous seront envoyés à cette adresse."
   },
   "settings.notifications.loadError": {
     "string": "Les préférences de notification n'ont pas pu être chargées"
@@ -2460,7 +2460,7 @@
     "string": "Échec de l'ajout du plugin"
   },
   "settings.plugins.allAddedDescription": {
-    "string": "Vous avez ajouté tous les plugins disponible dans le workshop"
+    "string": "Vous avez ajouté tous les plugins disponible dans le workshop."
   },
   "settings.plugins.allAddedTitle": {
     "string": "Tous les plugins ajoutés"
@@ -2469,10 +2469,10 @@
     "string": "• par {author}"
   },
   "settings.plugins.description": {
-    "string": "Enable or disable plugins to customize your MapRoulette experience. Plugin navigation items will appear in the main navigation menu."
+    "string": "Activez ou désactivez les plugins pour personnaliser votre expérience MapRoulette. Les éléments de navigation liés aux plugins apparaîtront dans le menu de navigation principal."
   },
   "settings.plugins.discoverDescription": {
-    "string": "Parcourir et ajouter les plugins sélectionnés par la communauté"
+    "string": "Parcourez et ajoutez les plugins sélectionnés par la communauté"
   },
   "settings.plugins.discoverTitle": {
     "string": "Découvrir les Plugins"
@@ -2520,7 +2520,7 @@
     "string": "Pas de modifications à enregistrer"
   },
   "settings.submit.saveChanges": {
-    "string": "Enregistrer les changements"
+    "string": "Enregistrer les modifications"
   },
   "shareLink.popover.hideQr": {
     "string": "Masquer le QR code"
@@ -2583,7 +2583,7 @@
     "string": "Créer"
   },
   "shared.sectionHeader.entityTasks": {
-    "string": "Tâches"
+    "string": "tâches"
   },
   "shared.signIn.description": {
     "string": "Vous devez vous connecter pour gérer votre compte."
@@ -2616,25 +2616,25 @@
     "string": "Signalement indiqué comme étant traité"
   },
   "superAdminChallengeReports.activeOnlyLabel": {
-    "string": "Only challenges that are still active"
+    "string": "Uniquement les défis encore actifs"
   },
   "superAdminChallengeReports.archivedBadge": {
     "string": "Archivé"
   },
   "superAdminChallengeReports.dismiss": {
-    "string": "Ne pas prendre en compte"
+    "string": "Rejeter"
   },
   "superAdminChallengeReports.dismissedSuccess": {
     "string": "Signalement rejeté"
   },
   "superAdminChallengeReports.markActioned": {
-    "string": "Indiqué comme traité"
+    "string": "Indiquer comme traité"
   },
   "superAdminChallengeReports.reportMeta": {
-    "string": "{project} · signalé par {user} le {date}"
+    "string": "{project} · signalé par <link>{user}</link> le {date}"
   },
   "superAdminChallengeReports.resolvedMeta": {
-    "string": "{status} par {user} le {date}"
+    "string": "{status} par <link>{user}</link> le {date}"
   },
   "superAdminChallengeReports.title": {
     "string": "Signalements du défi"
@@ -2652,7 +2652,7 @@
     "string": "Images de l'équipe"
   },
   "superAdminHome.title": {
-    "string": "Tableau de bord du Super Admin"
+    "string": "Tableau de bord de Super Admin"
   },
   "superAdminReview.commentLabel": {
     "string": "Note de vérification"
@@ -2676,7 +2676,7 @@
     "string": "Impossible de charger la liste de vérification."
   },
   "superAdminTeamImages.reject": {
-    "string": "Refuser"
+    "string": "Rejeter"
   },
   "superAdminTeamImages.rejectSuccess": {
     "string": "Image rejetée"
@@ -2760,7 +2760,7 @@
     "string": "Recentrer"
   },
   "taskEditPage.idEditor.reviewChanges": {
-    "string": "Vérifier les changements non-enregistrés"
+    "string": "Vérifier les modifications non enregistrées"
   },
   "taskEditPage.idEditor.selectTasks": {
     "string": "Sélectionner des tâches"
@@ -2775,7 +2775,7 @@
     "string": "Afficher toutes les fonctionnalités de la carte"
   },
   "taskEditPage.idEditor.unsavedChanges": {
-    "string": "{count, plural, one {# changement non-enregistré} many {# changements non-enregistrés} other {# changements non-enregistrés}}"
+    "string": "{count, plural, one {# changement non-enregistré} many {# changements non-enregistrés} other {# modifications non enregistrées}}"
   },
   "taskEditPage.lockConflictDialog.confirm": {
     "string": "Relâcher les autres verrouillages et continuer"
@@ -2859,7 +2859,7 @@
     "string": "Nothing is pending."
   },
   "taskEditPage.pendingEdits.title": {
-    "string": "Changements non-enregistrés"
+    "string": "Modifications non enregistrées"
   },
   "taskEditPage.shortcuts.backToMap": {
     "string": "Fermer l'éditeur"
@@ -2910,7 +2910,7 @@
     "string": "Échec de la mise à jour de la tâche. Veuillez réessayer."
   },
   "taskEditPage.taskActions.editorButton.changeFileJosmOnly": {
-    "string": "Les changements de cette tâche ne peuvent qu'être ouvertes dans JOSM"
+    "string": "Les modifications de cette tâche ne peuvent être ouvertes que dans JOSM"
   },
   "taskEditPage.taskActions.editorButton.checkJosm": {
     "string": "Tâche envoyée à JOSM. Ouvrez votre logiciel JOSM."
@@ -2928,7 +2928,7 @@
     "string": "éditeur"
   },
   "taskEditPage.taskActions.editorButton.josmNoResponse": {
-    "string": "Le contrôle à distance ne répond pas. Avez-vous activé le contrôle à distance dans JOSM?"
+    "string": "JOSM n'a pas répondu. Avez-vous activé le « Contrôle à distance » dans JOSM ?"
   },
   "taskEditPage.taskActions.editorButton.noBounds": {
     "string": "Limites de tâche non disponible"
@@ -3105,7 +3105,7 @@
     "string": "Tâche #{id} sélectionnée"
   },
   "taskEditPage.taskStatusModal.discardUnsavedChanges": {
-    "string": "Vous avez des modifications non-enregistrées dans iD qui seront perdues. Voulez-vous vraiment continuer ?"
+    "string": "Vous avez des modifications non enregistrées dans iD qui seront perdues. Voulez-vous vraiment continuer ?"
   },
   "taskInfoPanel.comments.addSuccess": {
     "string": "Commentaire ajouté"
@@ -3135,7 +3135,7 @@
     "string": "Zone d'historique"
   },
   "taskInfoPanel.data.areaHistoryDescription": {
-    "string": "Voir les changements récents dans la zone autour de cette tâche"
+    "string": "Voir les modifications récentes dans la zone autour de cette tâche"
   },
   "taskInfoPanel.data.noOsmFeature": {
     "string": "La géométrie de cette tâche ne référence aucun élément OSM (comme @id: \"way/12345\")."
