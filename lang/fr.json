@@ -2358,7 +2358,7 @@
     "string": "Contrôle complet, y compris la gestion des autres gestionnaires"
   },
   "projectRoles.read": {
-    "string": "Lire"
+    "string": "Lecture"
   },
   "projectRoles.readDescription": {
     "string": "Voir le projet et ses défis"
@@ -3675,7 +3675,7 @@
     "string": "Équipe créée"
   },
   "teams.form.descriptionDescription": {
-    "string": "Une brève description de l'équipe"
+    "string": "Une courte description de l'équipe"
   },
   "teams.form.detailsSectionTitle": {
     "string": "Détails de l'équipe"
@@ -3699,7 +3699,7 @@
     "string": "Équipe mise à jour"
   },
   "teams.inviteMember.description": {
-    "string": "Recherchez un utilisateur OSM et attribuez lui un rôle."
+    "string": "Recherchez un utilisateur OSM et attribuez-lui un rôle."
   },
   "teams.inviteMember.sendButton": {
     "string": "Envoyer l'invitation"
@@ -3726,10 +3726,10 @@
     "string": "Invitation acceptée"
   },
   "teams.pendingInvites.count": {
-    "string": "{count, plural, one {Vous avez une invitation} many {Vous avez # invitations} other {Vous avez # invitations}}"
+    "string": "{count, plural, one {Vous avez une invitation} many {Vous avez # invitations} other {Vous avez # invitations en attente}}"
   },
   "teams.pendingInvites.declineButton": {
-    "string": "Refuser l'invitation"
+    "string": "Refuser"
   },
   "teams.pendingInvites.declineError": {
     "string": "Impossible de refuser l'invitation"
@@ -3747,7 +3747,7 @@
     "string": "Thème du système"
   },
   "ui.spinner.loading": {
-    "string": "Chargement en cours"
+    "string": "Chargement"
   },
   "ui.table.resizeColumn": {
     "string": "Redimensionner la colonne"
