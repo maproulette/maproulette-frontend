@@ -2886,7 +2886,7 @@
     "string": "Charger la prochaine tâche la plus prioritaire de ce défi"
   },
   "taskEditPage.taskActionModal.randomTask.label": {
-    "string": "Tâche prioritaire au hasard"
+    "string": "Tâche de priorité Haute au hasard"
   },
   "taskEditPage.taskActionModal.statusChange": {
     "string": "Changement de statut"
@@ -2901,7 +2901,7 @@
     "string": "Le statut de la tâche a été enregistré, mais votre commentaire n'a pas pu l'être"
   },
   "taskEditPage.taskActionModal.toast.loadingNext": {
-    "string": "Chargement de la prochaine tâche en cours…"
+    "string": "Chargement de la prochaine tâche..."
   },
   "taskEditPage.taskActionModal.toast.markedAs": {
     "string": "Tâche marquée comme {status}"
@@ -2913,10 +2913,10 @@
     "string": "Les modifications de cette tâche ne peuvent être ouvertes que dans JOSM"
   },
   "taskEditPage.taskActions.editorButton.checkJosm": {
-    "string": "Tâche envoyée à JOSM. Ouvrez votre logiciel JOSM."
+    "string": "Tâche envoyée sur JOSM. Ouvrez votre logiciel JOSM."
   },
   "taskEditPage.taskActions.editorButton.chooseEditor": {
-    "string": "Ouvrir dans un autre éditeur, ou changer l'éditeur Par défaut"
+    "string": "Ouvrir dans un autre éditeur, ou changer l'éditeur par défaut"
   },
   "taskEditPage.taskActions.editorButton.defaultUpdateFailed": {
     "string": "Échec de la mise à jour de l'éditeur par défaut"
@@ -2934,7 +2934,7 @@
     "string": "Limites de tâche non disponible"
   },
   "taskEditPage.taskActions.editorButton.noOsmFeatures": {
-    "string": "Task has no OSM feature IDs to load"
+    "string": "La tâche n'a pas pas d'identifiant d'élément OSM à charger"
   },
   "taskEditPage.taskActions.editorButton.openFailed": {
     "string": "Échec de l'ouverture de l'éditeur"
@@ -2946,13 +2946,13 @@
     "string": "Ouvrir la tâche dans {editor}"
   },
   "taskEditPage.taskActions.editorButton.openingTaskIn": {
-    "string": "Ouverture en cours de la tâche dans {editor}"
+    "string": "Ouverture de la tâche dans {editor}"
   },
   "taskEditPage.taskActions.editorButton.sendingTaskTo": {
-    "string": "Envoi de la tâche à l'éditeur {editor}…"
+    "string": "Envoi de la tâche dans {editor}…"
   },
   "taskEditPage.taskActions.editorButton.setDefaultEditor": {
-    "string": "Définir l'éditeur par défaut :"
+    "string": "Définir l'éditeur par défaut :"
   },
   "taskEditPage.taskActions.editorButton.short.id": {
     "string": "iD"
@@ -3003,7 +3003,7 @@
     "string": "Avancement : définir le statut de la tâche"
   },
   "taskEditPage.taskActions.main.markAlreadyFixedTitle": {
-    "string": "Marquer comme Déjà corrigées"
+    "string": "Marquer comme Déjà corrigée"
   },
   "taskEditPage.taskActions.main.markCantCompleteTitle": {
     "string": "Marquer comme Impossible à résoudre"
@@ -3012,7 +3012,7 @@
     "string": "Marquer comme Corrigé"
   },
   "taskEditPage.taskActions.main.markNotAnIssueTitle": {
-    "string": "Marquer comme n'étant Pas un problème"
+    "string": "Marquer comme Faux positif"
   },
   "taskEditPage.taskActions.main.pausedMessage": {
     "string": "Ce défi est actuellement en pause. Les tâches ne peuvent être complétées tant qu'il n'est pas relancé."
