@@ -258,7 +258,7 @@
     "string": "Envoi en cours…"
   },
   "browsedChallengePage.challengeModals.comments.showTaskComments": {
-    "string": "Voir les commentaires de la tâche"
+    "string": "Afficher les commentaires de la tâche"
   },
   "browsedChallengePage.challengeModals.comments.signInRequired": {
     "string": "Veuillez vous connecter pour ajouter des commentaires"
@@ -1236,7 +1236,7 @@
     "string": "Voir la liste complète des raccourcis clavier"
   },
   "keyboardShortcuts.showShortcuts": {
-    "string": "Voir la liste des raccourcis clavier"
+    "string": "Afficher la liste des raccourcis clavier"
   },
   "keyboardShortcuts.title": {
     "string": "Raccourcis clavier"
@@ -1425,10 +1425,10 @@
     "string": "Sélectionner la ligne pour des actions groupées"
   },
   "manageChallengeDetail.tasksExplorer.showTaskOnMapLabel": {
-    "string": "Montrer la tâche {id} sur la carte"
+    "string": "Afficher la tâche {id} sur la carte"
   },
   "manageChallengeDetail.tasksExplorer.showingCount": {
-    "string": "{total, plural, one {Montrer {shown, number} de # tâche} many {Montrer {shown, number} de # tâches} other {Montrer {shown, number} de # tâches}}"
+    "string": "{total, plural, one {Montrer {shown, number} de # tâche} many {Montrer {shown, number} de # tâches} other {Afficher {shown, number} sur # tâches}}"
   },
   "manageChallengeDetail.tasksExplorer.taskStatusMenuLabel": {
     "string": "Statut de la tâche"
@@ -1542,7 +1542,7 @@
     "string": "Sélectionné : {name} ({size, number, ::.00} KB)"
   },
   "manageChallengeNew.challengeForm.instructionsDescription": {
-    "string": "Affiché aux cartographes pour chaque tâche. Les instructions incluent le support du <markdown>Markdown</markdown> et le <mustache>remplacement du tag moustache</mustache> afin que chaque tâche puisse montrer les détails issus de ses propres propriétés de fonctionnalités."
+    "string": "Affiché aux cartographes pour chaque tâche. Les instructions incluent le support du <markdown>Markdown</markdown> et le <mustache>remplacement du tag moustache</mustache> afin que chaque tâche puisse afficher les détails issus de ses propres propriétés d'élément."
   },
   "manageChallengeNew.challengeForm.instructionsPlaceholder": {
     "string": "Instructions pour résoudre les tâches…"
@@ -2685,7 +2685,7 @@
     "string": "{team} · demandé par <link>{user}</link> le {date}"
   },
   "superAdminTeamImages.title": {
-    "string": "Team challenge images"
+    "string": "Images du défi d'équipe"
   },
   "superAdminUsers.table.columns.osmId": {
     "string": "Identifiant OSM"
@@ -2742,13 +2742,13 @@
     "string": "Réduire le panneau"
   },
   "taskEditPage.idEditor.dragPanel": {
-    "string": "Drag to move these controls"
+    "string": "Faites glisser pour déplacer ces contrôles"
   },
   "taskEditPage.idEditor.expandPanel": {
     "string": "Développer le panneau"
   },
   "taskEditPage.idEditor.focus": {
-    "string": "Focaliser"
+    "string": "Focus"
   },
   "taskEditPage.idEditor.focusTitle": {
     "string": "Atténuer les autres éléments pour mettre en évidence les tâches"
@@ -2766,10 +2766,10 @@
     "string": "Sélectionner des tâches"
   },
   "taskEditPage.idEditor.selectTasksTitle": {
-    "string": "Select task features in iD"
+    "string": "Sélectionner les éléments de tâche dans iD"
   },
   "taskEditPage.idEditor.showAll": {
-    "string": "Montrer tout"
+    "string": "Afficher tout"
   },
   "taskEditPage.idEditor.showAllTitle": {
     "string": "Afficher toutes les fonctionnalités de la carte"
@@ -2778,13 +2778,13 @@
     "string": "{count, plural, one {# changement non-enregistré} many {# changements non-enregistrés} other {# modifications non enregistrées}}"
   },
   "taskEditPage.lockConflictDialog.confirm": {
-    "string": "Relâcher les autres verrouillages et continuer"
+    "string": "Déverrouiller l'autre et continuer"
   },
   "taskEditPage.lockConflictDialog.description": {
-    "string": "You still hold the lock on task #{taskId}. Release it to lock this task instead."
+    "string": "Vous avez toujours le verrouillage sur la tâche #{taskId}. Libérez-la pour verrouiller cette tâche à la place."
   },
   "taskEditPage.lockConflictDialog.descriptionWithChallenge": {
-    "string": "You still hold the lock on task #{taskId} in \"{challengeName}\". Release it to lock this task instead."
+    "string": "Vous avez toujours le verrouillage sur la tâche #{taskId} dans \"{challengeName}\". Libérez-la pour verrouiller cette tâche à la place."
   },
   "taskEditPage.lockConflictDialog.goBack": {
     "string": "Revenir à la tâche précédente"
@@ -2799,22 +2799,22 @@
     "string": "Changement..."
   },
   "taskEditPage.lockConflictModal.bundleNote": {
-    "string": "{count, plural, one {Cela supprimera également # tâche groupée} many {Cela supprimera également # tâches groupées} other {Cela supprimera également # tâches groupées}}"
+    "string": "{count, plural, one {Cela libérera également # tâche groupée} many {Cela libérera également # tâches groupées} other {Cela libérera également # tâches groupées}}"
   },
   "taskEditPage.lockConflictModal.confirm": {
     "string": "Déverrouiller et continuer"
   },
   "taskEditPage.lockConflictModal.description": {
-    "string": "Vous avez déjà une autre tâche verrouillée. La déverrouiller et verrouiller celle-ci à la place?"
+    "string": "Vous avez déjà une autre tâche verrouillée. La déverrouiller et verrouiller cette tâche à la place?"
   },
   "taskEditPage.lockConflictModal.descriptionWithParent": {
-    "string": "Vous avez une tâche verrouillée dans \"{parentName}\". La déverrouiller et verrouiller celle-ci à la place?"
+    "string": "Vous avez déjà une tâche verrouillée dans \"{parentName}\". La déverrouiller et verrouiller cette tâche à la place?"
   },
   "taskEditPage.lockConflictModal.title": {
     "string": "Vous avez déjà une tâche verrouillée."
   },
   "taskEditPage.lockConflictModal.unlocking": {
-    "string": "Déverrouillage en cours…"
+    "string": "Déverrouillage…"
   },
   "taskEditPage.lockFailedDialog.genericLockFailure": {
     "string": "Le verrouillage de la tâche n'a pas pu être réalisé"
@@ -2826,10 +2826,10 @@
     "string": ". Un aperçu en lecture seule est disponible."
   },
   "taskEditPage.lockFailedDialog.requestSent": {
-    "string": "Demande envoyée !"
+    "string": "Demande envoyée"
   },
   "taskEditPage.lockFailedDialog.requestUnlock": {
-    "string": "Demande de déverrouillage"
+    "string": "Demander le déverrouillage"
   },
   "taskEditPage.lockFailedDialog.requestUnlockFailed": {
     "string": "Impossible de demander le déverrouillage"
@@ -2847,7 +2847,7 @@
     "string": "Supprimée"
   },
   "taskEditPage.pendingEdits.description": {
-    "string": "What is currently pending in the editor. Save from the editor to send it to OpenStreetMap."
+    "string": "Ce qui est actuellement en cours dans l'éditeur. Enregistrez depuis l'éditeur pour l'envoyer vers OpenStreetMap."
   },
   "taskEditPage.pendingEdits.geometryOnly": {
     "string": "La géométrie a été changée ; aucun tag n'a été impacté."
@@ -2856,7 +2856,7 @@
     "string": "Modifié"
   },
   "taskEditPage.pendingEdits.none": {
-    "string": "Nothing is pending."
+    "string": "Rien en attente."
   },
   "taskEditPage.pendingEdits.title": {
     "string": "Modifications non enregistrées"
