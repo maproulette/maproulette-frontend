@@ -609,7 +609,7 @@
     "string": "Supprimer le défi ?"
   },
   "common.deleteChallengeWarning": {
-    "string": "Le défi et toutes ses tâches vont être supprimés. Cette action ne peut pas être annulée."
+    "string": "Le défi et toutes ses tâches vont être supprimés. Cette action est définitive."
   },
   "common.deleteProject": {
     "string": "Supprimer le projet"
@@ -1914,7 +1914,7 @@
     "string": "Visibilité"
   },
   "manageProjects.content.deleteProjectDescription": {
-    "string": "Le projet \"{projectName}\" et tous ses défis et ses tâches vont être supprimés. Cette action ne peut pas être annulée."
+    "string": "Le projet \"{projectName}\" et tous ses défis et ses tâches vont être supprimés. Cette action est définitive."
   },
   "manageProjects.content.projectManagement": {
     "string": "Gestion de projet"
@@ -2010,7 +2010,7 @@
     "string": "Suppression…"
   },
   "managementPages.bulkActionsToolbar.deleteDialog.description": {
-    "string": "Annulation impossible. Les tâches et leurs commentaires, signalements et tags sont supprimés définitivement."
+    "string": "Cette action est définitive. Les tâches et leurs commentaires, signalements et tags sont supprimés définitivement."
   },
   "managementPages.bulkActionsToolbar.deleteDialog.title": {
     "string": "{count, plural, one {Supprimer # défi ?} many {Supprimer # défis ?} other {Supprimer # défis ?}}"
@@ -3015,7 +3015,7 @@
     "string": "Marquer comme Faux positif"
   },
   "taskEditPage.taskActions.main.pausedMessage": {
-    "string": "Ce défi est actuellement en pause. Les tâches ne peuvent être complétées tant qu'il n'est pas relancé."
+    "string": "Ce défi est actuellement en pause. Les tâches ne peuvent pas être complétées tant qu'il n'est pas relancé."
   },
   "taskEditPage.taskActions.main.submitTask": {
     "string": "Envoyer la tâche"
@@ -3033,7 +3033,7 @@
     "string": "Tâche au hasard"
   },
   "taskEditPage.taskActions.navigation.wantToMap": {
-    "string": "Envie de cartographier ce défi ?"
+    "string": "Cartographier ce défi"
   },
   "taskEditPage.taskActions.skipButton.label": {
     "string": "Passer cette tâche"
@@ -3093,13 +3093,13 @@
     "string": "Modifier avec iD"
   },
   "taskEditPage.taskMap.focusedFeatureHint": {
-    "string": "Montrer un élément de cette tâche"
+    "string": "Afficher un élément de cette tâche"
   },
   "taskEditPage.taskMap.showAllFeatures": {
     "string": "Tout afficher"
   },
   "taskEditPage.taskNearbyMap.nearbyCount": {
-    "string": "{count, plural, one {# tâche alentour} many {# tâches alentour} other {# tâches alentour}}"
+    "string": "{count, plural, one {# tâche à proximité} many {# tâches à proximité} other {# tâches à proximité}}"
   },
   "taskEditPage.taskNearbyMap.selectedTask": {
     "string": "Tâche #{id} sélectionnée"
@@ -3132,7 +3132,7 @@
     "string": "Système"
   },
   "taskInfoPanel.data.areaHistory": {
-    "string": "Zone d'historique"
+    "string": "Historique de la zone"
   },
   "taskInfoPanel.data.areaHistoryDescription": {
     "string": "Voir les modifications récentes dans la zone autour de cette tâche"
@@ -3141,7 +3141,7 @@
     "string": "La géométrie de cette tâche ne référence aucun élément OSM (comme @id: \"way/12345\")."
   },
   "taskInfoPanel.data.osmFeature": {
-    "string": "Fonctionnalité OSM"
+    "string": "Élément OSM"
   },
   "taskInfoPanel.data.osmHistoryAtLocation": {
     "string": "Historique et localisation OSM"
@@ -3156,37 +3156,37 @@
     "string": "Démarrer la tâche"
   },
   "taskInfoPanel.editorChanges.description": {
-    "string": "Everything currently pending in the editor. Save from the editor to send it to OpenStreetMap."
+    "string": "Tout ce qui est actuellement en attente dans l'éditeur. Enregistrez depuis l'éditeur pour l'envoyer vers OpenStreetMap."
   },
   "taskInfoPanel.editorChanges.diverged": {
-    "string": "You have edited since the challenge's suggestion was applied."
+    "string": "Vous avez apporté des modifications depuis que la suggestion relative au défi a été mise en œuvre."
   },
   "taskInfoPanel.editorChanges.docsLink": {
     "string": "À propos des défis de corrections de tags"
   },
   "taskInfoPanel.editorChanges.matches": {
-    "string": "The editor holds the challenge's suggestion and nothing else."
+    "string": "L'éditeur ne contient que la suggestion relative au défi, et rien d'autre."
   },
   "taskInfoPanel.editorChanges.reset": {
     "string": "Réinitialiser"
   },
   "taskInfoPanel.editorChanges.resetDisabledTitle": {
-    "string": "Nothing to reset — the editor already holds exactly what the challenge suggests"
+    "string": "Rien à réinitialiser — l'éditeur contient déjà exactement ce que le défi suggère"
   },
   "taskInfoPanel.editorChanges.resetTitle": {
     "string": "Ignorer tout ce qui n'a pas été enregistré et revenir à la suggestion de défi."
   },
   "taskInfoPanel.editorChanges.suggestionDescription": {
-    "string": "Ce que ce défi suggère de changer. L’ouverture de l’éditeur permet d’appliquer l’élément pour que vous puissiez le vérifier."
+    "string": "Ce que ce défi suggère de changer. Lorsque vous ouvrez l'éditeur, celui-ci s'affiche pour que vous puissiez le vérifier."
   },
   "taskInfoPanel.editorChanges.suggestionTitle": {
     "string": "Changements de tag suggérés"
   },
   "taskInfoPanel.editorChanges.tagFixDescription": {
-    "string": "The challenge's suggested tags were applied for you and are included below. Save from the editor to send everything to OpenStreetMap."
+    "string": "Les tags suggérées pour ce défi ont été demandées en votre nom et figurent ci-dessous. Enregistrez depuis l'éditeur pour tout envoyer vers OpenStreetMap."
   },
   "taskInfoPanel.editorChanges.title": {
-    "string": "Vos modifications non-enregistrées"
+    "string": "Vos modifications non enregistrées"
   },
   "taskInfoPanel.features.featureCount": {
     "string": "{count, plural, one {# fonctionnalité} many {# fonctionnalités} other {# éléments}}"
@@ -3225,7 +3225,7 @@
     "string": "{count, plural, one {# propriété} many {# propriétés} other {# propriétés}}"
   },
   "taskInfoPanel.properties.showAllFeatures": {
-    "string": "Show the task's other features again"
+    "string": "Afficher encore les autres éléments de la tâche"
   },
   "taskInfoPanel.properties.zoomToFeature": {
     "string": "Zoomer à cet élément"
@@ -3234,16 +3234,16 @@
     "string": "Ignorer et réinitialiser"
   },
   "taskInfoPanel.resetToSuggestion.description": {
-    "string": "{count, plural, one {# modification non-enregistrée dans l’éditeur est abandonnée, et la modification suggérée revient exactement à ce que MapRoulette a appliqué. Les éléments déjà enregistrés dans OpenStreetMap ne sont pas affectés.} many {Toutes les # modifications non-enregistrées dans l’éditeur sont abandonnées, et la modification suggérée revient exactement à ce que MapRoulette a appliqué. Les éléments déjà enregistrés dans OpenStreetMap ne sont pas affectés.} other {Toutes les # modifications non-enregistrées dans l’éditeur sont abandonnées, et la modification suggérée revient exactement à ce que MapRoulette a appliqué. Les éléments déjà enregistrés dans OpenStreetMap ne sont pas affectés.}}"
+    "string": "{count, plural, one {# modification non enregistrée dans l’éditeur est perdue, et la modification suggérée revient exactement à ce que MapRoulette a appliqué. Rien de ce qui a déjà été enregistré dans OpenStreetMap n'a été affecté.} many {Toutes les # modifications non enregistrées dans l’éditeur sont perdues, et la modification suggérée revient exactement à ce que MapRoulette a appliqué. Rien de ce qui a déjà été enregistré dans OpenStreetMap n'a été affecté.} other {Toutes les # modifications non enregistrées dans l’éditeur sont perdues, et la modification suggérée revient exactement à ce que MapRoulette a appliqué. Rien de ce qui a déjà été enregistré dans OpenStreetMap n'a été affecté.}}"
   },
   "taskInfoPanel.resetToSuggestion.title": {
-    "string": "Reset to the challenge's suggestion?"
+    "string": "Repartir de la suggestion du défi ?"
   },
   "taskInfoPanel.suggested.add": {
-    "string": "Ajouter"
+    "string": "ajouter"
   },
   "taskInfoPanel.suggested.alreadyApplied": {
-    "string": "Cet élément contient déjà les tags suggérés"
+    "string": "Cet élément contient déjà les tags suggérés."
   },
   "taskInfoPanel.suggested.change": {
     "string": "changer"
@@ -3585,7 +3585,7 @@
     "string": "Supprimer l'équipe"
   },
   "teams.detail.deleteConfirmDescription": {
-    "string": "Ceci ne pourra pas être annulé. Tous les membres vont perdre leur accès."
+    "string": "Cette action est définitive. Tous les membres vont perdre leur accès."
   },
   "teams.detail.deleteConfirmTitle": {
     "string": "Supprimer cette équipe ?"
