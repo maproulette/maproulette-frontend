@@ -3150,7 +3150,7 @@
     "string": "Golygiadau diweddar ger {location}"
   },
   "taskInfoPanel.data.viewOnOsm": {
-    "string": "View {type} on OpenStreetMap"
+    "string": "Gweld {type} ar OpenStreetMap"
   },
   "taskInfoPanel.drawer.startTask": {
     "string": "Dechrau Tasg"
@@ -3561,7 +3561,7 @@
     "string": "Image submitted — a super admin will review it before it can be used"
   },
   "teamImages.requestedBy": {
-    "string": "Requested by <link>{name}</link>"
+    "string": "Gofynnwyd gan <link>{name}</link>"
   },
   "teamImages.requestedByUnknown": {
     "string": "Requester no longer available"
