@@ -33,7 +33,7 @@
     "string": "Contributed to mapping buildings."
   },
   "achievement.mappedBuildings.title": {
-    "string": "Building Blocks"
+    "string": "Adeiladwr Adeiladau"
   },
   "achievement.mappedLanduse.description": {
     "string": "Contributed to mapping land use."
@@ -45,7 +45,7 @@
     "string": "Contributed to mapping points of interest."
   },
   "achievement.mappedPoi.title": {
-    "string": "Landmark Spotter"
+    "string": "Tirfesurwr Tirnodau"
   },
   "achievement.mappedRoads.description": {
     "string": "Contributed to mapping roads."
@@ -1392,7 +1392,7 @@
     "string": "Hidlyddion"
   },
   "manageChallengeDetail.tasksExplorer.loadingTasks": {
-    "string": "Loading tasks…"
+    "string": "Wrthi'n llwytho tasgau…"
   },
   "manageChallengeDetail.tasksExplorer.noTasksMatch": {
     "string": "No tasks match the current filters."
@@ -3504,7 +3504,7 @@
     "string": "Could not remove image"
   },
   "teamImages.deleteLabel": {
-    "string": "Remove {name}"
+    "string": "Tynnu {name}"
   },
   "teamImages.deleteSuccess": {
     "string": "Image removed"
