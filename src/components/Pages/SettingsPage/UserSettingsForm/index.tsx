@@ -75,7 +75,7 @@ export const UserSettingsForm = ({ user, tab }: { user: User; tab: SettingsTab }
         className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-col gap-4 py-4"
       >
         <h1 className="font-bold text-base">
-          {t({ id: 'settings.account.title', defaultMessage: 'Account' })}
+          {t({ id: 'settings.title', defaultMessage: 'Settings' })}
         </h1>
         <Tabs
           value={tab}
