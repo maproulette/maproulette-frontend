@@ -32,7 +32,10 @@ export const Table = ({
 export const TableHeader = ({ className, ref, ...props }: React.ComponentProps<'thead'>) => (
   <thead
     ref={ref}
-    className={cn('sticky top-0 z-10 bg-popover [&_tr]:border-b', className)}
+    className={cn(
+      'sticky top-0 z-10 bg-popover [&_tr]:border-b [&_tr]:hover:bg-transparent',
+      className
+    )}
     {...props}
   />
 )
