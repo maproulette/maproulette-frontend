@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useNavigate } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 import { useUpdateUserSettings } from '@/api/user'
@@ -9,6 +10,7 @@ import { pluginsEnabled } from '@/contexts/PluginContext'
 import { useIntl } from '@/i18n'
 import { overpassUrl, withOverpassUrl } from '@/lib/overpassServer'
 import type { User, UserSettings } from '@/types/User'
+import type { SettingsTab } from '../tabs'
 import { AccessTokenSettings } from './AccessTokenSettings'
 import {
   basemapSettings,
@@ -22,7 +24,8 @@ import { NotificationsSettings } from './NotificationsSettings'
 import { PluginSettings } from './PluginSettings'
 import { PluginUserSettingsFields } from './PluginUserSettingsFields'
 
-export const UserSettingsForm = ({ user }: { user: User }) => {
+export const UserSettingsForm = ({ user, tab }: { user: User; tab: SettingsTab }) => {
+  const navigate = useNavigate()
   const updateSettingsMutation = useUpdateUserSettings()
   const subscriptions = useNotificationSubscriptionsDraft(user.id)
   const { locale, t } = useIntl()
@@ -74,7 +77,11 @@ export const UserSettingsForm = ({ user }: { user: User }) => {
         <h1 className="font-bold text-base">
           {t({ id: 'settings.account.title', defaultMessage: 'Account' })}
         </h1>
-        <Tabs defaultValue="general" className="flex min-h-0 flex-1 flex-col">
+        <Tabs
+          value={tab}
+          onValueChange={(value) => navigate({ to: '/settings/$tab', params: { tab: value } })}
+          className="flex min-h-0 flex-1 flex-col"
+        >
           <TabsList>
             <TabsTrigger value="general">
               {t({ id: 'settings.general.title', defaultMessage: 'General' })}
