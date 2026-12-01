@@ -24,12 +24,6 @@ describe('buildBreadcrumbSegments', () => {
       { label: 'challenges', href: '/manage/challenges' },
       { label: '12', href: '/manage/challenge/12' },
     ])
-
-    expect(buildBreadcrumbSegments('/manage/task/99', '/manage', 'create & manage', t)).toEqual([
-      { label: 'create & manage', href: '/manage' },
-      { label: 'tasks', href: '/manage/tasks' },
-      { label: '99', href: '/manage/task/99' },
-    ])
   })
 
   it('special-cases a trailing "new" segment to the localized "create" label', () => {

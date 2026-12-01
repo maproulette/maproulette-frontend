@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { Archive, Eye, FolderKanban, PanelLeftOpen, Pin, Plus, User } from 'lucide-react'
 import { useState } from 'react'
+import { ManageListNav } from '@/components/Pages/ManagementPages/shared/ManageListNav'
 import { ClearManageFiltersButton } from '@/components/shared/ClearManageFiltersButton'
 import { EntityGrid } from '@/components/shared/EntityGrid'
 import { FilterToggle } from '@/components/shared/FilterToggle'
@@ -80,7 +81,7 @@ export const ManageProjectsContent = () => {
 
         <div className="flex h-full min-h-0 min-w-0 flex-col">
           <div className="shrink-0 pb-4">
-            <div className="flex items-center gap-3 overflow-x-auto">
+            <div className="flex flex-wrap items-center gap-3">
               {!showPanel && (
                 <Button
                   variant="outline"
@@ -92,6 +93,7 @@ export const ManageProjectsContent = () => {
                   <PanelLeftOpen className="h-4 w-4" />
                 </Button>
               )}
+              <ManageListNav />
               <SearchBar
                 value={searchQuery}
                 onChange={setSearchQuery}
@@ -99,6 +101,7 @@ export const ManageProjectsContent = () => {
                   id: 'common.searchProjects',
                   defaultMessage: 'Search projects...',
                 })}
+                className="w-auto min-w-48 max-w-sm flex-1 md:w-auto"
               />
               <FilterToggle
                 label={t({ id: 'common.discoverable', defaultMessage: 'Discoverable' })}

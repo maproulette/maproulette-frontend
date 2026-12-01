@@ -856,9 +856,6 @@
   "common.openMenu": {
     "string": "Open menu"
   },
-  "common.openTaskById": {
-    "string": "Open task by ID"
-  },
   "common.overpassQuery": {
     "string": "Overpass Query"
   },
@@ -1075,17 +1072,11 @@
   "common.viewChallenge": {
     "string": "View challenge"
   },
-  "common.viewChallenges": {
-    "string": "View Challenges"
-  },
   "common.viewOnOsm": {
     "string": "View on OSM"
   },
   "common.viewProject": {
     "string": "View project"
-  },
-  "common.viewProjects": {
-    "string": "View Projects"
   },
   "common.write": {
     "string": "Write"
@@ -1909,21 +1900,6 @@
   "manageProjects.content.projectManagement": {
     "string": "Project Management"
   },
-  "manageTasksOpen.cardDescription": {
-    "string": "You can find a task ID in the URL or header while working on it."
-  },
-  "manageTasksOpen.findChallenge": {
-    "string": "Or go to <projects>Projects</projects> or <challenges>Challenges</challenges> to find a challenge, then browse it to open a task and get its ID from the URL."
-  },
-  "manageTasksOpen.taskIdLabel": {
-    "string": "Task ID"
-  },
-  "manageTasksOpen.taskIdPlaceholder": {
-    "string": "e.g. 12345"
-  },
-  "manageTasksOpen.viewTask": {
-    "string": "View task"
-  },
   "managementPages.actionErrors.challengeArchive": {
     "string": "Unable to update archive status"
   },
@@ -2553,9 +2529,6 @@
   },
   "shared.sectionHeader.createCapitalized": {
     "string": "Create"
-  },
-  "shared.sectionHeader.entityTasks": {
-    "string": "tasks"
   },
   "shared.signIn.description": {
     "string": "You need to be signed in to manage your account."

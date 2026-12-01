@@ -29,10 +29,6 @@ const ENTITY_LIST_ROUTES: Record<string, { label: MessageDescriptor; path: strin
     }),
     path: '/manage/challenges',
   },
-  task: {
-    label: defineMessage({ id: 'shared.sectionHeader.entityTasks', defaultMessage: 'tasks' }),
-    path: '/manage/tasks',
-  },
 }
 
 export const buildBreadcrumbSegments = (

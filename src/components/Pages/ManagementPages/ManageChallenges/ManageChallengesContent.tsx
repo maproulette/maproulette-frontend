@@ -15,6 +15,7 @@ import {
   User,
 } from 'lucide-react'
 import { useState } from 'react'
+import { ManageListNav } from '@/components/Pages/ManagementPages/shared/ManageListNav'
 import {
   ArchiveButton,
   DiscoverableButton,
@@ -241,7 +242,7 @@ export const ManageChallengesContent = () => {
 
         <div className="flex h-full min-h-0 min-w-0 flex-col">
           <div className="shrink-0 pb-4">
-            <div className="flex items-center gap-3 overflow-x-auto">
+            <div className="flex flex-wrap items-center gap-3">
               {!showPanel && (
                 <Button
                   variant="outline"
@@ -253,6 +254,7 @@ export const ManageChallengesContent = () => {
                   <PanelLeftOpen className="h-4 w-4" />
                 </Button>
               )}
+              <ManageListNav />
               <SearchBar
                 value={searchQuery}
                 onChange={setSearchQuery}
@@ -260,7 +262,7 @@ export const ManageChallengesContent = () => {
                   id: 'common.searchChallenges2',
                   defaultMessage: 'Search challenges...',
                 })}
-                className="w-full sm:max-w-xs"
+                className="w-auto min-w-48 max-w-sm flex-1 md:w-auto"
               />
               <FilterToggle
                 label={t({ id: 'common.discoverable', defaultMessage: 'Discoverable' })}

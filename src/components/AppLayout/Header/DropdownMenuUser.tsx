@@ -66,7 +66,7 @@ export const DropdownMenuUser = ({ user }: { user: User }) => {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link to="/manage">
+          <Link to="/manage/challenges">
             <LayoutDashboard className="size-4" aria-hidden="true" />{' '}
             {t({ id: 'common.manage', defaultMessage: 'Manage' })}
           </Link>
