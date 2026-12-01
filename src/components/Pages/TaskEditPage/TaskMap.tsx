@@ -27,6 +27,7 @@ import { useIsDesktopLayoutContext } from '@/contexts/LayoutContext'
 import { useMapToggle } from '@/contexts/MapToggleContext'
 import { useIntl } from '@/i18n'
 import { isChangeFileTask } from '@/lib/cooperativeWork'
+import { withBindingHint } from '@/lib/keyboardShortcuts'
 import type { TaskMarker } from '@/types/Task'
 import { useChallengeContext } from './contexts/ChallengeContext'
 import { useEditorContext } from './contexts/EditorContext'
@@ -80,7 +81,8 @@ export const TaskMap = () => {
     useEditorContext()
   const prevActiveView = useRef(activeView)
   const isEditableStatus = EDITABLE_STATUSES.includes(task.status ?? 0)
-  const { markersHidden, drawingMode, setSelectedMarker, triggerEmptyClick } = useTaskMapContext()
+  const { markersHidden, drawingMode, setSelectedMarker, triggerEmptyClick, cancelDrawing } =
+    useTaskMapContext()
   const { focusedFeature, clearFocusedFeature } = useTaskFeatureContext()
 
   const {
@@ -274,11 +276,22 @@ export const TaskMap = () => {
       {/* Drawing mode and single-feature indicators */}
       <div className="-translate-x-1/2 absolute top-14 left-1/2 z-10 flex flex-col items-center gap-2">
         {drawingMode && (
-          <div className="rounded-lg border border-line bg-popover px-3 py-1.5 text-fg text-sm shadow-md">
+          <div className="flex items-center gap-2 rounded-lg border border-line bg-popover px-3 py-1.5 text-fg text-sm shadow-md">
             {t({
-              id: 'taskEditPage.taskMap.drawingModeHint',
-              defaultMessage: 'Click and drag to select tasks • ESC to cancel',
+              id: 'taskEditPage.taskMap.lassoHint',
+              defaultMessage: 'Drag on the map to select tasks',
             })}
+            <button
+              type="button"
+              onClick={cancelDrawing}
+              title={withBindingHint(
+                t({ id: 'common.cancel', defaultMessage: 'Cancel' }),
+                MAP_BINDINGS.cancel
+              )}
+              className="font-medium text-highlight underline-offset-2 hover:underline"
+            >
+              {t({ id: 'common.cancel', defaultMessage: 'Cancel' })}
+            </button>
           </div>
         )}
         {focusedFeature && (
