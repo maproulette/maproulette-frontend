@@ -3083,9 +3083,6 @@
   "taskEditPage.taskInfoHeader.viewProjectDescription": {
     "string": "Omschrijving van project bekijken"
   },
-  "taskEditPage.taskMap.drawingModeHint": {
-    "string": "Klikken en slepen om taken te selecteren • ESC om te annuleren"
-  },
   "taskEditPage.taskMap.editInId": {
     "string": "Bewerken in iD (inline)"
   },
@@ -3094,6 +3091,9 @@
   },
   "taskEditPage.taskMap.focusedFeatureHint": {
     "string": "Een object van deze taak weergeven"
+  },
+  "taskEditPage.taskMap.lassoHint": {
+    "string": "Drag on the map to select tasks"
   },
   "taskEditPage.taskMap.showAllFeatures": {
     "string": "Alles weergeven"
