@@ -9,6 +9,7 @@ import { pluginsEnabled } from '@/contexts/PluginContext'
 import { useIntl } from '@/i18n'
 import { overpassUrl, withOverpassUrl } from '@/lib/overpassServer'
 import type { User, UserSettings } from '@/types/User'
+import { AccessTokenSettings } from './AccessTokenSettings'
 import {
   basemapSettings,
   getDefaultValues,
@@ -81,6 +82,9 @@ export const UserSettingsForm = ({ user }: { user: User }) => {
             <TabsTrigger value="notifications">
               {t({ id: 'common.notifications', defaultMessage: 'Notifications' })}
             </TabsTrigger>
+            <TabsTrigger value="tokens">
+              {t({ id: 'settings.tokens.tab', defaultMessage: 'Access tokens' })}
+            </TabsTrigger>
             {pluginsEnabled() && (
               <TabsTrigger value="plugins">
                 {t({ id: 'common.plugins', defaultMessage: 'Plugins' })}
@@ -96,6 +100,9 @@ export const UserSettingsForm = ({ user }: { user: User }) => {
               </TabsContent>
               <TabsContent value="notifications" fill>
                 <NotificationsSettings form={form} subscriptions={subscriptions} />
+              </TabsContent>
+              <TabsContent value="tokens" fill>
+                <AccessTokenSettings />
               </TabsContent>
               {pluginsEnabled() && (
                 <TabsContent value="plugins" fill>
