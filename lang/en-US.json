@@ -2317,9 +2317,6 @@
   "settings.account.saveSuccess": {
     "string": "User settings updated"
   },
-  "settings.account.title": {
-    "string": "Account"
-  },
   "settings.general.basemapCustom": {
     "string": "Custom tile layer..."
   },
@@ -2469,6 +2466,9 @@
   },
   "settings.submit.saveChanges": {
     "string": "Save Changes"
+  },
+  "settings.title": {
+    "string": "Settings"
   },
   "settings.tokens.copyNowDescription": {
     "string": "You won't be able to see it again. Keep it secret; anyone who has it can act as you."
