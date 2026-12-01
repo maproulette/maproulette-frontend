@@ -9,8 +9,21 @@ import {
   test,
   updateChallenge,
 } from './helpers/challenge'
+import {
+  chooseFile,
+  featureCollection,
+  runQuery,
+  type Spring,
+  stubOverpass,
+  submitAndReadId,
+} from './helpers/challengeSources'
 
-const OVERPASS_QUERY = '[out:json];node["amenity"="bench"](37.68,-95.46,37.69,-95.45);out;'
+const OVERPASS_QUERY = '[out:json];node["amenity"="bench"](37.68,-95.46,37.69,-95.45);\nout geom;'
+
+const BENCHES: Spring[] = [
+  { id: 'node/301', name: 'Oak bench', coordinates: [-95.4541, 37.6861] },
+  { id: 'node/302', name: 'Elm bench', coordinates: [-95.4532, 37.6872] },
+]
 
 async function cloneFromProjectPage(page: Page, projectId: number, challengeName: string) {
   await page.goto(`/manage/project/${projectId}`)
@@ -24,15 +37,7 @@ async function cloneFromProjectPage(page: Page, projectId: number, challengeName
   })
 }
 
-async function submitClone(page: Page, name: string): Promise<number> {
-  await page.getByLabel('Name').fill(name)
-  await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()
-  await page.getByRole('button', { name: 'Create Challenge' }).click()
-  await expect(page).toHaveURL(/\/manage\/challenge\/\d+$/, { timeout: 30_000 })
-  return Number(new URL(page.url()).pathname.split('/').pop())
-}
-
-test('the clone form starts from the source challenge with a blank name and its query commented out', async ({
+test("a clone of an Overpass challenge starts from the source's query and settings, with a blank name", async ({
   page,
   request,
   project,
@@ -44,19 +49,24 @@ test('the clone form starts from the source challenge with a blank name and its 
     checkinSource: 'Esri',
   })
   const source = await readChallenge(request, challenge.id)
+  await stubOverpass(page, BENCHES)
 
   await cloneFromProjectPage(page, project.id, challenge.name)
-
   await expect(page).toHaveURL(new RegExp(`cloneFrom=${challenge.id}`))
+  await expect(page.getByRole('radio', { name: /^An Overpass query/ })).toBeChecked()
+  await page.getByRole('button', { name: 'Next' }).click()
+
+  await expect(page.getByRole('textbox', { name: 'Query' })).toHaveValue(OVERPASS_QUERY, {
+    timeout: 15_000,
+  })
+  await runQuery(page, OVERPASS_QUERY, 2)
+  await page.getByRole('button', { name: 'Next' }).click()
+
   await expect(page.getByLabel('Name')).toHaveValue('')
   await expect(page.getByLabel('Description')).toHaveValue(source.description ?? '')
   await expect(page.getByLabel('Instructions')).toHaveValue(source.instruction)
   await expect(page.getByLabel('Changeset comment')).toHaveValue(source.checkinComment)
   await expect(page.getByLabel('Changeset source')).toHaveValue('Esri')
-  const query = page.getByRole('textbox', { name: 'Overpass QL' })
-  await expect(query).toHaveValue(/^\/\*\nTHIS IS THE QUERY OF THE CHALLENGE YOU CLONED/)
-  const clonedQuery = await query.inputValue()
-  expect(clonedQuery.endsWith(`${OVERPASS_QUERY}\n*/`), clonedQuery).toBe(true)
   await expect(
     page.getByRole('checkbox', { name: /automated edits code of conduct/i })
   ).not.toBeChecked()
@@ -70,12 +80,10 @@ test('a clone copies the source settings into a new challenge and leaves the sou
   team,
 }) => {
   await updateChallenge(request, challenge.id, {
-    overpassQL: OVERPASS_QUERY,
     difficulty: 3,
     checkinComment: 'Benches checked #maproulette',
     checkinSource: 'Esri',
     ownerTeamId: team.id,
-    osmIdProperty: '@id',
     enabled: false,
     paused: true,
     featured: true,
@@ -91,12 +99,20 @@ test('a clone copies the source settings into a new challenge and leaves the sou
   const source = await readChallenge(request, challenge.id)
 
   await cloneFromProjectPage(page, project.id, challenge.name)
+  await expect(page.getByRole('radio', { name: /^A GeoJSON file/ })).toBeChecked()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await chooseFile(page, 'benches.geojson', featureCollection(BENCHES))
+  await page.getByRole('button', { name: 'Next' }).click()
+
+  await expect(page.getByLabel('Description')).toHaveValue(source.description ?? '')
   const cloneName = uniqueName('e2e-clone')
-  const cloneId = await submitClone(page, cloneName)
+  await page.getByLabel('Name').fill(cloneName)
+  await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()
+  const cloneId = await submitAndReadId(page)
 
   expect(cloneId).not.toBe(challenge.id)
-  const clone = await readChallenge(request, cloneId)
-  expect(clone).toMatchObject({
+  await expect(page.getByText('Showing 2 of 2 tasks')).toBeVisible({ timeout: 20_000 })
+  expect(await readChallenge(request, cloneId)).toMatchObject({
     name: cloneName,
     parent: project.id,
     description: source.description,
@@ -105,7 +121,6 @@ test('a clone copies the source settings into a new challenge and leaves the sou
     checkinComment: 'Benches checked #maproulette',
     checkinSource: 'Esri',
     ownerTeamId: team.id,
-    osmIdProperty: '@id',
     enabled: false,
     paused: true,
     featured: true,
@@ -118,9 +133,6 @@ test('a clone copies the source settings into a new challenge and leaves the sou
     defaultBasemapId: 'Bing Aerial',
   })
   expect(await readChallengeKeywords(request, cloneId)).toEqual(['amenity', 'e2e-clone', 'leisure'])
-  expect(clone.overpassQL).toContain('THIS IS THE QUERY OF THE CHALLENGE YOU CLONED')
 
-  const after = await readChallenge(request, challenge.id)
-  expect(after.name).toBe(challenge.name)
-  expect(after.overpassQL).toBe(OVERPASS_QUERY)
+  expect((await readChallenge(request, challenge.id)).name).toBe(challenge.name)
 })

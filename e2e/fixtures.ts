@@ -21,6 +21,8 @@ import type { UserWhoamiResponse } from '@/types/User'
 // port — set E2E_BACKEND_URL to match .env.test.local's VITE_API_BASE_URL, so
 // the browser and these fixtures talk to the same server.
 export const BACKEND_URL = process.env.E2E_BACKEND_URL ?? 'http://localhost:9000'
+// The same for API v3, which pairs with .env.test's VITE_API_V3_URL.
+export const API_V3_URL = process.env.E2E_API_V3_URL ?? 'http://localhost:9001'
 
 // The user every request runs as unless a test picks someone else.
 // docker-compose.test.yaml lists this OSM id in MR_SUPER_ACCOUNTS, which the

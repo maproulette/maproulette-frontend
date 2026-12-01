@@ -45,8 +45,6 @@ test('editing every field saves each one and the form reloads with them', async 
   await page.getByLabel('Changeset source').fill('Mapillary')
   await page.getByRole('button', { name: new RegExp(team.name) }).click()
   await pickOption(page, 'Challenge basemap', 'Esri World Imagery')
-  await page.getByLabel('OSM/External Id Property').fill('osm_ref')
-  await page.getByLabel('Task Bundle Id Property').fill('group')
 
   await saveEdits(page, challenge.id)
 
@@ -60,8 +58,6 @@ test('editing every field saves each one and the form reloads with them', async 
     ownerTeamId: team.id,
     defaultBasemap: BASEMAP_IDENTIFIED,
     defaultBasemapId: 'Esri World Imagery',
-    osmIdProperty: 'osm_ref',
-    taskBundleIdProperty: 'group',
   })
   expect(await readChallengeKeywords(request, challenge.id)).toEqual([
     'e2e-edited',
@@ -75,8 +71,6 @@ test('editing every field saves each one and the form reloads with them', async 
   await expect(page.getByLabel('Instructions')).toHaveValue('Edited instructions for {{name}}.')
   await expect(page.getByLabel('Changeset comment')).toHaveValue('Edited changeset')
   await expect(page.getByLabel('Changeset source')).toHaveValue('Mapillary')
-  await expect(page.getByLabel('OSM/External Id Property')).toHaveValue('osm_ref')
-  await expect(page.getByLabel('Task Bundle Id Property')).toHaveValue('group')
   await expect(page.getByLabel('Difficulty')).toHaveText('Easy')
   await expect(page.getByLabel('Challenge basemap')).toHaveText('Esri World Imagery')
   await expect(page.getByLabel('How should your Challenge be Categorized?')).toHaveText('Transit')
@@ -170,7 +164,7 @@ test('choosing No team hands a team-owned challenge back', async ({
   expect((await readChallenge(request, challenge.id)).ownerTeamId ?? null).toBeNull()
 })
 
-test('a challenge whose tasks are built shows its task source read-only and keeps it on save', async ({
+test('the edit form shows the task source read-only, links to its tasks page, and keeps the tasks on save', async ({
   page,
   request,
   challenge,
@@ -178,8 +172,11 @@ test('a challenge whose tasks are built shows its task source read-only and keep
 }) => {
   await openEditForm(page, challenge.id, challenge.name)
 
-  await expect(page.getByText('Uploaded GeoJSON file', { exact: true })).toBeVisible()
-  await expect(page.getByRole('radio', { name: /upload a geojson file/i })).toHaveCount(0)
+  await expect(page.getByText('The tasks come from a GeoJSON file.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Update tasks' })).toHaveAttribute(
+    'href',
+    `/manage/challenge/${challenge.id}/tasks`
+  )
   await page.getByLabel('Description').fill('Edited with tasks in place.')
   await saveEdits(page, challenge.id)
 

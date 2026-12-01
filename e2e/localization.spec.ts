@@ -142,7 +142,19 @@ test('dates and decimal numbers follow the chosen language', async ({
   const { created: createdAt } = await getProject(request, project.id)
   if (createdAt === undefined) throw new Error(`Project ${project.id} has no created date`)
   const created = new Date(createdAt)
-  const upload = Buffer.from('x'.repeat(1_587))
+  const feature = (pad: string) =>
+    JSON.stringify({
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          id: 'node/1',
+          geometry: { type: 'Point', coordinates: [0, 0] },
+          properties: { pad },
+        },
+      ],
+    })
+  const upload = Buffer.from(feature('x'.repeat(1_587 - feature('').length)))
 
   for (const locale of ['de', 'ja', 'en-US'] as const) {
     await saveLocaleThroughApi(memberRequest, member, locale)
@@ -161,15 +173,17 @@ test('dates and decimal numbers follow the chosen language', async ({
       .getByRole('radio', { name: /GeoJSON/ })
       .first()
       .check({ timeout: 20_000 })
+    await page.getByRole('button', { name: 'Next' }).click()
     await page.locator('input[type="file"]').setInputFiles({
       name: 'size.geojson',
       mimeType: 'application/geo+json',
       buffer: upload,
     })
-    const kilobytes = new Intl.NumberFormat(locale, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+    const size = new Intl.NumberFormat(locale, {
+      style: 'unit',
+      unit: 'kilobyte',
+      maximumFractionDigits: 1,
     }).format(upload.length / 1024)
-    await expect(page.getByText(`(${kilobytes} KB)`, { exact: false })).toBeVisible()
+    await expect(page.getByText(size, { exact: false })).toBeVisible({ timeout: 15_000 })
   }
 })

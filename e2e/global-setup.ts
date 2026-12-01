@@ -1,4 +1,5 @@
 import {
+  API_V3_URL,
   BACKEND_URL,
   compose,
   runSql,
@@ -19,7 +20,11 @@ const BOOT_TIMEOUT_MS = 180_000
  * run already knows them and is left alone.
  */
 export default async function globalSetup() {
-  const output = runSql(
+  // Playwright's webServer only waits for v2.
+  await waitFor(`${API_V3_URL}/api/v3/health/ready`, 'API v3 did not start')
+
+  let output: string
+  output = runSql(
     `INSERT INTO users (osm_id, osm_created, name, oauth_token, oauth_secret)
      VALUES (${SUPER_USER_OSM_ID}, now(), 'e2e-super-user', '${SUPER_USER_TOKEN}', '')
      ON CONFLICT (osm_id) DO UPDATE SET oauth_token = EXCLUDED.oauth_token, modified = now()
@@ -35,7 +40,10 @@ export default async function globalSetup() {
   if (await isSuperUser(user)) return
 
   compose(['restart', 'backend'])
-  await waitForBackend()
+  await waitFor(
+    `${BACKEND_URL}/api/v2/service/info`,
+    'The backend did not come back after restarting'
+  )
   if (!(await isSuperUser(user))) {
     throw new Error(
       `The backend did not promote user ${id} (osm id ${SUPER_USER_OSM_ID}) to super user. ` +
@@ -52,15 +60,15 @@ async function isSuperUser(user: { id: number; osmId: number; token: string }) {
   return ((await response.json()) as number[]).includes(user.id)
 }
 
-async function waitForBackend() {
+async function waitFor(url: string, failure: string) {
   const deadline = Date.now() + BOOT_TIMEOUT_MS
   while (Date.now() < deadline) {
     try {
-      if ((await fetch(`${BACKEND_URL}/api/v2/service/info`)).ok) return
+      if ((await fetch(url)).ok) return
     } catch {
       // Not accepting connections yet.
     }
     await new Promise((resolve) => setTimeout(resolve, 2_000))
   }
-  throw new Error(`The backend did not come back within ${BOOT_TIMEOUT_MS / 1000}s of restarting`)
+  throw new Error(`${failure} within ${BOOT_TIMEOUT_MS / 1000}s`)
 }
