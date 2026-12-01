@@ -1,7 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { ManageTasksOpen } from '@/components/Pages/ManagementPages/ManageTasksOpen'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/_app/manage/tasks')({
-  staticData: { pageTitle: 'Manage Tasks' },
-  component: ManageTasksOpen,
+  beforeLoad: () => {
+    throw redirect({ to: '/manage/challenges', replace: true })
+  },
 })
