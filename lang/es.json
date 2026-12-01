@@ -3083,9 +3083,6 @@
   "taskEditPage.taskInfoHeader.viewProjectDescription": {
     "string": "Ver descripción del proyecto "
   },
-  "taskEditPage.taskMap.drawingModeHint": {
-    "string": "Haz clic y arrastra para seleccionar tareas • ESC para cancelar "
-  },
   "taskEditPage.taskMap.editInId": {
     "string": "Editar en iD (integrado) "
   },
@@ -3094,6 +3091,9 @@
   },
   "taskEditPage.taskMap.focusedFeatureHint": {
     "string": "Showing one feature of this task"
+  },
+  "taskEditPage.taskMap.lassoHint": {
+    "string": "Drag on the map to select tasks"
   },
   "taskEditPage.taskMap.showAllFeatures": {
     "string": "Show all"
