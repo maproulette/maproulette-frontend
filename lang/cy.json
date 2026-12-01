@@ -1,0 +1,3755 @@
+{
+  "achievement.challengeCompleted.description": {
+    "string": "Fixed a task in a challenge that was completed."
+  },
+  "achievement.challengeCompleted.title": {
+    "string": "Finished Together"
+  },
+  "achievement.createdChallenge.description": {
+    "string": "Crëwyd her."
+  },
+  "achievement.createdChallenge.title": {
+    "string": "Challenge Creator"
+  },
+  "achievement.fixedCoopTask.description": {
+    "string": "Fixed a cooperative task."
+  },
+  "achievement.fixedCoopTask.title": {
+    "string": "Cooperative Fixer"
+  },
+  "achievement.fixedFinalTask.description": {
+    "string": "Finished the final task in a challenge."
+  },
+  "achievement.fixedFinalTask.title": {
+    "string": "Agosach"
+  },
+  "achievement.fixedTask.description": {
+    "string": "Fixed your first task."
+  },
+  "achievement.fixedTask.title": {
+    "string": "First Fix"
+  },
+  "achievement.mappedBuildings.description": {
+    "string": "Contributed to mapping buildings."
+  },
+  "achievement.mappedBuildings.title": {
+    "string": "Adeiladwr Adeiladau"
+  },
+  "achievement.mappedLanduse.description": {
+    "string": "Contributed to mapping land use."
+  },
+  "achievement.mappedLanduse.title": {
+    "string": "Defnydd Tir"
+  },
+  "achievement.mappedPoi.description": {
+    "string": "Contributed to mapping points of interest."
+  },
+  "achievement.mappedPoi.title": {
+    "string": "Tirfesurwr Tirnodau"
+  },
+  "achievement.mappedRoads.description": {
+    "string": "Contributed to mapping roads."
+  },
+  "achievement.mappedRoads.title": {
+    "string": "Road Warrior"
+  },
+  "achievement.mappedTransit.description": {
+    "string": "Contributed to mapping transit."
+  },
+  "achievement.mappedTransit.title": {
+    "string": "Transit Mapper"
+  },
+  "achievement.mappedWater.description": {
+    "string": "Contributed to mapping water features."
+  },
+  "achievement.mappedWater.title": {
+    "string": "Dyfrffyrdd"
+  },
+  "achievement.points100.description": {
+    "string": "Enillwyd 100 pwynt."
+  },
+  "achievement.points100.title": {
+    "string": "100 Pwynt"
+  },
+  "achievement.points1000.description": {
+    "string": "Enillwyd 1,000 pwynt."
+  },
+  "achievement.points1000.title": {
+    "string": "1,000 Pwynt"
+  },
+  "achievement.points10000.description": {
+    "string": "Enillwyd 10,000 pwynt."
+  },
+  "achievement.points10000.title": {
+    "string": "10,000 Pwynt"
+  },
+  "achievement.points100k.description": {
+    "string": "Enillwyd 100,000 pwynt."
+  },
+  "achievement.points100k.title": {
+    "string": "100,000 Pwynt"
+  },
+  "achievement.points1m.description": {
+    "string": "Enillwyd miliwn o bwyntiau."
+  },
+  "achievement.points1m.title": {
+    "string": "1,000,000 Pwynt"
+  },
+  "achievement.points500.description": {
+    "string": "Enillwyd 500 pwynt."
+  },
+  "achievement.points500.title": {
+    "string": "500 Pwynt"
+  },
+  "achievement.points5000.description": {
+    "string": "Enillwyd 5,000 pwynt."
+  },
+  "achievement.points5000.title": {
+    "string": "5,000 Pwynt"
+  },
+  "achievement.points50000.description": {
+    "string": "Enillwyd 50,000 pwynt."
+  },
+  "achievement.points50000.title": {
+    "string": "50,000 Pwynt"
+  },
+  "achievement.points500k.description": {
+    "string": "Enillwyd 500,000 pwynt."
+  },
+  "achievement.points500k.title": {
+    "string": "500,000 Pwynt"
+  },
+  "appLayout.dismissibleBanner.dismiss": {
+    "string": "Cau baner"
+  },
+  "appLayout.footer.backendVersion": {
+    "string": "Backend v{version}"
+  },
+  "appLayout.footer.documentation": {
+    "string": "Dogfennaeth"
+  },
+  "appLayout.footer.frontendVersion": {
+    "string": "Frontend v{version}"
+  },
+  "appLayout.footer.github": {
+    "string": "GitHub"
+  },
+  "appLayout.footer.projectOf": {
+    "string": "MapRoulette is a project of <link>OpenStreetMap US</link>"
+  },
+  "appLayout.header.appName": {
+    "string": "MapRoulette"
+  },
+  "appLayout.header.globalSearch.idHeading": {
+    "string": "ID {id}"
+  },
+  "appLayout.header.globalSearch.placeholder": {
+    "string": "Search challenges and projects, or enter an ID"
+  },
+  "appLayout.header.globalSearch.taskInChallenge": {
+    "string": "Task {id} in Challenge \"{challenge}\""
+  },
+  "appLayout.header.languageMenu.translate": {
+    "string": "Translate into your language"
+  },
+  "appLayout.header.nav.dashboard": {
+    "string": "Dangosfwrdd"
+  },
+  "appLayout.header.nav.donate": {
+    "string": "Rhoi arian"
+  },
+  "appLayout.header.nav.exploreChallenges": {
+    "string": "Archwilio Heriau"
+  },
+  "appLayout.header.nav.learn": {
+    "string": "Dysgu"
+  },
+  "appLayout.header.nav.mobile": {
+    "string": "Pori symudol"
+  },
+  "appLayout.header.nav.openInNewTab": {
+    "string": "Agor {label} mewn tab newydd"
+  },
+  "appLayout.header.notifications.triggerLabel": {
+    "string": "Hysbysiadau am {name}"
+  },
+  "appLayout.header.notifications.unreadSrOnly": {
+    "string": "You have unread notifications"
+  },
+  "appLayout.header.signingIn": {
+    "string": "Wrthi'n mewngofnodi..."
+  },
+  "appLayout.header.themeToggle.toDark": {
+    "string": "Switch to dark theme"
+  },
+  "appLayout.header.themeToggle.toLight": {
+    "string": "Switch to light theme"
+  },
+  "appLayout.header.userMenu.accountSettings": {
+    "string": "Gosodiadau Cyfrif"
+  },
+  "appLayout.header.userMenu.documentation": {
+    "string": "Dogfennaeth"
+  },
+  "appLayout.header.userMenu.osmProfile": {
+    "string": "Proffil OpenStreetMap"
+  },
+  "appLayout.header.userMenu.signOut": {
+    "string": "Allgofnodi"
+  },
+  "appLayout.header.userMenu.superAdmin": {
+    "string": "Uwch-weinyddwr"
+  },
+  "appLayout.header.userMenu.theme": {
+    "string": "Thema"
+  },
+  "appLayout.header.userMenu.triggerSrOnly": {
+    "string": "Dewislen defnyddiwr"
+  },
+  "auth.loginFailed": {
+    "string": "Sign-in failed or expired. Please try signing in again."
+  },
+  "auth.sessionExpired": {
+    "string": "Your session has expired."
+  },
+  "auth.signInAgain": {
+    "string": "Mewngofnodwch eto"
+  },
+  "auth.signInUnavailable": {
+    "string": "Couldn't start signing in. Please try again."
+  },
+  "browsedChallengePage.actionButtons.alreadyReported": {
+    "string": "You have already reported this challenge; it is awaiting review"
+  },
+  "browsedChallengePage.actionButtons.challengeActions": {
+    "string": "Challenge actions"
+  },
+  "browsedChallengePage.actionButtons.challengeReported": {
+    "string": "Rhoddwyd Gwybod am yr Her"
+  },
+  "browsedChallengePage.actionButtons.manageChallenge": {
+    "string": "Rheoli Her"
+  },
+  "browsedChallengePage.actionButtons.mustLoginToReport": {
+    "string": "You must be logged in to report a challenge"
+  },
+  "browsedChallengePage.actionButtons.reportChallengeTitle": {
+    "string": "Rhoi gwybod am yr her"
+  },
+  "browsedChallengePage.challengeModals.comments.addSuccess": {
+    "string": "Ychwanegwyd sylw yn llwyddiannus"
+  },
+  "browsedChallengePage.challengeModals.comments.characterCount": {
+    "string": "{max, plural, one {{count, number}/# nod} two {{count, number}/# nod} many {{count, number}/# nod} other {{count, number}/# nod}}"
+  },
+  "browsedChallengePage.challengeModals.comments.empty": {
+    "string": "Dim sylwadau"
+  },
+  "browsedChallengePage.challengeModals.comments.owner": {
+    "string": "Perchennog"
+  },
+  "browsedChallengePage.challengeModals.comments.reTask": {
+    "string": "Par: Tasg {taskId}"
+  },
+  "browsedChallengePage.challengeModals.comments.send": {
+    "string": "Anfon"
+  },
+  "browsedChallengePage.challengeModals.comments.sending": {
+    "string": "Wrthi'n anfon..."
+  },
+  "browsedChallengePage.challengeModals.comments.showTaskComments": {
+    "string": "Dangos sylwadau tasg"
+  },
+  "browsedChallengePage.challengeModals.comments.signInRequired": {
+    "string": "Mewngofnodwch i roi sylwadau"
+  },
+  "browsedChallengePage.challengeModals.commentsModal.title": {
+    "string": "Sylwadau'r Her"
+  },
+  "browsedChallengePage.challengeModals.reportHistory.awaitingReview": {
+    "string": "Awaiting review by the MapRoulette administrators."
+  },
+  "browsedChallengePage.challengeModals.reportHistory.description": {
+    "string": "Reports filed against this challenge and where each one stands. The MapRoulette administrators review every report."
+  },
+  "browsedChallengePage.challengeModals.reportHistory.empty": {
+    "string": "No one has reported this challenge."
+  },
+  "browsedChallengePage.challengeModals.reportHistory.reportedBy": {
+    "string": "Reported by <link>{user}</link> on {date}"
+  },
+  "browsedChallengePage.challengeModals.reportHistory.resolved": {
+    "string": "Marciwyd fel {status}"
+  },
+  "browsedChallengePage.challengeModals.reportHistory.resolvedOn": {
+    "string": "Marked {status} on {date}"
+  },
+  "browsedChallengePage.challengeModals.reportHistory.status.actioned": {
+    "string": "Gweithredwyd"
+  },
+  "browsedChallengePage.challengeModals.reportHistory.status.dismissed": {
+    "string": "Caewyd"
+  },
+  "browsedChallengePage.challengeModals.reportHistory.status.open": {
+    "string": "Agor"
+  },
+  "browsedChallengePage.challengeModals.reportHistory.title": {
+    "string": "Reports on This Challenge"
+  },
+  "browsedChallengePage.challengeModals.reportHistory.you": {
+    "string": "chi"
+  },
+  "browsedChallengePage.challengeModals.reportModal.checkboxError": {
+    "string": "Confirm that you've tried contacting the challenge creator."
+  },
+  "browsedChallengePage.challengeModals.reportModal.confirmLabel": {
+    "string": "I have attempted to contact the Challenge creator"
+  },
+  "browsedChallengePage.challengeModals.reportModal.description": {
+    "string": "You are about to report a Challenge. Your report goes to the MapRoulette administrators for review, and a comment naming you is posted on the Challenge so its creator knows it was raised. Reporting a Challenge does not disable it immediately. Please explain in detail what your issue is with this challenge, if possible linking to specific OSM changesets."
+  },
+  "browsedChallengePage.challengeModals.reportModal.emailLabel": {
+    "string": "E-bost (dewisol)"
+  },
+  "browsedChallengePage.challengeModals.reportModal.emailPlaceholder": {
+    "string": "Rhowch eich e-bost"
+  },
+  "browsedChallengePage.challengeModals.reportModal.invalidEmailError": {
+    "string": "Please enter a valid email address"
+  },
+  "browsedChallengePage.challengeModals.reportModal.minLengthError": {
+    "string": "{min, plural, one {Report must be at least # character} other {Report must be at least # characters}}"
+  },
+  "browsedChallengePage.challengeModals.reportModal.submitButton": {
+    "string": "Rhoi Gwybod"
+  },
+  "browsedChallengePage.challengeModals.reportModal.submitError": {
+    "string": "Failed to submit report. Please try again."
+  },
+  "browsedChallengePage.challengeModals.reportModal.submitSuccess": {
+    "string": "Rhoddwyd gwybod yn llwyddiannus"
+  },
+  "browsedChallengePage.challengeModals.reportModal.textPlaceholder": {
+    "string": "Rhowch destun yma"
+  },
+  "browsedChallengePage.footer.challengePausedMessage": {
+    "string": "This challenge is currently paused. New tasks cannot be started until it is resumed."
+  },
+  "browsedChallengePage.footer.failedToLoadTask": {
+    "string": "Failed to load task"
+  },
+  "browsedChallengePage.footer.hideMap": {
+    "string": "Cuddio Map"
+  },
+  "browsedChallengePage.footer.noTasksAvailable": {
+    "string": "No tasks available for this challenge"
+  },
+  "browsedChallengePage.footer.noTasksToBrowse": {
+    "string": "This challenge has no tasks"
+  },
+  "browsedChallengePage.footer.reportedIssueMessage": {
+    "string": "This challenge has been reported. Click to view the reports."
+  },
+  "browsedChallengePage.footer.reportedIssueTooltip": {
+    "string": "View the reports on this challenge"
+  },
+  "browsedChallengePage.footer.showMap": {
+    "string": "Dangos Map"
+  },
+  "browsedChallengePage.footer.startChallenge": {
+    "string": "Dechrau Her"
+  },
+  "browsedChallengePage.header.byline": {
+    "string": "gan <owner>{name}</owner>"
+  },
+  "browsedChallengePage.header.checkOutChallenge": {
+    "string": "Check out this challenge: {name}"
+  },
+  "browsedChallengePage.header.failedToUpdateLike": {
+    "string": "Failed to update like status"
+  },
+  "browsedChallengePage.header.failedToUpdateSaved": {
+    "string": "Failed to update saved challenges"
+  },
+  "browsedChallengePage.header.like": {
+    "string": "Hoffi"
+  },
+  "browsedChallengePage.header.likeCount": {
+    "string": "{count, plural, one {# yn hoffi} two {# yn hoffi} many {# yn hoffi} other {# yn hoffi}}"
+  },
+  "browsedChallengePage.header.liked": {
+    "string": "Wedi hoffi"
+  },
+  "browsedChallengePage.header.saved": {
+    "string": "Cadwyd"
+  },
+  "browsedChallengePage.header.signInToLike": {
+    "string": "Mewngofnodwch i hoffi heriau"
+  },
+  "browsedChallengePage.header.signInToSave": {
+    "string": "Mewngofnodwch i gadw heriau"
+  },
+  "browsedChallengePage.header.taxonomy.undiscoverable": {
+    "string": "Undiscoverable"
+  },
+  "browsedChallengePage.map.tasksAll": {
+    "string": "Popeth"
+  },
+  "browsedChallengePage.map.tasksAvailable": {
+    "string": "Ar gael"
+  },
+  "browsedChallengePage.map.tasksCompleted": {
+    "string": "Cwblhawyd"
+  },
+  "browsedChallengePage.map.tasksShown": {
+    "string": "Tasgau a ddangosir"
+  },
+  "browsedChallengePage.progress.avgTimeSpent": {
+    "string": "Average time spent"
+  },
+  "browsedChallengePage.progress.completedOf": {
+    "string": "{total, plural, one {{completed, number} of # task completed} other {{completed, number} of # tasks completed}}"
+  },
+  "browsedChallengePage.progress.details": {
+    "string": "Manylion"
+  },
+  "browsedChallengePage.progress.progress": {
+    "string": "Cynnydd"
+  },
+  "browsedChallengePage.scrollIndicator.scrollForMore": {
+    "string": "Sgroliwch am fwy"
+  },
+  "browsedProjectPage.challengesList.emptyDescription": {
+    "string": "This project has no challenges yet."
+  },
+  "browsedProjectPage.challengesList.emptyDescriptionFiltered": {
+    "string": "Try clearing the filters to see more results."
+  },
+  "browsedProjectPage.challengesList.showCompletedFilter": {
+    "string": "Dangos y rhai a gwblhawyd"
+  },
+  "browsedProjectPage.challengesTable.complete": {
+    "string": "Cyflawn"
+  },
+  "browsedProjectPage.projectDetail.byOwner": {
+    "string": "gan {owner}"
+  },
+  "browsedProjectPage.projectDetail.percentComplete": {
+    "string": "{percent}% wedi'i gwblhau"
+  },
+  "browsedProjectPage.projectDetail.shareError": {
+    "string": "Failed to share project"
+  },
+  "challengeCard.progress": {
+    "string": "{count, plural, one {<b>{count, number}</b> task · <b>{percent, number, percent}</b> complete} other {<b>{count, number}</b> tasks · <b>{percent, number, percent}</b> complete}}"
+  },
+  "challengeForm.errors.projectIdRequired": {
+    "string": "Project ID is required to create a challenge"
+  },
+  "challengeProgress.segmentTitle": {
+    "string": "{status}: {count, number}"
+  },
+  "common.accessDenied": {
+    "string": "Access denied"
+  },
+  "common.actions": {
+    "string": "Gweithredoedd"
+  },
+  "common.addAComment": {
+    "string": "Ychwanegu sylw..."
+  },
+  "common.addChallenge": {
+    "string": "Ychwanegu her"
+  },
+  "common.all": {
+    "string": "Popeth ({count})"
+  },
+  "common.alreadyFixed": {
+    "string": "Already Fixed"
+  },
+  "common.answered": {
+    "string": "Atebwyd"
+  },
+  "common.apply": {
+    "string": "Apply"
+  },
+  "common.archiveChallenge": {
+    "string": "Archifo'r her"
+  },
+  "common.archiveProject": {
+    "string": "Archifo'r prosiect"
+  },
+  "common.archived": {
+    "string": "Archifwyd"
+  },
+  "common.available": {
+    "string": "Ar gael"
+  },
+  "common.browseChallenge": {
+    "string": "Pori her"
+  },
+  "common.browseChallengeButton": {
+    "string": "Pori Her"
+  },
+  "common.bundledTasks": {
+    "string": "Bundled Tasks ({count})"
+  },
+  "common.cancel": {
+    "string": "Canslo"
+  },
+  "common.cantComplete": {
+    "string": "Ni ellir cwblhau"
+  },
+  "common.category.buildings": {
+    "string": "Adeiladau"
+  },
+  "common.category.landUse": {
+    "string": "Defnydd Tir / Ffiniau Gweinyddol"
+  },
+  "common.category.navigation": {
+    "string": "Ffyrdd / Cerddwyr / Ffyrdd Beicio"
+  },
+  "common.category.pointsOfInterest": {
+    "string": "Pwyntiau / Mannau o Ddiddordeb"
+  },
+  "common.category.transit": {
+    "string": "Cludiant"
+  },
+  "common.category.water": {
+    "string": "Dŵr"
+  },
+  "common.challengePausedDescription": {
+    "string": "This challenge is currently paused."
+  },
+  "common.challengePausedTitle": {
+    "string": "Challenge Paused"
+  },
+  "common.challengeWithChallengeId": {
+    "string": "Her #{challengeId}"
+  },
+  "common.challenges": {
+    "string": "Heriau"
+  },
+  "common.challenges2": {
+    "string": "heriau"
+  },
+  "common.clear": {
+    "string": "Clirio"
+  },
+  "common.cloneChallenge": {
+    "string": "Clonio Her"
+  },
+  "common.cloneChallenge2": {
+    "string": "Clonio her"
+  },
+  "common.close": {
+    "string": "Cau"
+  },
+  "common.closeTask": {
+    "string": "Cau tasg"
+  },
+  "common.comments": {
+    "string": "Sylwadau"
+  },
+  "common.completed": {
+    "string": "Cwblhawyd"
+  },
+  "common.cooperative": {
+    "string": "Cydweithredol"
+  },
+  "common.copied": {
+    "string": "Copïwyd"
+  },
+  "common.copiedToClipboard": {
+    "string": "Copïwyd i'r clipffwrdd"
+  },
+  "common.copy": {
+    "string": "Copïo"
+  },
+  "common.copyLink": {
+    "string": "Copïo dolen"
+  },
+  "common.copyUrl": {
+    "string": "Copïo URL"
+  },
+  "common.couldNotUpdateVisibility": {
+    "string": "Could not update visibility"
+  },
+  "common.createChallenge": {
+    "string": "Creu Her"
+  },
+  "common.createManage": {
+    "string": "creu & rheoli"
+  },
+  "common.createNewChallenge": {
+    "string": "Creu Her Newydd"
+  },
+  "common.createNewProject": {
+    "string": "Creu Prosiect Newydd"
+  },
+  "common.createProject": {
+    "string": "Creu Prosiect"
+  },
+  "common.createTeam": {
+    "string": "Creu tîm"
+  },
+  "common.created": {
+    "string": "Crëwyd"
+  },
+  "common.current": {
+    "string": "Cyfredol"
+  },
+  "common.delete": {
+    "string": "Dileu"
+  },
+  "common.deleteChallenge": {
+    "string": "Dileu her"
+  },
+  "common.deleteChallenge2": {
+    "string": "Dileu her?"
+  },
+  "common.deleteChallengeWarning": {
+    "string": "This will delete this challenge and all its tasks. This action cannot be undone."
+  },
+  "common.deleteProject": {
+    "string": "Dileu prosiect"
+  },
+  "common.deleteProject2": {
+    "string": "Dileu prosiect?"
+  },
+  "common.deleted": {
+    "string": "Dilëwyd"
+  },
+  "common.description": {
+    "string": "Disgrifiad"
+  },
+  "common.difficulty": {
+    "string": "Anhawster"
+  },
+  "common.disableChallenge": {
+    "string": "Analluogi her"
+  },
+  "common.disabled": {
+    "string": "Analluogwyd"
+  },
+  "common.discoverable": {
+    "string": "Discoverable"
+  },
+  "common.easy": {
+    "string": "Hawdd"
+  },
+  "common.edit": {
+    "string": "Golygu"
+  },
+  "common.editChallenge": {
+    "string": "Golygu her"
+  },
+  "common.editProject": {
+    "string": "Golygu prosiect"
+  },
+  "common.editTask": {
+    "string": "Golygu tasg"
+  },
+  "common.email": {
+    "string": "E-bost"
+  },
+  "common.enableChallenge": {
+    "string": "Galluogi her"
+  },
+  "common.enabled": {
+    "string": "Galluogwyd"
+  },
+  "common.error": {
+    "string": "Aeth rhywbeth o'i le"
+  },
+  "common.expert": {
+    "string": "Arbenigwr"
+  },
+  "common.exportCsv": {
+    "string": "Allforio CSV"
+  },
+  "common.failedToAddComment": {
+    "string": "Failed to add comment"
+  },
+  "common.failedToLoadNextTask": {
+    "string": "Failed to load next task"
+  },
+  "common.featured": {
+    "string": "Dethol"
+  },
+  "common.fixed": {
+    "string": "Trwsiwyd"
+  },
+  "common.geojson": {
+    "string": "GeoJSON"
+  },
+  "common.geojsonUrl": {
+    "string": "URL GeoJSON"
+  },
+  "common.global": {
+    "string": "Byd-eang"
+  },
+  "common.gridView": {
+    "string": "Golwg grid"
+  },
+  "common.hidePanel": {
+    "string": "Cuddio panel"
+  },
+  "common.id": {
+    "string": "ID"
+  },
+  "common.idNumber": {
+    "string": "ID {id}"
+  },
+  "common.instructions": {
+    "string": "Cyfarwyddiadau"
+  },
+  "common.invited": {
+    "string": "Gwahoddwyd"
+  },
+  "common.joined": {
+    "string": "Ymunwyd"
+  },
+  "common.lastUpdated": {
+    "string": "Diweddarwyd ddiwethaf {date}"
+  },
+  "common.linkCopiedToClipboard": {
+    "string": "Link copied to clipboard"
+  },
+  "common.listView": {
+    "string": "Golwg rhestr"
+  },
+  "common.loadMore": {
+    "string": "Llwytho Mwy"
+  },
+  "common.loading": {
+    "string": "Wrthi'n llwytho…"
+  },
+  "common.loading2": {
+    "string": "Wrthi'n llwytho…"
+  },
+  "common.loadingChallenges": {
+    "string": "Wrthi'n llwytho heriau..."
+  },
+  "common.makeDiscoverable": {
+    "string": "Make discoverable"
+  },
+  "common.makeNotDiscoverable": {
+    "string": "Make not discoverable"
+  },
+  "common.manage": {
+    "string": "Rheoli"
+  },
+  "common.manageChallenge": {
+    "string": "Rheoli her"
+  },
+  "common.map": {
+    "string": "Map"
+  },
+  "common.markAllAsRead": {
+    "string": "Marcio popeth fel wedi'u darllen"
+  },
+  "common.mentions": {
+    "string": "Mentions"
+  },
+  "common.modified": {
+    "string": "Addaswyd"
+  },
+  "common.moveChallenge": {
+    "string": "Symud her"
+  },
+  "common.name": {
+    "string": "Enw"
+  },
+  "common.newest": {
+    "string": "Diweddaraf"
+  },
+  "common.noChallengesFound": {
+    "string": "No challenges found"
+  },
+  "common.noMoreTasksInChallenge": {
+    "string": "No more tasks available in this challenge"
+  },
+  "common.noProjectsFound": {
+    "string": "No projects found"
+  },
+  "common.noResultsFound": {
+    "string": "No results found"
+  },
+  "common.normal": {
+    "string": "Arferol"
+  },
+  "common.notAnIssue": {
+    "string": "Ddim yn Wall"
+  },
+  "common.nothingToPreview": {
+    "string": "Dim byd i'w ragweld"
+  },
+  "common.notifications": {
+    "string": "Hysbysiadau"
+  },
+  "common.openMenu": {
+    "string": "Agor dewislen"
+  },
+  "common.openTaskById": {
+    "string": "Agor tasg yn ôl ID"
+  },
+  "common.overpassQuery": {
+    "string": "Ymholiad Overpass"
+  },
+  "common.owned": {
+    "string": "Owned"
+  },
+  "common.pageNotFound": {
+    "string": "Heb Ganfod Tudalen"
+  },
+  "common.pauseChallenge": {
+    "string": "Seibio her"
+  },
+  "common.paused": {
+    "string": "Seibiwyd"
+  },
+  "common.pinChallenge": {
+    "string": "Pinio her"
+  },
+  "common.pinProject": {
+    "string": "Pinio prosiect"
+  },
+  "common.pinned": {
+    "string": "Piniwyd"
+  },
+  "common.pleaseEnterAComment": {
+    "string": "Rhowch sylw"
+  },
+  "common.pleaseSelectAProject": {
+    "string": "Dewiswch brosiect"
+  },
+  "common.plugins": {
+    "string": "Ychwanegynnau"
+  },
+  "common.popular": {
+    "string": "Poblogaidd"
+  },
+  "common.preview": {
+    "string": "Rhagweld"
+  },
+  "common.primary": {
+    "string": "Primary"
+  },
+  "common.priority": {
+    "string": "Blaenoriaeth"
+  },
+  "common.project": {
+    "string": "Prosiect"
+  },
+  "common.projectWithId": {
+    "string": "Prosiect #{id}"
+  },
+  "common.projects": {
+    "string": "Prosiectau"
+  },
+  "common.projects2": {
+    "string": "prosiectau"
+  },
+  "common.rebuildTasks": {
+    "string": "Ailadeiladu tasgau"
+  },
+  "common.rebuildTasksFailed": {
+    "string": "Could not rebuild tasks"
+  },
+  "common.recentActivity": {
+    "string": "Gweithgarwch Diweddar"
+  },
+  "common.remove": {
+    "string": "Tynnu"
+  },
+  "common.removeWithName": {
+    "string": "Tynnu {name}"
+  },
+  "common.reportChallenge": {
+    "string": "Rhoi gwybod am Her"
+  },
+  "common.reportsLoadError": {
+    "string": "Could not load the reports."
+  },
+  "common.resetViewToTaskLocation": {
+    "string": "Reset view to task location"
+  },
+  "common.resumeChallenge": {
+    "string": "Parhau her"
+  },
+  "common.role": {
+    "string": "Rôl"
+  },
+  "common.save": {
+    "string": "Cadw"
+  },
+  "common.saving": {
+    "string": "Wrthi'n cadw…"
+  },
+  "common.saving2": {
+    "string": "Wrthi'n cadw…"
+  },
+  "common.scrollToTop": {
+    "string": "Sgrolio i'r brig"
+  },
+  "common.searchChallenges": {
+    "string": "Chwilio heriau…"
+  },
+  "common.searchChallenges2": {
+    "string": "Chwilio heriau…"
+  },
+  "common.searchOsmUsername": {
+    "string": "Chwilio enw defnyddiwr OSM"
+  },
+  "common.searchProjects": {
+    "string": "Chwilio prosiectau…"
+  },
+  "common.selectAProject": {
+    "string": "Chwilio prosiect"
+  },
+  "common.share": {
+    "string": "Rhannu"
+  },
+  "common.shareTask": {
+    "string": "Rhannu tasg"
+  },
+  "common.showPanel": {
+    "string": "Dangos panel"
+  },
+  "common.shown": {
+    "string": "Dangosir"
+  },
+  "common.signIn": {
+    "string": "Mewngofnodi"
+  },
+  "common.signInToMapTask": {
+    "string": "Mewngofnodwch i fapio'r dasg hon"
+  },
+  "common.skipped": {
+    "string": "Hepgorwyd"
+  },
+  "common.startChallenge": {
+    "string": "Dechrau her"
+  },
+  "common.status": {
+    "string": "Statws"
+  },
+  "common.statusWithStatus": {
+    "string": "Statws {status}"
+  },
+  "common.submitting": {
+    "string": "Wrthi'n cyflwyno..."
+  },
+  "common.tagFix": {
+    "string": "Trwsio Tag"
+  },
+  "common.taskWithId": {
+    "string": "Tasg #{id}"
+  },
+  "common.taskWithName": {
+    "string": "Tasg: {name}"
+  },
+  "common.taskWithTaskId": {
+    "string": "Tasg #{taskId}"
+  },
+  "common.tasks": {
+    "string": "Tasgau"
+  },
+  "common.tasksRebuilt": {
+    "string": "Tasgau wedi'u hailadeiladu"
+  },
+  "common.tasksRemaining": {
+    "string": "Tasgau sy'n weddill"
+  },
+  "common.tasksRemaining2": {
+    "string": "tasgau sy'n weddill"
+  },
+  "common.tasksWithCount": {
+    "string": "{count, plural, one {# dasg} two {# dasg} many {# thasg} other {# tasg}}"
+  },
+  "common.team": {
+    "string": "Tîm #{teamId}"
+  },
+  "common.teamNotFound": {
+    "string": "Heb ganfod tîm."
+  },
+  "common.teams": {
+    "string": "Timau"
+  },
+  "common.type": {
+    "string": "Math"
+  },
+  "common.unarchiveChallenge": {
+    "string": "Dadarchifo her"
+  },
+  "common.unarchiveProject": {
+    "string": "Dadarchifo prosiect"
+  },
+  "common.unexpectedErrorTryAgain": {
+    "string": "An unexpected error occurred. Please try again."
+  },
+  "common.unknown": {
+    "string": "Anhysbys"
+  },
+  "common.unpinChallenge": {
+    "string": "Dadbinio her"
+  },
+  "common.unpinProject": {
+    "string": "Dadbinio prosiect"
+  },
+  "common.unread": {
+    "string": "Heb eu darllen ({count})"
+  },
+  "common.users": {
+    "string": "Defnyddwyr"
+  },
+  "common.validated": {
+    "string": "Dilyswyd"
+  },
+  "common.view": {
+    "string": "Gweld"
+  },
+  "common.viewAllNotifications": {
+    "string": "Gweld pob hysbysiad"
+  },
+  "common.viewChallenge": {
+    "string": "Gweld her"
+  },
+  "common.viewChallenges": {
+    "string": "Gweld Heriau"
+  },
+  "common.viewOnOsm": {
+    "string": "Gweld ar OSM"
+  },
+  "common.viewProject": {
+    "string": "Gweld prosiect"
+  },
+  "common.viewProjects": {
+    "string": "Gweld Prosiectau"
+  },
+  "common.write": {
+    "string": "Ysgrifennu"
+  },
+  "common.youMustBeLoggedInToComment": {
+    "string": "You must be logged in to comment"
+  },
+  "common.youveReachedTheEndOfTheList": {
+    "string": "You've reached the end of the list"
+  },
+  "common.zoomToTask": {
+    "string": "Chwyddo i dasg"
+  },
+  "dashboard.activity.empty.description": {
+    "string": "Tasks you work on will show up here"
+  },
+  "dashboard.activity.empty.title": {
+    "string": "Dim gweithgarwch diweddar"
+  },
+  "dashboard.activity.lockedTasks.title": {
+    "string": "{count, plural, one {# locked task} other {# locked tasks}}"
+  },
+  "dashboard.activity.statusCount": {
+    "string": "{count, plural, one {# task marked {status}} other {# tasks marked {status}}}"
+  },
+  "dashboard.activity.title": {
+    "string": "Gweithgarwch diweddar"
+  },
+  "dashboard.activity.unknownChallenge": {
+    "string": "Her {parentId}"
+  },
+  "dashboard.common.failedToLoad": {
+    "string": "Methwyd â llwytho"
+  },
+  "dashboard.profile.achievements": {
+    "string": "Achievements ({earned, number} of {total, number})"
+  },
+  "dashboard.profile.osmProfile": {
+    "string": "Proffil OpenStreetMap"
+  },
+  "dashboard.profile.points": {
+    "string": "Pwyntiau"
+  },
+  "dashboard.profile.tasksCompleted": {
+    "string": "Tasgau a gwblhawyd"
+  },
+  "dashboard.profile.userSince": {
+    "string": "Defnyddiwr MapRoulette ers"
+  },
+  "dashboard.savedChallenges.actions.unsave": {
+    "string": "Dadgadw her"
+  },
+  "dashboard.savedChallenges.empty.description": {
+    "string": "Save challenges to work on later"
+  },
+  "dashboard.savedChallenges.empty.title": {
+    "string": "Dim heriau a gadwyd"
+  },
+  "dashboard.savedChallenges.title": {
+    "string": "Heriau a Gadwyd"
+  },
+  "dashboard.teams.empty.description": {
+    "string": "Join a team to collaborate"
+  },
+  "dashboard.teams.empty.title": {
+    "string": "Dim timau"
+  },
+  "dashboard.teams.learnMore": {
+    "string": "Dysgu mwy am dimau"
+  },
+  "dashboard.topChallenges.empty.description": {
+    "string": "The challenges you work on most will show up here"
+  },
+  "dashboard.topChallenges.empty.title": {
+    "string": "Dim heriau eto"
+  },
+  "dashboard.topChallenges.title": {
+    "string": "Top challenges"
+  },
+  "dynamicPluginRoute.loading": {
+    "string": "Loading plugin page..."
+  },
+  "errorBoundary.actions.goHome": {
+    "string": "Ewch Adref"
+  },
+  "errorBoundary.actions.tryAgain": {
+    "string": "Ceisiwch Eto"
+  },
+  "errorBoundary.forbidden.description": {
+    "string": "You don't have permission to access this resource."
+  },
+  "errorBoundary.forbidden.title": {
+    "string": "403 - Forbidden"
+  },
+  "errorBoundary.genericHttp.description": {
+    "string": "An unexpected error occurred while loading this page."
+  },
+  "errorBoundary.genericHttp.title": {
+    "string": "Gwall {status}"
+  },
+  "errorBoundary.serverError.description": {
+    "string": "The server encountered an error. Please try again later."
+  },
+  "errorBoundary.serverError.title": {
+    "string": "Gwall Gweinydd"
+  },
+  "errorBoundary.unauthorized.signInDescription": {
+    "string": "You need to sign in to view this page."
+  },
+  "errorBoundary.unauthorized.title": {
+    "string": "401 - Unauthorized"
+  },
+  "exploreChallenges.challengeList.emptyDescription": {
+    "string": "Try adjusting your search filters or map bounds."
+  },
+  "exploreChallenges.challengeList.errorTitle": {
+    "string": "Failed to load challenges"
+  },
+  "exploreChallenges.challengeList.footer.endOfListHint": {
+    "string": "Adjust your filters or explore a different area for more challenges"
+  },
+  "exploreChallenges.challengeList.table.lastUpdated": {
+    "string": "Diweddarwyd ddiwethaf"
+  },
+  "exploreChallenges.challengeList.table.percentMapped": {
+    "string": "Canran wedi'i fapio"
+  },
+  "exploreChallenges.filterBar.clearFilters": {
+    "string": "Clirio hidlyddion"
+  },
+  "exploreChallenges.filterBar.difficulty.any": {
+    "string": "Unrhyw un"
+  },
+  "exploreChallenges.filterBar.filtersToggle": {
+    "string": "{count, plural, =0 {Filters} one {Filters (#)} other {Filters (#)}}"
+  },
+  "exploreChallenges.filterBar.location.clearAriaLabel": {
+    "string": "Clirio lleoliad"
+  },
+  "exploreChallenges.filterBar.location.geometryLoadFailed": {
+    "string": "Failed to load location geometry"
+  },
+  "exploreChallenges.filterBar.location.loadFailed": {
+    "string": "Failed to load location"
+  },
+  "exploreChallenges.filterBar.location.networkError": {
+    "string": "Network error. Please check your connection."
+  },
+  "exploreChallenges.filterBar.location.noOsmId": {
+    "string": "Selected location has no OSM identifier"
+  },
+  "exploreChallenges.filterBar.location.noResults": {
+    "string": "No locations found. Try a different search term."
+  },
+  "exploreChallenges.filterBar.location.notFound": {
+    "string": "Heb ganfod lleoliad"
+  },
+  "exploreChallenges.filterBar.location.searchPlaceholder": {
+    "string": "Chwilio lleoliad..."
+  },
+  "exploreChallenges.filterBar.location.suggestionsAriaLabel": {
+    "string": "Awgrymiadau lleoliad"
+  },
+  "exploreChallenges.filterBar.sortBy.label": {
+    "string": "Trefnu yn ôl"
+  },
+  "exploreChallenges.filterBar.sortBy.oldest": {
+    "string": "Hynaf"
+  },
+  "exploreChallenges.filterBar.sortBy.recommended": {
+    "string": "Argymhellir"
+  },
+  "exploreChallenges.filterBar.title": {
+    "string": "Hidlyddion Rhestr Heriau"
+  },
+  "exploreChallenges.filterBar.viewMode.gridMap": {
+    "string": "Golwg grid gyda map"
+  },
+  "exploreChallenges.filterBar.workOn.anything": {
+    "string": "Unrhyw beth"
+  },
+  "exploreChallenges.filterBar.workOn.label": {
+    "string": "Gweithio ar"
+  },
+  "exploreChallenges.map.locationIndicator.recenter": {
+    "string": "Recenter on the outlined area: {name}"
+  },
+  "exploreChallenges.results.tabList": {
+    "string": "Rhestr"
+  },
+  "header.globalSearch.shortcut": {
+    "string": "Chwilio MapRoulette"
+  },
+  "keyboardShortcuts.category.editors": {
+    "string": "Golygyddion"
+  },
+  "keyboardShortcuts.category.general": {
+    "string": "Cyffredinol"
+  },
+  "keyboardShortcuts.category.multiTask": {
+    "string": "Aml-dasg"
+  },
+  "keyboardShortcuts.category.taskActions": {
+    "string": "Gweithredoedd tasg"
+  },
+  "keyboardShortcuts.docsLink": {
+    "string": "See the full list of keyboard shortcuts"
+  },
+  "keyboardShortcuts.showShortcuts": {
+    "string": "Show this list of keyboard shortcuts"
+  },
+  "keyboardShortcuts.title": {
+    "string": "Bysellau Brys"
+  },
+  "keyboardShortcuts.unavailable.alreadyDrawing": {
+    "string": "Already drawing"
+  },
+  "keyboardShortcuts.unavailable.noSelection": {
+    "string": "Select more than one task first"
+  },
+  "keyboardShortcuts.unavailable.notEditable": {
+    "string": "This task is not editable"
+  },
+  "keyboardShortcuts.unavailable.notMapping": {
+    "string": "Start mapping this task first"
+  },
+  "keyboardShortcuts.unavailable.paused": {
+    "string": "This challenge is paused"
+  },
+  "keyboardShortcuts.unavailable.statusNotAllowed": {
+    "string": "Not available for this task"
+  },
+  "manageChallengeDetail.detail.configurePrioritization": {
+    "string": "Ffurfweddu blaenoriaeth"
+  },
+  "manageChallengeDetail.detail.featuredError": {
+    "string": "Could not update featured state"
+  },
+  "manageChallengeDetail.detail.managersLabel": {
+    "string": "Rheolwyr"
+  },
+  "manageChallengeDetail.detail.pausedError": {
+    "string": "Could not update paused state"
+  },
+  "manageChallengeDetail.detail.statistics.completion": {
+    "string": "Cwblhau"
+  },
+  "manageChallengeDetail.detail.statistics.lastModified": {
+    "string": "Addaswyd ddiwethaf"
+  },
+  "manageChallengeDetail.detail.statistics.taskCountsByStatus": {
+    "string": "Task counts by status"
+  },
+  "manageChallengeDetail.detail.viewChallengePage": {
+    "string": "Gweld tudalen her"
+  },
+  "manageChallengeDetail.export.button": {
+    "string": "Allforio"
+  },
+  "manageChallengeDetail.export.confirm": {
+    "string": "Lawrlwytho"
+  },
+  "manageChallengeDetail.export.description": {
+    "string": "The export applies the table's status, priority and property filters, but covers the whole challenge rather than the current map view."
+  },
+  "manageChallengeDetail.export.docsLink": {
+    "string": "About challenge exports"
+  },
+  "manageChallengeDetail.export.failed": {
+    "string": "Could not export this challenge"
+  },
+  "manageChallengeDetail.export.formatCsv": {
+    "string": "CSV — un rhes fesul tasg"
+  },
+  "manageChallengeDetail.export.formatGeoJSON": {
+    "string": "GeoJSON — task geometries and properties"
+  },
+  "manageChallengeDetail.export.formatLabel": {
+    "string": "Fformat"
+  },
+  "manageChallengeDetail.export.preparing": {
+    "string": "Wrthi'n paratoi..."
+  },
+  "manageChallengeDetail.export.timezoneLabel": {
+    "string": "Timestamp timezone"
+  },
+  "manageChallengeDetail.export.title": {
+    "string": "Allforio tasgau"
+  },
+  "manageChallengeDetail.managers.added": {
+    "string": "{name} can now manage this challenge"
+  },
+  "manageChallengeDetail.managers.description": {
+    "string": "Give someone a role on this challenge alone. Anyone who manages the parent project, or the team that owns this challenge, already has access and is not listed here."
+  },
+  "manageChallengeDetail.managers.removeFailed": {
+    "string": "Could not remove that manager"
+  },
+  "manageChallengeDetail.managers.removed": {
+    "string": "{name} can no longer manage this challenge"
+  },
+  "manageChallengeDetail.managers.title": {
+    "string": "Rheolwyr her"
+  },
+  "manageChallengeDetail.miniMap.zoomToAllTasksTooltip": {
+    "string": "Chwyddo i bob tasg"
+  },
+  "manageChallengeDetail.recentActivity.empty": {
+    "string": "Dim gweithgarwch diweddar."
+  },
+  "manageChallengeDetail.recentActivity.loadError": {
+    "string": "Could not load activity."
+  },
+  "manageChallengeDetail.statusIndicator.buildingBody": {
+    "string": "Tasks are being generated. This page will automatically refresh to show progress."
+  },
+  "manageChallengeDetail.statusIndicator.deletingBody": {
+    "string": "Tasks are being deleted. Please wait..."
+  },
+  "manageChallengeDetail.statusIndicator.deletingTitle": {
+    "string": "Wrthi'n Dileu Tasgau..."
+  },
+  "manageChallengeDetail.statusIndicator.elapsedTimeLabel": {
+    "string": "Amser a gymerwyd:"
+  },
+  "manageChallengeDetail.statusIndicator.failedBody": {
+    "string": "The challenge failed to build tasks. Please check the challenge configuration and try again."
+  },
+  "manageChallengeDetail.statusIndicator.failedTitle": {
+    "string": "Tasks Failed to Build"
+  },
+  "manageChallengeDetail.statusIndicator.partiallyLoadedBody": {
+    "string": "This challenge is partially loaded. Some tasks may not be available yet."
+  },
+  "manageChallengeDetail.statusIndicator.partiallyLoadedTitle": {
+    "string": "Challenge Partially Loaded"
+  },
+  "manageChallengeDetail.statusIndicator.refreshingInLabel": {
+    "string": "Wrthi'n adnewyddu mewn:"
+  },
+  "manageChallengeDetail.statusIndicator.tasksBuildingTitle": {
+    "string": "Tasks Building..."
+  },
+  "manageChallengeDetail.statusIndicator.tasksUpdatingTitle": {
+    "string": "Tasks Updating..."
+  },
+  "manageChallengeDetail.statusIndicator.updatingBody": {
+    "string": "Task statuses are being updated. This page will automatically refresh to show progress."
+  },
+  "manageChallengeDetail.tasksExplorer.clearAllFiltersTitle": {
+    "string": "Clirio pob hidlydd"
+  },
+  "manageChallengeDetail.tasksExplorer.columnBundle": {
+    "string": "Bwndel"
+  },
+  "manageChallengeDetail.tasksExplorer.deselectRowLabel": {
+    "string": "Deselect row for bulk actions"
+  },
+  "manageChallengeDetail.tasksExplorer.filterBarLabel": {
+    "string": "Task filters"
+  },
+  "manageChallengeDetail.tasksExplorer.filtersLabel": {
+    "string": "Hidlyddion"
+  },
+  "manageChallengeDetail.tasksExplorer.loadingTasks": {
+    "string": "Wrthi'n llwytho tasgau…"
+  },
+  "manageChallengeDetail.tasksExplorer.noTasksMatch": {
+    "string": "No tasks match the current filters."
+  },
+  "manageChallengeDetail.tasksExplorer.priorityHigh": {
+    "string": "Uchel"
+  },
+  "manageChallengeDetail.tasksExplorer.priorityLow": {
+    "string": "Isel"
+  },
+  "manageChallengeDetail.tasksExplorer.priorityMedium": {
+    "string": "Canolig"
+  },
+  "manageChallengeDetail.tasksExplorer.propertyFilterDocsLink": {
+    "string": "Dysgu mwy"
+  },
+  "manageChallengeDetail.tasksExplorer.propertyFilterHelp": {
+    "string": "Combine property comparisons with AND/OR. Tasks matching the rule are shown in the table and on the map."
+  },
+  "manageChallengeDetail.tasksExplorer.propertyFilterLabel": {
+    "string": "Hidlo yn ôl priodwedd"
+  },
+  "manageChallengeDetail.tasksExplorer.propertyFilterTitle": {
+    "string": "Filter tasks by feature property"
+  },
+  "manageChallengeDetail.tasksExplorer.selectAllVisibleLabel": {
+    "string": "Select all visible tasks"
+  },
+  "manageChallengeDetail.tasksExplorer.selectRowLabel": {
+    "string": "Select row for bulk actions"
+  },
+  "manageChallengeDetail.tasksExplorer.showTaskOnMapLabel": {
+    "string": "Show task {id} on map"
+  },
+  "manageChallengeDetail.tasksExplorer.showingCount": {
+    "string": "{total, plural, one {Showing {shown, number} of # task} other {Showing {shown, number} of # tasks}}"
+  },
+  "manageChallengeDetail.tasksExplorer.taskStatusMenuLabel": {
+    "string": "Statws tasg"
+  },
+  "manageChallengeEdit.pageTitle": {
+    "string": "Golygydd Her"
+  },
+  "manageChallengeNew.challengeForm.additionalKeywordsDescription": {
+    "string": "You can optionally provide additional keywords that can be used to aid discovery of your challenge."
+  },
+  "manageChallengeNew.challengeForm.additionalKeywordsLabel": {
+    "string": "Allweddeiriau Categoreiddio Ychwanegol"
+  },
+  "manageChallengeNew.challengeForm.agreementCheckboxLabel": {
+    "string": "I have read and understand the OSM Automated Edits code of conduct"
+  },
+  "manageChallengeNew.challengeForm.agreementDescription": {
+    "string": "You are about to create a MapRoulette challenge. With this power comes responsibility. Make sure that your Challenge is designed to encourage careful human attention to each task, in the spirit of OpenStreetMap's <link>Automated Edits code of conduct</link>. Please read this document carefully. By checking the box below, you acknowledge that you understand and accept this responsibility."
+  },
+  "manageChallengeNew.challengeForm.agreementSectionTitle": {
+    "string": "Automated Edits Code of Conduct Agreement"
+  },
+  "manageChallengeNew.challengeForm.basemapCurrent": {
+    "string": "Keep the current basemap"
+  },
+  "manageChallengeNew.challengeForm.basemapCustom": {
+    "string": "Haen teiliau addas…"
+  },
+  "manageChallengeNew.challengeForm.basemapDescription": {
+    "string": "Force a base layer for this challenge's maps, overriding the mapper's own choice."
+  },
+  "manageChallengeNew.challengeForm.basemapDocsLink": {
+    "string": "About challenge basemaps"
+  },
+  "manageChallengeNew.challengeForm.basemapLabel": {
+    "string": "Map sylfaenol her"
+  },
+  "manageChallengeNew.challengeForm.basemapNone": {
+    "string": "Don't override — mappers use their own"
+  },
+  "manageChallengeNew.challengeForm.basemapTitle": {
+    "string": "Map Sylfaenol"
+  },
+  "manageChallengeNew.challengeForm.basemapUrlDescription": {
+    "string": "An XYZ tile template. Leave it blank and the challenge falls back to no override."
+  },
+  "manageChallengeNew.challengeForm.basemapUrlLabel": {
+    "string": "URL map sylfaenol addas"
+  },
+  "manageChallengeNew.challengeForm.category.other": {
+    "string": "Arall"
+  },
+  "manageChallengeNew.challengeForm.categoryDescription": {
+    "string": "Selecting an appropriate category for your challenge can help users discover challenges that match their interests. Choose the Other category if nothing seems appropriate."
+  },
+  "manageChallengeNew.challengeForm.categoryLabel": {
+    "string": "How should your Challenge be Categorized?"
+  },
+  "manageChallengeNew.challengeForm.changesetSectionDescription": {
+    "string": "Pre-filled in the editor when a mapper saves their changes to OpenStreetMap."
+  },
+  "manageChallengeNew.challengeForm.changesetSectionTitle": {
+    "string": "Grŵp newid OpenStreetMap"
+  },
+  "manageChallengeNew.challengeForm.checkinCommentCreateDescription": {
+    "string": "Describes the changes mappers make. The #maproulette hashtag is appended if missing, and a link back to the task is added automatically."
+  },
+  "manageChallengeNew.challengeForm.checkinCommentEditDescription": {
+    "string": "Describes the changes mappers make. A link back to the task is added automatically."
+  },
+  "manageChallengeNew.challengeForm.checkinCommentLabel": {
+    "string": "Sylw grŵp newid"
+  },
+  "manageChallengeNew.challengeForm.checkinCommentPlaceholder": {
+    "string": "Fixed disconnected highways"
+  },
+  "manageChallengeNew.challengeForm.checkinSourceDescription": {
+    "string": "The imagery or data mappers are expected to use, separated by semicolons."
+  },
+  "manageChallengeNew.challengeForm.checkinSourceLabel": {
+    "string": "Ffynhonnell grŵp newid"
+  },
+  "manageChallengeNew.challengeForm.checkinSourcePlaceholder": {
+    "string": "Bing; tirfesur"
+  },
+  "manageChallengeNew.challengeForm.createErrorTitle": {
+    "string": "Challenge could not be created"
+  },
+  "manageChallengeNew.challengeForm.createSuccessToast": {
+    "string": "Crëwyd her yn llwyddiannus"
+  },
+  "manageChallengeNew.challengeForm.descriptionPlaceholder": {
+    "string": "Describe what this challenge is about..."
+  },
+  "manageChallengeNew.challengeForm.difficultyPlaceholder": {
+    "string": "Dewis anhawster"
+  },
+  "manageChallengeNew.challengeForm.fieldErrorsAriaLabel": {
+    "string": "Fields that need attention"
+  },
+  "manageChallengeNew.challengeForm.fieldErrorsTitle": {
+    "string": "{count, plural, one {# field needs attention} other {# fields need attention}}"
+  },
+  "manageChallengeNew.challengeForm.geoJSONFileDescription": {
+    "string": "Upload a GeoJSON file from your computer. Standard GeoJSON and <docs>line-by-line GeoJSON format</docs> are supported."
+  },
+  "manageChallengeNew.challengeForm.geoJSONFileLabel": {
+    "string": "Ffeil GeoJSON"
+  },
+  "manageChallengeNew.challengeForm.geoJSONFileSelected": {
+    "string": "Dewiswyd: {name} ({size, number, ::.00} KB)"
+  },
+  "manageChallengeNew.challengeForm.instructionsDescription": {
+    "string": "Shown to mappers with every task. Instructions support <markdown>Markdown</markdown> and <mustache>mustache tag replacement</mustache> so each task can show details from its own feature properties."
+  },
+  "manageChallengeNew.challengeForm.instructionsPlaceholder": {
+    "string": "Instructions for completing tasks..."
+  },
+  "manageChallengeNew.challengeForm.localGeoJSONOptionDescription": {
+    "string": "Upload a GeoJSON file from your computer"
+  },
+  "manageChallengeNew.challengeForm.localGeoJSONOptionTitle": {
+    "string": "I want to upload a GeoJSON file"
+  },
+  "manageChallengeNew.challengeForm.localGeoJSONReadOnlyBody": {
+    "string": "This challenge was built from an uploaded GeoJSON file, which can't be shown here. To replace it with fresh GeoJSON, use Rebuild Tasks when managing your challenge."
+  },
+  "manageChallengeNew.challengeForm.localGeoJSONReadOnlyLabel": {
+    "string": "Uploaded GeoJSON file"
+  },
+  "manageChallengeNew.challengeForm.namePlaceholder": {
+    "string": "Her {user}"
+  },
+  "manageChallengeNew.challengeForm.nameTaken": {
+    "string": "A challenge with this name already exists in this project"
+  },
+  "manageChallengeNew.challengeForm.osmIdPropertyDescription": {
+    "string": "The feature property holding each task's identifier. Leave blank to let MapRoulette detect it."
+  },
+  "manageChallengeNew.challengeForm.osmIdPropertyDocsLink": {
+    "string": "About task identifiers"
+  },
+  "manageChallengeNew.challengeForm.osmIdPropertyLabel": {
+    "string": "OSM/External Id Property"
+  },
+  "manageChallengeNew.challengeForm.overpassOptionDescription": {
+    "string": "Use Overpass QL to automatically generate tasks from OpenStreetMap data"
+  },
+  "manageChallengeNew.challengeForm.overpassOptionTitle": {
+    "string": "I want to provide an Overpass query"
+  },
+  "manageChallengeNew.challengeForm.overpassQLDescription": {
+    "string": "Overpass query language to automatically generate tasks for this challenge. Please see the <docs>docs</docs> for important details and common pitfalls when creating challenges using Overpass queries."
+  },
+  "manageChallengeNew.challengeForm.overpassQLLabel": {
+    "string": "Overpass QL"
+  },
+  "manageChallengeNew.challengeForm.overpassQueryReadOnlyBody": {
+    "string": "Overpass queries cannot be edited here. Use Rebuild Tasks when managing your challenge to re-run the query and refresh your tasks."
+  },
+  "manageChallengeNew.challengeForm.overpassQueryReadOnlyLabel": {
+    "string": "Ymholiad Overpass"
+  },
+  "manageChallengeNew.challengeForm.projectPicker.description": {
+    "string": "Select the project this challenge belongs to"
+  },
+  "manageChallengeNew.challengeForm.remoteGeoJSONDescription": {
+    "string": "Provide a URL pointing to a GeoJSON file. The URL should point directly to the raw GeoJSON file, not a page that contains a link to the file."
+  },
+  "manageChallengeNew.challengeForm.remoteGeoJSONDocs": {
+    "string": "<docs>Hosting your GeoJSON in a GitHub gist</docs> is one way to do that."
+  },
+  "manageChallengeNew.challengeForm.remoteGeoJSONOptionDescription": {
+    "string": "Provide a URL pointing to a GeoJSON file"
+  },
+  "manageChallengeNew.challengeForm.remoteGeoJSONOptionTitle": {
+    "string": "I have a URL to the GeoJSON data"
+  },
+  "manageChallengeNew.challengeForm.remoteGeoJSONReadOnlyBody": {
+    "string": "Remote URLs cannot be edited here. Use Rebuild Tasks when managing your challenge to re-download the GeoJSON and refresh your tasks."
+  },
+  "manageChallengeNew.challengeForm.saveErrorToast": {
+    "string": "Failed to save challenge. Please try again."
+  },
+  "manageChallengeNew.challengeForm.taskBundleIdPropertyDescription": {
+    "string": "The feature property to treat as a bundle id. Features sharing a value become a single task with multiple features; features without the property stay as separate tasks. Leave blank for one task per feature."
+  },
+  "manageChallengeNew.challengeForm.taskBundleIdPropertyLabel": {
+    "string": "Task Bundle Id Property"
+  },
+  "manageChallengeNew.challengeForm.taskBundleIdPropertyOverpassWarning": {
+    "string": "Grouping features into one task is not available for Overpass queries. Choose a GeoJSON source to use it."
+  },
+  "manageChallengeNew.challengeForm.taskDataDescription": {
+    "string": "Choose how you want to provide task data for this challenge."
+  },
+  "manageChallengeNew.challengeForm.taskDataReadOnlyDescription": {
+    "string": "The data source is set when the challenge is created. To regenerate tasks from updated data, use Rebuild Tasks when managing the challenge."
+  },
+  "manageChallengeNew.challengeForm.taskDataTitle": {
+    "string": "Data tasg"
+  },
+  "manageChallengeNew.challengeForm.taskSettingsDescription": {
+    "string": "How tasks in this challenge are identified and grouped."
+  },
+  "manageChallengeNew.challengeForm.taskSettingsTitle": {
+    "string": "Gosodiadau tasg"
+  },
+  "manageChallengeNew.challengeForm.teamDescription": {
+    "string": "An optional team to own this challenge. Everyone who manages that team can edit it, and the team's image becomes the picture on its card."
+  },
+  "manageChallengeNew.challengeForm.teamNoneAvailable": {
+    "string": "You don't manage any teams yet. Only a team's owners, admins and managers can give it a challenge."
+  },
+  "manageChallengeNew.challengeForm.updateButton": {
+    "string": "Diweddaru Her"
+  },
+  "manageChallengeNew.challengeForm.updateErrorTitle": {
+    "string": "Challenge could not be updated"
+  },
+  "manageChallengeNew.challengeForm.updateSuccessToast": {
+    "string": "Challenge updated successfully"
+  },
+  "manageChallengeNew.challengeForm.validation.agreementRequired": {
+    "string": "You must read and accept the Automated Edits code of conduct"
+  },
+  "manageChallengeNew.challengeForm.validation.checkinCommentRequired": {
+    "string": "A changeset comment is required"
+  },
+  "manageChallengeNew.challengeForm.validation.checkinSourceRequired": {
+    "string": "A changeset source is required"
+  },
+  "manageChallengeNew.challengeForm.validation.descriptionRequired": {
+    "string": "Description is required"
+  },
+  "manageChallengeNew.challengeForm.validation.instructionRequired": {
+    "string": "Instructions are required"
+  },
+  "manageChallengeNew.challengeForm.validation.localGeoJSONRequired": {
+    "string": "Lanlwythwch ffeil GeoJSON"
+  },
+  "manageChallengeNew.challengeForm.validation.nameMinLength": {
+    "string": "Challenge name must be at least 3 characters"
+  },
+  "manageChallengeNew.challengeForm.validation.overpassRequired": {
+    "string": "An Overpass query is required"
+  },
+  "manageChallengeNew.challengeForm.validation.remoteGeoJSONRequired": {
+    "string": "A GeoJSON URL is required"
+  },
+  "manageChallenges.content.bulkEditingLink": {
+    "string": "Bulk Editing Challenges"
+  },
+  "manageChallenges.content.challengeCreationGuideLink": {
+    "string": "Challenge Creation Guide"
+  },
+  "manageChallenges.content.taskPriorityRulesLink": {
+    "string": "Task Priority Rules"
+  },
+  "manageChallengesBulkEdit.confirm.cancel": {
+    "string": "Canslo golygiad"
+  },
+  "manageChallengesBulkEdit.confirm.description": {
+    "string": "{count, plural, one {These values will overwrite the current ones on # challenge.} other {These values will overwrite the current ones on # challenges.}}"
+  },
+  "manageChallengesBulkEdit.confirm.noRule": {
+    "string": "Dim rheol"
+  },
+  "manageChallengesBulkEdit.confirm.submit": {
+    "string": "Submit bulk edit"
+  },
+  "manageChallengesBulkEdit.confirm.title": {
+    "string": "Confirm bulk edit"
+  },
+  "manageChallengesBulkEdit.context.saveError": {
+    "string": "The challenge could not be saved."
+  },
+  "manageChallengesBulkEdit.context.saveSuccess": {
+    "string": "{count, plural, one {Updated # challenge} other {Updated # challenges}}"
+  },
+  "manageChallengesBulkEdit.field.additionalKeywords": {
+    "string": "Allweddeiriau ychwanegol"
+  },
+  "manageChallengesBulkEdit.field.basemap": {
+    "string": "Map Sylfaenol"
+  },
+  "manageChallengesBulkEdit.field.dataOriginDate": {
+    "string": "Data origin date"
+  },
+  "manageChallengesBulkEdit.field.exportableProperties": {
+    "string": "Exportable properties"
+  },
+  "manageChallengesBulkEdit.field.instruction": {
+    "string": "Cyfarwyddiadau"
+  },
+  "manageChallengesBulkEdit.field.priorities": {
+    "string": "Blaenoriaethau"
+  },
+  "manageChallengesBulkEdit.form.additionalKeywordsDescription": {
+    "string": "Comma-separated. Replaces each challenge's additional keywords; its category is kept."
+  },
+  "manageChallengesBulkEdit.form.backToProject": {
+    "string": "Nôl i {project}"
+  },
+  "manageChallengesBulkEdit.form.basemapUnchanged": {
+    "string": "Leave each challenge's basemap as it is"
+  },
+  "manageChallengesBulkEdit.form.basemapUrlRequired": {
+    "string": "Enter a tile URL for the custom basemap"
+  },
+  "manageChallengesBulkEdit.form.cancel": {
+    "string": "Canslo"
+  },
+  "manageChallengesBulkEdit.form.dataOriginDateDescription": {
+    "string": "The date the task data was sourced."
+  },
+  "manageChallengesBulkEdit.form.discoveryTitle": {
+    "string": "Discovery and exports"
+  },
+  "manageChallengesBulkEdit.form.exportablePropertiesDescription": {
+    "string": "Comma-separated task properties to include in CSV and GeoJSON exports."
+  },
+  "manageChallengesBulkEdit.form.failureNoneSaved": {
+    "string": "No challenges were changed."
+  },
+  "manageChallengesBulkEdit.form.failureSaved": {
+    "string": "Saved before the error: {names}. The rest were not changed."
+  },
+  "manageChallengesBulkEdit.form.failureTitle": {
+    "string": "Ni ellid cadw \"{name}\""
+  },
+  "manageChallengesBulkEdit.form.instructionDescription": {
+    "string": "Markdown is supported."
+  },
+  "manageChallengesBulkEdit.form.noChallenges": {
+    "string": "Select at least one challenge to edit"
+  },
+  "manageChallengesBulkEdit.form.noChanges": {
+    "string": "Fill in at least one field to change"
+  },
+  "manageChallengesBulkEdit.form.noneSelected": {
+    "string": "No challenges are selected. Go back to the project and select the challenges to edit."
+  },
+  "manageChallengesBulkEdit.form.removeChallenge": {
+    "string": "Remove {name} from this edit"
+  },
+  "manageChallengesBulkEdit.form.replacePriorities": {
+    "string": "Replace the default priority and all three priority rules. Location bounds are kept."
+  },
+  "manageChallengesBulkEdit.form.review": {
+    "string": "Adolygu newidiadau"
+  },
+  "manageChallengesBulkEdit.form.saving": {
+    "string": "Wrthi'n cadw {saved} o {total}"
+  },
+  "manageChallengesBulkEdit.form.selectedTitle": {
+    "string": "{count, plural, one {Wrthi'n golygu # her} two {Wrthi'n golygu # her} many {Wrthi'n golygu # her} other {Wrthi'n golygu # her}}"
+  },
+  "manageChallengesBulkEdit.form.warningDescription": {
+    "string": "Any field you fill in replaces that field's current value on every selected challenge, and you can't see here what you are overwriting. Fields you leave blank keep each challenge's own value."
+  },
+  "manageChallengesBulkEdit.form.warningTitle": {
+    "string": "Filled-in fields overwrite each challenge"
+  },
+  "manageChallengesBulkEdit.pageDescription": {
+    "string": "Change several challenges in this project at once"
+  },
+  "manageChallengesBulkEdit.pageTitle": {
+    "string": "Bulk Edit Challenges"
+  },
+  "manageProjectDetail.challengeSelection.clear": {
+    "string": "Clirio dewis"
+  },
+  "manageProjectDetail.challengeSelection.editSelected": {
+    "string": "{count, plural, =0 {Edit selected challenges} one {Edit # selected challenge} other {Edit # selected challenges}}"
+  },
+  "manageProjectDetail.challengeSelection.noneSelected": {
+    "string": "Select challenges in the list to edit them together"
+  },
+  "manageProjectDetail.challengeSelection.selectAll": {
+    "string": "Select all challenges"
+  },
+  "manageProjectDetail.challengeSelection.selectChallenge": {
+    "string": "Dewis {name}"
+  },
+  "manageProjectDetail.challengesTable.columnTasksLeft": {
+    "string": "Tasgau Ar Ôl"
+  },
+  "manageProjectDetail.content.createChallenge": {
+    "string": "Creu her"
+  },
+  "manageProjectDetail.content.deleteProjectDescription": {
+    "string": "This will delete this project and all its challenges and tasks. This action cannot be undone."
+  },
+  "manageProjectDetail.content.disableProject": {
+    "string": "Analluogi prosiect"
+  },
+  "manageProjectDetail.content.enableProject": {
+    "string": "Galluogi prosiect"
+  },
+  "manageProjectDetail.content.playbookDocsLink": {
+    "string": "Open project management docs"
+  },
+  "manageProjectDetail.content.viewProjectPage": {
+    "string": "View project page"
+  },
+  "manageProjectDetail.managers.added": {
+    "string": "{name} can now manage this project"
+  },
+  "manageProjectDetail.managers.docsLink": {
+    "string": "About project roles"
+  },
+  "manageProjectDetail.managers.modalDescription": {
+    "string": "Who can manage this project, and at what level."
+  },
+  "manageProjectDetail.managers.modalTitle": {
+    "string": "Rheolwyr a thimau"
+  },
+  "manageProjectDetail.managers.title": {
+    "string": "Rheolwyr prosiect"
+  },
+  "manageProjectEdit.pageTitle": {
+    "string": "Manylion Prosiect"
+  },
+  "manageProjectNew.projectForm.createSuccessToast": {
+    "string": "Project created successfully"
+  },
+  "manageProjectNew.projectForm.descriptionDescription": {
+    "string": "A brief description of the project"
+  },
+  "manageProjectNew.projectForm.descriptionPlaceholder": {
+    "string": "Describe what this project is about..."
+  },
+  "manageProjectNew.projectForm.detailsSectionTitle": {
+    "string": "Manylion prosiect"
+  },
+  "manageProjectNew.projectForm.displayNameDescription": {
+    "string": "The display name shown to users"
+  },
+  "manageProjectNew.projectForm.displayNameLabel": {
+    "string": "Enw Arddangos"
+  },
+  "manageProjectNew.projectForm.displayNamePlaceholder": {
+    "string": "Fy Mhrosiect"
+  },
+  "manageProjectNew.projectForm.enabledDescription": {
+    "string": "Make this project visible and accessible to users"
+  },
+  "manageProjectNew.projectForm.featuredDescription": {
+    "string": "Mark this project as featured"
+  },
+  "manageProjectNew.projectForm.nameDescription": {
+    "string": "A unique identifier for the project"
+  },
+  "manageProjectNew.projectForm.nameLabel": {
+    "string": "Enw'r Prosiect"
+  },
+  "manageProjectNew.projectForm.namePlaceholder": {
+    "string": "fy-mhrosiect"
+  },
+  "manageProjectNew.projectForm.saveErrorToast": {
+    "string": "Failed to save project. Please try again."
+  },
+  "manageProjectNew.projectForm.teamDescription": {
+    "string": "An optional team to own this project. Everyone who manages that team can run it, and the team's image becomes the picture on its card."
+  },
+  "manageProjectNew.projectForm.teamNoneAvailable": {
+    "string": "You don't manage any teams yet. Only a team's owners, admins and managers can give it a project."
+  },
+  "manageProjectNew.projectForm.updateButton": {
+    "string": "Diweddaru Prosiect"
+  },
+  "manageProjectNew.projectForm.updateSuccessToast": {
+    "string": "Project updated successfully"
+  },
+  "manageProjectNew.projectForm.validation.displayNameRequired": {
+    "string": "Display name is required"
+  },
+  "manageProjectNew.projectForm.validation.nameRequired": {
+    "string": "Project name is required"
+  },
+  "manageProjectNew.projectForm.visibilitySectionTitle": {
+    "string": "Gwelededd"
+  },
+  "manageProjects.content.deleteProjectDescription": {
+    "string": "This will delete the project \"{projectName}\" and all its challenges and tasks. This action cannot be undone."
+  },
+  "manageProjects.content.projectManagement": {
+    "string": "Rheoli Prosiect"
+  },
+  "manageTaskEdit.form.geoJSONInvalid": {
+    "string": "GeoJSON must be valid JSON"
+  },
+  "manageTaskEdit.form.geoJSONRequired": {
+    "string": "GeoJSON is required"
+  },
+  "manageTaskEdit.form.geoJsonDescription": {
+    "string": "GeoJSON for this task (point, line or polygon). Must be valid JSON."
+  },
+  "manageTaskEdit.form.instructionsDescription": {
+    "string": "Instructions for users doing this specific task"
+  },
+  "manageTaskEdit.form.instructionsPlaceholder": {
+    "string": "Instructions for this task (overrides challenge instructions)"
+  },
+  "manageTaskEdit.form.namePlaceholder": {
+    "string": "Enw'r dasg"
+  },
+  "manageTaskEdit.form.nameTooShort": {
+    "string": "{min, plural, one {Name must be at least # character} other {Name must be at least # characters}}"
+  },
+  "manageTaskEdit.form.statusPlaceholder": {
+    "string": "Dewis statws"
+  },
+  "manageTaskEdit.form.updateError": {
+    "string": "Failed to save task. Please try again."
+  },
+  "manageTaskEdit.form.updateSuccess": {
+    "string": "Task updated successfully"
+  },
+  "manageTaskEdit.index.accessDeniedDescription": {
+    "string": "Only this challenge's managers can edit its tasks."
+  },
+  "manageTaskEdit.index.loadErrorDescription": {
+    "string": "This task could not be loaded. It may have been deleted."
+  },
+  "manageTaskEdit.index.loadErrorTitle": {
+    "string": "Task not found"
+  },
+  "manageTaskEdit.index.taskDetailsTitle": {
+    "string": "Manylion Tasg"
+  },
+  "manageTasksOpen.cardDescription": {
+    "string": "You can find a task ID in the URL or header while working on it."
+  },
+  "manageTasksOpen.description": {
+    "string": "Open a task by ID to view details or edit it (name, instructions, status, etc.)."
+  },
+  "manageTasksOpen.findChallenge": {
+    "string": "Or go to <projects>Projects</projects> or <challenges>Challenges</challenges> to find a challenge, then browse it to open a task and get its ID from the URL."
+  },
+  "manageTasksOpen.taskIdLabel": {
+    "string": "ID Tasg"
+  },
+  "manageTasksOpen.taskIdPlaceholder": {
+    "string": "e.e. 12345"
+  },
+  "manageTasksOpen.viewTask": {
+    "string": "Gweld tasg"
+  },
+  "managementPages.actionErrors.challengeArchive": {
+    "string": "Unable to update archive status"
+  },
+  "managementPages.actionErrors.challengeDelete": {
+    "string": "Unable to delete challenge."
+  },
+  "managementPages.actionErrors.challengeSave": {
+    "string": "Unable to save your changes."
+  },
+  "managementPages.actionErrors.projectDelete": {
+    "string": "Unable to delete project."
+  },
+  "managementPages.actionErrors.projectSave": {
+    "string": "Unable to save your changes"
+  },
+  "managementPages.bulkActionsToolbar.archive": {
+    "string": "Archifo"
+  },
+  "managementPages.bulkActionsToolbar.archiveError": {
+    "string": "Ni ellid archifo tasgau"
+  },
+  "managementPages.bulkActionsToolbar.archivedToast": {
+    "string": "{count, plural, one {Archived # task} other {Archived # tasks}}"
+  },
+  "managementPages.bulkActionsToolbar.changeStatus": {
+    "string": "Newid statws"
+  },
+  "managementPages.bulkActionsToolbar.deleteDialog.deleting": {
+    "string": "Wrthi'n dileu…"
+  },
+  "managementPages.bulkActionsToolbar.deleteDialog.description": {
+    "string": "This cannot be undone. Tasks and their comments and tags are permanently removed."
+  },
+  "managementPages.bulkActionsToolbar.deleteDialog.title": {
+    "string": "{count, plural, one {Dileu # tasg?} two {Dileu # dasg?} many {Dileu # thasg?} other {Dileu # tasg?}}"
+  },
+  "managementPages.bulkActionsToolbar.deleteError": {
+    "string": "Ni ellid dileu tasgau"
+  },
+  "managementPages.bulkActionsToolbar.deleteSuccess": {
+    "string": "{count, plural, one {Deleted # task} other {Deleted # tasks}}"
+  },
+  "managementPages.bulkActionsToolbar.deleteWarning": {
+    "string": "{deleted, plural, one {Deleted # task; {denied, number} could not be deleted} other {Deleted # tasks; {denied, number} could not be deleted}}"
+  },
+  "managementPages.bulkActionsToolbar.pickStatus": {
+    "string": "Dewis statws…"
+  },
+  "managementPages.bulkActionsToolbar.selectedCount": {
+    "string": "{count} a ddewiswyd"
+  },
+  "managementPages.bulkActionsToolbar.statusDialog.description": {
+    "string": "Updates every selected task to the chosen status."
+  },
+  "managementPages.bulkActionsToolbar.statusDialog.title": {
+    "string": "Newid statws tasg"
+  },
+  "managementPages.bulkActionsToolbar.unarchive": {
+    "string": "Dad-archifo"
+  },
+  "managementPages.bulkActionsToolbar.unarchivedToast": {
+    "string": "{count, plural, one {Unarchived # task} other {Unarchived # tasks}}"
+  },
+  "managementPages.bulkActionsToolbar.updateError": {
+    "string": "Ni ellid diweddaru tasgau"
+  },
+  "managementPages.bulkActionsToolbar.updatedToast": {
+    "string": "{count, plural, one {Updated # task} other {Updated # tasks}}"
+  },
+  "managementPages.manageInfoPanel.documentation": {
+    "string": "Dogfennaeth"
+  },
+  "managementPages.rebuildTasksDialog.dataOriginDate": {
+    "string": "Date data was sourced (optional)"
+  },
+  "managementPages.rebuildTasksDialog.descriptionDefault": {
+    "string": "Rebuild the challenge tasks from its source data."
+  },
+  "managementPages.rebuildTasksDialog.introLocal": {
+    "string": "Rebuilding will allow you to upload a new local file with the latest GeoJSON data and rebuild the challenge tasks:"
+  },
+  "managementPages.rebuildTasksDialog.introOverpass": {
+    "string": "Rebuilding will re-run the Overpass query and rebuild the challenge tasks with the latest data:"
+  },
+  "managementPages.rebuildTasksDialog.introRemote": {
+    "string": "Rebuilding will re-download the GeoJSON data from the challenge's remote URL and rebuild the challenge tasks with the latest data:"
+  },
+  "managementPages.rebuildTasksDialog.learnMore": {
+    "string": "Dysgu Mwy"
+  },
+  "managementPages.rebuildTasksDialog.listAdded": {
+    "string": "Bydd tasgau newydd yn cael eu hychwanegu"
+  },
+  "managementPages.rebuildTasksDialog.listKeepAsIs": {
+    "string": "If you do not first remove incomplete tasks, they will be left as-is, possibly leaving tasks that have already been addressed outside of MapRoulette"
+  },
+  "managementPages.rebuildTasksDialog.listRemoveIncomplete": {
+    "string": "If you choose to first remove incomplete tasks (below), existing <strong>incomplete</strong> tasks will first be removed"
+  },
+  "managementPages.rebuildTasksDialog.listUpdated": {
+    "string": "Existing tasks included in the latest data will be updated"
+  },
+  "managementPages.rebuildTasksDialog.newGeoJsonFile": {
+    "string": "Ffeil GeoJSON newydd"
+  },
+  "managementPages.rebuildTasksDialog.proceed": {
+    "string": "Ymlaen"
+  },
+  "managementPages.rebuildTasksDialog.rebuilding": {
+    "string": "Wrthi'n ailadeiladu…"
+  },
+  "managementPages.rebuildTasksDialog.removeIncomplete": {
+    "string": "First remove incomplete tasks"
+  },
+  "managementPages.rebuildTasksDialog.title": {
+    "string": "Rebuild Challenge Tasks"
+  },
+  "managementPages.rebuildTasksDialog.warning": {
+    "string": "Rebuilding can duplicate tasks if your feature IDs don't line up, or if old and new data can't be matched."
+  },
+  "managers.addFailed": {
+    "string": "Could not add that manager"
+  },
+  "managers.addLabel": {
+    "string": "Ychwanegu rheolwr"
+  },
+  "managers.addTeamFailed": {
+    "string": "Ni ellid ychwanegu'r tîm hwnnw"
+  },
+  "managers.addTeamLabel": {
+    "string": "Ychwanegu tîm"
+  },
+  "managers.loading": {
+    "string": "Wrthi'n llwytho rheolwyr..."
+  },
+  "managers.noMatches": {
+    "string": "No matching users"
+  },
+  "managers.noTeamMatches": {
+    "string": "No matching teams"
+  },
+  "managers.noTeams": {
+    "string": "No teams yet."
+  },
+  "managers.none": {
+    "string": "No managers yet."
+  },
+  "managers.searchPlaceholder": {
+    "string": "Enw defnyddiwr OpenStreetMa"
+  },
+  "managers.teamSearchPlaceholder": {
+    "string": "Enw tîm"
+  },
+  "managers.teamsDescription": {
+    "string": "Team owners and admins get admin access, and team managers get write access. Other team members get no access."
+  },
+  "map.controls.mapSettings": {
+    "string": "Gosodiadau map"
+  },
+  "map.controls.mapStyle": {
+    "string": "Arddull map"
+  },
+  "map.controls.zoomIn": {
+    "string": "Chwyddo i mewn"
+  },
+  "map.controls.zoomOut": {
+    "string": "Chwyddo allan"
+  },
+  "map.scaleBar.feet": {
+    "string": "{value, number} ft"
+  },
+  "map.scaleBar.kilometers": {
+    "string": "{value, number, ::.#} km"
+  },
+  "map.scaleBar.meters": {
+    "string": "{value, number} m"
+  },
+  "map.scaleBar.miles": {
+    "string": "{value, number, ::.#} mi"
+  },
+  "map.settings.directionIndicators": {
+    "string": "Direction indicators"
+  },
+  "map.settings.overlays": {
+    "string": "Troshaenau"
+  },
+  "map.styleSwitcher.addCustom": {
+    "string": "Ychwanegu eich haen eich hun"
+  },
+  "map.styleSwitcher.addLayer": {
+    "string": "Ychwanegu haen"
+  },
+  "map.styleSwitcher.namePlaceholder": {
+    "string": "Fy nelweddau"
+  },
+  "map.styleSwitcher.typeXyz": {
+    "string": "Teiliau XYZ"
+  },
+  "map.styleSwitcher.wmsLayersLabel": {
+    "string": "Haenau WMS"
+  },
+  "map.styleSwitcher.wmsUrlLabel": {
+    "string": "WMS endpoint"
+  },
+  "map.styleSwitcher.xyzUrlLabel": {
+    "string": "URL Teil"
+  },
+  "map.taskMarkers.clusterToggle.forcedTooltip": {
+    "string": "You cannot disable clustering at this zoom level."
+  },
+  "map.taskMarkers.clusterToggle.label": {
+    "string": "Cyfuno Marcwyr"
+  },
+  "map.taskPicker.heading": {
+    "string": "{count, plural, one {# task here} other {# tasks here}}"
+  },
+  "map.taskPicker.label": {
+    "string": "Tasks at this spot"
+  },
+  "map.taskPicker.more": {
+    "string": "{count, plural, one {# more task not listed} other {# more tasks not listed}}"
+  },
+  "moveChallengeModal.description": {
+    "string": "Choose a project to move \"{challengeName}\" to. The challenge will be removed from the current project."
+  },
+  "moveChallengeModal.moveError": {
+    "string": "Failed to move challenge. You may not have permission to move to that project."
+  },
+  "moveChallengeModal.title": {
+    "string": "Symud Her"
+  },
+  "notificationSubscriptions.field.challengeCompleted.description": {
+    "string": "When a challenge you manage or worked on is completed"
+  },
+  "notificationSubscriptions.field.challengeCompleted.label": {
+    "string": "Challenge completed"
+  },
+  "notificationSubscriptions.field.mention.description": {
+    "string": "Pan fydd rhywun yn eich @crybwyll mewn sylw"
+  },
+  "notificationSubscriptions.field.system.description": {
+    "string": "Announcements from MapRoulette itself"
+  },
+  "notificationSubscriptions.field.system.label": {
+    "string": "Negeseuon system"
+  },
+  "notificationSubscriptions.field.team.description": {
+    "string": "Team invitations and membership changes"
+  },
+  "notificationSubscriptions.level.digestEmail": {
+    "string": "Notify and include in daily digest"
+  },
+  "notificationSubscriptions.level.ignore": {
+    "string": "Anwybyddu"
+  },
+  "notificationSubscriptions.level.immediateEmail": {
+    "string": "Notify and email immediately"
+  },
+  "notificationSubscriptions.level.noEmail": {
+    "string": "Notify in app"
+  },
+  "notifications.empty.all": {
+    "string": "No notifications yet"
+  },
+  "notifications.empty.unread": {
+    "string": "No unread notifications"
+  },
+  "notifications.item.challengeComment": {
+    "string": "<b>{user}</b> commented on <b>{challenge}</b>"
+  },
+  "notifications.item.challengeCompleted": {
+    "string": "Your challenge <b>{challenge}</b> is complete"
+  },
+  "notifications.item.mapperChallengeCompleted": {
+    "string": "A challenge you worked on is complete: <b>{challenge}</b>"
+  },
+  "notifications.item.mentionOnChallenge": {
+    "string": "<b>{user}</b> mentioned you on <b>{challenge}</b>"
+  },
+  "notifications.item.mentionOnTask": {
+    "string": "<b>{user}</b> mentioned you on task {taskId}"
+  },
+  "notifications.item.reviewed": {
+    "string": "<b>{user}</b> reviewed task {taskId}"
+  },
+  "notifications.item.someone": {
+    "string": "Rhywun"
+  },
+  "notifications.item.teamInvite": {
+    "string": "<b>{user}</b> invited you to join <b>{team}</b>"
+  },
+  "notifications.item.unlockRequested": {
+    "string": "<b>{user}</b> asked you to unlock task {taskId}"
+  },
+  "notifications.toast.deleteFailed": {
+    "string": "Couldn't delete notifications: {message}"
+  },
+  "notifications.toast.markReadFailed": {
+    "string": "Couldn't mark notifications as read: {message}"
+  },
+  "notifications.toast.markUnreadFailed": {
+    "string": "Couldn't mark notifications as unread: {message}"
+  },
+  "notificationsPage.deleteConfirm.description": {
+    "string": "Ni ellir dadwneud hyn."
+  },
+  "notificationsPage.deleteConfirm.title": {
+    "string": "{count, plural, one {Delete # notification?} other {Delete # notifications?}}"
+  },
+  "notificationsPage.item.deleteNotification": {
+    "string": "Dileu hysbysiad"
+  },
+  "notificationsPage.item.markAsRead": {
+    "string": "Marcio fel wedi'i ddarllen"
+  },
+  "notificationsPage.item.markAsUnread": {
+    "string": "Marcio fel heb ei ddarllen"
+  },
+  "notificationsPage.item.select": {
+    "string": "Dewis hysbysiad"
+  },
+  "notificationsPage.item.unread": {
+    "string": "Heb ei ddarllen"
+  },
+  "notificationsPage.selectAll": {
+    "string": "Select all notifications"
+  },
+  "notificationsPage.selectedCount": {
+    "string": "{count, plural, one {# selected} other {# selected}}"
+  },
+  "ownerTeam.goToTeams": {
+    "string": "Eich timau"
+  },
+  "ownerTeam.loadError": {
+    "string": "Ni ellid llwytho eich timau."
+  },
+  "ownerTeam.noneOption": {
+    "string": "Dim tîm"
+  },
+  "ownerTeam.title": {
+    "string": "Tîm"
+  },
+  "pluginErrorBoundary.consoleDetails": {
+    "string": "Details were written to the browser console."
+  },
+  "pluginErrorBoundary.contribution": {
+    "string": "cyfraniad: {contributionId}"
+  },
+  "pluginErrorBoundary.retry": {
+    "string": "Ailgeisio"
+  },
+  "pluginErrorBoundary.title": {
+    "string": "Plugin failed to render"
+  },
+  "pluginErrorBoundary.titleWithSource": {
+    "string": "Plugin {source} failed"
+  },
+  "plugins.errors.loadPluginFailed": {
+    "string": "Failed to load plugin: {error}"
+  },
+  "plugins.errors.loadPreferencesFailed": {
+    "string": "Failed to load plugin preferences"
+  },
+  "plugins.errors.notAuthenticated": {
+    "string": "Heb ei awdurdodi"
+  },
+  "plugins.errors.registerFailed": {
+    "string": "Failed to register plugin"
+  },
+  "plugins.errors.removeFailed": {
+    "string": "Failed to remove plugin"
+  },
+  "projectRoles.admin": {
+    "string": "Gweinyddwr"
+  },
+  "projectRoles.adminDescription": {
+    "string": "Full control, including managing other managers"
+  },
+  "projectRoles.read": {
+    "string": "Darllen"
+  },
+  "projectRoles.readDescription": {
+    "string": "View the project and its challenges"
+  },
+  "projectRoles.write": {
+    "string": "Ysgrifennu"
+  },
+  "projectRoles.writeDescription": {
+    "string": "Create and edit challenges"
+  },
+  "settings.account.saveError": {
+    "string": "Failed to update user settings"
+  },
+  "settings.account.saveSuccess": {
+    "string": "User settings updated"
+  },
+  "settings.account.title": {
+    "string": "Cyfrif"
+  },
+  "settings.general.basemapCustom": {
+    "string": "Custom tile layer…"
+  },
+  "settings.general.basemapDescription": {
+    "string": "Choose the default map background for your tasks."
+  },
+  "settings.general.basemapDocsLink": {
+    "string": "Learn about base layers"
+  },
+  "settings.general.basemapKeepCurrent": {
+    "string": "Keep current basemap"
+  },
+  "settings.general.basemapLabel": {
+    "string": "Map Sylfaenol Diofyn"
+  },
+  "settings.general.basemapPlaceholder": {
+    "string": "Select a default basemap"
+  },
+  "settings.general.customBasemapLabel": {
+    "string": "Custom Basemap URL"
+  },
+  "settings.general.customBasemapRequired": {
+    "string": "Enter a tile URL for your custom basemap"
+  },
+  "settings.general.editorDescription": {
+    "string": "Choose your preferred editor for mapping tasks."
+  },
+  "settings.general.editorDocsLink": {
+    "string": "Learn about the editor choices"
+  },
+  "settings.general.editorLabel": {
+    "string": "Golygydd Diofyn"
+  },
+  "settings.general.editorPlaceholder": {
+    "string": "Select a default editor"
+  },
+  "settings.general.invalidBasemap": {
+    "string": "Invalid basemap option"
+  },
+  "settings.general.invalidEditor": {
+    "string": "Invalid editor option"
+  },
+  "settings.general.invalidLanguage": {
+    "string": "Invalid language option"
+  },
+  "settings.general.languageDescription": {
+    "string": "Choose your preferred language for the interface. MapRoulette is translated by volunteers; if your language is missing or incomplete, you can <link>help translate it</link>."
+  },
+  "settings.general.languageLabel": {
+    "string": "Iaith"
+  },
+  "settings.general.languagePlaceholder": {
+    "string": "Select a default language"
+  },
+  "settings.general.title": {
+    "string": "Cyffredinol"
+  },
+  "settings.notifications.description": {
+    "string": "Choose which notifications you receive, and whether they're also emailed to you (immediately or as a daily digest)."
+  },
+  "settings.notifications.docsLink": {
+    "string": "Learn about notifications and email"
+  },
+  "settings.notifications.emailDescription": {
+    "string": "If you request emails below, they will be sent here."
+  },
+  "settings.notifications.loadError": {
+    "string": "Notification preferences could not be loaded."
+  },
+  "settings.notifications.loading": {
+    "string": "Loading notification preferences..."
+  },
+  "settings.notifications.notifyMeAbout": {
+    "string": "Notify me about"
+  },
+  "settings.plugins.addButton": {
+    "string": "Ychwanegu"
+  },
+  "settings.plugins.addError": {
+    "string": "Failed to add plugin"
+  },
+  "settings.plugins.allAddedDescription": {
+    "string": "You've added all available workshop plugins."
+  },
+  "settings.plugins.allAddedTitle": {
+    "string": "All plugins added"
+  },
+  "settings.plugins.byAuthor": {
+    "string": "• gan {author}"
+  },
+  "settings.plugins.description": {
+    "string": "Enable or disable plugins to customize your MapRoulette experience. Plugin navigation items will appear in the main navigation menu."
+  },
+  "settings.plugins.discoverDescription": {
+    "string": "Browse and add curated plugins from the community"
+  },
+  "settings.plugins.discoverTitle": {
+    "string": "Archwilio Ychwanegynnau"
+  },
+  "settings.plugins.emptyDescription": {
+    "string": "Visit the Plugins Workshop to discover and add plugins"
+  },
+  "settings.plugins.emptyTitle": {
+    "string": "No plugins yet"
+  },
+  "settings.plugins.loading": {
+    "string": "Wrthi'n llwytho ychwanegynnau..."
+  },
+  "settings.plugins.myPluginsTitle": {
+    "string": "Fy Ychwanegynnau"
+  },
+  "settings.plugins.workshopTitle": {
+    "string": "Gweithdy Ychwanegynnau"
+  },
+  "settings.remotePlugins.addButton": {
+    "string": "Ychwanegu Ychwanegyn"
+  },
+  "settings.remotePlugins.description": {
+    "string": "Load plugins dynamically from external URLs. Make sure you trust the source before adding any plugin."
+  },
+  "settings.remotePlugins.loadedTitle": {
+    "string": "Loaded Remote Plugins"
+  },
+  "settings.remotePlugins.pluginFound": {
+    "string": "Daethpwyd o hyd i Ychwanegyn!"
+  },
+  "settings.remotePlugins.securityWarningDescription": {
+    "string": "Only load plugins from trusted sources. Remote plugins have access to your application and data. Always verify the source before adding a plugin."
+  },
+  "settings.remotePlugins.securityWarningTitle": {
+    "string": "Rhybudd Diogelwch"
+  },
+  "settings.remotePlugins.title": {
+    "string": "Ychwanegynnau Pell"
+  },
+  "settings.remotePlugins.urlLabel": {
+    "string": "Plugin Module URL"
+  },
+  "settings.submit.noChanges": {
+    "string": "No changes to save"
+  },
+  "settings.submit.saveChanges": {
+    "string": "Cadw Newidiadau"
+  },
+  "shareLink.popover.hideQr": {
+    "string": "Cuddio QR"
+  },
+  "shareLink.popover.qrCanvas": {
+    "string": "QR code for share URL"
+  },
+  "shareLink.popover.qrCode": {
+    "string": "Cod QR"
+  },
+  "shareLink.popover.shareUrl": {
+    "string": "Rhannu URL"
+  },
+  "shareLink.popover.shareVia": {
+    "string": "Rhannu drwy…"
+  },
+  "shareLink.popover.title": {
+    "string": "Rhannu'r ddolen hon"
+  },
+  "shared.achievementBadge.lockedLabel": {
+    "string": "{title} (wedi'i gloi)"
+  },
+  "shared.achievementBadge.notYetEarned": {
+    "string": "Heb ei ennill eto"
+  },
+  "shared.challengeCard.actionsLabel": {
+    "string": "Actions for {name}"
+  },
+  "shared.challengeCard.project": {
+    "string": "{name}"
+  },
+  "shared.clearManageFiltersButton.label": {
+    "string": "Clirio hidlyddion"
+  },
+  "shared.mapLoadingIndicator.loading": {
+    "string": "Wrthi'n llwytho marcwyr tasg..."
+  },
+  "shared.notFound.description": {
+    "string": "The page you are looking for does not exist."
+  },
+  "shared.projectCard.completed": {
+    "string": "Cwblhawyd: {count}"
+  },
+  "shared.projectCard.totalChallenges": {
+    "string": "Total Challenges: {count}"
+  },
+  "shared.projectPickerModal.description": {
+    "string": "Choose the project this challenge belongs to."
+  },
+  "shared.projectPickerModal.noProjectsFound": {
+    "string": "No projects found."
+  },
+  "shared.searchBar.placeholder": {
+    "string": "Chwilio..."
+  },
+  "shared.sectionHeader.create": {
+    "string": "creu"
+  },
+  "shared.sectionHeader.createCapitalized": {
+    "string": "Creu"
+  },
+  "shared.sectionHeader.entityTasks": {
+    "string": "tasgau"
+  },
+  "shared.signIn.description": {
+    "string": "You need to be signed in to manage your account."
+  },
+  "shared.signIn.title": {
+    "string": "Mewngofnodwch"
+  },
+  "shared.statusBadge.notDiscoverable": {
+    "string": "Not discoverable"
+  },
+  "statusBreakdownBar.status.alreadyFixed": {
+    "string": "Already fixed"
+  },
+  "statusLegend.legend": {
+    "string": "Allwedd"
+  },
+  "statusLegend.priorityHigh": {
+    "string": "Blaenoriaeth uchel"
+  },
+  "statusLegend.priorityLow": {
+    "string": "Blaenoriaeth isel"
+  },
+  "statusLegend.priorityMedium": {
+    "string": "Blaenoriaeth canolig"
+  },
+  "superAdmin.layout.breadcrumbRoot": {
+    "string": "uwch-weinyddwr"
+  },
+  "superAdminChallengeReports.actionedSuccess": {
+    "string": "Report marked actioned"
+  },
+  "superAdminChallengeReports.activeOnlyLabel": {
+    "string": "Only challenges that are still active"
+  },
+  "superAdminChallengeReports.archivedBadge": {
+    "string": "Archifwyd"
+  },
+  "superAdminChallengeReports.dismiss": {
+    "string": "Cau"
+  },
+  "superAdminChallengeReports.dismissedSuccess": {
+    "string": "Report dismissed"
+  },
+  "superAdminChallengeReports.markActioned": {
+    "string": "Mark actioned"
+  },
+  "superAdminChallengeReports.reportMeta": {
+    "string": "{project} · reported by <link>{user}</link> on {date}"
+  },
+  "superAdminChallengeReports.resolvedMeta": {
+    "string": "{status} by <link>{user}</link> on {date}"
+  },
+  "superAdminChallengeReports.title": {
+    "string": "Challenge reports"
+  },
+  "superAdminGuard.accessDenied.message": {
+    "string": "You do not have permission to access this area. Super admin privileges are required."
+  },
+  "superAdminGuard.accessDenied.title": {
+    "string": "Access Denied"
+  },
+  "superAdminHome.cards.challengeReports.title": {
+    "string": "Challenge Reports"
+  },
+  "superAdminHome.cards.teamImages.title": {
+    "string": "Delweddau Tîm"
+  },
+  "superAdminHome.title": {
+    "string": "Super Admin Dashboard"
+  },
+  "superAdminReview.commentLabel": {
+    "string": "Adolygu nodyn"
+  },
+  "superAdminReview.commentPlaceholder": {
+    "string": "Nodyn (dewisol)"
+  },
+  "superAdminReview.emptyTitle": {
+    "string": "Nothing to review"
+  },
+  "superAdminReview.reviewError": {
+    "string": "Could not record that decision"
+  },
+  "superAdminTeamImages.approve": {
+    "string": "Cymeradwyo"
+  },
+  "superAdminTeamImages.approveSuccess": {
+    "string": "Cymeradwywyd llun"
+  },
+  "superAdminTeamImages.loadError": {
+    "string": "Could not load the review queue."
+  },
+  "superAdminTeamImages.reject": {
+    "string": "Gwrthod"
+  },
+  "superAdminTeamImages.rejectSuccess": {
+    "string": "Gwrthodwyd llun"
+  },
+  "superAdminTeamImages.requestMeta": {
+    "string": "{team} · requested by <link>{user}</link> on {date}"
+  },
+  "superAdminTeamImages.title": {
+    "string": "Team challenge images"
+  },
+  "superAdminUsers.table.columns.osmId": {
+    "string": "ID OSM"
+  },
+  "superAdminUsers.table.columns.score": {
+    "string": "Sgôr"
+  },
+  "superAdminUsers.table.columns.user": {
+    "string": "Defnyddiwr"
+  },
+  "superAdminUsers.table.loading": {
+    "string": "Wrthi'n llwytho defnyddwyr..."
+  },
+  "superAdminUsers.table.next": {
+    "string": "Nesaf"
+  },
+  "superAdminUsers.table.notAvailable": {
+    "string": "Dd/G"
+  },
+  "superAdminUsers.table.previous": {
+    "string": "Cynt"
+  },
+  "superAdminUsers.table.subtitle": {
+    "string": "Tudalen {page, number}"
+  },
+  "superAdminUsers.table.title": {
+    "string": "Pob Defnyddiwr"
+  },
+  "superAdminUsers.title": {
+    "string": "Rheoli Defnyddwyr"
+  },
+  "taskEditPage.descriptionPanel.backToTask": {
+    "string": "Nôl i dasg"
+  },
+  "taskEditPage.descriptionPanel.challengeTitle": {
+    "string": "About this challenge"
+  },
+  "taskEditPage.descriptionPanel.noChallengeDescription": {
+    "string": "This challenge has no description."
+  },
+  "taskEditPage.descriptionPanel.noProjectDescription": {
+    "string": "This project has no description."
+  },
+  "taskEditPage.descriptionPanel.projectTitle": {
+    "string": "About this project"
+  },
+  "taskEditPage.idEditor.closeEditor": {
+    "string": "Cau golygydd"
+  },
+  "taskEditPage.idEditor.closeEditorTitle": {
+    "string": "Close editor and return to task map"
+  },
+  "taskEditPage.idEditor.collapsePanel": {
+    "string": "Lleihau panel"
+  },
+  "taskEditPage.idEditor.dragPanel": {
+    "string": "Drag to move these controls"
+  },
+  "taskEditPage.idEditor.expandPanel": {
+    "string": "Ehangu panel"
+  },
+  "taskEditPage.idEditor.focus": {
+    "string": "Canolbwyntio"
+  },
+  "taskEditPage.idEditor.focusTitle": {
+    "string": "Dim other features to focus on tasks"
+  },
+  "taskEditPage.idEditor.loading": {
+    "string": "Wrthi'n llwytho Golygydd iD..."
+  },
+  "taskEditPage.idEditor.reCenter": {
+    "string": "Ail-ganoli"
+  },
+  "taskEditPage.idEditor.reviewChanges": {
+    "string": "Review the unsaved changes"
+  },
+  "taskEditPage.idEditor.selectTasks": {
+    "string": "Dewis Tasgau"
+  },
+  "taskEditPage.idEditor.selectTasksTitle": {
+    "string": "Select task features in iD"
+  },
+  "taskEditPage.idEditor.showAll": {
+    "string": "Dangos Popeth"
+  },
+  "taskEditPage.idEditor.showAllTitle": {
+    "string": "Show all map features"
+  },
+  "taskEditPage.idEditor.unsavedChanges": {
+    "string": "{count, plural, one {# unsaved change} other {# unsaved changes}}"
+  },
+  "taskEditPage.lockConflictDialog.confirm": {
+    "string": "Release other lock & continue"
+  },
+  "taskEditPage.lockConflictDialog.description": {
+    "string": "You still hold the lock on task #{taskId}. Release it to lock this task instead."
+  },
+  "taskEditPage.lockConflictDialog.descriptionWithChallenge": {
+    "string": "You still hold the lock on task #{taskId} in \"{challengeName}\". Release it to lock this task instead."
+  },
+  "taskEditPage.lockConflictDialog.goBack": {
+    "string": "Go back to previous task"
+  },
+  "taskEditPage.lockConflictDialog.inspect": {
+    "string": "Inspect this task"
+  },
+  "taskEditPage.lockConflictDialog.lockedSince": {
+    "string": "(locked {time})"
+  },
+  "taskEditPage.lockConflictDialog.switching": {
+    "string": "Wrthi'n newid…"
+  },
+  "taskEditPage.lockConflictModal.bundleNote": {
+    "string": "{count, plural, one {This will also release # bundled task.} other {This will also release # bundled tasks.}}"
+  },
+  "taskEditPage.lockConflictModal.confirm": {
+    "string": "Unlock and continue"
+  },
+  "taskEditPage.lockConflictModal.description": {
+    "string": "You currently have another task locked. Unlock it and lock this task instead?"
+  },
+  "taskEditPage.lockConflictModal.descriptionWithParent": {
+    "string": "You currently have a task locked in \"{parentName}\". Unlock it and lock this task instead?"
+  },
+  "taskEditPage.lockConflictModal.title": {
+    "string": "You already have a task locked"
+  },
+  "taskEditPage.lockConflictModal.unlocking": {
+    "string": "Wrthi'n datgloi…"
+  },
+  "taskEditPage.lockFailedDialog.genericLockFailure": {
+    "string": "Task lock could not be acquired"
+  },
+  "taskEditPage.lockFailedDialog.preview": {
+    "string": "Rhagweld Tasg"
+  },
+  "taskEditPage.lockFailedDialog.previewAvailable": {
+    "string": "You can still preview it read-only."
+  },
+  "taskEditPage.lockFailedDialog.requestSent": {
+    "string": "Unlock requested"
+  },
+  "taskEditPage.lockFailedDialog.requestUnlock": {
+    "string": "Request Unlock"
+  },
+  "taskEditPage.lockFailedDialog.requestUnlockFailed": {
+    "string": "Could not request unlock"
+  },
+  "taskEditPage.lockFailedDialog.retryLock": {
+    "string": "Retry Lock"
+  },
+  "taskEditPage.lockFailedDialog.title": {
+    "string": "Unable to Lock Task"
+  },
+  "taskEditPage.pendingEdits.created": {
+    "string": "Crëwyd"
+  },
+  "taskEditPage.pendingEdits.deleted": {
+    "string": "Dilëwyd"
+  },
+  "taskEditPage.pendingEdits.description": {
+    "string": "What is currently pending in the editor. Save from the editor to send it to OpenStreetMap."
+  },
+  "taskEditPage.pendingEdits.geometryOnly": {
+    "string": "Geometry changed; no tags were altered."
+  },
+  "taskEditPage.pendingEdits.modified": {
+    "string": "Addaswyd"
+  },
+  "taskEditPage.pendingEdits.none": {
+    "string": "Nothing is pending."
+  },
+  "taskEditPage.pendingEdits.title": {
+    "string": "Newidiadau heb eu cadw"
+  },
+  "taskEditPage.shortcuts.backToMap": {
+    "string": "Cau'r golygydd"
+  },
+  "taskEditPage.taskActionModal.commentLabel": {
+    "string": "Sylw (Dewisol)"
+  },
+  "taskEditPage.taskActionModal.commentPlaceholder": {
+    "string": "Add any notes or comments about this task..."
+  },
+  "taskEditPage.taskActionModal.completeAndContinue": {
+    "string": "Cwblhau a Pharhau"
+  },
+  "taskEditPage.taskActionModal.nearbyTask.description": {
+    "string": "Select a task near the current one, or auto-select the nearest"
+  },
+  "taskEditPage.taskActionModal.nearbyTask.label": {
+    "string": "Tasg Gerllaw"
+  },
+  "taskEditPage.taskActionModal.nextTask": {
+    "string": "Tasg Nesaf"
+  },
+  "taskEditPage.taskActionModal.randomTask.description": {
+    "string": "Load the next highest priority task from this challenge"
+  },
+  "taskEditPage.taskActionModal.randomTask.label": {
+    "string": "Random High Priority Task"
+  },
+  "taskEditPage.taskActionModal.statusChange": {
+    "string": "Newid i Statws"
+  },
+  "taskEditPage.taskActionModal.submitShortcut": {
+    "string": "Submit this confirmation"
+  },
+  "taskEditPage.taskActionModal.title": {
+    "string": "Cwblhau Tasg #{id}"
+  },
+  "taskEditPage.taskActionModal.toast.commentFailed": {
+    "string": "The task status was saved, but your comment could not be."
+  },
+  "taskEditPage.taskActionModal.toast.loadingNext": {
+    "string": "Wrthi'n llwytho'r dasg nesaf..."
+  },
+  "taskEditPage.taskActionModal.toast.markedAs": {
+    "string": "Task marked as {status}"
+  },
+  "taskEditPage.taskActionModal.toast.updateFailed": {
+    "string": "Failed to update task. Please try again."
+  },
+  "taskEditPage.taskActions.editorButton.changeFileJosmOnly": {
+    "string": "This task's changes can only be opened in JOSM"
+  },
+  "taskEditPage.taskActions.editorButton.checkJosm": {
+    "string": "Task sent to JOSM. Check your JOSM editor."
+  },
+  "taskEditPage.taskActions.editorButton.chooseEditor": {
+    "string": "Open in another editor, or change the default"
+  },
+  "taskEditPage.taskActions.editorButton.defaultUpdateFailed": {
+    "string": "Failed to update default editor"
+  },
+  "taskEditPage.taskActions.editorButton.defaultUpdated": {
+    "string": "Default editor updated"
+  },
+  "taskEditPage.taskActions.editorButton.editorFallback": {
+    "string": "golygydd"
+  },
+  "taskEditPage.taskActions.editorButton.josmNoResponse": {
+    "string": "JOSM didn't respond. Is it running with Remote Control enabled?"
+  },
+  "taskEditPage.taskActions.editorButton.noBounds": {
+    "string": "Task bounds not available"
+  },
+  "taskEditPage.taskActions.editorButton.noOsmFeatures": {
+    "string": "Task has no OSM feature IDs to load"
+  },
+  "taskEditPage.taskActions.editorButton.openFailed": {
+    "string": "Methwyd ag agor golygydd"
+  },
+  "taskEditPage.taskActions.editorButton.openIn": {
+    "string": "Agor y dasg hon yn:"
+  },
+  "taskEditPage.taskActions.editorButton.openTaskIn": {
+    "string": "Agor y dasg yn {editor}"
+  },
+  "taskEditPage.taskActions.editorButton.openingTaskIn": {
+    "string": "Wrthi'n agor y dasg yn {editor}"
+  },
+  "taskEditPage.taskActions.editorButton.sendingTaskTo": {
+    "string": "Wrthi'n anfon y dasg i {editor}…"
+  },
+  "taskEditPage.taskActions.editorButton.setDefaultEditor": {
+    "string": "Set Default Editor:"
+  },
+  "taskEditPage.taskActions.editorButton.short.id": {
+    "string": "iD"
+  },
+  "taskEditPage.taskActions.editorButton.short.josm": {
+    "string": "JOSM"
+  },
+  "taskEditPage.taskActions.editorButton.short.josmFeatures": {
+    "string": "Nodweddion JOSM"
+  },
+  "taskEditPage.taskActions.editorButton.short.josmLayer": {
+    "string": "Haen JOSM"
+  },
+  "taskEditPage.taskActions.editorButton.short.level0": {
+    "string": "Level0"
+  },
+  "taskEditPage.taskActions.editorButton.short.rapid": {
+    "string": "Rapid"
+  },
+  "taskEditPage.taskActions.lockButton.lock": {
+    "string": "Cloi"
+  },
+  "taskEditPage.taskActions.lockButton.lockTask": {
+    "string": "Cloi tasg"
+  },
+  "taskEditPage.taskActions.lockButton.locked": {
+    "string": "Tasg wedi'i chloi"
+  },
+  "taskEditPage.taskActions.lockButton.pausedMessage": {
+    "string": "This challenge is currently paused. Tasks cannot be locked until it is resumed."
+  },
+  "taskEditPage.taskActions.lockButton.signInToLock": {
+    "string": "Sign in to lock tasks"
+  },
+  "taskEditPage.taskActions.lockButton.unlock": {
+    "string": "Datgloi"
+  },
+  "taskEditPage.taskActions.lockButton.unlockFailed": {
+    "string": "Failed to unlock task"
+  },
+  "taskEditPage.taskActions.lockButton.unlockTask": {
+    "string": "Datgloi tasg"
+  },
+  "taskEditPage.taskActions.lockButton.unlocked": {
+    "string": "Tasg wedi'i datgloi"
+  },
+  "taskEditPage.taskActions.main.completionHeading": {
+    "string": "Completion: Set Task Status"
+  },
+  "taskEditPage.taskActions.main.markAlreadyFixedTitle": {
+    "string": "Mark as Already Fixed"
+  },
+  "taskEditPage.taskActions.main.markCantCompleteTitle": {
+    "string": "Mark as Can't Complete"
+  },
+  "taskEditPage.taskActions.main.markFixedTitle": {
+    "string": "Marcio fel Trwsiwyd"
+  },
+  "taskEditPage.taskActions.main.markNotAnIssueTitle": {
+    "string": "Mark as Not an Issue"
+  },
+  "taskEditPage.taskActions.main.pausedMessage": {
+    "string": "This challenge is currently paused. Tasks cannot be completed until it is resumed."
+  },
+  "taskEditPage.taskActions.main.submitTask": {
+    "string": "Cyflwyno Tasg"
+  },
+  "taskEditPage.taskActions.navigation.loadNearbyFailed": {
+    "string": "Failed to load nearby task"
+  },
+  "taskEditPage.taskActions.navigation.nearbyTask": {
+    "string": "Tasg gerllaw"
+  },
+  "taskEditPage.taskActions.navigation.noNearbyTasks": {
+    "string": "Dim tasgau gerllaw ar gael"
+  },
+  "taskEditPage.taskActions.navigation.randomTask": {
+    "string": "Tasg ar hap"
+  },
+  "taskEditPage.taskActions.navigation.wantToMap": {
+    "string": "Map this challenge"
+  },
+  "taskEditPage.taskActions.skipButton.label": {
+    "string": "Hepgor y dasg hon"
+  },
+  "taskEditPage.taskActions.skipButton.skipFailed": {
+    "string": "Could not skip this task"
+  },
+  "taskEditPage.taskActions.skipButton.title": {
+    "string": "Skip this task (preserves status)"
+  },
+  "taskEditPage.taskActions.startMapping.differentTask": {
+    "string": "Tasg wahanol"
+  },
+  "taskEditPage.taskActions.startMapping.mapThisTask": {
+    "string": "Mapio'r dasg hon"
+  },
+  "taskEditPage.taskActions.startMapping.starting": {
+    "string": "Wrthi'n dechrau..."
+  },
+  "taskEditPage.taskBundle.addFailed": {
+    "string": "Could not lock that task, so it was not added to the bundle."
+  },
+  "taskEditPage.taskBundle.clearedSuccess": {
+    "string": "Now working on only the primary task"
+  },
+  "taskEditPage.taskBundle.lockUpdateFailed": {
+    "string": "Could not update the tasks that were locked with this bundle."
+  },
+  "taskEditPage.taskInfoHeader.bundled": {
+    "string": "Bundled"
+  },
+  "taskEditPage.taskInfoHeader.noChallengeDescription": {
+    "string": "This challenge has no description"
+  },
+  "taskEditPage.taskInfoHeader.noProjectDescription": {
+    "string": "This project has no description"
+  },
+  "taskEditPage.taskInfoHeader.readChallengeDescription": {
+    "string": "Make sure that you have read the challenge description as it could have important information not mentioned in the task instructions"
+  },
+  "taskEditPage.taskInfoHeader.selected": {
+    "string": "Dewiswyd"
+  },
+  "taskEditPage.taskInfoHeader.viewChallengeDescription": {
+    "string": "Gweld disgrifiad yr her"
+  },
+  "taskEditPage.taskInfoHeader.viewProjectDescription": {
+    "string": "Gweld disgrifiad y prosiect"
+  },
+  "taskEditPage.taskMap.drawingModeHint": {
+    "string": "Click and drag to select tasks • ESC to cancel"
+  },
+  "taskEditPage.taskMap.editInId": {
+    "string": "Edit in iD (inline)"
+  },
+  "taskEditPage.taskMap.editInIdShort": {
+    "string": "Golygu yn iD"
+  },
+  "taskEditPage.taskMap.focusedFeatureHint": {
+    "string": "Showing one feature of this task"
+  },
+  "taskEditPage.taskMap.showAllFeatures": {
+    "string": "Dangos popeth"
+  },
+  "taskEditPage.taskNearbyMap.nearbyCount": {
+    "string": "{count, plural, one {# tasg gerllaw} two {# dasg gerllaw} many {# thasg gerllaw} other {# tasg gerllaw}}"
+  },
+  "taskEditPage.taskNearbyMap.selectedTask": {
+    "string": "Task #{id} selected"
+  },
+  "taskEditPage.taskStatusModal.discardUnsavedChanges": {
+    "string": "You have unsaved changes in iD which will be discarded. Are you sure you want to proceed?"
+  },
+  "taskInfoPanel.comments.addSuccess": {
+    "string": "Ychwanegwyd sylw"
+  },
+  "taskInfoPanel.comments.changedStatus": {
+    "string": "newidiwyd statws"
+  },
+  "taskInfoPanel.comments.cleared": {
+    "string": "cliriwyd"
+  },
+  "taskInfoPanel.comments.emptyState": {
+    "string": "Dim gweithgarwch"
+  },
+  "taskInfoPanel.comments.markedAs": {
+    "string": "marciwyd fel"
+  },
+  "taskInfoPanel.comments.send": {
+    "string": "Rhoi sylw"
+  },
+  "taskInfoPanel.comments.signInPrompt": {
+    "string": "Mewngofnodwch i roi sylwadau"
+  },
+  "taskInfoPanel.comments.systemUser": {
+    "string": "System"
+  },
+  "taskInfoPanel.data.areaHistory": {
+    "string": "Hanes Ardal"
+  },
+  "taskInfoPanel.data.areaHistoryDescription": {
+    "string": "View recent changes in the area around this task"
+  },
+  "taskInfoPanel.data.noOsmFeature": {
+    "string": "This task's geometry does not reference an OSM element (like @id: \"way/12345\")."
+  },
+  "taskInfoPanel.data.osmFeature": {
+    "string": "Nodwedd OSM"
+  },
+  "taskInfoPanel.data.osmHistoryAtLocation": {
+    "string": "Hanes OSM yn Lleoliad"
+  },
+  "taskInfoPanel.data.recentEditsNear": {
+    "string": "Golygiadau diweddar ger {location}"
+  },
+  "taskInfoPanel.data.viewOnOsm": {
+    "string": "Gweld {type} ar OpenStreetMap"
+  },
+  "taskInfoPanel.drawer.startTask": {
+    "string": "Dechrau Tasg"
+  },
+  "taskInfoPanel.editorChanges.description": {
+    "string": "Everything currently pending in the editor. Save from the editor to send it to OpenStreetMap."
+  },
+  "taskInfoPanel.editorChanges.diverged": {
+    "string": "You have edited since the challenge's suggestion was applied."
+  },
+  "taskInfoPanel.editorChanges.docsLink": {
+    "string": "About tag fix challenges"
+  },
+  "taskInfoPanel.editorChanges.matches": {
+    "string": "The editor holds the challenge's suggestion and nothing else."
+  },
+  "taskInfoPanel.editorChanges.reset": {
+    "string": "Ailosod"
+  },
+  "taskInfoPanel.editorChanges.resetDisabledTitle": {
+    "string": "Nothing to reset — the editor already holds exactly what the challenge suggests"
+  },
+  "taskInfoPanel.editorChanges.resetTitle": {
+    "string": "Discard everything unsaved and go back to the challenge's suggestion"
+  },
+  "taskInfoPanel.editorChanges.suggestionDescription": {
+    "string": "What this challenge suggests changing. Opening the editor applies it for you to review."
+  },
+  "taskInfoPanel.editorChanges.suggestionTitle": {
+    "string": "Newidiadau a awgrymir i dagiau"
+  },
+  "taskInfoPanel.editorChanges.tagFixDescription": {
+    "string": "The challenge's suggested tags were applied for you and are included below. Save from the editor to send everything to OpenStreetMap."
+  },
+  "taskInfoPanel.editorChanges.title": {
+    "string": "Your unsaved edits"
+  },
+  "taskInfoPanel.features.featureCount": {
+    "string": "{count, plural, one {# nodwedd} two {# nodwedd} many {# nodwedd} other {# nodwedd}}"
+  },
+  "taskInfoPanel.features.noFeatures": {
+    "string": "This task carries no features."
+  },
+  "taskInfoPanel.features.openTask": {
+    "string": "Agor Tasg #{id}"
+  },
+  "taskInfoPanel.instructions.copy": {
+    "string": "Copy \"{text}\" to the clipboard"
+  },
+  "taskInfoPanel.properties.childCount": {
+    "string": "{count, plural, one {# geometry} other {# geometries}}"
+  },
+  "taskInfoPanel.properties.featureEmpty": {
+    "string": "No properties on this feature."
+  },
+  "taskInfoPanel.properties.featureLabel": {
+    "string": "Nodwedd {number}"
+  },
+  "taskInfoPanel.properties.focusFeature": {
+    "string": "Show only this feature on the map"
+  },
+  "taskInfoPanel.properties.osmTags": {
+    "string": "Tagiau OSM presennol"
+  },
+  "taskInfoPanel.properties.osmTagsEmpty": {
+    "string": "No tags on this element."
+  },
+  "taskInfoPanel.properties.osmTagsFailed": {
+    "string": "Could not load this element from OpenStreetMap."
+  },
+  "taskInfoPanel.properties.propertyCount": {
+    "string": "{count, plural, one {# property} other {# properties}}"
+  },
+  "taskInfoPanel.properties.showAllFeatures": {
+    "string": "Show the task's other features again"
+  },
+  "taskInfoPanel.properties.zoomToFeature": {
+    "string": "Zoom to this feature"
+  },
+  "taskInfoPanel.resetToSuggestion.confirm": {
+    "string": "Discard and reset"
+  },
+  "taskInfoPanel.resetToSuggestion.description": {
+    "string": "{count, plural, one {The # unsaved edit in the editor is discarded, and the suggested change goes back to exactly what MapRoulette applied. Nothing already saved to OpenStreetMap is affected.} other {All # unsaved edits in the editor are discarded, and the suggested change goes back to exactly what MapRoulette applied. Nothing already saved to OpenStreetMap is affected.}}"
+  },
+  "taskInfoPanel.resetToSuggestion.title": {
+    "string": "Reset to the challenge's suggestion?"
+  },
+  "taskInfoPanel.suggested.add": {
+    "string": "ychwanegu"
+  },
+  "taskInfoPanel.suggested.alreadyApplied": {
+    "string": "This element already carries the suggested tags."
+  },
+  "taskInfoPanel.suggested.change": {
+    "string": "newid"
+  },
+  "taskInfoPanel.suggested.remove": {
+    "string": "tynnu"
+  },
+  "taskInfoPanel.tabs.comments": {
+    "string": "Sylwadau ({count})"
+  },
+  "taskInfoPanel.tabs.data": {
+    "string": "Data"
+  },
+  "taskInfoPanel.tabs.features": {
+    "string": "Nodweddion ({count})"
+  },
+  "taskInfoPanel.taskTab.bundleList.selectAll": {
+    "string": "Dewis Popeth"
+  },
+  "taskInfoPanel.taskTab.bundleList.selectAllTitle": {
+    "string": "Select all bundled tasks in iD editor"
+  },
+  "taskInfoPanel.taskTab.bundleList.selectTaskTitle": {
+    "string": "Select Task #{id} in iD editor"
+  },
+  "taskInfoPanel.taskTab.bundleState.addToBundle": {
+    "string": "Add to Bundle"
+  },
+  "taskInfoPanel.taskTab.bundleState.addingToBundle": {
+    "string": "Wrthi'n cloi tasg..."
+  },
+  "taskInfoPanel.taskTab.bundleState.inBundle": {
+    "string": "In bundle"
+  },
+  "taskInfoPanel.taskTab.bundleState.removeFromBundle": {
+    "string": "Remove from Bundle"
+  },
+  "taskMap.clearBundleDialog.confirm": {
+    "string": "Clear Bundle"
+  },
+  "taskMap.clearBundleDialog.description": {
+    "string": "{taskCount, plural, one {This will unbundle all # task. The tasks themselves will not be deleted, only separated. This action cannot be undone.} other {This will unbundle all # tasks. The tasks themselves will not be deleted, only separated. This action cannot be undone.}}"
+  },
+  "taskMap.clearBundleDialog.title": {
+    "string": "Clear Task Bundle?"
+  },
+  "taskMap.controls.centerToBundle": {
+    "string": "Canoli i Fwndel"
+  },
+  "taskMap.controls.centerToTask": {
+    "string": "Canoli i Dasg"
+  },
+  "taskMap.multiTaskPanel.clearAll": {
+    "string": "Work on only the primary task"
+  },
+  "taskMap.multiTaskPanel.docsLink": {
+    "string": "Learn about solving multiple tasks together"
+  },
+  "taskMap.multiTaskPanel.drawButton": {
+    "string": "Draw to add tasks"
+  },
+  "taskMap.multiTaskPanel.drawing": {
+    "string": "Wrthi'n llunio..."
+  },
+  "taskMap.multiTaskPanel.maxBadge": {
+    "string": "({max} uchafswm)"
+  },
+  "taskMap.multiTaskPanel.maxReached": {
+    "string": "Maximum tasks reached"
+  },
+  "taskMap.multiTaskPanel.resetBundle": {
+    "string": "Reset to initial bundle"
+  },
+  "taskMap.multiTaskPanel.title": {
+    "string": "Work on multiple tasks"
+  },
+  "taskMap.multiTaskPanel.workingOnTasks": {
+    "string": "{count, plural, one {Working on # task} other {Working on # tasks}}"
+  },
+  "taskMap.settings.markers": {
+    "string": "Marcwyr tasg"
+  },
+  "taskMap.settings.markersAll": {
+    "string": "Pob tasg"
+  },
+  "taskMap.settings.markersNone": {
+    "string": "Dim"
+  },
+  "taskMap.settings.markersPrimary": {
+    "string": "Dim ond y dasg hon"
+  },
+  "taskMap.settings.markersSelected": {
+    "string": "Selected tasks only"
+  },
+  "taskMap.settings.otherChallenges": {
+    "string": "Tasks from other challenges"
+  },
+  "taskMap.shortcuts.cancelDrawing": {
+    "string": "Canslo llunio"
+  },
+  "taskMap.shortcuts.exitMultiTask": {
+    "string": "Exit multi-task mode"
+  },
+  "taskMap.shortcuts.startDrawing": {
+    "string": "Start drawing to add tasks"
+  },
+  "taskMap.shortcuts.toggleDirectionIndicators": {
+    "string": "Toggle direction indicators on task geometry"
+  },
+  "taskMap.shortcuts.toggleExploreLayer": {
+    "string": "Toggle tasks from other challenges"
+  },
+  "taskMap.shortcuts.toggleFilter": {
+    "string": "Toggle filter (show bundled tasks only)"
+  },
+  "taskMap.shortcuts.toggleMarkers": {
+    "string": "Toggle all markers visibility"
+  },
+  "taskPrioritizationPage.boundsDrawControl.clearAll": {
+    "string": "Clirio popeth"
+  },
+  "taskPrioritizationPage.boundsDrawControl.clearAllTitle": {
+    "string": "Remove every shape in this tier"
+  },
+  "taskPrioritizationPage.boundsDrawControl.deleteSelected": {
+    "string": "Delete selected"
+  },
+  "taskPrioritizationPage.boundsDrawControl.deleteSelectedTitle": {
+    "string": "Delete the currently selected shape"
+  },
+  "taskPrioritizationPage.boundsDrawControl.drawPolygonAriaLabel": {
+    "string": "Draw polygon for {tier} priority"
+  },
+  "taskPrioritizationPage.boundsDrawControl.drawRectangleAriaLabel": {
+    "string": "Draw rectangle for {tier} priority"
+  },
+  "taskPrioritizationPage.boundsDrawControl.helpIdle": {
+    "string": "Pan and zoom the map. Pick a tool to draw or edit this tier’s bounds."
+  },
+  "taskPrioritizationPage.boundsDrawControl.helpPolygon": {
+    "string": "Click to drop each vertex; double-click or press Enter to finish. Use this for any non-rectangular area."
+  },
+  "taskPrioritizationPage.boundsDrawControl.helpRectangle": {
+    "string": "Click and drag to draw an axis-aligned rectangle."
+  },
+  "taskPrioritizationPage.boundsDrawControl.helpSelect": {
+    "string": "Click a shape to select it, then drag a vertex to reshape, a midpoint to insert a new vertex, or the whole shape to move it. Right-click a vertex to delete it."
+  },
+  "taskPrioritizationPage.boundsDrawControl.pan": {
+    "string": "Symud"
+  },
+  "taskPrioritizationPage.boundsDrawControl.panAriaLabel": {
+    "string": "Pan mode (no tool active)"
+  },
+  "taskPrioritizationPage.boundsDrawControl.panTitle": {
+    "string": "Pan the map with no drawing tool active"
+  },
+  "taskPrioritizationPage.boundsDrawControl.polygon": {
+    "string": "Poligon"
+  },
+  "taskPrioritizationPage.boundsDrawControl.rectangle": {
+    "string": "Hirsgwâr"
+  },
+  "taskPrioritizationPage.boundsDrawControl.select": {
+    "string": "Dewis"
+  },
+  "taskPrioritizationPage.boundsDrawControl.selectAriaLabel": {
+    "string": "Select and edit an existing shape"
+  },
+  "taskPrioritizationPage.content.discard": {
+    "string": "Gwaredu"
+  },
+  "taskPrioritizationPage.content.docsLink": {
+    "string": "How priority rules work"
+  },
+  "taskPrioritizationPage.content.rulesHint": {
+    "string": "{name} — rules run top-down; the first tier to match wins."
+  },
+  "taskPrioritizationPage.content.saveError": {
+    "string": "Could not save priorities"
+  },
+  "taskPrioritizationPage.content.saveSuccess": {
+    "string": "Priorities saved"
+  },
+  "taskPrioritizationPage.defaultPrioritySelect.label": {
+    "string": "Blaenoriaeth diofyn"
+  },
+  "taskPrioritizationPage.index.loadError": {
+    "string": "Could not load challenge."
+  },
+  "taskPrioritizationPage.previewMap.updatingPreview": {
+    "string": "Updating preview…"
+  },
+  "taskPrioritizationPage.tierWarningBadges.matchesAll": {
+    "string": "Matches all"
+  },
+  "taskPrioritizationPage.tierWarningBadges.noMatches": {
+    "string": "No matches"
+  },
+  "taskPrioritizationPage.warnings.allMatch": {
+    "string": "Every task matches — lower tiers become unreachable."
+  },
+  "taskPrioritizationPage.warnings.deadRule": {
+    "string": "No tasks match these rules — the tier is unreachable."
+  },
+  "taskPrioritizationPage.warnings.noRules": {
+    "string": "No rules configured — every task will use the default priority."
+  },
+  "taskPropertyQueryBuilder.ruleGroup.addGroup": {
+    "string": "Grŵp"
+  },
+  "taskPropertyQueryBuilder.ruleGroup.addRule": {
+    "string": "Rheol"
+  },
+  "taskPropertyQueryBuilder.ruleGroup.and": {
+    "string": "AND"
+  },
+  "taskPropertyQueryBuilder.ruleGroup.or": {
+    "string": "OR"
+  },
+  "taskPropertyQueryBuilder.ruleGroup.removeGroup": {
+    "string": "Tynnu grŵp"
+  },
+  "taskPropertyQueryBuilder.ruleLeaf.commaSeparate": {
+    "string": "Comma-separated values"
+  },
+  "taskPropertyQueryBuilder.ruleLeaf.propertyPlaceholder": {
+    "string": "eiddo"
+  },
+  "taskPropertyQueryBuilder.ruleLeaf.removeRule": {
+    "string": "Tynnu rheol"
+  },
+  "taskPropertyQueryBuilder.ruleLeaf.typeDouble": {
+    "string": "dwbl"
+  },
+  "taskPropertyQueryBuilder.ruleLeaf.typeInteger": {
+    "string": "integer"
+  },
+  "taskPropertyQueryBuilder.ruleLeaf.typeLong": {
+    "string": "hir"
+  },
+  "taskPropertyQueryBuilder.ruleLeaf.typeNumber": {
+    "string": "rhif"
+  },
+  "taskPropertyQueryBuilder.ruleLeaf.typeString": {
+    "string": "llinyn"
+  },
+  "taskPropertyQueryBuilder.ruleLeaf.valuePlaceholder": {
+    "string": "gwerth"
+  },
+  "teamImages.currentHeading": {
+    "string": "In use"
+  },
+  "teamImages.deleteDisabledReason": {
+    "string": "Only a team admin, or the requester of an image still awaiting review, can remove it"
+  },
+  "teamImages.deleteError": {
+    "string": "Could not remove image"
+  },
+  "teamImages.deleteLabel": {
+    "string": "Tynnu {name}"
+  },
+  "teamImages.deleteSuccess": {
+    "string": "Image removed"
+  },
+  "teamImages.description": {
+    "string": "The image this team can put on its challenges. A team has one image: anyone on the team can request a replacement, and once a super admin approves it, it takes over from the current one on every challenge using it."
+  },
+  "teamImages.empty": {
+    "string": "This team has no challenge image yet."
+  },
+  "teamImages.fileHint": {
+    "string": "PNG, JPEG, WebP or GIF, up to {max}MB. Square images look best."
+  },
+  "teamImages.fileLabel": {
+    "string": "Image file"
+  },
+  "teamImages.heading": {
+    "string": "Challenge image"
+  },
+  "teamImages.loadError": {
+    "string": "Could not load this team's image."
+  },
+  "teamImages.nameLabel": {
+    "string": "Enw (dewisol)"
+  },
+  "teamImages.namePlaceholder": {
+    "string": "Ein logo"
+  },
+  "teamImages.pendingFirst": {
+    "string": "It becomes the team's image once a super admin approves it."
+  },
+  "teamImages.pendingHeading": {
+    "string": "Awaiting review"
+  },
+  "teamImages.pendingReplaces": {
+    "string": "If a super admin approves this, it replaces the image in use above."
+  },
+  "teamImages.rejectedHeading": {
+    "string": "Not approved"
+  },
+  "teamImages.replaceButton": {
+    "string": "Request replacement"
+  },
+  "teamImages.requestButton": {
+    "string": "Request image"
+  },
+  "teamImages.requestDisabledReason": {
+    "string": "This team already has an image awaiting review. Withdraw it before requesting a different one."
+  },
+  "teamImages.requestError": {
+    "string": "Could not submit the image"
+  },
+  "teamImages.requestSuccess": {
+    "string": "Image submitted — a super admin will review it before it can be used"
+  },
+  "teamImages.requestedBy": {
+    "string": "Gofynnwyd gan <link>{name}</link>"
+  },
+  "teamImages.requestedByUnknown": {
+    "string": "Requester no longer available"
+  },
+  "teamImages.status.approved": {
+    "string": "Cymeradwywyd"
+  },
+  "teamImages.status.rejected": {
+    "string": "Gwrthodwyd"
+  },
+  "teamImages.status.unknown": {
+    "string": "Anhysbys"
+  },
+  "teamImages.validation.fileSize": {
+    "string": "Image must be smaller than {max}MB"
+  },
+  "teamImages.validation.fileType": {
+    "string": "Image must be a PNG, JPEG, WebP or GIF file"
+  },
+  "teams.detail.deleteConfirmAction": {
+    "string": "Dileu tîm"
+  },
+  "teams.detail.deleteConfirmDescription": {
+    "string": "This cannot be undone. All members will lose access."
+  },
+  "teams.detail.deleteConfirmTitle": {
+    "string": "Dileu'r tîm hwn?"
+  },
+  "teams.detail.deleteDisabledReason": {
+    "string": "Only an owner of the team can delete it"
+  },
+  "teams.detail.deleteError": {
+    "string": "Could not delete team"
+  },
+  "teams.detail.deleteSuccess": {
+    "string": "Dilëwyd tîm"
+  },
+  "teams.detail.inviteButton": {
+    "string": "Gwahodd"
+  },
+  "teams.detail.lastOwnerReason": {
+    "string": "A team needs an owner. Make someone else an owner before changing this one."
+  },
+  "teams.detail.lastOwnerRemoveReason": {
+    "string": "A team needs an owner. Make someone else an owner before removing this one."
+  },
+  "teams.detail.memberCount": {
+    "string": "{count, plural, one {# aelod} two {# aelod} many {# aelod} other {# aelod}}"
+  },
+  "teams.detail.memberRemoveError": {
+    "string": "Could not remove member"
+  },
+  "teams.detail.memberRemoveSuccess": {
+    "string": "Tynnwyd aelod"
+  },
+  "teams.detail.noChallengesDescription": {
+    "string": "No challenge has been given to this team yet."
+  },
+  "teams.detail.noChallengesTitle": {
+    "string": "Dim heriau"
+  },
+  "teams.detail.noMembers": {
+    "string": "This team has no members yet."
+  },
+  "teams.detail.noProjectsDescription": {
+    "string": "This team has not been given a role on any project."
+  },
+  "teams.detail.noProjectsTitle": {
+    "string": "Dim prosiectau"
+  },
+  "teams.detail.removeMemberAriaLabel": {
+    "string": "Tynnu aelod"
+  },
+  "teams.detail.roleUpdateError": {
+    "string": "Could not update role"
+  },
+  "teams.detail.roleUpdateSuccess": {
+    "string": "Diweddarwyd rôl"
+  },
+  "teams.detail.statusJoined": {
+    "string": "Ymunwyd"
+  },
+  "teams.editTeam.title": {
+    "string": "Golygu tîm"
+  },
+  "teams.form.avatarError": {
+    "string": "Team saved, but its avatar could not be updated"
+  },
+  "teams.form.avatarFileLabel": {
+    "string": "Avatar image file"
+  },
+  "teams.form.avatarLabel": {
+    "string": "Delwedd (dewisol)"
+  },
+  "teams.form.avatarPending": {
+    "string": "{name} will be uploaded when you save"
+  },
+  "teams.form.avatarReplace": {
+    "string": "Cyfnewid delwedd"
+  },
+  "teams.form.avatarUpload": {
+    "string": "Lanlwytho delwedd"
+  },
+  "teams.form.avatarUrlDescription": {
+    "string": "An image URL to represent the team, if you would rather link one than upload it"
+  },
+  "teams.form.avatarUrlLabel": {
+    "string": "Or link to an image"
+  },
+  "teams.form.createSuccess": {
+    "string": "Crëwyd tîm"
+  },
+  "teams.form.descriptionDescription": {
+    "string": "A brief description of the team"
+  },
+  "teams.form.detailsSectionTitle": {
+    "string": "Manylion tîm"
+  },
+  "teams.form.invalidUrl": {
+    "string": "Rhaid bod yn URL dilys"
+  },
+  "teams.form.nameDescription": {
+    "string": "The unique name of the team"
+  },
+  "teams.form.nameRequired": {
+    "string": "Name is required"
+  },
+  "teams.form.saveError": {
+    "string": "Could not save team"
+  },
+  "teams.form.tooLong": {
+    "string": "{max, plural, one {Keep it under # character} other {Keep it under # characters}}"
+  },
+  "teams.form.updateSuccess": {
+    "string": "Diweddarwyd tîm"
+  },
+  "teams.inviteMember.description": {
+    "string": "Search for an OSM user and pick a role for them."
+  },
+  "teams.inviteMember.sendButton": {
+    "string": "Anfon gwahoddiad"
+  },
+  "teams.inviteMember.sendError": {
+    "string": "Could not send invitation"
+  },
+  "teams.inviteMember.sentSuccess": {
+    "string": "Anfonwyd gwahoddiad"
+  },
+  "teams.inviteMember.title": {
+    "string": "Gwahodd aelod o dîm"
+  },
+  "teams.newTeam.title": {
+    "string": "Creu tîm"
+  },
+  "teams.pendingInvites.acceptButton": {
+    "string": "Cymeradwyo"
+  },
+  "teams.pendingInvites.acceptError": {
+    "string": "Could not accept invitation"
+  },
+  "teams.pendingInvites.acceptSuccess": {
+    "string": "Derbyniwyd gwahoddiad"
+  },
+  "teams.pendingInvites.count": {
+    "string": "{count, plural, one {You have # pending invitation} other {You have # pending invitations}}"
+  },
+  "teams.pendingInvites.declineButton": {
+    "string": "Gwrthod"
+  },
+  "teams.pendingInvites.declineError": {
+    "string": "Could not decline invitation"
+  },
+  "teams.pendingInvites.declineSuccess": {
+    "string": "Gwrthodwyd gwahoddiad"
+  },
+  "theme.options.dark": {
+    "string": "Thema tywyll"
+  },
+  "theme.options.light": {
+    "string": "Thema golau"
+  },
+  "theme.options.system": {
+    "string": "Thema'r system"
+  },
+  "ui.spinner.loading": {
+    "string": "Wrthi'n llwytho"
+  },
+  "ui.table.resizeColumn": {
+    "string": "Resize column"
+  }
+}
