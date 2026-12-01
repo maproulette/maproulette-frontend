@@ -9,10 +9,8 @@ import {
   readChallengeKeywords,
   test,
 } from './helpers/challenge'
-import { openCreateForm, submitAndReadId } from './helpers/challengeSources'
+import { openDetailsStep, startCreate, submitAndReadId } from './helpers/challengeSources'
 import { getProjectChallenges } from './helpers/project'
-
-const OVERPASS_QUERY = '[out:json];node["natural"="spring"](37.68,-95.46,37.69,-95.45);out;'
 
 async function fillRequiredFields(page: Page, name: string) {
   await page.getByLabel('Name').fill(name)
@@ -20,7 +18,6 @@ async function fillRequiredFields(page: Page, name: string) {
   await page.getByLabel('Instructions').fill('Check the spring is still there.')
   await page.getByLabel('Changeset comment').fill('Checked springs')
   await page.getByLabel('Changeset source').fill('Bing')
-  await page.getByRole('textbox', { name: 'Overpass QL' }).fill(OVERPASS_QUERY)
   await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()
 }
 
@@ -31,7 +28,7 @@ test('creating a challenge stores every field the form offers', async ({
   team,
 }) => {
   const name = uniqueName('e2e-created')
-  await openCreateForm(page, project.id)
+  await openDetailsStep(page, project.id)
 
   await page.getByLabel('Name').fill(name)
   await page.getByLabel('Description').fill('Springs that need checking.')
@@ -41,10 +38,8 @@ test('creating a challenge stores every field the form offers', async ({
   await page.getByLabel('Additional Categorization Keywords').fill('springs,e2e')
   await page.getByLabel('Changeset comment').fill('Checked springs')
   await page.getByLabel('Changeset source').fill('Esri; survey')
-  await page.getByRole('textbox', { name: 'Overpass QL' }).fill(OVERPASS_QUERY)
   await page.getByRole('button', { name: new RegExp(team.name) }).click()
   await pickOption(page, 'Challenge basemap', 'Bing Aerial')
-  await page.getByLabel('OSM/External Id Property').fill('@id')
   await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()
 
   const id = await submitAndReadId(page)
@@ -58,8 +53,6 @@ test('creating a challenge stores every field the form offers', async ({
     difficulty: 3,
     checkinComment: 'Checked springs #maproulette',
     checkinSource: 'Esri; survey',
-    overpassQL: OVERPASS_QUERY,
-    osmIdProperty: '@id',
     defaultBasemap: BASEMAP_IDENTIFIED,
     defaultBasemapId: 'Bing Aerial',
     ownerTeamId: team.id,
@@ -76,7 +69,7 @@ test('a changeset comment that already has the #maproulette hashtag is not given
   request,
   project,
 }) => {
-  await openCreateForm(page, project.id)
+  await openDetailsStep(page, project.id)
   await fillRequiredFields(page, uniqueName('e2e-hashtag'))
   await page.getByLabel('Changeset comment').fill('Checked springs #MapRoulette')
 
@@ -87,7 +80,7 @@ test('a changeset comment that already has the #maproulette hashtag is not given
 
 test('a custom basemap stores its tile template', async ({ page, request, project }) => {
   const template = 'https://tiles.example.com/imagery/{z}/{x}/{y}.png'
-  await openCreateForm(page, project.id)
+  await openDetailsStep(page, project.id)
   await fillRequiredFields(page, uniqueName('e2e-custom-basemap'))
 
   await expect(page.getByLabel('Custom basemap URL')).toHaveCount(0)
@@ -107,7 +100,7 @@ test('a challenge with no team, basemap or keywords stores them as unset', async
   request,
   project,
 }) => {
-  await openCreateForm(page, project.id)
+  await openDetailsStep(page, project.id)
   await fillRequiredFields(page, uniqueName('e2e-plain'))
 
   const id = await submitAndReadId(page)
@@ -124,7 +117,7 @@ test('submitting an incomplete form names every missing field and creates nothin
   request,
   project,
 }) => {
-  await openCreateForm(page, project.id)
+  await openDetailsStep(page, project.id)
   await page.getByLabel('Name').fill('ab')
   await page.getByRole('button', { name: 'Create Challenge' }).click()
 
@@ -134,14 +127,13 @@ test('submitting an incomplete form names every missing field and creates nothin
     'Instructions are required',
     'A changeset comment is required',
     'A changeset source is required',
-    'An Overpass query is required',
     'You must read and accept the Automated Edits code of conduct',
   ]
   for (const message of messages) {
     await expect(page.getByText(message).first()).toBeVisible()
   }
 
-  await page.getByRole('button', { name: '7 fields need attention' }).click()
+  await page.getByRole('button', { name: '6 fields need attention' }).click()
   const summary = page.getByRole('dialog', { name: 'Fields that need attention' })
   for (const message of messages) {
     await expect(summary.getByRole('button', { name: message })).toBeVisible()
@@ -152,22 +144,24 @@ test('submitting an incomplete form names every missing field and creates nothin
   expect(await getProjectChallenges(request, project.id)).toEqual([])
 })
 
-test('each task source asks for its own input', async ({ page, project }) => {
-  await openCreateForm(page, project.id)
-  await fillRequiredFields(page, uniqueName('e2e-sources'))
+test('each source leads to its own step, and going back returns to the choice', async ({
+  page,
+  project,
+}) => {
+  await startCreate(page, project.id, 'GeoJSON')
+  await expect(page.getByText('Upload a GeoJSON file')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled()
 
-  await expect(page.getByLabel('Task Bundle Id Property')).toBeDisabled()
+  await page.getByRole('button', { name: 'Back' }).click()
+  await expect(page.getByText('Step 1 of 3')).toBeVisible()
+  await page.getByRole('radio', { name: /^An Overpass query/ }).check()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.getByText('Create tasks from an Overpass query')).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Query' })).toBeVisible()
 
-  await page.getByRole('radio', { name: /I have a URL to the GeoJSON data/ }).check()
-  await expect(page.getByRole('textbox', { name: 'Overpass QL' })).toHaveCount(0)
-  await expect(page.getByLabel('Task Bundle Id Property')).toBeEnabled()
-  await page.getByRole('button', { name: 'Create Challenge' }).click()
-  await expect(page.getByText('A GeoJSON URL is required').first()).toBeVisible()
-
-  await page.getByRole('radio', { name: /upload a geojson file/i }).check()
-  await page.getByRole('button', { name: 'Create Challenge' }).click()
-  await expect(page.getByText('Please upload a GeoJSON file').first()).toBeVisible()
-  await expect(page).toHaveURL(/\/manage\/challenge\/new/)
+  await page.goBack()
+  await expect(page.getByText('Step 1 of 3')).toBeVisible()
+  await expect(page.getByRole('radio', { name: /^An Overpass query/ })).toBeChecked()
 })
 
 test('a second challenge with the same name is refused and the form stays open', async ({
@@ -176,7 +170,7 @@ test('a second challenge with the same name is refused and the form stays open',
   project,
   challenge,
 }) => {
-  await openCreateForm(page, project.id)
+  await openDetailsStep(page, project.id)
   await fillRequiredFields(page, challenge.name)
 
   await page.getByRole('button', { name: 'Create Challenge' }).click()

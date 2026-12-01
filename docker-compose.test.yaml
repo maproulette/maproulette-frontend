@@ -57,16 +57,6 @@ services:
       MR_OSM_SERVER: https://master.apis.dev.openstreetmap.org
       MR_OAUTH_CONSUMER_KEY: not_a_real_key
       MR_OAUTH_CONSUMER_SECRET: not_a_real_secret
-      # Overpass is an external service, so the backend is pointed at the stub
-      # the Overpass spec serves on the host (startOverpassStub in
-      # e2e/helpers/challengeSources.ts). The setting has no env override, so it
-      # goes in as a system property.
-      JAVA_OPTS: "-Dosm.ql.provider=http://host.docker.internal:${E2E_OVERPASS_STUB_PORT:-18555}/api/interpreter"
-    # Lets the backend reach the stub servers the specs start on the host, for
-    # remote GeoJSON and Overpass. Docker Desktop provides the name already;
-    # Linux needs it mapped.
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     ports:
       # Overridable so the stack can run beside a local development backend
       # already holding 9000: set E2E_BACKEND_PORT to match .env.test.local.
@@ -79,3 +69,23 @@ services:
       timeout: 3s
       retries: 30
       start_period: 60s
+
+  api-v3:
+    image: ${MR_TEST_BACKEND_IMAGE:-ghcr.io/maproulette/maproulette-backend:main}
+    platform: linux/amd64 # TODO: remove once the image above supports multi-arch
+    entrypoint: ["/usr/local/bin/maproulette-api-v3"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://maproulette:hunter2@db:5432/maproulette
+      APPLICATION_SECRET: test-application-secret-at-least-32-chars
+      LISTEN_ADDR: 0.0.0.0:9001
+      ALLOWED_ORIGINS: http://localhost:${E2E_V3_PORT:-9001}
+    ports:
+      - "${E2E_V3_PORT:-9001}:9001"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9001/api/v3/health/ready || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
