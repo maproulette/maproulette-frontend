@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
-import { Route as AppSettingsRouteImport } from './routes/_app/settings'
 import { Route as AppSentRouteImport } from './routes/_app/sent'
 import { Route as AppNotificationsRouteImport } from './routes/_app/notifications'
 import { Route as AppInboxRouteImport } from './routes/_app/inbox'
@@ -22,6 +21,7 @@ import { Route as AppManageRouteRouteImport } from './routes/_app/manage/route'
 import { Route as AppTeamsIndexRouteImport } from './routes/_app/teams/index'
 import { Route as AppSuperadminIndexRouteImport } from './routes/_app/superadmin/index'
 import { Route as AppSuperAdminIndexRouteImport } from './routes/_app/super-admin/index'
+import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
 import { Route as AppManageIndexRouteImport } from './routes/_app/manage/index'
 import { Route as AppDashboardIndexRouteImport } from './routes/_app/dashboard/index'
 import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
@@ -29,6 +29,7 @@ import { Route as AppTeamsNewRouteImport } from './routes/_app/teams/new'
 import { Route as AppSuperAdminUsersRouteImport } from './routes/_app/super-admin/users'
 import { Route as AppSuperAdminTeamImagesRouteImport } from './routes/_app/super-admin/team-images'
 import { Route as AppSuperAdminChallengeReportsRouteImport } from './routes/_app/super-admin/challenge-reports'
+import { Route as AppSettingsTabRouteImport } from './routes/_app/settings/$tab'
 import { Route as AppManageTasksRouteImport } from './routes/_app/manage/tasks'
 import { Route as AppManageProjectsRouteImport } from './routes/_app/manage/projects'
 import { Route as AppManageChallengesRouteImport } from './routes/_app/manage/challenges'
@@ -94,11 +95,6 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRouteRoute,
 } as any)
-const AppSettingsRoute = AppSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AppRouteRoute,
-} as any)
 const AppSentRoute = AppSentRouteImport.update({
   id: '/sent',
   path: '/sent',
@@ -149,6 +145,11 @@ const AppSuperAdminIndexRoute = AppSuperAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppSuperAdminRouteRoute,
 } as any)
+const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
+  id: '/settings/',
+  path: '/settings/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppManageIndexRoute = AppManageIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -185,6 +186,11 @@ const AppSuperAdminChallengeReportsRoute =
     path: '/challenge-reports',
     getParentRoute: () => AppSuperAdminRouteRoute,
   } as any)
+const AppSettingsTabRoute = AppSettingsTabRouteImport.update({
+  id: '/settings/$tab',
+  path: '/settings/$tab',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppManageTasksRoute = AppManageTasksRouteImport.update({
   id: '/tasks',
   path: '/tasks',
@@ -507,13 +513,13 @@ export interface FileRoutesByFullPath {
   '/inbox': typeof AppInboxRoute
   '/notifications': typeof AppNotificationsRoute
   '/sent': typeof AppSentRoute
-  '/settings': typeof AppSettingsRoute
   '/': typeof AppIndexRoute
   '/teams/$teamId': typeof AppTeamsTeamIdRouteRouteWithChildren
   '/admin/$': typeof AppAdminSplatRoute
   '/manage/challenges': typeof AppManageChallengesRoute
   '/manage/projects': typeof AppManageProjectsRoute
   '/manage/tasks': typeof AppManageTasksRoute
+  '/settings/$tab': typeof AppSettingsTabRoute
   '/super-admin/challenge-reports': typeof AppSuperAdminChallengeReportsRoute
   '/super-admin/team-images': typeof AppSuperAdminTeamImagesRoute
   '/super-admin/users': typeof AppSuperAdminUsersRoute
@@ -521,6 +527,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AppAdminIndexRoute
   '/dashboard': typeof AppDashboardIndexRoute
   '/manage/': typeof AppManageIndexRoute
+  '/settings': typeof AppSettingsIndexRoute
   '/super-admin/': typeof AppSuperAdminIndexRoute
   '/superadmin': typeof AppSuperadminIndexRoute
   '/teams': typeof AppTeamsIndexRoute
@@ -581,12 +588,12 @@ export interface FileRoutesByTo {
   '/inbox': typeof AppInboxRoute
   '/notifications': typeof AppNotificationsRoute
   '/sent': typeof AppSentRoute
-  '/settings': typeof AppSettingsRoute
   '/': typeof AppIndexRoute
   '/admin/$': typeof AppAdminSplatRoute
   '/manage/challenges': typeof AppManageChallengesRoute
   '/manage/projects': typeof AppManageProjectsRoute
   '/manage/tasks': typeof AppManageTasksRoute
+  '/settings/$tab': typeof AppSettingsTabRoute
   '/super-admin/challenge-reports': typeof AppSuperAdminChallengeReportsRoute
   '/super-admin/team-images': typeof AppSuperAdminTeamImagesRoute
   '/super-admin/users': typeof AppSuperAdminUsersRoute
@@ -594,6 +601,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AppAdminIndexRoute
   '/dashboard': typeof AppDashboardIndexRoute
   '/manage': typeof AppManageIndexRoute
+  '/settings': typeof AppSettingsIndexRoute
   '/super-admin': typeof AppSuperAdminIndexRoute
   '/superadmin': typeof AppSuperadminIndexRoute
   '/teams': typeof AppTeamsIndexRoute
@@ -655,13 +663,13 @@ export interface FileRoutesById {
   '/_app/inbox': typeof AppInboxRoute
   '/_app/notifications': typeof AppNotificationsRoute
   '/_app/sent': typeof AppSentRoute
-  '/_app/settings': typeof AppSettingsRoute
   '/_app/': typeof AppIndexRoute
   '/_app/teams/$teamId': typeof AppTeamsTeamIdRouteRouteWithChildren
   '/_app/admin/$': typeof AppAdminSplatRoute
   '/_app/manage/challenges': typeof AppManageChallengesRoute
   '/_app/manage/projects': typeof AppManageProjectsRoute
   '/_app/manage/tasks': typeof AppManageTasksRoute
+  '/_app/settings/$tab': typeof AppSettingsTabRoute
   '/_app/super-admin/challenge-reports': typeof AppSuperAdminChallengeReportsRoute
   '/_app/super-admin/team-images': typeof AppSuperAdminTeamImagesRoute
   '/_app/super-admin/users': typeof AppSuperAdminUsersRoute
@@ -669,6 +677,7 @@ export interface FileRoutesById {
   '/_app/admin/': typeof AppAdminIndexRoute
   '/_app/dashboard/': typeof AppDashboardIndexRoute
   '/_app/manage/': typeof AppManageIndexRoute
+  '/_app/settings/': typeof AppSettingsIndexRoute
   '/_app/super-admin/': typeof AppSuperAdminIndexRoute
   '/_app/superadmin/': typeof AppSuperadminIndexRoute
   '/_app/teams/': typeof AppTeamsIndexRoute
@@ -733,13 +742,13 @@ export interface FileRouteTypes {
     | '/inbox'
     | '/notifications'
     | '/sent'
-    | '/settings'
     | '/'
     | '/teams/$teamId'
     | '/admin/$'
     | '/manage/challenges'
     | '/manage/projects'
     | '/manage/tasks'
+    | '/settings/$tab'
     | '/super-admin/challenge-reports'
     | '/super-admin/team-images'
     | '/super-admin/users'
@@ -747,6 +756,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/manage/'
+    | '/settings'
     | '/super-admin/'
     | '/superadmin'
     | '/teams'
@@ -807,12 +817,12 @@ export interface FileRouteTypes {
     | '/inbox'
     | '/notifications'
     | '/sent'
-    | '/settings'
     | '/'
     | '/admin/$'
     | '/manage/challenges'
     | '/manage/projects'
     | '/manage/tasks'
+    | '/settings/$tab'
     | '/super-admin/challenge-reports'
     | '/super-admin/team-images'
     | '/super-admin/users'
@@ -820,6 +830,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/manage'
+    | '/settings'
     | '/super-admin'
     | '/superadmin'
     | '/teams'
@@ -880,13 +891,13 @@ export interface FileRouteTypes {
     | '/_app/inbox'
     | '/_app/notifications'
     | '/_app/sent'
-    | '/_app/settings'
     | '/_app/'
     | '/_app/teams/$teamId'
     | '/_app/admin/$'
     | '/_app/manage/challenges'
     | '/_app/manage/projects'
     | '/_app/manage/tasks'
+    | '/_app/settings/$tab'
     | '/_app/super-admin/challenge-reports'
     | '/_app/super-admin/team-images'
     | '/_app/super-admin/users'
@@ -894,6 +905,7 @@ export interface FileRouteTypes {
     | '/_app/admin/'
     | '/_app/dashboard/'
     | '/_app/manage/'
+    | '/_app/settings/'
     | '/_app/super-admin/'
     | '/_app/superadmin/'
     | '/_app/teams/'
@@ -969,13 +981,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
-    '/_app/settings': {
-      id: '/_app/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AppSettingsRouteImport
-      parentRoute: typeof AppRouteRoute
-    }
     '/_app/sent': {
       id: '/_app/sent'
       path: '/sent'
@@ -1046,6 +1051,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSuperAdminIndexRouteImport
       parentRoute: typeof AppSuperAdminRouteRoute
     }
+    '/_app/settings/': {
+      id: '/_app/settings/'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AppSettingsIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/manage/': {
       id: '/_app/manage/'
       path: '/'
@@ -1094,6 +1106,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/super-admin/challenge-reports'
       preLoaderRoute: typeof AppSuperAdminChallengeReportsRouteImport
       parentRoute: typeof AppSuperAdminRouteRoute
+    }
+    '/_app/settings/$tab': {
+      id: '/_app/settings/$tab'
+      path: '/settings/$tab'
+      fullPath: '/settings/$tab'
+      preLoaderRoute: typeof AppSettingsTabRouteImport
+      parentRoute: typeof AppRouteRoute
     }
     '/_app/manage/tasks': {
       id: '/_app/manage/tasks'
@@ -1620,13 +1639,14 @@ interface AppRouteRouteChildren {
   AppInboxRoute: typeof AppInboxRoute
   AppNotificationsRoute: typeof AppNotificationsRoute
   AppSentRoute: typeof AppSentRoute
-  AppSettingsRoute: typeof AppSettingsRoute
   AppIndexRoute: typeof AppIndexRoute
   AppTeamsTeamIdRouteRoute: typeof AppTeamsTeamIdRouteRouteWithChildren
   AppAdminSplatRoute: typeof AppAdminSplatRoute
+  AppSettingsTabRoute: typeof AppSettingsTabRoute
   AppTeamsNewRoute: typeof AppTeamsNewRoute
   AppAdminIndexRoute: typeof AppAdminIndexRoute
   AppDashboardIndexRoute: typeof AppDashboardIndexRoute
+  AppSettingsIndexRoute: typeof AppSettingsIndexRoute
   AppSuperadminIndexRoute: typeof AppSuperadminIndexRoute
   AppTeamsIndexRoute: typeof AppTeamsIndexRoute
   AppAdminProjectsNewRoute: typeof AppAdminProjectsNewRoute
@@ -1673,13 +1693,14 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppInboxRoute: AppInboxRoute,
   AppNotificationsRoute: AppNotificationsRoute,
   AppSentRoute: AppSentRoute,
-  AppSettingsRoute: AppSettingsRoute,
   AppIndexRoute: AppIndexRoute,
   AppTeamsTeamIdRouteRoute: AppTeamsTeamIdRouteRouteWithChildren,
   AppAdminSplatRoute: AppAdminSplatRoute,
+  AppSettingsTabRoute: AppSettingsTabRoute,
   AppTeamsNewRoute: AppTeamsNewRoute,
   AppAdminIndexRoute: AppAdminIndexRoute,
   AppDashboardIndexRoute: AppDashboardIndexRoute,
+  AppSettingsIndexRoute: AppSettingsIndexRoute,
   AppSuperadminIndexRoute: AppSuperadminIndexRoute,
   AppTeamsIndexRoute: AppTeamsIndexRoute,
   AppAdminProjectsNewRoute: AppAdminProjectsNewRoute,

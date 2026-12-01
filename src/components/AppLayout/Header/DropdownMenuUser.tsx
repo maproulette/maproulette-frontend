@@ -57,7 +57,7 @@ export const DropdownMenuUser = ({ user }: { user: User }) => {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link to="/settings">
+          <Link to="/settings/$tab" params={{ tab: 'general' }}>
             <CircleUser className="size-4" aria-hidden="true" />{' '}
             {t({
               id: 'appLayout.header.userMenu.accountSettings',
