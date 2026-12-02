@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v4.1.0] - 2026-12-01
+
+* Overpass QL queries are now run in the browser, not by the backend. The UI is similar to Overpass Turbo. This gives challenge authors feedback about what tasks will end up in their challenge before they create it.
+* You can choose which Overpass API server you want to use in your account settings.
+* MapRoulette's UI now uses API v3 for challenge building/rebuilding (PUT /api/v3/challenge/:id/tasks). Rebuilding a challenge now takes seconds instead of minutes.
+* Support for Remote GeoJSON challenges (where the author supplies a URL to a GeoJSON file and the backend fetches it to build or rebuild tasks) has been removed. If you previously used this feature, you can download the GeoJSON file from that URL and then upload it to MapRoulette via the web UI or API.
+* Adds a new tab in settings for managing access tokens. These tokens only work with /api/v3/ endpoints, which are still experimental.
+* Fix lasso selection for task bundling so it works better on touch screens
+* Update translations for many languages. Merci beaucoup to our French-speaking volunteer translators, who have translated almost all of the UI into French just two weeks after the release of v4.0.
+
 ## [v4.0.2] - 2026-11-20
 
 * Tweak the new UI's theme to bring back a little of MapRoulette 3's visual identity
