@@ -1833,7 +1833,7 @@
     "string": "Open project management docs"
   },
   "manageProjectDetail.content.viewProjectPage": {
-    "string": "View project page"
+    "string": "Gweld tudalen y prosiect"
   },
   "manageProjectDetail.managers.added": {
     "string": "{name} can now manage this project"
@@ -2241,10 +2241,10 @@
     "string": "Notify in app"
   },
   "notifications.empty.all": {
-    "string": "No notifications yet"
+    "string": "Dim hysbysiadau eto"
   },
   "notifications.empty.unread": {
-    "string": "No unread notifications"
+    "string": "Dim hysbysiadau heb eu darllen"
   },
   "notifications.item.challengeComment": {
     "string": "<b>{user}</b> commented on <b>{challenge}</b>"
@@ -2286,7 +2286,7 @@
     "string": "Ni ellir dadwneud hyn."
   },
   "notificationsPage.deleteConfirm.title": {
-    "string": "{count, plural, one {Delete # notification?} other {Delete # notifications?}}"
+    "string": "{count, plural, one {Dileu # hysbysiad?} two {Dileu # hysbysiad?} many {Dileu # hysbysiad?} other {Dileu # hysbysiad?}}"
   },
   "notificationsPage.item.deleteNotification": {
     "string": "Dileu hysbysiad"
@@ -2793,7 +2793,7 @@
     "string": "Inspect this task"
   },
   "taskEditPage.lockConflictDialog.lockedSince": {
-    "string": "(locked {time})"
+    "string": "(dan glo {time})"
   },
   "taskEditPage.lockConflictDialog.switching": {
     "string": "Wrthi'n newid…"
