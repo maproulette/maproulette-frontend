@@ -34,7 +34,7 @@ describe('formSchema', () => {
     expect(result.success).toBe(false)
   })
 
-  it('rejects a defaultEditor value not present in editorOptions', () => {
+  it('rejects a defaultEditor value that is not an editor', () => {
     const result = formSchema.safeParse({ ...validInput, defaultEditor: 999 })
     expect(result.success).toBe(false)
     if (!result.success) {
@@ -44,8 +44,8 @@ describe('formSchema', () => {
     }
   })
 
-  it('accepts every documented editor option value', () => {
-    for (const value of [-1, 0, 1, 2, 3, 4, 5]) {
+  it('accepts every editor value', () => {
+    for (const value of [0, 1, 2, 3, 4, 5]) {
       const result = formSchema.safeParse({ ...validInput, defaultEditor: value })
       expect(result.success).toBe(true)
     }
@@ -164,12 +164,17 @@ describe('getDefaultValues', () => {
 
   it('falls back to the documented defaults for unset fields', () => {
     expect(getDefaultValues(settingsWithLocale(), 'en-US')).toEqual({
-      defaultEditor: -1,
+      defaultEditor: 0,
       defaultBasemap: -1,
       defaultBasemapId: '',
       email: '',
       locale: 'en-US',
     })
+  })
+
+  it("loads MR3's None editor as iD", () => {
+    const settings = { ...settingsWithLocale(), defaultEditor: -1 }
+    expect(getDefaultValues(settings, 'en-US').defaultEditor).toBe(0)
   })
 })
 

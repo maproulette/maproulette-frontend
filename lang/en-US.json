@@ -1159,6 +1159,25 @@
   "dynamicPluginRoute.loading": {
     "string": "Loading plugin page..."
   },
+  "editors.id.label": {
+    "string": "Edit in iD"
+  },
+  "editors.josm.label": {
+    "string": "Edit in JOSM"
+  },
+  "editors.josmFeatures.label": {
+    "developer_comment": "Load only the task features into JOSM, without the surrounding map data",
+    "string": "Edit just features in JOSM"
+  },
+  "editors.josmLayer.label": {
+    "string": "Edit in new JOSM layer"
+  },
+  "editors.level0.label": {
+    "string": "Edit in Level0"
+  },
+  "editors.rapid.label": {
+    "string": "Edit in Rapid"
+  },
   "errorBoundary.actions.goHome": {
     "string": "Go Home"
   },
@@ -2332,6 +2351,10 @@
   "settings.general.basemapLabel": {
     "string": "Default Basemap"
   },
+  "settings.general.basemapNone": {
+    "developer_comment": "Default basemap option. It means the map will show the challenge's default basemap",
+    "string": "None"
+  },
   "settings.general.basemapPlaceholder": {
     "string": "Select a default basemap"
   },
@@ -2975,9 +2998,6 @@
   "taskEditPage.taskActions.editorButton.defaultUpdated": {
     "string": "Default editor updated"
   },
-  "taskEditPage.taskActions.editorButton.editorFallback": {
-    "string": "editor"
-  },
   "taskEditPage.taskActions.editorButton.josmNoResponse": {
     "string": "JOSM didn't respond. Is it running with Remote Control enabled?"
   },
@@ -3005,23 +3025,11 @@
   "taskEditPage.taskActions.editorButton.setDefaultEditor": {
     "string": "Set Default Editor:"
   },
-  "taskEditPage.taskActions.editorButton.short.id": {
-    "string": "iD"
-  },
-  "taskEditPage.taskActions.editorButton.short.josm": {
-    "string": "JOSM"
-  },
   "taskEditPage.taskActions.editorButton.short.josmFeatures": {
     "string": "JOSM Features"
   },
   "taskEditPage.taskActions.editorButton.short.josmLayer": {
     "string": "JOSM Layer"
-  },
-  "taskEditPage.taskActions.editorButton.short.level0": {
-    "string": "Level0"
-  },
-  "taskEditPage.taskActions.editorButton.short.rapid": {
-    "string": "Rapid"
   },
   "taskEditPage.taskActions.lockButton.lock": {
     "string": "Lock"

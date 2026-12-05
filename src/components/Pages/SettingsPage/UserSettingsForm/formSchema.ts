@@ -1,16 +1,23 @@
 import z from 'zod'
 import { BASEMAP_CURRENT, CHALLENGE_BASEMAP } from '@/components/Map/basemap'
-import { baseMapOptions, editorOptions } from '@/data/account.json'
 import type { TranslateFn } from '@/i18n'
 import { type Locale, localeOptions, normalizeLocale } from '@/i18n/locales'
+import { EDITORS, preferredEditor } from '@/lib/editors'
 import type { UserSettings } from '@/types/User'
+
+export const BASEMAP_LAYERS: Record<string, string> = {
+  Bing: 'Bing Maps Aerial',
+  EsriWorldImagery: 'Esri World Imagery',
+  EsriWorldImageryClarity: 'Esri World Imagery (Clarity) Beta',
+  MAPNIK: 'OpenStreetMap (Standard)',
+}
 
 export const makeFormSchema = (t: TranslateFn) =>
   z
     .object({
       defaultEditor: z
         .number()
-        .refine((val) => editorOptions.some((option) => option.value === val), {
+        .refine((val) => EDITORS.includes(val), {
           message: t({
             id: 'settings.general.invalidEditor',
             defaultMessage: 'Invalid editor option',
@@ -22,8 +29,9 @@ export const makeFormSchema = (t: TranslateFn) =>
         .refine(
           (val) =>
             val === BASEMAP_CURRENT ||
+            val === CHALLENGE_BASEMAP.none ||
             val === CHALLENGE_BASEMAP.custom ||
-            baseMapOptions.some((option) => option.value === val),
+            Object.hasOwn(BASEMAP_LAYERS, val),
           {
             message: t({
               id: 'settings.general.invalidBasemap',
@@ -85,9 +93,7 @@ const basemapSelection = ({ defaultBasemap, defaultBasemapId }: UserSettings): n
     defaultBasemap === CHALLENGE_BASEMAP.identified
       ? defaultBasemapId
       : LAYER_ID_FOR_BASEMAP[defaultBasemap]
-  return baseMapOptions.some((option) => option.value === layerId) && layerId
-    ? layerId
-    : BASEMAP_CURRENT
+  return layerId && Object.hasOwn(BASEMAP_LAYERS, layerId) ? layerId : BASEMAP_CURRENT
 }
 
 const basemapUrl = (settings: UserSettings): string =>
@@ -117,7 +123,7 @@ export const getDefaultValues = (
   settings: UserSettings,
   fallbackLocale: Locale
 ): SettingsFormValues => ({
-  defaultEditor: settings.defaultEditor ?? -1,
+  defaultEditor: preferredEditor(settings.defaultEditor),
   defaultBasemap: basemapSelection(settings),
   defaultBasemapId: basemapUrl(settings),
   email: settings.email ?? '',
