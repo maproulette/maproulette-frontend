@@ -147,7 +147,7 @@
     "string": "Chwilio heriau a phrosiectau, neu rhowch ID"
   },
   "appLayout.header.globalSearch.taskInChallenge": {
-    "string": "Task {id} in Challenge \"{challenge}\""
+    "string": "Tasg {id} yn Her \"{challenge}\""
   },
   "appLayout.header.languageMenu.translate": {
     "string": "Cyfieithu i'ch iaith chi"
@@ -276,7 +276,7 @@
     "string": "No one has reported this challenge."
   },
   "browsedChallengePage.challengeModals.reportHistory.reportedBy": {
-    "string": "Reported by <link>{user}</link> on {date}"
+    "string": "Adroddwyd gan <link>{user}</link> ar {date}"
   },
   "browsedChallengePage.challengeModals.reportHistory.resolved": {
     "string": "Marciwyd fel {status}"
@@ -294,7 +294,7 @@
     "string": "Agor"
   },
   "browsedChallengePage.challengeModals.reportHistory.title": {
-    "string": "Reports on This Challenge"
+    "string": "Adroddiadau ar yr Her hon"
   },
   "browsedChallengePage.challengeModals.reportHistory.you": {
     "string": "chi"
@@ -1572,7 +1572,7 @@
     "string": "Ynglŷn â dynodyddion tasgau"
   },
   "manageChallengeNew.challengeForm.osmIdPropertyLabel": {
-    "string": "OSM/External Id Property"
+    "string": "Priodwedd OSM/Id Allanol"
   },
   "manageChallengeNew.challengeForm.overpassOptionDescription": {
     "string": "Use Overpass QL to automatically generate tasks from OpenStreetMap data"
@@ -1617,7 +1617,7 @@
     "string": "The feature property to treat as a bundle id. Features sharing a value become a single task with multiple features; features without the property stay as separate tasks. Leave blank for one task per feature."
   },
   "manageChallengeNew.challengeForm.taskBundleIdPropertyLabel": {
-    "string": "Task Bundle Id Property"
+    "string": "Priodwedd Id Bwndel Tasg"
   },
   "manageChallengeNew.challengeForm.taskBundleIdPropertyOverpassWarning": {
     "string": "Grouping features into one task is not available for Overpass queries. Choose a GeoJSON source to use it."
@@ -1650,7 +1650,7 @@
     "string": "Challenge could not be updated"
   },
   "manageChallengeNew.challengeForm.updateSuccessToast": {
-    "string": "Challenge updated successfully"
+    "string": "Diweddarwyd her yn llwyddiannus"
   },
   "manageChallengeNew.challengeForm.validation.agreementRequired": {
     "string": "You must read and accept the Automated Edits code of conduct"
@@ -1680,13 +1680,13 @@
     "string": "A GeoJSON URL is required"
   },
   "manageChallenges.content.bulkEditingLink": {
-    "string": "Bulk Editing Challenges"
+    "string": "Heriau Golygu Swmp"
   },
   "manageChallenges.content.challengeCreationGuideLink": {
-    "string": "Challenge Creation Guide"
+    "string": "Canllaw Creu Heriau"
   },
   "manageChallenges.content.taskPriorityRulesLink": {
-    "string": "Task Priority Rules"
+    "string": "Rheolau Blaenoriaeth Tasgau"
   },
   "manageChallengesBulkEdit.confirm.cancel": {
     "string": "Canslo golygiad"
@@ -1698,16 +1698,16 @@
     "string": "Dim rheol"
   },
   "manageChallengesBulkEdit.confirm.submit": {
-    "string": "Submit bulk edit"
+    "string": "Cyflwyno golygiad swmp"
   },
   "manageChallengesBulkEdit.confirm.title": {
-    "string": "Confirm bulk edit"
+    "string": "Cadarnhau golygiad swmp"
   },
   "manageChallengesBulkEdit.context.saveError": {
     "string": "Ni ellid cadw'r her."
   },
   "manageChallengesBulkEdit.context.saveSuccess": {
-    "string": "{count, plural, one {Updated # challenge} other {Updated # challenges}}"
+    "string": "{count, plural, one {Diweddarwyd # her} two {Diweddarwyd # her} many {Diweddarwyd # her} other {Diweddarwyd # her}}"
   },
   "manageChallengesBulkEdit.field.additionalKeywords": {
     "string": "Allweddeiriau ychwanegol"
@@ -1716,7 +1716,7 @@
     "string": "Map Sylfaenol"
   },
   "manageChallengesBulkEdit.field.dataOriginDate": {
-    "string": "Data origin date"
+    "string": "Dyddiad ffynhonnell data"
   },
   "manageChallengesBulkEdit.field.exportableProperties": {
     "string": "Priodweddau y gellir eu hallforio"
@@ -1746,7 +1746,7 @@
     "string": "The date the task data was sourced."
   },
   "manageChallengesBulkEdit.form.discoveryTitle": {
-    "string": "Discovery and exports"
+    "string": "Darganfod ac allforion"
   },
   "manageChallengesBulkEdit.form.exportablePropertiesDescription": {
     "string": "Comma-separated task properties to include in CSV and GeoJSON exports."
@@ -1761,7 +1761,7 @@
     "string": "Ni ellid cadw \"{name}\""
   },
   "manageChallengesBulkEdit.form.instructionDescription": {
-    "string": "Markdown is supported."
+    "string": "Cefnogir Markdown."
   },
   "manageChallengesBulkEdit.form.noChallenges": {
     "string": "Select at least one challenge to edit"
@@ -1797,7 +1797,7 @@
     "string": "Change several challenges in this project at once"
   },
   "manageChallengesBulkEdit.pageTitle": {
-    "string": "Bulk Edit Challenges"
+    "string": "Heriau Golygu Swmp"
   },
   "manageProjectDetail.challengeSelection.clear": {
     "string": "Clirio dewis"
@@ -2094,7 +2094,7 @@
     "string": "Dilëwch tasgau heb eu cwblhau gyntaf"
   },
   "managementPages.rebuildTasksDialog.title": {
-    "string": "Rebuild Challenge Tasks"
+    "string": "Ail-adeiladu Tasgau Her"
   },
   "managementPages.rebuildTasksDialog.warning": {
     "string": "Rebuilding can duplicate tasks if your feature IDs don't line up, or if old and new data can't be matched."
@@ -2115,10 +2115,10 @@
     "string": "Wrthi'n llwytho rheolwyr..."
   },
   "managers.noMatches": {
-    "string": "No matching users"
+    "string": "Dim defnyddwyr sy'n cyfateb"
   },
   "managers.noTeamMatches": {
-    "string": "No matching teams"
+    "string": "Dim timau sy'n cyfateb"
   },
   "managers.noTeams": {
     "string": "Dim timau eto."
@@ -2238,7 +2238,7 @@
     "string": "Hysbysu ac e-bostio ar unwaith"
   },
   "notificationSubscriptions.level.noEmail": {
-    "string": "Notify in app"
+    "string": "Rhowch wybod yn yr ap"
   },
   "notifications.empty.all": {
     "string": "Dim hysbysiadau eto"
@@ -2334,7 +2334,7 @@
     "string": "Methodd ychwanegyn â rendro"
   },
   "pluginErrorBoundary.titleWithSource": {
-    "string": "Plugin {source} failed"
+    "string": "Methwyd ychwanegyn {source}"
   },
   "plugins.errors.loadPluginFailed": {
     "string": "Failed to load plugin: {error}"
@@ -2373,13 +2373,13 @@
     "string": "Failed to update user settings"
   },
   "settings.account.saveSuccess": {
-    "string": "User settings updated"
+    "string": "Diweddarwyd golygiadau defnyddiwr"
   },
   "settings.account.title": {
     "string": "Cyfrif"
   },
   "settings.general.basemapCustom": {
-    "string": "Custom tile layer…"
+    "string": "Haen teiliau addas…"
   },
   "settings.general.basemapDescription": {
     "string": "Choose the default map background for your tasks."
@@ -2388,7 +2388,7 @@
     "string": "Dysgu am haenau sylfaenol"
   },
   "settings.general.basemapKeepCurrent": {
-    "string": "Keep current basemap"
+    "string": "Cadw'r map sylfaenol cyfredol"
   },
   "settings.general.basemapLabel": {
     "string": "Map Sylfaenol Diofyn"
@@ -2397,7 +2397,7 @@
     "string": "Dewis map sylfaenol diofyn"
   },
   "settings.general.customBasemapLabel": {
-    "string": "Custom Basemap URL"
+    "string": "URL Map Sylfaenol Addas"
   },
   "settings.general.customBasemapRequired": {
     "string": "Enter a tile URL for your custom basemap"
@@ -2415,7 +2415,7 @@
     "string": "Dewis golygydd diofyn"
   },
   "settings.general.invalidBasemap": {
-    "string": "Invalid basemap option"
+    "string": "Opsiwn map sylfaenol annilys"
   },
   "settings.general.invalidEditor": {
     "string": "Opsiwn golygydd annilys"
@@ -2499,7 +2499,7 @@
     "string": "Load plugins dynamically from external URLs. Make sure you trust the source before adding any plugin."
   },
   "settings.remotePlugins.loadedTitle": {
-    "string": "Loaded Remote Plugins"
+    "string": "Ychwanegynnau Pell a Llwythir"
   },
   "settings.remotePlugins.pluginFound": {
     "string": "Daethpwyd o hyd i Ychwanegyn!"
@@ -2514,7 +2514,7 @@
     "string": "Ychwanegynnau Pell"
   },
   "settings.remotePlugins.urlLabel": {
-    "string": "Plugin Module URL"
+    "string": "URL Modiwl Ychwanegyn"
   },
   "settings.submit.noChanges": {
     "string": "Dim newidiadau i'w cadw"
@@ -2547,7 +2547,7 @@
     "string": "Heb ei ennill eto"
   },
   "shared.challengeCard.actionsLabel": {
-    "string": "Actions for {name}"
+    "string": "Camau gweithredu ar gyfer {name}"
   },
   "shared.challengeCard.project": {
     "string": "{name}"
@@ -2613,7 +2613,7 @@
     "string": "uwch-weinyddwr"
   },
   "superAdminChallengeReports.actionedSuccess": {
-    "string": "Report marked actioned"
+    "string": "Marciwyd yr adroddiad fel gweithredwyd"
   },
   "superAdminChallengeReports.activeOnlyLabel": {
     "string": "Only challenges that are still active"
