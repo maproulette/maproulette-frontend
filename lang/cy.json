@@ -27,7 +27,7 @@
     "string": "Fixed your first task."
   },
   "achievement.fixedTask.title": {
-    "string": "First Fix"
+    "string": "Cywiriad Cyntaf"
   },
   "achievement.mappedBuildings.description": {
     "string": "Contributed to mapping buildings."
@@ -51,7 +51,7 @@
     "string": "Contributed to mapping roads."
   },
   "achievement.mappedRoads.title": {
-    "string": "Road Warrior"
+    "string": "Rhyfelwr Ffyrdd"
   },
   "achievement.mappedTransit.description": {
     "string": "Contributed to mapping transit."
@@ -123,13 +123,13 @@
     "string": "Cau baner"
   },
   "appLayout.footer.backendVersion": {
-    "string": "Backend v{version}"
+    "string": "Ôl v{version}"
   },
   "appLayout.footer.documentation": {
     "string": "Dogfennaeth"
   },
   "appLayout.footer.frontendVersion": {
-    "string": "Frontend v{version}"
+    "string": "Blaen v{version}"
   },
   "appLayout.footer.github": {
     "string": "GitHub"
@@ -1662,10 +1662,10 @@
     "string": "A changeset source is required"
   },
   "manageChallengeNew.challengeForm.validation.descriptionRequired": {
-    "string": "Description is required"
+    "string": "Mae angen disgrifiad"
   },
   "manageChallengeNew.challengeForm.validation.instructionRequired": {
-    "string": "Instructions are required"
+    "string": "Mae angen cyfarwyddiadau"
   },
   "manageChallengeNew.challengeForm.validation.localGeoJSONRequired": {
     "string": "Lanlwythwch ffeil GeoJSON"
@@ -1923,7 +1923,7 @@
     "string": "GeoJSON must be valid JSON"
   },
   "manageTaskEdit.form.geoJSONRequired": {
-    "string": "GeoJSON is required"
+    "string": "Mae angen GeoJSON"
   },
   "manageTaskEdit.form.geoJsonDescription": {
     "string": "GeoJSON for this task (point, line or polygon). Must be valid JSON."
@@ -2451,7 +2451,7 @@
     "string": "Loading notification preferences..."
   },
   "settings.notifications.notifyMeAbout": {
-    "string": "Notify me about"
+    "string": "Rhowch wybod i mi am y canlynol"
   },
   "settings.plugins.addButton": {
     "string": "Ychwanegu"
@@ -3495,7 +3495,7 @@
     "string": "gwerth"
   },
   "teamImages.currentHeading": {
-    "string": "In use"
+    "string": "Defnyddir"
   },
   "teamImages.deleteDisabledReason": {
     "string": "Only a team admin, or the requester of an image still awaiting review, can remove it"
@@ -3507,7 +3507,7 @@
     "string": "Tynnu {name}"
   },
   "teamImages.deleteSuccess": {
-    "string": "Image removed"
+    "string": "Tynnwyd y llun"
   },
   "teamImages.description": {
     "string": "The image this team can put on its challenges. A team has one image: anyone on the team can request a replacement, and once a super admin approves it, it takes over from the current one on every challenge using it."
@@ -3519,10 +3519,10 @@
     "string": "PNG, JPEG, WebP or GIF, up to {max}MB. Square images look best."
   },
   "teamImages.fileLabel": {
-    "string": "Image file"
+    "string": "Ffeil llun"
   },
   "teamImages.heading": {
-    "string": "Challenge image"
+    "string": "Llun her"
   },
   "teamImages.loadError": {
     "string": "Could not load this team's image."
