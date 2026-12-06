@@ -2787,7 +2787,7 @@
     "string": "Mae gennych gloi ar dasg #{taskId} yn \"{challengeName}\" o hyd. Dylech ei rhyddhau er mwyn cloi'r dasg hon yn lle hynny."
   },
   "taskEditPage.lockConflictDialog.goBack": {
-    "string": "Go back to previous task"
+    "string": "Mynd yn ôl i'r dasg flaenorol"
   },
   "taskEditPage.lockConflictDialog.inspect": {
     "string": "Edrych ar y dasg hon"
@@ -3066,10 +3066,10 @@
     "string": "Mewn Bwndel"
   },
   "taskEditPage.taskInfoHeader.noChallengeDescription": {
-    "string": "This challenge has no description"
+    "string": "Nid oes disgrifiad gan yr her hon"
   },
   "taskEditPage.taskInfoHeader.noProjectDescription": {
-    "string": "This project has no description"
+    "string": "Nid oes disgrifiad gan y prosiect hwn"
   },
   "taskEditPage.taskInfoHeader.readChallengeDescription": {
     "string": "Make sure that you have read the challenge description as it could have important information not mentioned in the task instructions"
