@@ -62,7 +62,7 @@ test('iD opens on openstreetmap.org with the task element, map, comment, source 
     expect(hash.get('background')).toBe('Bing')
     mapParam(hash.get('map'))
   }).toPass({ timeout: 30_000 })
-  await expect(page.getByText('Opening task in Edit in iD').first()).toBeVisible()
+  await expect(page.getByText('Opening task in iD').first()).toBeVisible()
 })
 
 test('Rapid opens with the task element, an unescaped map position and the changeset comment', async ({
@@ -96,7 +96,7 @@ test('Level0 opens centred on the task with its element and the changeset commen
   const env = await runtimeEnv(page)
   await startMapping(page, editorTask.task.id)
 
-  const url = new URL(await launchInNewTab(page, 'Edit in level0'))
+  const url = new URL(await launchInNewTab(page, 'Edit in Level0'))
   expect(`${url.origin}${url.pathname}`).toBe(env.level0EditorUrl)
   const [lat, lng] = (url.searchParams.get('center') ?? '').split(',').map(Number)
   expectNearTask(lat, lng)
