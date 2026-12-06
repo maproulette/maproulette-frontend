@@ -231,7 +231,7 @@
     "string": "Rheoli Her"
   },
   "browsedChallengePage.actionButtons.mustLoginToReport": {
-    "string": "You must be logged in to report a challenge"
+    "string": "Rhaid i chi fewngofnodi i roi gwybod am her"
   },
   "browsedChallengePage.actionButtons.reportChallengeTitle": {
     "string": "Rhoi gwybod am yr her"
@@ -852,10 +852,10 @@
     "string": "prosiectau"
   },
   "common.rebuildTasks": {
-    "string": "Ailadeiladu tasgau"
+    "string": "Ail-greu tasgau"
   },
   "common.rebuildTasksFailed": {
-    "string": "Ni ellid ailadeiladu tasgau"
+    "string": "Ni ellid ail-greu tasgau"
   },
   "common.recentActivity": {
     "string": "Gweithgarwch Diweddar"
@@ -1062,7 +1062,7 @@
     "string": "Methwyd â llwytho"
   },
   "dashboard.profile.achievements": {
-    "string": "Achievements ({earned, number} of {total, number})"
+    "string": "Cyflawniadau ({earned, number} o {total, number})"
   },
   "dashboard.profile.osmProfile": {
     "string": "Proffil OpenStreetMap"
@@ -1161,7 +1161,7 @@
     "string": "Unrhyw un"
   },
   "exploreChallenges.filterBar.filtersToggle": {
-    "string": "{count, plural, =0 {Filters} one {Filters (#)} other {Filters (#)}}"
+    "string": "{count, plural, =0 {Filters} un {Filters (#)} arall {Filters (#)}}"
   },
   "exploreChallenges.filterBar.location.clearAriaLabel": {
     "string": "Clirio lleoliad"
@@ -1290,7 +1290,7 @@
     "string": "Lawrlwytho"
   },
   "manageChallengeDetail.export.description": {
-    "string": "The export applies the table's status, priority and property filters, but covers the whole challenge rather than the current map view."
+    "string": "Mae'r allforiad yn cymhwyso hidlyddion statws, blaenoriaeth a phriodwedd y tabl, ond yn cwmpasu'r her cyfan yn hytrach na'r golwg map cyfredol."
   },
   "manageChallengeDetail.export.docsLink": {
     "string": "Ynglŷn ag allforion heriau"
@@ -1374,7 +1374,7 @@
     "string": "Wrthi'n Diweddaru Tasgau..."
   },
   "manageChallengeDetail.statusIndicator.updatingBody": {
-    "string": "Task statuses are being updated. This page will automatically refresh to show progress."
+    "string": "Mae statws tasgau wrthi'n cael eu diweddaru. Bydd y dudalen hon yn adnewyddu'n awtomatig i ddangos cynnydd."
   },
   "manageChallengeDetail.tasksExplorer.clearAllFiltersTitle": {
     "string": "Clirio pob hidlydd"
@@ -1551,7 +1551,7 @@
     "string": "Upload a GeoJSON file from your computer"
   },
   "manageChallengeNew.challengeForm.localGeoJSONOptionTitle": {
-    "string": "I want to upload a GeoJSON file"
+    "string": "Hoffwn i lanlwytho ffeil GeoJSON"
   },
   "manageChallengeNew.challengeForm.localGeoJSONReadOnlyBody": {
     "string": "This challenge was built from an uploaded GeoJSON file, which can't be shown here. To replace it with fresh GeoJSON, use Rebuild Tasks when managing your challenge."
@@ -1578,7 +1578,7 @@
     "string": "Use Overpass QL to automatically generate tasks from OpenStreetMap data"
   },
   "manageChallengeNew.challengeForm.overpassOptionTitle": {
-    "string": "I want to provide an Overpass query"
+    "string": "Hoffwn i roi ymholiad Overpass"
   },
   "manageChallengeNew.challengeForm.overpassQLDescription": {
     "string": "Overpass query language to automatically generate tasks for this challenge. Please see the <docs>docs</docs> for important details and common pitfalls when creating challenges using Overpass queries."
@@ -1626,7 +1626,7 @@
     "string": "Choose how you want to provide task data for this challenge."
   },
   "manageChallengeNew.challengeForm.taskDataReadOnlyDescription": {
-    "string": "The data source is set when the challenge is created. To regenerate tasks from updated data, use Rebuild Tasks when managing the challenge."
+    "string": "Mae'r ffynhonell data yn cael ei osod wrth greu'r her. Er mwyn ailgynhyrchu tasgau gan ddefnyddio data wedi'u diweddaru, defnyddiwch Ail-greu Tasgau wrth reoli'r her."
   },
   "manageChallengeNew.challengeForm.taskDataTitle": {
     "string": "Data tasg"
@@ -1965,7 +1965,7 @@
     "string": "You can find a task ID in the URL or header while working on it."
   },
   "manageTasksOpen.description": {
-    "string": "Open a task by ID to view details or edit it (name, instructions, status, etc.)."
+    "string": "Agor tasg yn ôl ID i weld manylion neu ei olygu (enw, cyfarwyddiadau, statws ac ati)."
   },
   "manageTasksOpen.findChallenge": {
     "string": "Or go to <projects>Projects</projects> or <challenges>Challenges</challenges> to find a challenge, then browse it to open a task and get its ID from the URL."
@@ -2088,13 +2088,13 @@
     "string": "Ymlaen"
   },
   "managementPages.rebuildTasksDialog.rebuilding": {
-    "string": "Wrthi'n ailadeiladu…"
+    "string": "Wrthi'n ail-greu…"
   },
   "managementPages.rebuildTasksDialog.removeIncomplete": {
     "string": "Dilëwch tasgau heb eu cwblhau gyntaf"
   },
   "managementPages.rebuildTasksDialog.title": {
-    "string": "Ail-adeiladu Tasgau Her"
+    "string": "Ail-greu Tasgau Her"
   },
   "managementPages.rebuildTasksDialog.warning": {
     "string": "Rebuilding can duplicate tasks if your feature IDs don't line up, or if old and new data can't be matched."
@@ -2259,7 +2259,7 @@
     "string": "Gwnaeth <b>{user}</b> eich crybwyll ar <b>{challenge}</b>"
   },
   "notifications.item.mentionOnTask": {
-    "string": "<b>{user}</b> mentioned you on task {taskId}"
+    "string": "Gwnaeth <b>{user}</b> eich crybwyll ar dasg {taskId}"
   },
   "notifications.item.reviewed": {
     "string": "Adolygodd <b>{user}</b>dasg {taskId}"
@@ -2268,7 +2268,7 @@
     "string": "Rhywun"
   },
   "notifications.item.teamInvite": {
-    "string": "<b>{user}</b> invited you to join <b>{team}</b>"
+    "string": "Gwnaeth <b>{user}</b> eich gwahodd i ymuno â <b>{team}</b>"
   },
   "notifications.item.unlockRequested": {
     "string": "Gofynnodd <b>{user}</b> i chi ddatgloi tasg {taskId}"
@@ -2337,10 +2337,10 @@
     "string": "Methwyd ychwanegyn {source}"
   },
   "plugins.errors.loadPluginFailed": {
-    "string": "Failed to load plugin: {error}"
+    "string": "Methwyd â llwytho ychwanegyn: {error}"
   },
   "plugins.errors.loadPreferencesFailed": {
-    "string": "Failed to load plugin preferences"
+    "string": "Methwyd â llwytho dewisiadau ychwanegyn"
   },
   "plugins.errors.notAuthenticated": {
     "string": "Heb ei awdurdodi"
@@ -2370,7 +2370,7 @@
     "string": "Creu a golygu heriau"
   },
   "settings.account.saveError": {
-    "string": "Failed to update user settings"
+    "string": "Methwyd â llwytho gosodiadau defnyddiwr"
   },
   "settings.account.saveSuccess": {
     "string": "Diweddarwyd golygiadau defnyddiwr"
@@ -2406,7 +2406,7 @@
     "string": "Choose your preferred editor for mapping tasks."
   },
   "settings.general.editorDocsLink": {
-    "string": "Learn about the editor choices"
+    "string": "Dysgu am ddewisiadau'r golygydd"
   },
   "settings.general.editorLabel": {
     "string": "Golygydd Diofyn"
@@ -2439,7 +2439,7 @@
     "string": "Choose which notifications you receive, and whether they're also emailed to you (immediately or as a daily digest)."
   },
   "settings.notifications.docsLink": {
-    "string": "Learn about notifications and email"
+    "string": "Dysgu am hysbysiadau ac e-bost"
   },
   "settings.notifications.emailDescription": {
     "string": "If you request emails below, they will be sent here."
@@ -2526,7 +2526,7 @@
     "string": "Cuddio QR"
   },
   "shareLink.popover.qrCanvas": {
-    "string": "QR code for share URL"
+    "string": "Cod QR ar gyfer rhannu'r URL"
   },
   "shareLink.popover.qrCode": {
     "string": "Cod QR"
@@ -2634,7 +2634,7 @@
     "string": "{project} · reported by <link>{user}</link> on {date}"
   },
   "superAdminChallengeReports.resolvedMeta": {
-    "string": "{status} by <link>{user}</link> on {date}"
+    "string": "{status} gan <link>{user}</link> ar {date}"
   },
   "superAdminChallengeReports.title": {
     "string": "Adroddiadau heriau"
@@ -2898,7 +2898,7 @@
     "string": "Cwblhau Tasg #{id}"
   },
   "taskEditPage.taskActionModal.toast.commentFailed": {
-    "string": "The task status was saved, but your comment could not be."
+    "string": "Cadwyd statws y tasg, ond nid eich sylw."
   },
   "taskEditPage.taskActionModal.toast.loadingNext": {
     "string": "Wrthi'n llwytho'r dasg nesaf..."
@@ -3042,7 +3042,7 @@
     "string": "Ni ellid hepgor y dasg hon"
   },
   "taskEditPage.taskActions.skipButton.title": {
-    "string": "Skip this task (preserves status)"
+    "string": "Hepgor y dasg hon (yn cadw'r statws)"
   },
   "taskEditPage.taskActions.startMapping.differentTask": {
     "string": "Tasg wahanol"
@@ -3381,7 +3381,7 @@
     "string": "Draw rectangle for {tier} priority"
   },
   "taskPrioritizationPage.boundsDrawControl.helpIdle": {
-    "string": "Pan and zoom the map. Pick a tool to draw or edit this tier’s bounds."
+    "string": "Symud a chwyddo'r map. Dewiswch adnodd i lunio neu olygu ffiniau'r haen hwn."
   },
   "taskPrioritizationPage.boundsDrawControl.helpPolygon": {
     "string": "Click to drop each vertex; double-click or press Enter to finish. Use this for any non-rectangular area."
