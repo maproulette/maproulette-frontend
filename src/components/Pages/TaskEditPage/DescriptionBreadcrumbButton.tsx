@@ -16,6 +16,7 @@ interface Props {
   /** Reason the button is unavailable, shown in the tooltip instead of the label. */
   disabledReason?: string
   onClick: () => void
+  onDismiss?: () => void
 }
 
 /**
@@ -23,8 +24,8 @@ interface Props {
  *
  * While the description is still unread (the mapper never passed the challenge page) the
  * button glows to keep drawing the eye, and a callout explains why. The callout is not a
- * hover tooltip: it opens on arrival and stays until the mapper closes it or reads the
- * description, so it can't be missed by never hovering.
+ * hover tooltip: it opens on arrival and stays until the mapper closes it, interacts with the
+ * page, or reads the description, so it can't be missed by never hovering.
  */
 export const DescriptionBreadcrumbButton = ({
   icon: Icon,
@@ -34,6 +35,7 @@ export const DescriptionBreadcrumbButton = ({
   disabled = false,
   disabledReason,
   onClick,
+  onDismiss,
 }: Props) => {
   const { t } = useIntl()
   const [calloutOpen, setCalloutOpen] = useState(false)
@@ -41,6 +43,11 @@ export const DescriptionBreadcrumbButton = ({
   useEffect(() => {
     setCalloutOpen(recommended)
   }, [recommended])
+
+  const dismiss = () => {
+    setCalloutOpen(false)
+    onDismiss?.()
+  }
 
   const button = (
     <button
@@ -70,16 +77,16 @@ export const DescriptionBreadcrumbButton = ({
           align="start"
           aria-label={label}
           className="w-80 p-3"
-          // Stays put until it's closed deliberately, and never steals focus on arrival.
-          onEscapeKeyDown={(event) => event.preventDefault()}
-          onInteractOutside={(event) => event.preventDefault()}
+          onEscapeKeyDown={dismiss}
+          onPointerDownOutside={dismiss}
+          onFocusOutside={(event) => event.preventDefault()}
           onOpenAutoFocus={(event) => event.preventDefault()}
         >
           <div className="flex items-start gap-2">
             <p className="text-fg text-sm">{recommendationLabel}</p>
             <button
               type="button"
-              onClick={() => setCalloutOpen(false)}
+              onClick={dismiss}
               aria-label={t({ id: 'common.close', defaultMessage: 'Close' })}
               className="-mr-1 -mt-1 shrink-0 cursor-pointer rounded-sm p-1 text-fg-subtle transition-colors hover:text-fg"
             >

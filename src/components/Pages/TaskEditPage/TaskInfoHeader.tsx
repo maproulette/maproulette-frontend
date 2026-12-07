@@ -235,6 +235,7 @@ export const TaskInfoHeader = ({
                       'Make sure that you have read the challenge description as it could have important information not mentioned in the task instructions',
                   })}
                   recommended={relation === 'primary' && recommended}
+                  onDismiss={markDescriptionRead}
                   disabled={!challengeDescription}
                   disabledReason={t({
                     id: 'taskEditPage.taskInfoHeader.noChallengeDescription',
