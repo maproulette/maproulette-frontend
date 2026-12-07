@@ -65,10 +65,10 @@ export const STATUS_BAR_COLORS: Record<number, string> = {
 
 /** Solid status-colored button, for the statuses a mapper can set a task to. */
 export const STATUS_BUTTON_COLORS: Record<number, string> = {
-  1: 'bg-status-fixed text-steel-950 hover:bg-status-fixed/85',
-  2: 'bg-status-false-positive text-steel-950 hover:bg-status-false-positive/85',
-  5: 'bg-status-already-fixed text-steel-950 hover:bg-status-already-fixed/85',
-  6: 'bg-status-too-hard text-steel-950 hover:bg-status-too-hard/85',
+  1: 'bg-status-fixed text-black hover:bg-status-fixed/85',
+  2: 'bg-status-false-positive text-black hover:bg-status-false-positive/85',
+  5: 'bg-status-already-fixed text-black hover:bg-status-already-fixed/85',
+  6: 'bg-status-too-hard text-black hover:bg-status-too-hard/85',
 }
 
 /** Soft pill: a tint of the status color behind ordinary text. */
