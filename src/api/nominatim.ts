@@ -8,6 +8,7 @@ export interface PlaceSuggestion {
   place_id: string
   osm_type?: OsmType
   osm_id?: number
+  class?: string
   type?: string
   importance?: number
   boundingbox?: string[]
@@ -47,16 +48,8 @@ const fetchJSON = async <T>(path: string, params: Record<string, string>, signal
   return (await response.json()) as T
 }
 
-/**
- * Places matching the query that are areas, since only an area can be used to
- * filter challenges by location. Nominatim can't filter by geometry type, so
- * this asks for (heavily simplified) geometries and filters them here.
- */
-export const searchAreas = async (
-  query: string,
-  signal?: AbortSignal
-): Promise<PlaceSuggestion[]> => {
-  const places = await fetchJSON<Array<PlaceSuggestion & { geojson?: Geometry }>>(
+const searchWithGeometry = (query: string, signal?: AbortSignal) =>
+  fetchJSON<Array<PlaceSuggestion & { geojson?: Geometry }>>(
     '/search',
     {
       format: 'json',
@@ -68,8 +61,60 @@ export const searchAreas = async (
     },
     signal
   )
+
+/**
+ * Places matching the query that are areas, since only an area can bound an
+ * Overpass search. Nominatim can't filter by geometry type, so
+ * this asks for (heavily simplified) geometries and filters them here.
+ */
+export const searchAreas = async (
+  query: string,
+  signal?: AbortSignal
+): Promise<PlaceSuggestion[]> => {
+  const places = await searchWithGeometry(query, signal)
   return places
     .filter((place) => isAreaGeometry(place.geojson))
+    .slice(0, 8)
+    .map(({ geojson: _, ...place }) => place)
+}
+
+const COORDINATES_PATTERN = /^\s*(-?\d+(?:\.\d+)?)\s*(?:,|\s)\s*(-?\d+(?:\.\d+)?)\s*$/
+
+export const parseCoordinates = (query: string): { latitude: number; longitude: number } | null => {
+  const match = COORDINATES_PATTERN.exec(query)
+  if (!match) return null
+  const latitude = Number(match[1])
+  const longitude = Number(match[2])
+  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return null
+  return { latitude, longitude }
+}
+
+const SETTLEMENT_ZOOM = 13
+
+export const searchPlaces = async (
+  query: string,
+  signal?: AbortSignal
+): Promise<PlaceSuggestion[]> => {
+  const coordinates = parseCoordinates(query)
+  if (coordinates) {
+    const place = await fetchJSON<Partial<PlaceSuggestion> & { error?: string }>(
+      '/reverse',
+      {
+        format: 'json',
+        zoom: String(SETTLEMENT_ZOOM),
+        lat: String(coordinates.latitude),
+        lon: String(coordinates.longitude),
+      },
+      signal
+    )
+    return place.error || place.place_id === undefined || place.display_name === undefined
+      ? []
+      : [{ ...place, place_id: place.place_id, display_name: place.display_name }]
+  }
+
+  const places = await searchWithGeometry(query, signal)
+  return places
+    .filter((place) => isAreaGeometry(place.geojson) || place.class === 'place')
     .slice(0, 8)
     .map(({ geojson: _, ...place }) => place)
 }
