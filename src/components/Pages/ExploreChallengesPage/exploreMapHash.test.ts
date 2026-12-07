@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest'
-import { chosenExploreView } from './exploreMapHash'
+// @vitest-environment happy-dom
+import { afterEach, describe, expect, it } from 'vitest'
+import { chosenExploreView, restoredExploreView, saveExploreView } from './exploreMapHash'
 
 describe('chosenExploreView', () => {
   it('carries a view the user moved the map to', () => {
@@ -14,5 +15,25 @@ describe('chosenExploreView', () => {
   it('leaves out a hash that is not a map view', () => {
     expect(chosenExploreView('')).toBeUndefined()
     expect(chosenExploreView('comments')).toBeUndefined()
+  })
+})
+
+describe('restoredExploreView', () => {
+  afterEach(() => {
+    localStorage.clear()
+  })
+
+  it('restores the last view the user left Explore at', () => {
+    saveExploreView('#11/40.7908/-74.0112')
+
+    expect(restoredExploreView()).toBe('11/40.7908/-74.0112')
+  })
+
+  it('restores nothing when the map was never moved', () => {
+    expect(restoredExploreView()).toBeUndefined()
+
+    saveExploreView('#2/0/0')
+
+    expect(restoredExploreView()).toBeUndefined()
   })
 })

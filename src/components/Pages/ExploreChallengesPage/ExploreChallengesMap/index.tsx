@@ -1,12 +1,13 @@
 import { useCallback, useId, useMemo } from 'react'
 import { createPortal } from 'react-dom'
-import { Layer, Source } from 'react-map-gl/maplibre'
+import { Layer, Source, type ViewStateChangeEvent } from 'react-map-gl/maplibre'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { DirectionsSetting, useDirectionsToggle } from '@/components/Map/directions'
 import { MapControls } from '@/components/Map/MapControls'
 import { MapGL } from '@/components/Map/MapGL'
 import { MapSettingsSection } from '@/components/Map/MapSettings'
 import { getCurrentMapStyle } from '@/components/Map/mapStyles'
+import { formatMapHash } from '@/components/Map/mapUrlHash'
 import { ScaleBar } from '@/components/Map/ScaleBar'
 import { StatusLegend } from '@/components/Map/StatusLegend'
 import { ClusterToggle } from '@/components/Map/TaskMarkers/ClusterToggle'
@@ -21,7 +22,7 @@ import { MapLoadingIndicator } from '@/components/shared/MapLoadingIndicator'
 import { useDrawerPortal } from '@/components/TaskInfoPanel/DrawerPortalContext'
 import { TaskInfoDrawer } from '@/components/TaskInfoPanel/TaskInfoDrawer'
 import { useIntl } from '@/i18n'
-import { EXPLORE_INITIAL_VIEW } from '../exploreMapHash'
+import { EXPLORE_INITIAL_VIEW, saveExploreView } from '../exploreMapHash'
 import { BackendClusterLayer } from './BackendClusterLayer'
 import {
   type ExploreMarker,
@@ -87,6 +88,13 @@ export const ExploreChallengesMap = () => {
     [selectedTask]
   )
   const clearSelection = useCallback(() => setSelectedTask(null), [setSelectedTask])
+  const handleMoveEnd = useCallback(
+    (event: ViewStateChangeEvent) => {
+      saveExploreView(formatMapHash(event.target))
+      handleMapMoveEnd()
+    },
+    [handleMapMoveEnd]
+  )
 
   return (
     <div className="relative isolate h-full w-full">
@@ -98,7 +106,7 @@ export const ExploreChallengesMap = () => {
           initialViewState={EXPLORE_INITIAL_VIEW}
           mapStyle={getCurrentMapStyle()}
           onLoad={() => setMapLoaded(true)}
-          onMoveEnd={handleMapMoveEnd}
+          onMoveEnd={handleMoveEnd}
         >
           <LocationPolygonLayer locationGeojson={locationGeojson} />
 
