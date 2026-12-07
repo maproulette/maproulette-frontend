@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import { X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/Popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/Tooltip'
 import { useIntl } from '@/i18n'
@@ -39,6 +39,7 @@ export const DescriptionBreadcrumbButton = ({
 }: Props) => {
   const { t } = useIntl()
   const [calloutOpen, setCalloutOpen] = useState(false)
+  const buttonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setCalloutOpen(recommended)
@@ -49,8 +50,14 @@ export const DescriptionBreadcrumbButton = ({
     onDismiss?.()
   }
 
+  const dismissOutside = (event: Event) => {
+    if (event.target instanceof Node && buttonRef.current?.contains(event.target)) return
+    dismiss()
+  }
+
   const button = (
     <button
+      ref={buttonRef}
       type="button"
       onClick={onClick}
       disabled={disabled}
@@ -78,7 +85,7 @@ export const DescriptionBreadcrumbButton = ({
           aria-label={label}
           className="z-40 w-80 p-3"
           onEscapeKeyDown={dismiss}
-          onPointerDownOutside={dismiss}
+          onPointerDownOutside={dismissOutside}
           onFocusOutside={(event) => event.preventDefault()}
           onOpenAutoFocus={(event) => event.preventDefault()}
         >

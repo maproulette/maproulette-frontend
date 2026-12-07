@@ -19,7 +19,7 @@ const NUDGE = 'Read the challenge description'
 
 let container: HTMLDivElement
 let root: Root
-const mount = (onDismiss: () => void) => {
+const mount = (onDismiss: () => void, onClick: () => void = () => {}) => {
   container = document.createElement('div')
   document.body.appendChild(container)
   root = createRoot(container)
@@ -30,7 +30,7 @@ const mount = (onDismiss: () => void) => {
         label="View challenge description"
         recommendationLabel={NUDGE}
         recommended
-        onClick={() => {}}
+        onClick={onClick}
         onDismiss={onDismiss}
       />
     )
@@ -74,6 +74,24 @@ describe('DescriptionBreadcrumbButton', () => {
     elsewhere.remove()
     expect(onDismiss).toHaveBeenCalledOnce()
     expect(callout()).toBeNull()
+  })
+
+  it('lets a click on the highlighted button itself open the description', async () => {
+    const onClick = vi.fn()
+    const onDismiss = vi.fn()
+    mount(onDismiss, onClick)
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
+    const button = document.querySelector<HTMLButtonElement>(
+      'button[aria-label="View challenge description"]'
+    )
+    act(() => {
+      button?.dispatchEvent(
+        new PointerEvent('pointerdown', { bubbles: true, pointerType: 'mouse' })
+      )
+    })
+    act(() => button?.click())
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(onDismiss).not.toHaveBeenCalled()
   })
 
   it('stays below dialogs so it never covers one', () => {
