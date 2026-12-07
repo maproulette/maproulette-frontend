@@ -76,7 +76,7 @@ export const DescriptionBreadcrumbButton = ({
           side="bottom"
           align="start"
           aria-label={label}
-          className="w-80 p-3"
+          className="z-40 w-80 p-3"
           onEscapeKeyDown={dismiss}
           onPointerDownOutside={dismiss}
           onFocusOutside={(event) => event.preventDefault()}
