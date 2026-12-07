@@ -21,6 +21,7 @@ import { MapLoadingIndicator } from '@/components/shared/MapLoadingIndicator'
 import { useDrawerPortal } from '@/components/TaskInfoPanel/DrawerPortalContext'
 import { TaskInfoDrawer } from '@/components/TaskInfoPanel/TaskInfoDrawer'
 import { useIntl } from '@/i18n'
+import { EXPLORE_INITIAL_VIEW } from '../exploreMapHash'
 import { BackendClusterLayer } from './BackendClusterLayer'
 import {
   type ExploreMarker,
@@ -94,11 +95,7 @@ export const ExploreChallengesMap = () => {
           id={mapId}
           ref={mapRef}
           hash
-          initialViewState={{
-            longitude: 0,
-            latitude: 0,
-            zoom: 2,
-          }}
+          initialViewState={EXPLORE_INITIAL_VIEW}
           mapStyle={getCurrentMapStyle()}
           onLoad={() => setMapLoaded(true)}
           onMoveEnd={handleMapMoveEnd}
