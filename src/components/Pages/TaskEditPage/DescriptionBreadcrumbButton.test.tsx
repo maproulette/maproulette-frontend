@@ -59,6 +59,30 @@ describe('DescriptionBreadcrumbButton', () => {
     expect(callout()).toBeNull()
   })
 
+  it('closes the callout and reports the dismissal when the mapper taps elsewhere', async () => {
+    const onDismiss = vi.fn()
+    mount(onDismiss)
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
+    const elsewhere = document.createElement('button')
+    document.body.appendChild(elsewhere)
+    act(() => {
+      elsewhere.dispatchEvent(
+        new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' })
+      )
+      elsewhere.click()
+    })
+    elsewhere.remove()
+    expect(onDismiss).toHaveBeenCalledOnce()
+    expect(callout()).toBeNull()
+  })
+
+  it('stays below dialogs so it never covers one', () => {
+    mount(vi.fn())
+    expect(callout()?.closest('[data-radix-popper-content-wrapper] > *')?.className).toMatch(
+      /\bz-40\b/
+    )
+  })
+
   it('closes the callout and reports the dismissal on Escape', () => {
     const onDismiss = vi.fn()
     mount(onDismiss)
