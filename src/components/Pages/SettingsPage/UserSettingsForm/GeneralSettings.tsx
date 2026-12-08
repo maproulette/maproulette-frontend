@@ -20,10 +20,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/Select'
-import { baseMapOptions, editorOptions } from '@/data/account.json'
 import { localeOptions, translateUrl, useIntl } from '@/i18n'
+import { EDITOR_LABELS, EDITORS } from '@/lib/editors'
 import { FieldSubmit } from './FieldSubmit'
-import type { SettingsFormValues } from './formSchema'
+import { BASEMAP_LAYERS, type SettingsFormValues } from './formSchema'
 
 export const GeneralSettings = ({
   form,
@@ -114,9 +114,9 @@ export const GeneralSettings = ({
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {editorOptions.map((option) => (
-                      <SelectItem key={option.value} value={String(option.value)}>
-                        {option.label}
+                    {EDITORS.map((editor) => (
+                      <SelectItem key={editor} value={String(editor)}>
+                        {t(EDITOR_LABELS[editor])}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -170,9 +170,17 @@ export const GeneralSettings = ({
                         })}
                       </SelectItem>
                     )}
-                    {baseMapOptions.map((option) => (
-                      <SelectItem key={option.value} value={String(option.value)}>
-                        {option.label}
+                    <SelectItem value={String(CHALLENGE_BASEMAP.none)}>
+                      {t({
+                        id: 'settings.general.basemapNone',
+                        defaultMessage: 'None',
+                        description:
+                          "Default basemap option. It means the map will show the challenge's default basemap",
+                      })}
+                    </SelectItem>
+                    {Object.entries(BASEMAP_LAYERS).map(([id, name]) => (
+                      <SelectItem key={id} value={id}>
+                        {name}
                       </SelectItem>
                     ))}
                     <SelectItem value={String(CHALLENGE_BASEMAP.custom)}>

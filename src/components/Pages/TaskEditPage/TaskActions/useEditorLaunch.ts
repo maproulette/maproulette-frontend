@@ -11,7 +11,6 @@ import {
   parseOsmFeaturesFromTask,
 } from '@/components/TaskInfoPanel/taskUtils/osmUtils'
 import { useAuthContext } from '@/contexts/AuthContext'
-import { editorOptions } from '@/data/account.json'
 import { josmNoResponseMessage } from '@/hooks/useJosmShortCodes'
 import { useIntl } from '@/i18n'
 import { buildChangesetComment } from '@/lib/changesetComment'
@@ -26,7 +25,7 @@ import {
   editorImageryForStyle,
   josmImageryCommand,
 } from '@/lib/editorImagery'
-import { EDITOR } from '@/lib/editors'
+import { EDITOR, EDITOR_NAMES, preferredEditor } from '@/lib/editors'
 import { openEditorWindow } from '@/lib/editorWindow'
 import { JOSM_HOST, sendJosmCommands } from '@/lib/josmRemoteControl'
 import { logger } from '@/lib/logger'
@@ -74,8 +73,7 @@ export const useEditorLaunch = (task: Task) => {
   const isTagFix = isTagFixTask(task)
   const isChangeFile = isChangeFileTask(task)
 
-  // Get current default editor (default to iD if not set)
-  const defaultEditor = user?.settings?.defaultEditor ?? EDITOR.id
+  const defaultEditor = preferredEditor(user?.settings?.defaultEditor)
 
   const openEditor = useCallback(
     (editorValue: number) => {
@@ -234,12 +232,7 @@ export const useEditorLaunch = (task: Task) => {
           }
         }
 
-        const editorLabel =
-          editorOptions.find((opt) => opt.value === editorValue)?.label ||
-          t({
-            id: 'taskEditPage.taskActions.editorButton.editorFallback',
-            defaultMessage: 'editor',
-          })
+        const editorName = EDITOR_NAMES[editorValue] ?? EDITOR_NAMES[EDITOR.id]
         const notifyOpened = () =>
           toast.success(
             t(
@@ -247,7 +240,7 @@ export const useEditorLaunch = (task: Task) => {
                 id: 'taskEditPage.taskActions.editorButton.openingTaskIn',
                 defaultMessage: 'Opening task in {editor}',
               },
-              { editor: editorLabel }
+              { editor: editorName }
             )
           )
 
@@ -259,7 +252,7 @@ export const useEditorLaunch = (task: Task) => {
                 id: 'taskEditPage.taskActions.editorButton.sendingTaskTo',
                 defaultMessage: 'Sending task to {editor}...',
               },
-              { editor: editorLabel }
+              { editor: editorName }
             )
           )
           void sendJosmCommands(josmCommands).then((opened) => {
@@ -303,8 +296,7 @@ export const useEditorLaunch = (task: Task) => {
     [isChangeFile, t]
   )
 
-  const usualEditor = defaultEditor === -1 ? EDITOR.id : defaultEditor
-  const primaryEditor = unavailableReason(usualEditor) ? CHANGE_FILE_EDITORS[0] : usualEditor
+  const primaryEditor = unavailableReason(defaultEditor) ? CHANGE_FILE_EDITORS[0] : defaultEditor
 
   const openDefaultEditor = useCallback(() => {
     // A tag-fix challenge proposes tag changes that MapRoulette can only apply
