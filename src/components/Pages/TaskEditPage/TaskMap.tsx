@@ -262,7 +262,7 @@ export const TaskMap = () => {
                 <span className="flex items-center gap-1">
                   <span className="h-2 w-2 rounded-full bg-accent" />
                   {idUnsavedCount > 0 && (
-                    <span className="rounded-full bg-mango-500 px-1.5 py-0.5 font-bold text-[10px] text-steel-950 leading-none">
+                    <span className="rounded-full bg-mango-500 px-1.5 py-0.5 font-bold text-[10px] text-black leading-none">
                       {idUnsavedCount}
                     </span>
                   )}
