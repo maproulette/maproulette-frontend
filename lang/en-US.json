@@ -1691,6 +1691,52 @@
   "manageChallenges.content.taskPriorityRulesLink": {
     "string": "Task Priority Rules"
   },
+  "manageChallenges.filters.active": {
+    "developer_comment": "Filter choice: challenges that are not archived",
+    "string": "Active"
+  },
+  "manageChallenges.filters.anyRole": {
+    "developer_comment": "Filter choice: challenges the user has any role on",
+    "string": "Any role"
+  },
+  "manageChallenges.filters.anyVisibility": {
+    "developer_comment": "Filter choice: challenges with any visibility",
+    "string": "Any"
+  },
+  "manageChallenges.filters.archived": {
+    "developer_comment": "Filter choice: challenges that are archived",
+    "string": "Archived"
+  },
+  "manageChallenges.filters.button": {
+    "string": "Filters"
+  },
+  "manageChallenges.filters.count": {
+    "string": "{count, number}"
+  },
+  "manageChallenges.filters.managed": {
+    "string": "Challenges I manage"
+  },
+  "manageChallenges.filters.public": {
+    "developer_comment": "Filter choice: challenges listed for everyone to find",
+    "string": "Public"
+  },
+  "manageChallenges.filters.reset": {
+    "string": "Reset filters"
+  },
+  "manageChallenges.filters.role": {
+    "string": "Your role"
+  },
+  "manageChallenges.filters.state": {
+    "developer_comment": "Heading for the choice between active and archived challenges",
+    "string": "State"
+  },
+  "manageChallenges.filters.unlisted": {
+    "developer_comment": "Filter choice: challenges reachable only by their link",
+    "string": "Unlisted"
+  },
+  "manageChallenges.filters.visibility": {
+    "string": "Visibility"
+  },
   "manageChallengesBulkEdit.confirm.cancel": {
     "string": "Cancel edit"
   },
@@ -2580,6 +2626,9 @@
   },
   "settings.tokens.revoked": {
     "string": "Token revoked"
+  },
+  "settings.tokens.scope.challengesReadDescription": {
+    "string": "List the challenges you have a role on and read their activity feed, including who did what."
   },
   "settings.tokens.scope.challengesWriteDescription": {
     "string": "Replace tasks or update metadata of challenges you can edit."

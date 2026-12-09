@@ -6,7 +6,7 @@ import { createTestQueryClient, queryClientWrapper } from '@/test/queryClient'
 import { renderHook } from '@/test/renderHook'
 import { stubFetch } from '@/test/stubFetch'
 import { waitFor } from '@/test/waitFor'
-import { challengeListingInfiniteOptions, exploreChallengesInfiniteOptions } from './explore'
+import { exploreChallengesInfiniteOptions } from './explore'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -115,55 +115,5 @@ describe('exploreChallengesInfiniteOptions', () => {
 
     const secondCall = fetchMock.mock.calls[1][0] as Request
     expect(secondCall.url).toContain('offset=2')
-  })
-})
-
-describe('challengeListingInfiniteOptions', () => {
-  it('sends the filters and asks for the next page by row offset', async () => {
-    const fetchMock = vi.fn(async (request: Request) => {
-      if (request.url.includes('page=0')) {
-        return new Response(JSON.stringify([challengeA, challengeB]), { status: 200 })
-      }
-      return new Response(JSON.stringify([]), { status: 200 })
-    })
-    vi.stubGlobal('fetch', fetchMock)
-
-    const { result, rerender } = renderHook(
-      () =>
-        useInfiniteQuery(
-          challengeListingInfiniteOptions(
-            [1, 2],
-            {
-              searchString: 'roads',
-              onlyEnabled: true,
-              onlyArchived: false,
-              onlyOwned: true,
-              challengeIds: '7,8',
-            },
-            2
-          )
-        ),
-      { wrapper: queryClientWrapper() }
-    )
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    const firstCall = fetchMock.mock.calls[0][0] as Request
-    expect(firstCall.url).toContain('api/v2/challenges/listing')
-    expect(firstCall.url).toContain('projectIds=1%2C2')
-    expect(firstCall.url).toContain('limit=2')
-    expect(firstCall.url).toContain('searchString=roads')
-    expect(firstCall.url).toContain('onlyEnabled=true')
-    expect(firstCall.url).toContain('onlyOwned=true')
-    expect(firstCall.url).toContain('challengeIds=7%2C8')
-    expect(result.current.hasNextPage).toBe(true)
-
-    await act(async () => {
-      await result.current.fetchNextPage()
-    })
-    rerender()
-    expect(result.current.data?.pages.length).toBe(2)
-    expect(result.current.hasNextPage).toBe(false)
-    const secondCall = fetchMock.mock.calls[1][0] as Request
-    expect(secondCall.url).toContain('page=2')
   })
 })

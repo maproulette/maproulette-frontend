@@ -203,6 +203,11 @@ export const CreateAccessTokenDialog = ({
 const ScopesField = ({ form }: { form: ReturnType<typeof useForm<FormValues>> }) => {
   const { t } = useIntl()
   const scopeDescriptions: Record<TokenScope, string> = {
+    'challenges:read': t({
+      id: 'settings.tokens.scope.challengesReadDescription',
+      defaultMessage:
+        'List the challenges you have a role on and read their activity feed, including who did what.',
+    }),
     'challenges:write': t({
       id: 'settings.tokens.scope.challengesWriteDescription',
       defaultMessage: 'Replace tasks or update metadata of challenges you can edit.',

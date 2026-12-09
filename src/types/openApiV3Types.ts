@@ -4,6 +4,79 @@
  */
 
 export interface paths {
+  '/challenges': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Lists challenges. This returns public challenges and unlisted ones that the user
+     *     has been granted a role on. They are returned newest first unless `q` is used, in
+     *     which case the best matches are returned first.
+     */
+    get: operations['list_challenges']
+    put?: never
+    /**
+     * Creates a challenge owned by the caller. It starts unlisted by default, and has no
+     *     tasks until the user uploads some (see `POST /api/v3/challenges/:id/tasks`).
+     */
+    post: operations['create_challenge']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/challenges/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Returns a challenge. Anyone can read any challenge, including unlisted and archived ones. */
+    get: operations['get']
+    put?: never
+    post?: never
+    /**
+     * Deletes a challenge, with its tasks and its activity. This is meant for undoing a mistaken
+     *     create, so it's allowed only while no one has worked on the challenge's tasks. After that,
+     *     archive the challenge instead.
+     */
+    delete: operations['delete']
+    options?: never
+    head?: never
+    /**
+     * Changes a challenge's settings and lifecycle. Fields left out of the body are left unchanged.
+     *     An archived challenge can't be changed, but a request that sets every field to its current
+     *     value succeeds.
+     */
+    patch: operations['update']
+    trace?: never
+  }
+  '/challenges/{id}/comments': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Lists the comments on a challenge, oldest first. Anyone can read them. */
+    get: operations['list_on_challenge']
+    put?: never
+    /**
+     * Comments on a challenge, as the signed-in user. The challenge's owner and admins are
+     *     notified. This needs a browser session: tokens can't post comments yet.
+     */
+    post: operations['post_on_challenge']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/challenges/{id}/tasks': {
     parameters: {
       query?: never
@@ -30,8 +103,45 @@ export interface paths {
      *     Every feature's work must be the same type. Once a challenge has tasks, every upload
      *     must have the same type of work as they do, or no work if they have none. This member
      *     is provisional: it will be replaced by a new format in the future.
+     *
+     *     Property names starting with `mr:` are reserved. The ones that task reads add (`mr:task_id`,
+     *     `mr:state`, `mr:resolution`, `mr:modified_at`, `mr:mapped_by` and `mr:mapped_at`) are
+     *     dropped, so tasks read from MapRoulette can be uploaded again. `mr:priority` (`high`,
+     *     `medium` or `low`) sets the task's priority. Any unknown key is rejected.
      */
     put: operations['upload']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/events': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Lists what happened to challenges and their tasks, in chronological order.
+     * @description By default, this returns every event on every challenge where the caller has been granted
+     *     a role. Optional filters can narrow to events matching specific criteria.
+     *
+     *     Unlike other lists, a feed has no last page, so callers can poll the endpoint with
+     *     `next_cursor` to get what happened since their last request. Use `cursor=now` if you
+     *     want to start at the present (it returns no events and a cursor at the present).
+     *     A page with fewer than `limit` events means there's nothing more for now. Its cursor
+     *     may move past the last event on the page (to where the feed has been read up to), so
+     *     always continue from `next_cursor`.
+     *
+     *     Events are ordered by when their transaction started, and an event shows up only once no
+     *     running transaction could still add one before it, so a cursor never skips an event. The
+     *     feed can therefore lag by as long as the oldest write in progress.
+     */
+    get: operations['list_events']
+    put?: never
     post?: never
     delete?: never
     options?: never
@@ -115,10 +225,10 @@ export interface paths {
       cookie?: never
     }
     /** Lists the user's active tokens */
-    get: operations['list']
+    get: operations['list_tokens']
     put?: never
     /** Creates a token. The response is the only time the token itself is shown. */
-    post: operations['create']
+    post: operations['create_token']
     delete?: never
     options?: never
     head?: never
@@ -142,18 +252,165 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/tasks/{id}/comments': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Lists the comments on a task, oldest first. Anyone can read them. */
+    get: operations['list_on_task']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
 }
 export type webhooks = Record<string, never>
 export interface components {
   schemas: {
+    ChallengeDto: {
+      /** @description Whether the challenge was ended without being completed. Archiving cannot be undone. */
+      archived: boolean
+      /** @description The bounding box of the challenge's tasks, as `[west, south, east, north]`. */
+      bbox: number[] | null
+      /**
+       * @description A suggested changeset comment for changesets that fix this challenge's tasks. Empty on a
+       *     few challenges from before API v3.
+       */
+      changeset_comment: string
+      /** @description A suggested `source` tag for those changesets. */
+      changeset_source: string | null
+      /** @description Whether the challenge has tasks, none of them is open, and it isn't archived. */
+      complete: boolean
+      cooperative: components['schemas']['CooperativeDto'] | null
+      counts: components['schemas']['CountsDto']
+      /** Format: date-time */
+      created_at: string
+      /** @description What the challenge is about, in Markdown. Empty on a few challenges from before API v3. */
+      description: string
+      difficulty: components['schemas']['Difficulty']
+      id: components['schemas']['ChallengeId']
+      /**
+       * @description The recommended imagery to use when working on this challenge. The string must either
+       *     be an [editor layer index](https://github.com/osmlab/editor-layer-index) id, or a URL
+       *     template for a raster tile server (XYZ, TMS, WMS) using ELI's placeholder syntax.
+       */
+      imagery: string | null
+      /** @description A link to more information, such as an organized editing page. */
+      info_url: string | null
+      /**
+       * @description What mappers should do on each task, in Markdown. `{{property}}` is replaced with the
+       *     task's value for that property. Empty on a few challenges from before API v3.
+       */
+      instruction: string
+      /**
+       * Format: date-time
+       * @description When someone last resolved, skipped or commented on one of its tasks, or commented on
+       *     the challenge. Null if nobody has.
+       */
+      last_activity_at: string | null
+      /**
+       * @description Metadata that authors can add to the challenge for clients to read. These fields
+       *     are not interpreted by the backend. Keys should be namespaced to avoid collisions
+       *     (e.g. `maproulette.org/overpass_query` or `example.com/internal_mr_challenge_type`).
+       */
+      metadata: {
+        [key: string]: string
+      }
+      /**
+       * Format: date-time
+       * @description When the challenge last changed: its settings, its archiving or its tasks' states.
+       *     Changes to its project and to its owner don't count.
+       */
+      modified_at: string
+      name: string
+      /** @description Who the challenge belongs to. */
+      owner: components['schemas']['OwnerDto']
+      /** @description Whether work on the challenge is paused (prevents anyone from resolving tasks). */
+      paused: boolean
+      /** @description Whether the challenge's tasks have priorities, set by the latest upload's `mr:priority`. */
+      prioritized: boolean
+      /**
+       * Format: date-time
+       * @description When tasks were last uploaded, or null if they never were.
+       */
+      tasks_refreshed_at: string | null
+      visibility: components['schemas']['Visibility']
+    }
     /**
      * Format: int32
      * @description A challenge (`challenges.id`).
      */
     ChallengeId: number
+    /** @description Omitted fields are not changed; pass `null` or an empty string explicitly to clear a field. */
+    ChallengePatch: {
+      /**
+       * @description Setting `archived: true` archives the challenge, making it read-only. This cannot be undone.
+       *     Any later attempt to edit the challenge will return 409. Other fields in the request that
+       *     archives the challenge are still applied.
+       */
+      archived?: boolean
+      /** @description Can't be null or empty. */
+      changeset_comment?: string
+      changeset_source?: string | null
+      /** @description Can't be null or empty. */
+      description?: string
+      /** @description Can't be null. */
+      difficulty?: components['schemas']['Difficulty']
+      imagery?: string | null
+      info_url?: string | null
+      /** @description Can't be null or empty. */
+      instruction?: string
+      /** @description Merged into the existing metadata: a string sets a key and `null` deletes it (RFC 7396). */
+      metadata?: {
+        [key: string]: string | null
+      }
+      /** @description The challenge's title; 3 to 255 characters. Can't be null. */
+      name?: string
+      /** @description Whether work on the challenge is paused. Can't be null. */
+      paused?: boolean
+      /** @description Can't be null. */
+      visibility?: components['schemas']['Visibility']
+    }
     Checks: {
       database: components['schemas']['DatabaseCheck']
       pool: components['schemas']['PoolCheck']
+    }
+    /** @description A comment on a challenge or on one of its tasks. */
+    CommentDto: {
+      /** @description The comment, in Markdown, or null if it was deleted. */
+      comment: string | null
+      /** Format: date-time */
+      created_at: string
+      /**
+       * @description The comment's id. Challenge comments and task comments are numbered separately, so
+       *     the id is unique only together with `task_id`.
+       */
+      id: components['schemas']['CommentId']
+      task_id: components['schemas']['TaskId'] | null
+      user: components['schemas']['UserDto'] | null
+    }
+    /**
+     * Format: int32
+     * @description A comment (`task_comments.id` or `challenge_comments.id`).
+     */
+    CommentId: number
+    /** @enum {string} */
+    CooperativeDto: 'tag_fix' | 'change_file'
+    /** @description How many of the challenge's tasks are in each state. */
+    CountsDto: {
+      by_resolution: components['schemas']['ResolutionCountsDto']
+      /** Format: int64 */
+      closed: number
+      /** Format: int64 */
+      open: number
+      /** Format: int64 */
+      resolved: number
     }
     /** @description A newly created token, including the token itself. */
     CreatedToken: components['schemas']['Token'] & {
@@ -176,6 +433,123 @@ export interface components {
     }
     /** @enum {string} */
     DatabaseError: 'timeout' | 'unreachable'
+    /** @enum {string} */
+    Difficulty: 'easy' | 'normal' | 'expert'
+    EventDetailsDto:
+      | {
+          /** @description The mapper's verdict. */
+          resolution: components['schemas']['Resolution']
+          /**
+           * Format: date-time
+           * @description When the mapper's claim on the task began, if they had one.
+           */
+          started_at: string | null
+          /** @enum {string} */
+          type: 'resolved'
+        }
+      | {
+          /**
+           * Format: date-time
+           * @description When the mapper's claim on the task began, if they had one.
+           */
+          started_at: string | null
+          /** @enum {string} */
+          type: 'skipped'
+        }
+      | {
+          /** @description The comment, or null if it was deleted. */
+          comment: string | null
+          /** @enum {string} */
+          type: 'commented'
+        }
+      | {
+          /** @enum {string} */
+          type: 'reopened'
+        }
+      | {
+          /** @enum {string} */
+          type: 'closed'
+        }
+      | {
+          /** @enum {string} */
+          type: 'tasks_uploaded'
+          /** @description What the upload changed. */
+          upload: components['schemas']['UploadSummary']
+        }
+      | {
+          /** @description The challenge's name when it was created. */
+          name: string
+          /** @enum {string} */
+          type: 'challenge_created'
+        }
+      | {
+          /**
+           * @description The names of the settings that changed, as in the challenge's representation
+           *     (`name`, `instruction`, `metadata`, ...).
+           */
+          fields: string[]
+          /** @enum {string} */
+          type: 'settings_changed'
+        }
+      | {
+          /** @enum {string} */
+          type: 'visibility_changed'
+          /** @description The new visibility. */
+          visibility: components['schemas']['Visibility']
+        }
+      | {
+          /** @enum {string} */
+          type: 'paused'
+        }
+      | {
+          /** @enum {string} */
+          type: 'resumed'
+        }
+      | {
+          /** @enum {string} */
+          type: 'archived'
+        }
+    /**
+     * @description Something that happened to a challenge or one of its tasks. `type` says what, and which
+     *     other fields the event has.
+     */
+    EventDto: components['schemas']['EventDetailsDto'] & {
+      /** Format: date-time */
+      at: string
+      challenge_id: components['schemas']['ChallengeId']
+      /**
+       * Format: int64
+       * @description Unique ID of the event. IDs aren't guaranteed to be in chronological order; sort by `at`
+       *     instead if you need that.
+       */
+      id: number
+      task_id: components['schemas']['TaskId'] | null
+      user: components['schemas']['UserDto'] | null
+    }
+    /**
+     * @description A page of a feed. Unlike a `Page`, a feed has no last page: `next_cursor` is
+     *     where the next poll starts, even when there's nothing more yet.
+     */
+    FeedPage_EventDto: {
+      items: (components['schemas']['EventDetailsDto'] & {
+        /** Format: date-time */
+        at: string
+        challenge_id: components['schemas']['ChallengeId']
+        /**
+         * Format: int64
+         * @description Unique ID of the event. IDs aren't guaranteed to be in chronological order; sort by `at`
+         *     instead if you need that.
+         */
+        id: number
+        task_id: components['schemas']['TaskId'] | null
+        user: components['schemas']['UserDto'] | null
+      })[]
+      /**
+       * @description Pass this as `cursor` to get what comes after this page. Fewer than `limit` items
+       *     means there's nothing more for now.
+       */
+      next_cursor: string
+    }
     FieldError: {
       /** @description For a task upload: the `id` of the feature on `line`, if it has one. */
       key?: string
@@ -197,13 +571,43 @@ export interface components {
       checks: components['schemas']['Checks']
       status: components['schemas']['Status']
     }
-    Me: {
-      /** @description MapRoulette user id. */
-      id: components['schemas']['UserId']
-      /** @description OpenStreetMap display name. */
+    NewChallenge: {
+      /** @description The changeset comment that editors suggest to mappers, up to 255 characters. */
+      changeset_comment: string
+      /** @description The changeset `source` tag that editors suggest, up to 255 characters. */
+      changeset_source?: string | null
+      /** @description What the challenge is about, in Markdown. */
+      description: string
+      /** @description How hard the tasks are, as a hint for mappers. */
+      difficulty: components['schemas']['Difficulty']
+      /**
+       * @description The recommended imagery to use when working on this challenge. The string must either
+       *     be an [editor layer index](https://github.com/osmlab/editor-layer-index) id, or a URL
+       *     template for a raster tile server (XYZ, TMS, WMS) using ELI's placeholder syntax.
+       */
+      imagery?: string | null
+      /** @description A link to more information about the challenge, such as an organized editing page. */
+      info_url?: string | null
+      /**
+       * @description What mappers should do on each task, in Markdown. `{{property}}` is replaced with the
+       *     task's value for that property.
+       */
+      instruction: string
+      /**
+       * @description Metadata that authors can add to the challenge for clients to read. These fields
+       *     are not interpreted by the backend. Keys should be namespaced to avoid collisions
+       *     (e.g. `maproulette.org/overpass_query` or `example.com/internal_mr_challenge_type`).
+       *     Must have at most 50 keys and be at most 64 KB when serialized.
+       */
+      metadata?: {
+        [key: string]: string
+      }
+      /** @description The challenge's title, 3 to 255 characters. Doesn't have to be unique. */
       name: string
-      /** @description OpenStreetMap user id. */
-      osm_id: components['schemas']['OsmUserId']
+    }
+    NewComment: {
+      /** @description The comment, in Markdown. Leading and trailing whitespace is removed. */
+      comment: string
     }
     NewToken: {
       /** Format: date-time */
@@ -216,6 +620,100 @@ export interface components {
      * @description An OpenStreetMap user (`users.osm_id`, and v2's `owner_id` columns).
      */
     OsmUserId: number
+    OwnerDto: components['schemas']['UserDto'] & {
+      /** @enum {string} */
+      type: 'user'
+    }
+    Page_ChallengeDto: {
+      items: {
+        /** @description Whether the challenge was ended without being completed. Archiving cannot be undone. */
+        archived: boolean
+        /** @description The bounding box of the challenge's tasks, as `[west, south, east, north]`. */
+        bbox: number[] | null
+        /**
+         * @description A suggested changeset comment for changesets that fix this challenge's tasks. Empty on a
+         *     few challenges from before API v3.
+         */
+        changeset_comment: string
+        /** @description A suggested `source` tag for those changesets. */
+        changeset_source: string | null
+        /** @description Whether the challenge has tasks, none of them is open, and it isn't archived. */
+        complete: boolean
+        cooperative: components['schemas']['CooperativeDto'] | null
+        counts: components['schemas']['CountsDto']
+        /** Format: date-time */
+        created_at: string
+        /** @description What the challenge is about, in Markdown. Empty on a few challenges from before API v3. */
+        description: string
+        difficulty: components['schemas']['Difficulty']
+        id: components['schemas']['ChallengeId']
+        /**
+         * @description The recommended imagery to use when working on this challenge. The string must either
+         *     be an [editor layer index](https://github.com/osmlab/editor-layer-index) id, or a URL
+         *     template for a raster tile server (XYZ, TMS, WMS) using ELI's placeholder syntax.
+         */
+        imagery: string | null
+        /** @description A link to more information, such as an organized editing page. */
+        info_url: string | null
+        /**
+         * @description What mappers should do on each task, in Markdown. `{{property}}` is replaced with the
+         *     task's value for that property. Empty on a few challenges from before API v3.
+         */
+        instruction: string
+        /**
+         * Format: date-time
+         * @description When someone last resolved, skipped or commented on one of its tasks, or commented on
+         *     the challenge. Null if nobody has.
+         */
+        last_activity_at: string | null
+        /**
+         * @description Metadata that authors can add to the challenge for clients to read. These fields
+         *     are not interpreted by the backend. Keys should be namespaced to avoid collisions
+         *     (e.g. `maproulette.org/overpass_query` or `example.com/internal_mr_challenge_type`).
+         */
+        metadata: {
+          [key: string]: string
+        }
+        /**
+         * Format: date-time
+         * @description When the challenge last changed: its settings, its archiving or its tasks' states.
+         *     Changes to its project and to its owner don't count.
+         */
+        modified_at: string
+        name: string
+        /** @description Who the challenge belongs to. */
+        owner: components['schemas']['OwnerDto']
+        /** @description Whether work on the challenge is paused (prevents anyone from resolving tasks). */
+        paused: boolean
+        /** @description Whether the challenge's tasks have priorities, set by the latest upload's `mr:priority`. */
+        prioritized: boolean
+        /**
+         * Format: date-time
+         * @description When tasks were last uploaded, or null if they never were.
+         */
+        tasks_refreshed_at: string | null
+        visibility: components['schemas']['Visibility']
+      }[]
+      /** @description Pass this as `cursor` to get the next page. If it's null, this is the last page. */
+      next_cursor: string | null
+    }
+    Page_CommentDto: {
+      items: {
+        /** @description The comment, in Markdown, or null if it was deleted. */
+        comment: string | null
+        /** Format: date-time */
+        created_at: string
+        /**
+         * @description The comment's id. Challenge comments and task comments are numbered separately, so
+         *     the id is unique only together with `task_id`.
+         */
+        id: components['schemas']['CommentId']
+        task_id: components['schemas']['TaskId'] | null
+        user: components['schemas']['UserDto'] | null
+      }[]
+      /** @description Pass this as `cursor` to get the next page. If it's null, this is the last page. */
+      next_cursor: string | null
+    }
     /** @description This process's connection pool. Available even when the database is down. */
     PoolCheck: {
       /** @description Open connections that are not in use. */
@@ -248,14 +746,36 @@ export interface components {
       /** @description Always `about:blank`: `title` is the standard phrase for `status`. */
       type: string
     }
+    /** @enum {string} */
+    Resolution: 'fixed' | 'not_an_issue' | 'already_fixed' | 'cant_complete'
+    ResolutionCountsDto: {
+      /** Format: int64 */
+      already_fixed: number
+      /** Format: int64 */
+      cant_complete: number
+      /** Format: int64 */
+      fixed: number
+      /** Format: int64 */
+      not_an_issue: number
+    }
     /**
-     * @description What a token may be used for. A session may do anything its user's role allows; a token is
-     *     limited to its scopes. The `credentials` table lists every scope that can be stored.
+     * @description The roles `role=` can ask for.
      * @enum {string}
      */
-    Scope: 'challenges:write'
+    RoleFilter: 'read' | 'write' | 'admin'
+    /**
+     * @description What a token may be used for. A session may do anything its user's role
+     *     allows; a token is limited to its scopes.
+     * @enum {string}
+     */
+    Scope: 'challenges:read' | 'challenges:write'
     /** @enum {string} */
     Status: 'pass' | 'fail'
+    /**
+     * Format: int32
+     * @description A task (`tasks.id`).
+     */
+    TaskId: number
     /** @description A personal access token. The token itself is shown only when it's created. */
     Token: {
       /** Format: date-time */
@@ -313,11 +833,25 @@ export interface components {
        */
       updated: number
     }
+    /** @description A user. */
+    UserDto: {
+      /** @description MapRoulette user id. */
+      id: components['schemas']['UserId']
+      /**
+       * @description OpenStreetMap display name. It's the user's current name, even where the user is part
+       *     of something in the past, like an event.
+       */
+      name: string
+      /** @description OpenStreetMap user id. */
+      osm_id: components['schemas']['OsmUserId']
+    }
     /**
      * Format: int32
      * @description A MapRoulette user (`users.id`).
      */
     UserId: number
+    /** @enum {string} */
+    Visibility: 'public' | 'unlisted'
   }
   responses: never
   parameters: never
@@ -327,6 +861,463 @@ export interface components {
 }
 export type $defs = Record<string, never>
 export interface operations {
+  list_challenges: {
+    parameters: {
+      query?: {
+        /** @description Only return challenges the caller has been granted at least this role on. */
+        role?: components['schemas']['RoleFilter']
+        /** @description Only return challenges with this visibility. */
+        visibility?: components['schemas']['Visibility']
+        /** @description Only return archived challenges (`true`), or only unarchived ones (`false`). */
+        archived?: boolean
+        /**
+         * @description Search challenge names. Each word of the query has to appear in the name, or be a
+         *     close match to a word that appears. Order and case don't matter. Results are sorted
+         *     with the best matches first.
+         */
+        q?: string
+        cursor?: string
+        limit?: number
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description A page of challenges */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Page_ChallengeDto']
+        }
+      }
+      /** @description No credential with `role`, or an invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description A token without `challenges:read`, with `role` */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description An invalid query parameter */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+    }
+  }
+  create_challenge: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['NewChallenge']
+      }
+    }
+    responses: {
+      /** @description The new challenge */
+      201: {
+        headers: {
+          /** @description The challenge's URL */
+          Location?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ChallengeDto']
+        }
+      }
+      /** @description The body isn't JSON */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description Not authenticated */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description A token without `challenges:write`, or an untrusted origin */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description The body isn't `application/json` */
+      415: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description The body is invalid */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+    }
+  }
+  get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description The challenge's id */
+        id: components['schemas']['ChallengeId']
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The challenge */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ChallengeDto']
+        }
+      }
+      /** @description An invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description No such challenge */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+    }
+  }
+  delete: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description The challenge's id */
+        id: components['schemas']['ChallengeId']
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The challenge was deleted */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not authenticated */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description No admin access to the challenge, or an insufficient token scope */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description No such challenge */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description Can't delete the challenge because its tasks have been worked on */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+    }
+  }
+  update: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description The challenge's id */
+        id: components['schemas']['ChallengeId']
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ChallengePatch']
+      }
+    }
+    responses: {
+      /** @description The updated challenge */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ChallengeDto']
+        }
+      }
+      /** @description The body isn't JSON */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description Not authenticated */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description No write access to the challenge, a token without `challenges:write`, or an untrusted origin */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description No such challenge */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description The challenge is archived */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description The body isn't `application/json` */
+      415: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description The body is invalid */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+    }
+  }
+  list_on_challenge: {
+    parameters: {
+      query?: {
+        /** @description Include the comments on the challenge's tasks too. */
+        tasks?: boolean
+        cursor?: string
+        limit?: number
+      }
+      header?: never
+      path: {
+        /** @description The challenge's id */
+        id: components['schemas']['ChallengeId']
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description A page of comments */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Page_CommentDto']
+        }
+      }
+      /** @description An invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description No such challenge */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description An invalid query parameter */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+    }
+  }
+  post_on_challenge: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description The challenge's id */
+        id: components['schemas']['ChallengeId']
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['NewComment']
+      }
+    }
+    responses: {
+      /** @description The new comment */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['CommentDto']
+        }
+      }
+      /** @description The body isn't JSON */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description Not authenticated */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description A token rather than a session, or an untrusted origin */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description No such challenge */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description The body isn't `application/json` */
+      415: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description The body is invalid */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+    }
+  }
   upload: {
     parameters: {
       query?: never
@@ -398,6 +1389,15 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
+      /** @description The challenge is archived */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
       /** @description The upload is too large */
       413: {
         headers: {
@@ -427,6 +1427,77 @@ export interface operations {
       }
       /** @description The server is busy. Retry after `Retry-After` seconds */
       503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+    }
+  }
+  list_events: {
+    parameters: {
+      query?: {
+        /** @description Only events on these challenges, comma-separated. The caller needs a role on each. */
+        challenge_id?: string
+        /** @description Only events on this task. The caller needs a role on its challenge. */
+        task_id?: number
+        /** @description Only events by this user: `me`, or a user id. With `me`, events on any challenge. */
+        user_id?: string
+        /** @description Only events of these types, comma-separated. */
+        type?: string
+        /**
+         * @description The `next_cursor` from the previous page, or `now` to skip history and start at the
+         *     present. Without it, the feed starts at the beginning.
+         */
+        cursor?: string
+        limit?: number
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description A page of events */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['FeedPage_EventDto']
+        }
+      }
+      /** @description Not authenticated */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description No role on a challenge in `challenge_id`, or a token without `challenges:read` */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description A challenge in `challenge_id`, or the task in `task_id`, doesn't exist */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description An invalid query parameter */
+      422: {
         headers: {
           [name: string]: unknown
         }
@@ -529,7 +1600,7 @@ export interface operations {
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['Me']
+          'application/json': components['schemas']['UserDto']
         }
       }
       /** @description No credential, or an invalid token */
@@ -543,7 +1614,7 @@ export interface operations {
       }
     }
   }
-  list: {
+  list_tokens: {
     parameters: {
       query?: never
       header?: never
@@ -581,7 +1652,7 @@ export interface operations {
       }
     }
   }
-  create: {
+  create_token: {
     parameters: {
       query?: never
       header?: never
@@ -698,6 +1769,59 @@ export interface operations {
       }
       /** @description The user has no such token, or it's already revoked */
       404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+    }
+  }
+  list_on_task: {
+    parameters: {
+      query?: {
+        cursor?: string
+        limit?: number
+      }
+      header?: never
+      path: {
+        /** @description The task's id */
+        id: components['schemas']['TaskId']
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description A page of comments */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Page_CommentDto']
+        }
+      }
+      /** @description An invalid token */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description No such task */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': components['schemas']['Problem']
+        }
+      }
+      /** @description An invalid query parameter */
+      422: {
         headers: {
           [name: string]: unknown
         }
