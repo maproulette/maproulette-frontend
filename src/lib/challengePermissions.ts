@@ -1,4 +1,4 @@
-import { getParentId } from '@/lib/challengeParent'
+import { getParentId, getParentOwnerTeamId } from '@/lib/challengeParent'
 import {
   effectiveChallengeRole,
   effectiveProjectRole,
@@ -20,7 +20,8 @@ import type { User } from '@/types/User'
  */
 export const canManageChallenge = (
   user: User | null | undefined,
-  challenge: Challenge | null | undefined
+  challenge: Challenge | null | undefined,
+  projectOwnerTeamId?: number | null
 ): boolean => {
   if (!user || !challenge) return false
 
@@ -33,7 +34,11 @@ export const canManageChallenge = (
   // Endpoints disagree on whether `parent` is the project id or the embedded
   // project, so normalize before comparing it against a grant's target.
   const parentId = getParentId(challenge.parent)
-  const onProject = effectiveProjectRole(user, parentId)
+  const onProject = effectiveProjectRole(
+    user,
+    parentId,
+    projectOwnerTeamId ?? getParentOwnerTeamId(challenge.parent)
+  )
 
   return onProject != null && onProject <= ROLE_WRITE_ACCESS
 }

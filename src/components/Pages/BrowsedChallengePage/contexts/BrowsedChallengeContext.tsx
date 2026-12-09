@@ -89,7 +89,7 @@ export const BrowsedChallengeProvider = ({ children }: { children: ReactNode }) 
     ? formatLongDate(new Date(challenge.created), locale)
     : null
   const hasOverpass = !!challenge.overpassQL
-  const canManage = canManageChallenge(user, challenge)
+  const canManage = canManageChallenge(user, challenge, projectData?.ownerTeamId)
 
   // One listing answers both questions the page asks about reports: whether the
   // challenge has been reported at all, and whether this reader is the one who

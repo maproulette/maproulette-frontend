@@ -187,6 +187,27 @@ describe('canManageChallenge through a team', () => {
     expect(canManageChallenge(user, challenge)).toBe(true)
   })
 
+  it('lets a manager of the team that owns the parent project manage it', () => {
+    const user = makeUser({ osmId: 1, grants: [roleInTeam(ROLE_WRITE_ACCESS)] })
+    const challenge = makeChallenge({ owner: 999, parent: 10, id: 500 })
+    expect(canManageChallenge(user, challenge, 77)).toBe(true)
+  })
+
+  it('reads the owning team off an embedded parent project', () => {
+    const user = makeUser({ osmId: 1, grants: [roleInTeam(ROLE_WRITE_ACCESS)] })
+    const challenge = {
+      ...makeChallenge({ owner: 999, id: 500 }),
+      parent: { id: 10, ownerTeamId: 77 },
+    } as unknown as Challenge
+    expect(canManageChallenge(user, challenge)).toBe(true)
+  })
+
+  it('gives a plain member of the team that owns the parent project nothing', () => {
+    const user = makeUser({ osmId: 1, grants: [roleInTeam(ROLE_READ_ONLY)] })
+    const challenge = makeChallenge({ owner: 999, parent: 10, id: 500 })
+    expect(canManageChallenge(user, challenge, 77)).toBe(false)
+  })
+
   it('still gives a plain member of the owning team nothing', () => {
     const user = makeUser({ osmId: 1, grants: [roleInTeam(ROLE_READ_ONLY)] })
     const challenge = makeChallenge({ owner: 999, parent: 10, id: 500, ownerTeamId: 77 })

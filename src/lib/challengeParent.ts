@@ -35,3 +35,9 @@ export const getParentId = (parent: unknown): number | undefined => {
   }
   return undefined
 }
+
+export const getParentOwnerTeamId = (parent: unknown): number | undefined => {
+  if (typeof parent !== 'object' || parent === null) return undefined
+  const ownerTeamId = (parent as { ownerTeamId?: number | null }).ownerTeamId
+  return typeof ownerTeamId === 'number' ? ownerTeamId : undefined
+}

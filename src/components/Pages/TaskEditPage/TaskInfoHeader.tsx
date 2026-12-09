@@ -105,7 +105,7 @@ export const TaskInfoHeader = ({
   // (including plugin-unlocked revision flows)
   const canEdit = isAuthenticated && isLocked && isEditable
   const canSkip = EDITABLE_STATUSES.includes(status)
-  const canManageTask = canManageChallenge(user, challenge)
+  const canManageTask = canManageChallenge(user, challenge, project?.ownerTeamId)
 
   const showActionRow = showActions && canEdit
 
