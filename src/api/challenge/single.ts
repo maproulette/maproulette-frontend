@@ -413,45 +413,6 @@ export const useRemoveChallengeUser = () => {
   })
 }
 
-export const useCreateChallenge = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({
-      projectId,
-      challengeData,
-    }: {
-      projectId: number
-      challengeData: Partial<Challenge>
-    }) => {
-      const { id: _, ...challengeDataWithoutId } = challengeData
-      // Everything the form assembled is passed through as-is; only the
-      // fields the backend requires on create get a default filled in.
-      const body: Record<string, unknown> = {
-        ...challengeDataWithoutId,
-        parent: projectId,
-        name: challengeDataWithoutId.name || '',
-        description: challengeDataWithoutId.description || '',
-        instruction: challengeDataWithoutId.instruction || '',
-        difficulty: challengeDataWithoutId.difficulty ?? 2,
-        enabled: challengeDataWithoutId.enabled ?? true,
-        featured: challengeDataWithoutId.featured ?? false,
-        overpassQL: challengeDataWithoutId.overpassQL || '',
-        overpassTargetType: challengeDataWithoutId.overpassTargetType || '',
-      }
-
-      return apiRequest.post('api/v2/challenge', { json: body }).json<Challenge>()
-    },
-    onSuccess: (newChallenge, variables) => {
-      // Set the new challenge in cache
-      queryClient.setQueryData<Challenge>(['challenge', newChallenge.id], newChallenge)
-      // Invalidate project challenges list
-      queryClient.invalidateQueries({
-        queryKey: [...projectKeys.challenges, variables.projectId],
-      })
-    },
-  })
-}
-
 export const useRemoveChallengeKeywords = () => {
   const queryClient = useQueryClient()
   return useMutation({

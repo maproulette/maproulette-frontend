@@ -162,3 +162,19 @@ export const basemapSubmission = (
   }
   return { defaultBasemap: CHALLENGE_BASEMAP.none, defaultBasemapId: null, customBasemap: null }
 }
+
+const LAYER_ID_FOR_STYLE_NAME: Record<string, string> = Object.fromEntries(
+  Object.entries(STYLE_NAME_FOR_LAYER_ID).map(([id, name]) => [name, id])
+)
+
+export const imageryStyleNames = (): string[] => Object.keys(LAYER_ID_FOR_STYLE_NAME)
+
+export const basemapImagery = (
+  selection: string,
+  customBasemapUrl: string,
+  current: string | null
+): string | null => {
+  if (selection === BASEMAP_CURRENT) return current
+  if (selection === BASEMAP_CUSTOM) return customBasemapUrl.trim() || null
+  return LAYER_ID_FOR_STYLE_NAME[selection] ?? null
+}

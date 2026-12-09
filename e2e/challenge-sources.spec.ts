@@ -1,5 +1,5 @@
 import { challengeTasks, expect, test, uniqueName } from './fixtures'
-import { readChallenge } from './helpers/challenge'
+import { readChallengeV3 } from './helpers/challenge'
 import {
   chooseFile,
   featureCollection,
@@ -71,7 +71,9 @@ test('a challenge made from an Overpass query gets a task per element, and keeps
 
   await expect(page.getByText('Showing 3 of 3 tasks')).toBeVisible({ timeout: 20_000 })
   expect(await taskKeys(request, id)).toEqual(SPRINGS.map((spring) => spring.id))
-  expect((await readChallenge(request, id)).overpassQL).toContain('"natural"="spring"')
+  expect((await readChallengeV3(request, id)).metadata['maproulette.org/overpass_query']).toContain(
+    '"natural"="spring"'
+  )
 })
 
 test('a file the upload refuses leaves the challenge empty, with the problems on its tasks page', async ({

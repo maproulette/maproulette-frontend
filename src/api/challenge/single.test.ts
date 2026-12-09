@@ -5,7 +5,6 @@ import { createTestQueryClient, queryClientWrapper } from '@/test/queryClient'
 import { renderHook } from '@/test/renderHook'
 import { stubFetch } from '@/test/stubFetch'
 import { waitFor } from '@/test/waitFor'
-import type { Challenge } from '@/types/Challenge'
 import {
   challengeTagsBatchOptions,
   invalidateChallengeAggregates,
@@ -13,7 +12,6 @@ import {
   patchChallengeTaskMarker,
   previewPrioritiesOptions,
   useArchiveChallenge,
-  useCreateChallenge,
   usePauseChallenge,
   useRemoveChallengeKeywords,
   useUpdateChallenge,
@@ -176,83 +174,6 @@ describe('getChallengeTagsBatch', () => {
 
     expect(result.current.data).toEqual(new Map([[3, []]]))
     expect(queryClient.getQueryData(['challenge', 'tags', 3])).toEqual([])
-  })
-})
-
-type ChallengeDraft = Partial<Challenge>
-
-describe('useCreateChallenge', () => {
-  it('applies defaults for omitted fields and omits extra keys when unset', async () => {
-    const created = { id: 30, name: '' } as unknown as Challenge
-    const fetchMock = stubFetch(new Response(JSON.stringify(created), { status: 200 }))
-    const queryClient = createTestQueryClient()
-    const invalidateSpy = vi.spyOn(queryClient, 'invalidateQueries')
-
-    const { result } = renderHook(() => useCreateChallenge(), {
-      wrapper: queryClientWrapper(queryClient),
-    })
-
-    const draft: ChallengeDraft = { id: 999 }
-    result.current.mutate({ projectId: 1, challengeData: draft as unknown as Partial<Challenge> })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    const [request] = fetchMock.mock.calls[0]
-    const body = await request.clone().json()
-    expect(body).toEqual({
-      parent: 1,
-      name: '',
-      description: '',
-      instruction: '',
-      difficulty: 2,
-      enabled: true,
-      featured: false,
-      overpassQL: '',
-      overpassTargetType: '',
-    })
-    expect(body).not.toHaveProperty('id')
-
-    expect(queryClient.getQueryData(['challenge', 30])).toEqual(created)
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['project', 'challenges', 1] })
-  })
-
-  it('passes through explicit values and extra fields when provided', async () => {
-    const created = { id: 31 } as unknown as Challenge
-    const fetchMock = stubFetch(new Response(JSON.stringify(created), { status: 200 }))
-
-    const { result } = renderHook(() => useCreateChallenge(), {
-      wrapper: queryClientWrapper(),
-    })
-
-    const draft: ChallengeDraft = {
-      id: 5,
-      name: 'My Challenge',
-      description: 'Desc',
-      instruction: 'Do it',
-      difficulty: 1,
-      enabled: false,
-      featured: true,
-      overpassQL: 'way[highway]',
-      ownerTeamId: 7,
-    }
-    result.current.mutate({ projectId: 2, challengeData: draft as unknown as Partial<Challenge> })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    const [request] = fetchMock.mock.calls[0]
-    const body = await request.clone().json()
-    expect(body).toEqual({
-      parent: 2,
-      name: 'My Challenge',
-      description: 'Desc',
-      instruction: 'Do it',
-      difficulty: 1,
-      enabled: false,
-      featured: true,
-      overpassQL: 'way[highway]',
-      overpassTargetType: '',
-      ownerTeamId: 7,
-    })
   })
 })
 

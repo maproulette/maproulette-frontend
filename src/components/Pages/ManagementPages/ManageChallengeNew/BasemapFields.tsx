@@ -3,7 +3,7 @@ import {
   BASEMAP_CURRENT,
   BASEMAP_CUSTOM,
   BASEMAP_NONE,
-  bundledStyleNames,
+  imageryStyleNames,
 } from '@/components/Map/basemap'
 import { DocsLink } from '@/components/shared/DocsLink'
 import {
@@ -78,7 +78,7 @@ export const BasemapFields = () => {
                     defaultMessage: "Don't override — mappers use their own",
                   })}
                 </SelectItem>
-                {bundledStyleNames().map((name) => (
+                {imageryStyleNames().map((name) => (
                   <SelectItem key={name} value={name}>
                     {name}
                   </SelectItem>

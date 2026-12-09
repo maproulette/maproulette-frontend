@@ -1,7 +1,9 @@
 import type { APIRequestContext, Page } from '@playwright/test'
 import type { Challenge } from '@/types/Challenge'
 import type { components } from '@/types/openApiTypes'
+import type { components as v3 } from '@/types/openApiV3Types'
 import {
+  API_V3_URL,
   BACKEND_URL,
   test as base,
   createProject,
@@ -12,7 +14,6 @@ import {
 } from '../fixtures'
 
 export const BASEMAP_IDENTIFIED = 4
-export const BASEMAP_CUSTOM = 3
 export const BASEMAP_NONE = -1
 
 export const PRIORITY_HIGH = 0
@@ -22,6 +23,15 @@ export async function readChallenge(request: APIRequestContext, id: number): Pro
   const response = await request.get(`${BACKEND_URL}/api/v2/challenge/${id}`)
   expect(response.ok(), `GET challenge ${id} returned ${response.status()}`).toBe(true)
   return (await response.json()) as Challenge
+}
+
+export async function readChallengeV3(
+  request: APIRequestContext,
+  id: number
+): Promise<v3['schemas']['ChallengeDto']> {
+  const response = await request.get(`${API_V3_URL}/api/v3/challenges/${id}`)
+  expect(response.ok(), `GET /challenges/${id} returned ${response.status()}`).toBe(true)
+  return await response.json()
 }
 
 export async function challengeExists(request: APIRequestContext, id: number): Promise<boolean> {

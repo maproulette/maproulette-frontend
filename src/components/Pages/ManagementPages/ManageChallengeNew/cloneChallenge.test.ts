@@ -1,72 +1,46 @@
 import { describe, expect, it } from 'vitest'
-import type { Challenge } from '@/types/Challenge'
-import { buildCloneFormValues, clonedChallengeSettings } from './cloneChallenge'
+import type { ChallengeV3 } from '@/api/challenge'
+import { buildCloneFormValues } from './cloneChallenge'
 
 const source = {
   id: 5,
-  parent: 3,
   name: 'Source',
   description: 'Desc',
   instruction: 'Do it',
-  difficulty: 3,
-  checkinComment: 'Fix #maproulette',
-  checkinSource: 'Bing',
-  overpassQL: 'way[highway];',
-  remoteGeoJson: '',
-  ownerTeamId: 8,
-  tags: ['building', 'roofs'],
-  status: 3,
-  enabled: false,
-  featured: true,
-  paused: true,
-  isArchived: true,
-  highPriorityRule: '{"condition":"AND","rules":[]}',
-  defaultPriority: 1,
-  overpassTargetType: '',
-  defaultZoom: 16,
-  exportableProperties: 'name',
-} as unknown as Challenge
+  difficulty: 'expert',
+  changeset_comment: 'Fix #maproulette',
+  changeset_source: null,
+  imagery: 'EsriWorldImagery',
+} as unknown as ChallengeV3
 
 describe('buildCloneFormValues', () => {
   it('prefills the form from the source with a blank name', () => {
-    const values = buildCloneFormValues(source, 9)
-    expect(values).toMatchObject({
+    expect(buildCloneFormValues(source, 9)).toMatchObject({
       projectId: 9,
       name: '',
       description: 'Desc',
       instruction: 'Do it',
       difficulty: 3,
-      category: 'buildings',
-      additionalKeywords: 'roofs',
       checkinComment: 'Fix #maproulette',
-      ownerTeamId: 8,
+      checkinSource: '',
+      basemap: 'Esri World Imagery',
       automatedEditsCodeAgreement: false,
     })
   })
 
-  it('keeps the source project when no target project is given', () => {
-    expect(buildCloneFormValues(source, undefined).projectId).toBe(3)
+  it('leaves the project empty when no target project is given', () => {
+    expect(buildCloneFormValues(source, undefined).projectId).toBe(0)
   })
-})
 
-describe('clonedChallengeSettings', () => {
-  it('copies settings the form does not edit', () => {
-    expect(clonedChallengeSettings(source)).toEqual({
-      enabled: false,
-      featured: true,
-      paused: true,
-      highPriorityRule: '{"condition":"AND","rules":[]}',
-      defaultPriority: 1,
+  it('fills in a custom imagery template', () => {
+    const template = 'https://e.org/{zoom}/{x}/{y}.png'
+    expect(buildCloneFormValues({ ...source, imagery: template }, 9)).toMatchObject({
+      basemap: 'custom',
+      basemapUrl: template,
     })
   })
 
-  it('never copies the source id, status or name, or dropped settings', () => {
-    const settings = clonedChallengeSettings(source)
-    expect(settings).not.toHaveProperty('defaultZoom')
-    expect(settings).not.toHaveProperty('exportableProperties')
-    expect(settings).not.toHaveProperty('id')
-    expect(settings).not.toHaveProperty('status')
-    expect(settings).not.toHaveProperty('name')
-    expect(settings).not.toHaveProperty('isArchived')
+  it('keeps imagery the form has no option for', () => {
+    expect(buildCloneFormValues({ ...source, imagery: 'King_WA_2021' }, 9).basemap).toBe('current')
   })
 })

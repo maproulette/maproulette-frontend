@@ -1,14 +1,6 @@
 import type { Page } from '@playwright/test'
 import { uniqueName } from './fixtures'
-import {
-  BASEMAP_CUSTOM,
-  BASEMAP_IDENTIFIED,
-  expect,
-  pickOption,
-  readChallenge,
-  readChallengeKeywords,
-  test,
-} from './helpers/challenge'
+import { expect, pickOption, readChallenge, readChallengeV3, test } from './helpers/challenge'
 import { openDetailsStep, startCreate, submitAndReadId } from './helpers/challengeSources'
 import { getProjectChallenges } from './helpers/project'
 
@@ -21,11 +13,10 @@ async function fillRequiredFields(page: Page, name: string) {
   await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()
 }
 
-test('creating a challenge stores every field the form offers', async ({
+test('creating a challenge stores every field the form offers, in the chosen project', async ({
   page,
   request,
   project,
-  team,
 }) => {
   const name = uniqueName('e2e-created')
   await openDetailsStep(page, project.id)
@@ -34,31 +25,24 @@ test('creating a challenge stores every field the form offers', async ({
   await page.getByLabel('Description').fill('Springs that need checking.')
   await page.getByLabel('Instructions').fill('Check the spring at {{name}} is still there.')
   await pickOption(page, 'Difficulty', 'Expert')
-  await pickOption(page, 'How should your Challenge be Categorized?', 'Water')
-  await page.getByLabel('Additional Categorization Keywords').fill('springs,e2e')
   await page.getByLabel('Changeset comment').fill('Checked springs')
   await page.getByLabel('Changeset source').fill('Esri; survey')
-  await page.getByRole('button', { name: new RegExp(team.name) }).click()
   await pickOption(page, 'Challenge basemap', 'Bing Aerial')
   await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()
 
   const id = await submitAndReadId(page)
 
-  const stored = await readChallenge(request, id)
-  expect(stored).toMatchObject({
+  expect(await readChallengeV3(request, id)).toMatchObject({
     name,
-    parent: project.id,
     description: 'Springs that need checking.',
     instruction: 'Check the spring at {{name}} is still there.',
-    difficulty: 3,
-    checkinComment: 'Checked springs #maproulette',
-    checkinSource: 'Esri; survey',
-    defaultBasemap: BASEMAP_IDENTIFIED,
-    defaultBasemapId: 'Bing Aerial',
-    ownerTeamId: team.id,
-    enabled: true,
+    difficulty: 'expert',
+    changeset_comment: 'Checked springs #maproulette',
+    changeset_source: 'Esri; survey',
+    imagery: 'Bing',
+    visibility: 'public',
   })
-  expect(await readChallengeKeywords(request, id)).toEqual(['e2e', 'natural', 'springs', 'water'])
+  expect((await readChallenge(request, id)).parent).toBe(project.id)
 
   await expect(page.getByRole('heading', { name }).first()).toBeVisible({ timeout: 15_000 })
   await expect(page.getByText('Expert').first()).toBeVisible()
@@ -75,7 +59,9 @@ test('a changeset comment that already has the #maproulette hashtag is not given
 
   const id = await submitAndReadId(page)
 
-  expect((await readChallenge(request, id)).checkinComment).toBe('Checked springs #MapRoulette')
+  expect((await readChallengeV3(request, id)).changeset_comment).toBe(
+    'Checked springs #MapRoulette'
+  )
 })
 
 test('a custom basemap stores its tile template', async ({ page, request, project }) => {
@@ -89,27 +75,31 @@ test('a custom basemap stores its tile template', async ({ page, request, projec
 
   const id = await submitAndReadId(page)
 
-  expect(await readChallenge(request, id)).toMatchObject({
-    defaultBasemap: BASEMAP_CUSTOM,
-    customBasemap: template,
-  })
+  expect((await readChallengeV3(request, id)).imagery).toBe(template)
 })
 
-test('a challenge with no team, basemap or keywords stores them as unset', async ({
-  page,
-  request,
-  project,
-}) => {
+test('a challenge with no basemap stores no imagery', async ({ page, request, project }) => {
   await openDetailsStep(page, project.id)
   await fillRequiredFields(page, uniqueName('e2e-plain'))
 
   const id = await submitAndReadId(page)
 
-  const stored = await readChallenge(request, id)
-  expect(stored.ownerTeamId ?? null).toBeNull()
-  expect(stored.defaultBasemap ?? -1).toBe(-1)
-  expect(stored.difficulty).toBe(2)
-  expect(await readChallengeKeywords(request, id)).toEqual([])
+  expect(await readChallengeV3(request, id)).toMatchObject({ imagery: null, difficulty: 'normal' })
+})
+
+test('a challenge with no project stays in the home project', async ({
+  page,
+  request,
+  project,
+}) => {
+  await openDetailsStep(page, project.id)
+  await fillRequiredFields(page, uniqueName('e2e-home'))
+  await page.getByRole('button', { name: 'No project' }).click()
+
+  const id = await submitAndReadId(page)
+
+  expect((await readChallenge(request, id)).parent).not.toBe(project.id)
+  expect((await readChallengeV3(request, id)).visibility).toBe('public')
 })
 
 test('submitting an incomplete form names every missing field and creates nothing', async ({
@@ -162,27 +152,4 @@ test('each source leads to its own step, and going back returns to the choice', 
   await page.goBack()
   await expect(page.getByText('Step 1 of 3')).toBeVisible()
   await expect(page.getByRole('radio', { name: /^An Overpass query/ })).toBeChecked()
-})
-
-test('a second challenge with the same name is refused and the form stays open', async ({
-  page,
-  request,
-  project,
-  challenge,
-}) => {
-  await openDetailsStep(page, project.id)
-  await fillRequiredFields(page, challenge.name)
-
-  await page.getByRole('button', { name: 'Create Challenge' }).click()
-
-  await expect(page.getByText('Challenge could not be created')).toBeVisible({ timeout: 15_000 })
-  await expect(
-    page.getByText('A challenge with this name already exists in this project')
-  ).toBeVisible()
-  await expect(page.getByRole('alert')).toContainText(
-    `Challenge with name ${challenge.name} already exists`
-  )
-  await expect(page).toHaveURL(/\/manage\/challenge\/new/)
-  await expect(page.getByLabel('Name')).toHaveValue(challenge.name)
-  expect((await getProjectChallenges(request, project.id)).map((c) => c.id)).toEqual([challenge.id])
 })

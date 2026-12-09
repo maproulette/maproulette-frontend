@@ -23,11 +23,13 @@ import { CHALLENGE_CATEGORIES, type ChallengeCategory } from './challengeKeyword
 
 interface BasicInfoFieldsProps {
   namePlaceholder: string
+  /** The category and keywords, which v2 writes but v3 doesn't take. */
+  showKeywords: boolean
 }
 
 // The core identifying fields shared by both create and edit — name,
 // description, instructions and difficulty.
-export const BasicInfoFields = ({ namePlaceholder }: BasicInfoFieldsProps) => {
+export const BasicInfoFields = ({ namePlaceholder, showKeywords }: BasicInfoFieldsProps) => {
   const form = useFormContext<ChallengeFormValues>()
   const { t } = useIntl()
 
@@ -174,68 +176,72 @@ export const BasicInfoFields = ({ namePlaceholder }: BasicInfoFieldsProps) => {
         )}
       />
 
-      <FormField
-        control={form.control}
-        name="category"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>
-              {t({
-                id: 'manageChallengeNew.challengeForm.categoryLabel',
-                defaultMessage: 'How should your Challenge be Categorized?',
-              })}
-            </FormLabel>
-            <Select onValueChange={field.onChange} value={field.value}>
-              <FormControl>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-              </FormControl>
-              <SelectContent>
-                {CHALLENGE_CATEGORIES.map((category) => (
-                  <SelectItem key={category} value={category}>
-                    {categoryLabels[category]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <FormDescription>
-              {t({
-                id: 'manageChallengeNew.challengeForm.categoryDescription',
-                defaultMessage:
-                  'Selecting an appropriate category for your challenge can help users discover challenges that match their interests. Choose the Other category if nothing seems appropriate.',
-              })}
-            </FormDescription>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
+      {showKeywords && (
+        <>
+          <FormField
+            control={form.control}
+            name="category"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>
+                  {t({
+                    id: 'manageChallengeNew.challengeForm.categoryLabel',
+                    defaultMessage: 'How should your Challenge be Categorized?',
+                  })}
+                </FormLabel>
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {CHALLENGE_CATEGORIES.map((category) => (
+                      <SelectItem key={category} value={category}>
+                        {categoryLabels[category]}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormDescription>
+                  {t({
+                    id: 'manageChallengeNew.challengeForm.categoryDescription',
+                    defaultMessage:
+                      'Selecting an appropriate category for your challenge can help users discover challenges that match their interests. Choose the Other category if nothing seems appropriate.',
+                  })}
+                </FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-      <FormField
-        control={form.control}
-        name="additionalKeywords"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>
-              {t({
-                id: 'manageChallengeNew.challengeForm.additionalKeywordsLabel',
-                defaultMessage: 'Additional Categorization Keywords',
-              })}
-            </FormLabel>
-            <FormControl>
-              <Input {...field} />
-            </FormControl>
-            <FormDescription>
-              {t({
-                id: 'manageChallengeNew.challengeForm.additionalKeywordsDescription',
-                defaultMessage:
-                  'You can optionally provide additional keywords that can be used to aid discovery of your challenge.',
-              })}
-            </FormDescription>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
+          <FormField
+            control={form.control}
+            name="additionalKeywords"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>
+                  {t({
+                    id: 'manageChallengeNew.challengeForm.additionalKeywordsLabel',
+                    defaultMessage: 'Additional Categorization Keywords',
+                  })}
+                </FormLabel>
+                <FormControl>
+                  <Input {...field} />
+                </FormControl>
+                <FormDescription>
+                  {t({
+                    id: 'manageChallengeNew.challengeForm.additionalKeywordsDescription',
+                    defaultMessage:
+                      'You can optionally provide additional keywords that can be used to aid discovery of your challenge.',
+                  })}
+                </FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </>
+      )}
     </>
   )
 }

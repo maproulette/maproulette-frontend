@@ -123,12 +123,9 @@ describe('makeChallengeFormSchema', () => {
       expect(result.success).toBe(true)
     })
 
-    it.each([true, false])('rejects a projectId of 0 (isEdit=%s)', (isEdit) => {
-      const result = makeChallengeFormSchema(isEdit, t).safeParse({ ...validValues, projectId: 0 })
-      expect(result.success).toBe(false)
-      expect(result.success ? undefined : result.error.issues[0].message).toBe(
-        'Please select a project'
-      )
+    it('accepts no project, which leaves a new challenge in the home project', () => {
+      const result = makeChallengeFormSchema(false, t).safeParse({ ...validValues, projectId: 0 })
+      expect(result.success).toBe(true)
     })
 
     it.each([true, false])('rejects a blank changeset comment (isEdit=%s)', (isEdit) => {
