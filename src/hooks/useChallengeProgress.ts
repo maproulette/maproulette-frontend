@@ -39,8 +39,12 @@ export const getVisibleTotal = (metrics?: Partial<Record<VisibleStatus, number>>
 const getCompletionPercentage = (metrics?: CompletionMetrics) => {
   const total = getVisibleTotal(metrics)
   if (total === 0 || !metrics) return 0
+  // "can't complete" is a resolution, so it counts as done (v2's own tasksRemaining disagrees)
   const completed =
-    (metrics.fixed || 0) + (metrics.falsePositive || 0) + (metrics.alreadyFixed || 0)
+    (metrics.fixed || 0) +
+    (metrics.falsePositive || 0) +
+    (metrics.alreadyFixed || 0) +
+    (metrics.tooHard || 0)
   return Math.round((completed / total) * 100)
 }
 
@@ -66,8 +70,7 @@ export const useChallengeProgress = (metrics?: CompletionMetrics) => {
   const segments = buildSegments()
   const hasActions = !!metrics && total > 0
 
-  const tasksRemaining =
-    (metrics?.available ?? 0) + (metrics?.skipped ?? 0) + (metrics?.tooHard ?? 0)
+  const tasksRemaining = (metrics?.available ?? 0) + (metrics?.skipped ?? 0)
 
   return { completionPercentage, segments, hasActions, total, tasksRemaining }
 }

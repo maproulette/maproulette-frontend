@@ -58,14 +58,21 @@ describe('useChallengeProgress', () => {
     expect(result.current.completionPercentage).toBe(33)
   })
 
-  it('counts falsePositive and alreadyFixed toward completion alongside fixed', () => {
+  it('counts every resolution toward completion, including tooHard', () => {
     const { result } = renderHook(() =>
       useChallengeProgress(
-        makeMetrics({ total: 10, fixed: 2, falsePositive: 3, alreadyFixed: 1, available: 4 })
+        makeMetrics({
+          total: 10,
+          fixed: 2,
+          falsePositive: 3,
+          alreadyFixed: 1,
+          tooHard: 1,
+          available: 3,
+        })
       )
     )
 
-    expect(result.current.completionPercentage).toBe(60)
+    expect(result.current.completionPercentage).toBe(70)
   })
 
   it('builds segments for completed statuses then tooHard, leaving the rest unfilled', () => {
@@ -107,13 +114,13 @@ describe('useChallengeProgress', () => {
     expect(result.current.tasksRemaining).toBe(0)
   })
 
-  it('computes tasksRemaining from available, skipped, and tooHard', () => {
+  it('computes tasksRemaining from available and skipped, leaving out tooHard', () => {
     const { result } = renderHook(() =>
       useChallengeProgress(
         makeMetrics({ total: 20, available: 4, skipped: 2, tooHard: 1, fixed: 13 })
       )
     )
 
-    expect(result.current.tasksRemaining).toBe(7)
+    expect(result.current.tasksRemaining).toBe(6)
   })
 })

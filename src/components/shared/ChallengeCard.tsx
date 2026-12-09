@@ -13,10 +13,12 @@ import { ChallengeTaxonomy } from './ChallengeTaxonomy'
 import { ProgressBar } from './ProgressBar'
 import { SidebarIndicator } from './SidebarIndicator'
 
-type ChallengeCardChallenge = Pick<Challenge, 'id' | 'name' | 'parent' | 'status'> &
+export type ChallengeCardChallenge = Pick<Challenge, 'id' | 'name'> &
   Partial<
     Pick<
       Challenge,
+      | 'parent'
+      | 'status'
       | 'avatarUrl'
       | 'completionMetrics'
       | 'completionPercentage'

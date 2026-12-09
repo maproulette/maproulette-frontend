@@ -2,30 +2,25 @@ import { Link } from '@tanstack/react-router'
 import {
   Archive,
   Copy,
-  Eye,
   Hammer,
   ListChecks,
   MoreHorizontal,
   PanelLeftOpen,
   Pencil,
-  Pin,
   Play,
   Plus,
   Trash2,
-  User,
 } from 'lucide-react'
 import { useState } from 'react'
+import type { ChallengeV3 } from '@/api/challenge'
 import { ManageListNav } from '@/components/Pages/ManagementPages/shared/ManageListNav'
 import {
   ArchiveButton,
   DiscoverableButton,
   PauseButton,
-  PinButton,
 } from '@/components/Pages/ManagementPages/shared/QuickActionButtons'
 import { ChallengeCard } from '@/components/shared/ChallengeCard'
-import { ClearManageFiltersButton } from '@/components/shared/ClearManageFiltersButton'
 import { EntityGrid } from '@/components/shared/EntityGrid'
-import { FilterToggle } from '@/components/shared/FilterToggle'
 import { LoadMoreFooter } from '@/components/shared/LoadMoreFooter'
 import { SearchBar } from '@/components/shared/SearchBar'
 import {
@@ -48,11 +43,11 @@ import {
 } from '@/components/ui/DropdownMenu'
 import { useSetHeaderActions } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
-import { isStartableChallengeStatus } from '@/lib/challengeStatus'
 import { cn } from '@/lib/utils'
-import type { ChallengeListing } from '@/types/Challenge'
 import { ManageInfoPanel } from '../shared/ManageInfoPanel'
+import { ChallengeFiltersMenu } from './ChallengeFiltersMenu'
 import { useManageChallengesContext } from './ManageChallengesContext'
+import { toChallengeCard } from './toChallengeCard'
 
 export const ManageChallengesContent = () => {
   const { t } = useIntl()
@@ -62,21 +57,11 @@ export const ManageChallengesContent = () => {
     isFetching,
     hasNextPage,
     loadMore,
-    pinnedChallengeIds,
-    searchQuery,
-    setSearchQuery,
-    onlyDiscoverable,
-    setOnlyDiscoverable,
-    onlyArchived,
-    setOnlyArchived,
-    onlyOwned,
-    setOnlyOwned,
-    onlyPinned,
-    setOnlyPinned,
+    filters,
+    setFilters,
     deleteChallengeId,
     setDeleteChallengeId,
     confirmDeleteChallenge,
-    toggleChallengePin,
     toggleChallengeEnabled,
     togglePaused,
     archiveChallenge,
@@ -93,32 +78,16 @@ export const ManageChallengesContent = () => {
     </Button>
   )
 
-  const buildChallengeActions = (challenge: ChallengeListing, isPinned: boolean) => {
-    const canStart = isStartableChallengeStatus(challenge.status)
+  const buildChallengeActions = (challenge: ChallengeV3) => {
+    const canStart = challenge.counts.open > 0 && !challenge.paused && !challenge.archived
     return (
       <div className="flex items-center gap-1">
-        {challenge.id != null && (
-          <PauseButton paused={challenge.paused ?? false} onClick={() => togglePaused(challenge)} />
-        )}
-        {challenge.id != null && (
-          <ArchiveButton
-            archived={challenge.isArchived ?? false}
-            onClick={() => archiveChallenge(challenge)}
-          />
-        )}
-        {challenge.id != null && (
-          <PinButton
-            pinned={isPinned}
-            entity="challenge"
-            onClick={() => toggleChallengePin(challenge.id)}
-          />
-        )}
-        {challenge.id != null && (
-          <DiscoverableButton
-            enabled={challenge.enabled ?? false}
-            onClick={() => toggleChallengeEnabled(challenge)}
-          />
-        )}
+        <PauseButton paused={challenge.paused} onClick={() => togglePaused(challenge)} />
+        <ArchiveButton archived={challenge.archived} onClick={() => archiveChallenge(challenge)} />
+        <DiscoverableButton
+          enabled={challenge.visibility === 'public'}
+          onClick={() => toggleChallengeEnabled(challenge)}
+        />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -151,29 +120,25 @@ export const ManageChallengesContent = () => {
                 {t({ id: 'common.editChallenge', defaultMessage: 'Edit challenge' })}
               </Link>
             </DropdownMenuItem>
-            {challenge.id != null && (
-              <DropdownMenuItem
-                onClick={() => archiveChallenge(challenge)}
+            <DropdownMenuItem
+              onClick={() => archiveChallenge(challenge)}
+              className="flex cursor-pointer items-center gap-2"
+            >
+              <Archive className="h-4 w-4" />
+              {challenge.archived
+                ? t({ id: 'common.unarchiveChallenge', defaultMessage: 'Unarchive challenge' })
+                : t({ id: 'common.archiveChallenge', defaultMessage: 'Archive challenge' })}
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link
+                to="/manage/challenge/$challengeId/tasks"
+                params={{ challengeId: String(challenge.id) }}
                 className="flex cursor-pointer items-center gap-2"
               >
-                <Archive className="h-4 w-4" />
-                {challenge.isArchived
-                  ? t({ id: 'common.unarchiveChallenge', defaultMessage: 'Unarchive challenge' })
-                  : t({ id: 'common.archiveChallenge', defaultMessage: 'Archive challenge' })}
-              </DropdownMenuItem>
-            )}
-            {challenge.id != null && (
-              <DropdownMenuItem asChild>
-                <Link
-                  to="/manage/challenge/$challengeId/tasks"
-                  params={{ challengeId: String(challenge.id) }}
-                  className="flex cursor-pointer items-center gap-2"
-                >
-                  <Hammer className="h-4 w-4" />
-                  {t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
-                </Link>
-              </DropdownMenuItem>
-            )}
+                <Hammer className="h-4 w-4" />
+                {t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {
                 const url = `${window.location.origin}/challenge/${challenge.id}`
@@ -184,19 +149,15 @@ export const ManageChallengesContent = () => {
               <Copy className="h-4 w-4" />
               {t({ id: 'common.copyUrl', defaultMessage: 'Copy URL' })}
             </DropdownMenuItem>
-            {challenge.id != null && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => setDeleteChallengeId(challenge.id)}
-                  variant="destructive"
-                  className="flex cursor-pointer items-center gap-2"
-                >
-                  <Trash2 className="h-4 w-4" />
-                  {t({ id: 'common.deleteChallenge', defaultMessage: 'Delete challenge' })}
-                </DropdownMenuItem>
-              </>
-            )}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={() => setDeleteChallengeId(challenge.id)}
+              variant="destructive"
+              className="flex cursor-pointer items-center gap-2"
+            >
+              <Trash2 className="h-4 w-4" />
+              {t({ id: 'common.deleteChallenge', defaultMessage: 'Delete challenge' })}
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -256,47 +217,15 @@ export const ManageChallengesContent = () => {
               )}
               <ManageListNav />
               <SearchBar
-                value={searchQuery}
-                onChange={setSearchQuery}
+                value={filters.q ?? ''}
+                onChange={(q) => setFilters({ q: q || undefined })}
                 placeholder={t({
                   id: 'common.searchChallenges2',
                   defaultMessage: 'Search challenges...',
                 })}
                 className="w-auto min-w-48 max-w-sm flex-1 md:w-auto"
               />
-              <FilterToggle
-                label={t({ id: 'common.discoverable', defaultMessage: 'Discoverable' })}
-                icon={Eye}
-                checked={onlyDiscoverable}
-                onCheckedChange={setOnlyDiscoverable}
-              />
-              <FilterToggle
-                label={t({ id: 'common.archived', defaultMessage: 'Archived' })}
-                icon={Archive}
-                checked={onlyArchived}
-                onCheckedChange={setOnlyArchived}
-              />
-              <FilterToggle
-                label={t({ id: 'common.owned', defaultMessage: 'Owned' })}
-                icon={User}
-                checked={onlyOwned}
-                onCheckedChange={setOnlyOwned}
-              />
-              <FilterToggle
-                label={t({ id: 'common.pinned', defaultMessage: 'Pinned' })}
-                icon={Pin}
-                checked={onlyPinned}
-                onCheckedChange={setOnlyPinned}
-              />
-              <ClearManageFiltersButton
-                hasActiveFilters={onlyDiscoverable || onlyArchived || onlyOwned || onlyPinned}
-                onClear={() => {
-                  setOnlyDiscoverable(false)
-                  setOnlyArchived(false)
-                  setOnlyOwned(false)
-                  setOnlyPinned(false)
-                }}
-              />
+              <ChallengeFiltersMenu filters={filters} onChange={setFilters} />
             </div>
           </div>
 
@@ -308,20 +237,16 @@ export const ManageChallengesContent = () => {
               {!isLoading && (
                 <EntityGrid
                   items={challenges}
-                  renderItem={(challenge) => {
-                    const isPinned =
-                      challenge.id != null && pinnedChallengeIds.includes(challenge.id)
-                    return (
-                      <ChallengeCard
-                        challenge={challenge}
-                        parentName={challenge.parentName ?? undefined}
-                        linkTo="/manage/challenge/$challengeId"
-                        linkParams={{ challengeId: challenge.id.toString() }}
-                        actions={buildChallengeActions(challenge, isPinned)}
-                      />
-                    )
-                  }}
-                  getItemKey={(challenge) => challenge.id ?? crypto.randomUUID()}
+                  renderItem={(challenge) => (
+                    <ChallengeCard
+                      challenge={toChallengeCard(challenge)}
+                      parentName={challenge.owner.name}
+                      linkTo="/manage/challenge/$challengeId"
+                      linkParams={{ challengeId: challenge.id.toString() }}
+                      actions={buildChallengeActions(challenge)}
+                    />
+                  )}
+                  getItemKey={(challenge) => challenge.id}
                   emptyState={{
                     icon: ListChecks,
                     title: t({

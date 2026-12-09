@@ -331,7 +331,7 @@ describe('patchChallengeInCaches', () => {
     const listing = [null, 'not a challenge', { id: 8, paused: false }]
     const otherChallenge = { id: 8, paused: false }
     const otherPages = { pages: [[{ id: 8, paused: false }]], pageParams: [0] }
-    queryClient.setQueryData(['challenge', 'listing', [1], { limit: 100 }], listing)
+    queryClient.setQueryData(['challenge', 'search', 'roads'], listing)
     queryClient.setQueryData(['challenge', 'search', 'sidewalks'], otherChallenge)
     queryClient.setQueryData(['challenge', 'exploreInfinite', {}, null], otherPages)
     queryClient.setQueryData(['challenge', 'explore', {}], 'unexpected payload')
@@ -340,7 +340,7 @@ describe('patchChallengeInCaches', () => {
     patchChallengeInCaches(queryClient, 7, { paused: true })
 
     expect(setQueryData).not.toHaveBeenCalled()
-    expect(queryClient.getQueryData(['challenge', 'listing', [1], { limit: 100 }])).toBe(listing)
+    expect(queryClient.getQueryData(['challenge', 'search', 'roads'])).toBe(listing)
     expect(queryClient.getQueryData(['challenge', 'search', 'sidewalks'])).toBe(otherChallenge)
     expect(queryClient.getQueryData(['challenge', 'exploreInfinite', {}, null])).toBe(otherPages)
   })
@@ -348,13 +348,13 @@ describe('patchChallengeInCaches', () => {
   it('patches around unusable entries in a cached list', () => {
     const queryClient = createTestQueryClient()
     queryClient.setQueryData(
-      ['challenge', 'listing', [1], { limit: 100 }],
+      ['challenge', 'search', 'roads'],
       [null, 'junk', { id: 7, paused: false }]
     )
 
     patchChallengeInCaches(queryClient, 7, { paused: true })
 
-    expect(queryClient.getQueryData(['challenge', 'listing', [1], { limit: 100 }])).toEqual([
+    expect(queryClient.getQueryData(['challenge', 'search', 'roads'])).toEqual([
       null,
       'junk',
       { id: 7, paused: true },
@@ -365,7 +365,7 @@ describe('patchChallengeInCaches', () => {
     const queryClient = createTestQueryClient()
     queryClient.setQueryData(['challenge', 7], { id: 7, name: 'seven', paused: false })
     queryClient.setQueryData(
-      ['challenge', 'listing', [1], { limit: 100 }],
+      ['challenge', 'search', 'roads'],
       [
         { id: 7, paused: false },
         { id: 8, paused: false },
@@ -387,7 +387,7 @@ describe('patchChallengeInCaches', () => {
       name: 'seven',
       paused: true,
     })
-    expect(queryClient.getQueryData(['challenge', 'listing', [1], { limit: 100 }])).toEqual([
+    expect(queryClient.getQueryData(['challenge', 'search', 'roads'])).toEqual([
       { id: 7, paused: true },
       { id: 8, paused: false },
     ])
@@ -417,16 +417,13 @@ describe('patchChallengeInCaches', () => {
   it('restores the pre-patch data when the returned rollback runs', () => {
     const queryClient = createTestQueryClient()
     queryClient.setQueryData(['challenge', 7], { id: 7, paused: false })
-    queryClient.setQueryData(
-      ['challenge', 'listing', [1], { limit: 100 }],
-      [{ id: 7, paused: false }]
-    )
+    queryClient.setQueryData(['challenge', 'search', 'roads'], [{ id: 7, paused: false }])
 
     const rollback = patchChallengeInCaches(queryClient, 7, { paused: true })
     rollback()
 
     expect(queryClient.getQueryData(['challenge', 7])).toEqual({ id: 7, paused: false })
-    expect(queryClient.getQueryData(['challenge', 'listing', [1], { limit: 100 }])).toEqual([
+    expect(queryClient.getQueryData(['challenge', 'search', 'roads'])).toEqual([
       { id: 7, paused: false },
     ])
   })
@@ -445,10 +442,7 @@ describe('optimistic challenge toggles', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     const queryClient = createTestQueryClient()
-    queryClient.setQueryData(
-      ['challenge', 'listing', [1], { limit: 100 }],
-      [{ id: 120, paused: false }]
-    )
+    queryClient.setQueryData(['challenge', 'search', 'roads'], [{ id: 120, paused: false }])
 
     const { result } = renderHook(() => usePauseChallenge(), {
       wrapper: queryClientWrapper(queryClient),
@@ -457,7 +451,7 @@ describe('optimistic challenge toggles', () => {
     result.current.mutate({ challengeId: 120, paused: true })
 
     await waitFor(() =>
-      expect(queryClient.getQueryData(['challenge', 'listing', [1], { limit: 100 }])).toEqual([
+      expect(queryClient.getQueryData(['challenge', 'search', 'roads'])).toEqual([
         { id: 120, paused: true },
       ])
     )
@@ -470,10 +464,7 @@ describe('optimistic challenge toggles', () => {
   it('useArchiveChallenge rolls the cache back when the request fails', async () => {
     stubFetch(new Response('nope', { status: 500 }))
     const queryClient = createTestQueryClient()
-    queryClient.setQueryData(
-      ['challenge', 'listing', [1], { limit: 100 }],
-      [{ id: 121, isArchived: false }]
-    )
+    queryClient.setQueryData(['challenge', 'search', 'roads'], [{ id: 121, isArchived: false }])
 
     const { result } = renderHook(() => useArchiveChallenge(), {
       wrapper: queryClientWrapper(queryClient),
@@ -483,7 +474,7 @@ describe('optimistic challenge toggles', () => {
 
     await waitFor(() => expect(result.current.isError).toBe(true))
 
-    expect(queryClient.getQueryData(['challenge', 'listing', [1], { limit: 100 }])).toEqual([
+    expect(queryClient.getQueryData(['challenge', 'search', 'roads'])).toEqual([
       { id: 121, isArchived: false },
     ])
   })
@@ -506,10 +497,7 @@ describe('optimistic challenge toggles', () => {
   it('usePauseChallenge rolls the cache back when the request fails', async () => {
     stubFetch(new Response('nope', { status: 500 }))
     const queryClient = createTestQueryClient()
-    queryClient.setQueryData(
-      ['challenge', 'listing', [1], { limit: 100 }],
-      [{ id: 124, paused: false }]
-    )
+    queryClient.setQueryData(['challenge', 'search', 'roads'], [{ id: 124, paused: false }])
 
     const { result } = renderHook(() => usePauseChallenge(), {
       wrapper: queryClientWrapper(queryClient),
@@ -518,7 +506,7 @@ describe('optimistic challenge toggles', () => {
     result.current.mutate({ challengeId: 124, paused: true })
 
     await waitFor(() => expect(result.current.isError).toBe(true))
-    expect(queryClient.getQueryData(['challenge', 'listing', [1], { limit: 100 }])).toEqual([
+    expect(queryClient.getQueryData(['challenge', 'search', 'roads'])).toEqual([
       { id: 124, paused: false },
     ])
   })
