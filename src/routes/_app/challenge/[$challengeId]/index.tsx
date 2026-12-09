@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { HTTPError } from 'ky'
 import { z } from 'zod'
-import { challengeOptions, challengeTaskMarkersOptions } from '@/api/challenge'
+import { challengeTaskMarkersOptions, challengeV3Options } from '@/api/challenge'
 import { BrowsedChallengePage } from '@/components/Pages/BrowsedChallengePage'
 import { TASK_FILTERS } from '@/components/Pages/BrowsedChallengePage/taskFilter'
 import { logger } from '@/lib/logger'
@@ -30,7 +30,7 @@ export const Route = createFileRoute('/_app/challenge/$challengeId/')({
     }
 
     try {
-      const challenge = await queryClient.ensureQueryData(challengeOptions(id))
+      const challenge = await queryClient.ensureQueryData(challengeV3Options(id))
 
       return { challenge }
     } catch (error) {

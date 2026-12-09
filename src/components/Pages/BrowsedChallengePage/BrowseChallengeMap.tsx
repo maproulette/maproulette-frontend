@@ -21,7 +21,8 @@ export const BrowseChallengeMap = () => {
   const { t } = useIntl()
   const isDesktop = useIsDesktopLayoutContext()
   const { setShowMap } = useMapToggle()
-  const mapStyle = useInitialMapStyle(challenge, user)
+  // challenge pages always open on the mapper's own basemap
+  const mapStyle = useInitialMapStyle(undefined, user)
   const { data, isLoading } = useQuery(challengeTaskMarkersOptions(challenge.id))
   const { tasks } = useSearch({ from: '/_app/challenge/$challengeId/' })
   const filter = tasks ?? storedTaskFilter.get()

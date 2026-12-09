@@ -404,9 +404,6 @@
   "browsedChallengePage.map.tasksShown": {
     "string": "Tasks shown"
   },
-  "browsedChallengePage.progress.avgTimeSpent": {
-    "string": "Average time spent"
-  },
   "browsedChallengePage.progress.completedOf": {
     "string": "{total, plural, one {{completed, number} of # task completed} other {{completed, number} of # tasks completed}}"
   },

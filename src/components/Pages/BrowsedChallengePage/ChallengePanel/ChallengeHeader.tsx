@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link } from '@tanstack/react-router'
 import {
   Bookmark,
   Heart,
@@ -19,7 +18,6 @@ import {
 } from '@/api/challenge'
 import { useBrowsedChallengeContext } from '@/components/Pages/BrowsedChallengePage/contexts/BrowsedChallengeContext'
 import { OsmUserLink } from '@/components/shared/OsmUserLink'
-import { SidebarIndicator } from '@/components/shared/SidebarIndicator'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { DisabledTooltip } from '@/components/ui/DisabledTooltip'
@@ -28,6 +26,7 @@ import { useIsDesktopLayoutContext } from '@/contexts/LayoutContext'
 import { useMapToggle } from '@/contexts/MapToggleContext'
 import { useIntl } from '@/i18n'
 import { getChallengeTaxonomy } from '@/lib/challengeTaxonomy'
+import { cooperativeTypeId, isGlobalBbox } from '@/lib/challengeV3'
 import { cn } from '@/lib/utils'
 import { ChallengeActionButtons } from './ChallengeActionButtons'
 import { useChallengeModals } from './ChallengeModals/ChallengeModalsContext'
@@ -48,23 +47,9 @@ interface SocialAction {
 }
 
 export const ChallengeHeader = ({ isScrolled = false }: ChallengeHeaderProps) => {
-  const {
-    projectId,
-    challenge,
-    isFavorited,
-    isLiked,
-    projectName,
-    ownerName,
-    ownerTeamId,
-    ownerTeamName,
-    formattedDate,
-    user,
-  } = useBrowsedChallengeContext()
-  const challengeId = challenge.id ?? 0
+  const { challenge, isFavorited, isLiked, formattedDate, user } = useBrowsedChallengeContext()
+  const challengeId = challenge.id
   const name = challenge.name
-  // A team-owned challenge is credited to the team. Gate on the id rather than
-  // the name so the creator's name never flashes up before the team's arrives.
-  const bylineName = ownerTeamId !== undefined ? ownerTeamName : ownerName
   const { openComments } = useChallengeModals()
   const isDesktop = useIsDesktopLayoutContext()
   const { setShowMap } = useMapToggle()
@@ -194,13 +179,13 @@ export const ChallengeHeader = ({ isScrolled = false }: ChallengeHeaderProps) =>
   if (challenge.paused) {
     badges.push({ label: t({ id: 'common.paused', defaultMessage: 'Paused' }), variant: 'warning' })
   }
-  if (challenge.isArchived) {
+  if (challenge.archived) {
     badges.push({
       label: t({ id: 'common.archived', defaultMessage: 'Archived' }),
       variant: 'warning',
     })
   }
-  if (!challenge.enabled) {
+  if (challenge.visibility === 'unlisted') {
     badges.push({
       label: t({
         id: 'browsedChallengePage.header.taxonomy.undiscoverable',
@@ -209,63 +194,40 @@ export const ChallengeHeader = ({ isScrolled = false }: ChallengeHeaderProps) =>
       variant: 'warning',
     })
   }
-  for (const entry of getChallengeTaxonomy(challenge, t)) {
+  const taxonomy = {
+    cooperativeType: cooperativeTypeId(challenge.cooperative),
+    isGlobal: isGlobalBbox(challenge.bbox),
+  }
+  for (const entry of getChallengeTaxonomy(taxonomy, t)) {
     badges.push({ label: entry.label, variant: 'outline', className: entry.className })
   }
 
   const bylineParts: Array<{ key: string; node: ReactNode }> = []
-  if (projectName) {
-    bylineParts.push({
-      key: 'project',
-      node: (
-        <Link
-          to="/project/$projectId"
-          params={{ projectId: String(projectId) }}
-          className="link break-all"
-        >
-          {projectName}
-        </Link>
-      ),
-    })
-  }
-  if (bylineName) {
-    bylineParts.push({
-      key: 'owner',
-      node: (
-        <span className="whitespace-nowrap">
-          {t(
-            {
-              id: 'browsedChallengePage.header.byline',
-              defaultMessage: 'by <owner>{name}</owner>',
-            },
-            {
-              name: bylineName,
-              owner: (chunks) =>
-                ownerTeamId !== undefined ? (
-                  <Link
-                    to="/teams/$teamId"
-                    params={{ teamId: String(ownerTeamId) }}
-                    className="link"
-                  >
-                    {chunks}
-                  </Link>
-                ) : (
-                  <OsmUserLink username={bylineName} className="link">
-                    {chunks}
-                  </OsmUserLink>
-                ),
-            }
-          )}
-        </span>
-      ),
-    })
-  }
-  if (formattedDate) {
-    bylineParts.push({
-      key: 'date',
-      node: <span className="whitespace-nowrap">{formattedDate}</span>,
-    })
-  }
+  bylineParts.push({
+    key: 'owner',
+    node: (
+      <span className="whitespace-nowrap">
+        {t(
+          {
+            id: 'browsedChallengePage.header.byline',
+            defaultMessage: 'by <owner>{name}</owner>',
+          },
+          {
+            name: challenge.owner.name,
+            owner: (chunks) => (
+              <OsmUserLink username={challenge.owner.name} className="link">
+                {chunks}
+              </OsmUserLink>
+            ),
+          }
+        )}
+      </span>
+    ),
+  })
+  bylineParts.push({
+    key: 'date',
+    node: <span className="whitespace-nowrap">{formattedDate}</span>,
+  })
   if (likeCount > 0) {
     bylineParts.push({
       key: 'likes',
@@ -290,7 +252,7 @@ export const ChallengeHeader = ({ isScrolled = false }: ChallengeHeaderProps) =>
         isScrolled ? 'mb-0 min-w-0 flex-1' : 'mb-3 w-full md:mb-6'
       )}
     >
-      {/* Title and byline, with the owning team's image and the actions menu alongside */}
+      {/* Title and byline, with the actions menu alongside */}
       <div className={cn('flex gap-3', isScrolled ? 'items-center' : 'items-start')}>
         <div className={cn('min-w-0 flex-1', !isScrolled && 'space-y-2')}>
           {isScrolled ? (
@@ -324,13 +286,6 @@ export const ChallengeHeader = ({ isScrolled = false }: ChallengeHeaderProps) =>
             </div>
           )}
         </div>
-        {/* Renders nothing when the owning team has no approved image */}
-        {!isScrolled && (
-          <SidebarIndicator
-            avatarUrl={challenge.avatarUrl}
-            className="relative top-auto right-auto h-16 w-16 shrink-0"
-          />
-        )}
         <div className="relative z-10 shrink-0">
           <ChallengeActionButtons leadingItems={menuItems} />
         </div>

@@ -60,3 +60,14 @@ test('a user can comment on a challenge and see it in the comments modal', async
   await page.goto(`/challenge/${challenge.id}?comments=1`)
   await expect(page.getByRole('dialog').getByText(commentText)).toBeVisible({ timeout: 20_000 })
 })
+
+test('a challenge is credited to its owner', async ({ page, challenge }) => {
+  await page.goto(`/challenge/${challenge.id}`)
+  await expect(page.getByRole('heading', { name: challenge.name })).toBeVisible({
+    timeout: 15_000,
+  })
+
+  await expect(
+    page.locator('a[href="https://www.openstreetmap.org/user/e2e-super-user"]')
+  ).toBeVisible({ timeout: 15_000 })
+})

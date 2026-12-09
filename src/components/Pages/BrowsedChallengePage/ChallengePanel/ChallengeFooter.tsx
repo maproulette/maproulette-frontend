@@ -9,6 +9,7 @@ import { usePluginContext } from '@/contexts/PluginContext'
 import { useChallengeProgress } from '@/hooks/useChallengeProgress'
 import { useNavigateToTask } from '@/hooks/useNavigateToTask'
 import { useIntl } from '@/i18n'
+import { completionMetricsOf } from '@/lib/challengeV3'
 import { logger } from '@/lib/logger'
 import { useChallengeModals } from './ChallengeModals/ChallengeModalsContext'
 import { ChallengeProgress } from './ChallengeProgress'
@@ -20,7 +21,7 @@ export const ChallengeFooter = () => {
   const { openReportHistory } = useChallengeModals()
   const { t } = useIntl()
 
-  const { hasActions, tasksRemaining } = useChallengeProgress(challenge.completionMetrics)
+  const { hasActions, tasksRemaining } = useChallengeProgress(completionMetricsOf(challenge.counts))
 
   const [isLoadingTask, setIsLoadingTask] = useState(false)
 

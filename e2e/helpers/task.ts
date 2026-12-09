@@ -1,6 +1,6 @@
 import type { APIRequestContext, Page } from '@playwright/test'
-import type { ChallengeStatsResponse } from '@/types/Challenge'
 import type { Comment } from '@/types/Comment'
+import type { paths } from '@/types/openApiTypes'
 import type { TaskGetResponse } from '@/types/Task'
 import type { UserMetricsResponse } from '@/types/User'
 import {
@@ -41,6 +41,9 @@ export async function getTaskComments(
   )
   return (await response.json()) as Comment[]
 }
+
+type ChallengeStatsResponse =
+  paths['/data/challenge/{challengeId}']['get']['responses']['200']['content']['application/json']
 
 export async function getChallengeActions(
   request: APIRequestContext,
