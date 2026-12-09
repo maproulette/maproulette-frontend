@@ -41,6 +41,8 @@ interface ChallengeCardProps {
   parentName?: string
   className?: string
   actions?: React.ReactNode
+  badges?: React.ReactNode
+  dateLine?: React.ReactNode
   linkTo?: string
   linkParams?: Record<string, string>
   linkSearch?: Record<string, unknown>
@@ -51,6 +53,8 @@ export const ChallengeCard = ({
   challenge,
   parentName,
   actions,
+  badges,
+  dateLine,
   className,
   linkTo,
   linkParams,
@@ -156,9 +160,12 @@ export const ChallengeCard = ({
                   {t({ id: 'common.completed', defaultMessage: 'Completed' })}
                 </Badge>
               )}
+              {badges}
               <ChallengeTaxonomy challenge={challenge} />
             </span>
-            {lastUpdated ? (
+            {dateLine ? (
+              <span className="text-fg-muted text-xs">{dateLine}</span>
+            ) : lastUpdated ? (
               <span className="text-fg-muted text-xs">
                 {t(
                   { id: 'common.lastUpdated', defaultMessage: 'Last updated {date}' },

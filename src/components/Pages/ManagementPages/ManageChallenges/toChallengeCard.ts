@@ -16,7 +16,5 @@ export const toChallengeCard = (challenge: ChallengeV3): ChallengeCardChallenge 
   difficulty: DIFFICULTY_ID[challenge.difficulty],
   cooperativeType: cooperativeTypeId(challenge.cooperative),
   isGlobal: isGlobalBbox(challenge.bbox),
-  modified: Date.parse(challenge.modified_at),
-  lastTaskRefresh: challenge.tasks_refreshed_at ? Date.parse(challenge.tasks_refreshed_at) : null,
   completionMetrics: completionMetricsOf(challenge.counts),
 })

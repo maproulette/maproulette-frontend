@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Clock,
   Eye,
+  Gauge,
   Hammer,
   History,
   Pencil,
@@ -12,11 +13,9 @@ import {
   Users,
 } from 'lucide-react'
 import { type ReactNode, useMemo } from 'react'
-import { type ChallengeV3, challengeV3Options, useUpdateChallenge } from '@/api/challenge'
-import { VisibilityToggle } from '@/components/Pages/ManagementPages/shared/VisibilityToggle'
+import { type ChallengeV3, challengeV3Options } from '@/api/challenge'
 import { ChallengeTaxonomy } from '@/components/shared/ChallengeTaxonomy'
 import { MarkdownContent } from '@/components/shared/MarkdownContent'
-import { StatusBadge } from '@/components/shared/StatusBadge'
 import { DrawerPortalTarget } from '@/components/TaskInfoPanel/DrawerPortalContext'
 import { Button } from '@/components/ui/Button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/Collapsible'
@@ -31,12 +30,18 @@ import { Progress } from '@/components/ui/Progress'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/Resizable'
 import { useSetBreadcrumbs, useSetPageTitle } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
-import { cooperativeTypeId, DIFFICULTY_ID, isGlobalBbox, percentDone } from '@/lib/challengeV3'
+import {
+  canManage,
+  cooperativeTypeId,
+  DIFFICULTY_ID,
+  isGlobalBbox,
+  percentDone,
+} from '@/lib/challengeV3'
 import { formatDate } from '@/lib/date'
 import { getDifficultyColor, getDifficultyLabel } from '@/lib/difficultyLevelData'
-import { cn } from '@/lib/utils'
 import { ChallengeManagersPanel } from './ChallengeManagersPanel'
 import { ChallengeRecentActivity } from './ChallengeRecentActivity'
+import { ChallengeStatusSection } from './ChallengeStatusSection'
 import { ChallengeTasksExplorerMain } from './ChallengeTasksExplorer'
 
 type DialogActionButtonProps = {
@@ -61,6 +66,24 @@ const DialogActionButton = ({ icon, label, title, children }: DialogActionButton
       {children}
     </DialogContent>
   </Dialog>
+)
+
+const StatRow = ({
+  icon,
+  label,
+  children,
+}: {
+  icon: ReactNode
+  label: string
+  children: ReactNode
+}) => (
+  <div className="flex items-center justify-between">
+    <span className="flex items-center gap-2 text-fg-muted">
+      {icon}
+      {label}
+    </span>
+    <span className="font-medium">{children}</span>
+  </div>
 )
 
 const ChallengeStats = ({ challenge }: { challenge: ChallengeV3 }) => {
@@ -158,23 +181,47 @@ const ChallengeStats = ({ challenge }: { challenge: ChallengeV3 }) => {
         </CollapsibleContent>
       </Collapsible>
 
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-fg-muted">
-          <Calendar className="h-4 w-4 opacity-70" />
-          {t({ id: 'common.created', defaultMessage: 'Created' })}
+      <StatRow
+        icon={<Gauge className="h-4 w-4 opacity-70" />}
+        label={t({ id: 'common.difficulty', defaultMessage: 'Difficulty' })}
+      >
+        <span className={getDifficultyColor(DIFFICULTY_ID[challenge.difficulty])}>
+          {getDifficultyLabel(t, DIFFICULTY_ID[challenge.difficulty])}
         </span>
-        <span className="font-medium">{formatDate(new Date(challenge.created_at), locale)}</span>
-      </div>
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-fg-muted">
-          <Clock className="h-4 w-4 opacity-70" />
-          {t({
-            id: 'manageChallengeDetail.detail.statistics.lastModified',
-            defaultMessage: 'Last modified',
-          })}
-        </span>
-        <span className="font-medium">{formatDate(new Date(challenge.modified_at), locale)}</span>
-      </div>
+      </StatRow>
+      <StatRow
+        icon={<Calendar className="h-4 w-4 opacity-70" />}
+        label={t({ id: 'common.created', defaultMessage: 'Created' })}
+      >
+        {formatDate(new Date(challenge.created_at), locale)}
+      </StatRow>
+      <StatRow
+        icon={<Hammer className="h-4 w-4 opacity-70" />}
+        label={t({
+          id: 'manageChallengeDetail.detail.statistics.tasksUpdated',
+          defaultMessage: 'Tasks updated',
+          description: 'When the challenge author last uploaded its tasks',
+        })}
+      >
+        {challenge.tasks_refreshed_at
+          ? formatDate(new Date(challenge.tasks_refreshed_at), locale)
+          : t({ id: 'manageChallengeDetail.detail.statistics.never', defaultMessage: 'Never' })}
+      </StatRow>
+      <StatRow
+        icon={<Clock className="h-4 w-4 opacity-70" />}
+        label={t({
+          id: 'manageChallengeDetail.detail.statistics.lastActivity',
+          defaultMessage: 'Last mapper activity',
+          description: 'When a mapper last resolved, skipped or commented on one of its tasks',
+        })}
+      >
+        {challenge.last_activity_at
+          ? formatDate(new Date(challenge.last_activity_at), locale)
+          : t({
+              id: 'manageChallengeDetail.detail.statistics.noActivity',
+              defaultMessage: 'None yet',
+            })}
+      </StatRow>
     </div>
   )
 }
@@ -186,9 +233,6 @@ export const ManageChallengeDetailContent = () => {
   const { data: challengeData, isLoading: isLoadingChallenge } = useQuery(
     challengeV3Options(Number(challengeId))
   )
-  const updateChallengeMutation = useUpdateChallenge()
-  const toggleField = (field: 'enabled' | 'paused') => (id: number, value: boolean) =>
-    updateChallengeMutation.mutateAsync({ challengeId: id, updates: { [field]: value } })
 
   useSetPageTitle(challengeData?.name ?? null)
 
@@ -217,69 +261,34 @@ export const ManageChallengeDetailContent = () => {
                 drawer is portalled into it. */}
             <div className="min-h-0 flex-1 overflow-y-auto">
               {/* Header */}
-              <div className="space-y-2.5 px-6 pt-6 pb-4">
-                {!isLoadingChallenge && challengeData && (
-                  <ChallengeTaxonomy
-                    challenge={{
-                      cooperativeType: cooperativeTypeId(challengeData.cooperative),
-                      isGlobal: isGlobalBbox(challengeData.bbox),
-                    }}
-                  />
-                )}
-
-                <h1 className="line-clamp-2 font-bold text-base text-fg leading-tight tracking-tight">
-                  {challengeData?.name}
-                </h1>
-
-                {!isLoadingChallenge && (
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0 font-medium text-fg-muted text-xs">
-                    <StatusBadge enabled={challengeData?.visibility === 'public'} />
-                    <span className="text-fg-subtle">•</span>
-                    <span className="whitespace-nowrap">
-                      {t({ id: 'common.idNumber', defaultMessage: 'ID {id}' }, { id: challengeId })}
+              <div className="px-6 pt-6 pb-3">
+                <div>
+                  <h1 className="inline font-bold text-base text-fg leading-tight tracking-tight">
+                    {challengeData?.name}{' '}
+                    <span
+                      className="font-normal text-fg-muted"
+                      title={t({
+                        id: 'manageChallengeDetail.detail.challengeId',
+                        defaultMessage: 'Challenge ID',
+                      })}
+                    >
+                      #{challengeId}
                     </span>
-                    <span className="text-fg-subtle">•</span>
-                    {challengeData && (
-                      <span
-                        className={cn(
-                          'font-medium',
-                          getDifficultyColor(DIFFICULTY_ID[challengeData.difficulty])
-                        )}
-                      >
-                        {getDifficultyLabel(t, DIFFICULTY_ID[challengeData.difficulty])}
-                      </span>
-                    )}
-                  </div>
-                )}
-
-                {!isLoadingChallenge && challengeData?.id != null && (
-                  <div className="flex flex-wrap items-center gap-4 pt-1">
-                    <VisibilityToggle
-                      id={challengeData.id}
-                      enabled={challengeData.visibility === 'public'}
-                      onToggle={toggleField('enabled')}
-                      label={t({ id: 'common.enabled', defaultMessage: 'Enabled' })}
-                      errorMessage={t({
-                        id: 'common.couldNotUpdateVisibility',
-                        defaultMessage: 'Could not update visibility',
-                      })}
+                  </h1>
+                  {!isLoadingChallenge && challengeData && (
+                    <ChallengeTaxonomy
+                      challenge={{
+                        cooperativeType: cooperativeTypeId(challengeData.cooperative),
+                        isGlobal: isGlobalBbox(challengeData.bbox),
+                      }}
+                      className="ml-2 inline-flex align-text-bottom"
                     />
-                    <VisibilityToggle
-                      id={challengeData.id}
-                      enabled={challengeData.paused}
-                      onToggle={toggleField('paused')}
-                      label={t({ id: 'common.paused', defaultMessage: 'Paused' })}
-                      errorMessage={t({
-                        id: 'manageChallengeDetail.detail.pausedError',
-                        defaultMessage: 'Could not update paused state',
-                      })}
-                    />
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
               {challengeData?.description && (
-                <div className="space-y-2 px-6 py-4">
+                <div className="px-6 pb-4">
                   <MarkdownContent shortCodes className="text-pretty text-fg">
                     {challengeData.description}
                   </MarkdownContent>
@@ -378,6 +387,12 @@ export const ManageChallengeDetailContent = () => {
                   )}
                 </div>
               </div>
+
+              {challengeData && canManage(challengeData) && (
+                <div className="border-line border-t px-6 py-4">
+                  <ChallengeStatusSection challenge={challengeData} />
+                </div>
+              )}
             </div>
             <DrawerPortalTarget />
           </div>

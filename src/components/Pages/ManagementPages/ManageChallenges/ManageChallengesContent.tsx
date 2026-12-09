@@ -6,6 +6,7 @@ import {
   ListChecks,
   MoreHorizontal,
   PanelLeftOpen,
+  Pause,
   Pencil,
   Play,
   Plus,
@@ -13,26 +14,15 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import type { ChallengeV3 } from '@/api/challenge'
-import { ManageListNav } from '@/components/Pages/ManagementPages/shared/ManageListNav'
 import {
-  ArchiveButton,
-  DiscoverableButton,
-  PauseButton,
-} from '@/components/Pages/ManagementPages/shared/QuickActionButtons'
+  ChallengeStateBadges,
+  ConfirmLifecycleDialog,
+} from '@/components/Pages/ManagementPages/shared/ChallengeLifecycle'
+import { ManageListNav } from '@/components/Pages/ManagementPages/shared/ManageListNav'
 import { ChallengeCard } from '@/components/shared/ChallengeCard'
 import { EntityGrid } from '@/components/shared/EntityGrid'
 import { LoadMoreFooter } from '@/components/shared/LoadMoreFooter'
 import { SearchBar } from '@/components/shared/SearchBar'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/AlertDialog'
 import { Button } from '@/components/ui/Button'
 import {
   DropdownMenu,
@@ -43,6 +33,8 @@ import {
 } from '@/components/ui/DropdownMenu'
 import { useSetHeaderActions } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
+import { canDelete, canManage } from '@/lib/challengeV3'
+import { formatDate } from '@/lib/date'
 import { cn } from '@/lib/utils'
 import { ManageInfoPanel } from '../shared/ManageInfoPanel'
 import { ChallengeFiltersMenu } from './ChallengeFiltersMenu'
@@ -50,7 +42,7 @@ import { useManageChallengesContext } from './ManageChallengesContext'
 import { toChallengeCard } from './toChallengeCard'
 
 export const ManageChallengesContent = () => {
-  const { t } = useIntl()
+  const { t, locale } = useIntl()
   const {
     challenges,
     isLoading,
@@ -59,12 +51,9 @@ export const ManageChallengesContent = () => {
     loadMore,
     filters,
     setFilters,
-    deleteChallengeId,
-    setDeleteChallengeId,
-    confirmDeleteChallenge,
-    toggleChallengeEnabled,
+    pendingAction,
+    setPendingAction,
     togglePaused,
-    archiveChallenge,
   } = useManageChallengesContext()
 
   const [showPanel, setShowPanel] = useState(true)
@@ -80,14 +69,10 @@ export const ManageChallengesContent = () => {
 
   const buildChallengeActions = (challenge: ChallengeV3) => {
     const canStart = challenge.counts.open > 0 && !challenge.paused && !challenge.archived
+    const canChange = canManage(challenge) && !challenge.archived
+    const deletable = canDelete(challenge)
     return (
       <div className="flex items-center gap-1">
-        <PauseButton paused={challenge.paused} onClick={() => togglePaused(challenge)} />
-        <ArchiveButton archived={challenge.archived} onClick={() => archiveChallenge(challenge)} />
-        <DiscoverableButton
-          enabled={challenge.visibility === 'public'}
-          onClick={() => toggleChallengeEnabled(challenge)}
-        />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -120,15 +105,6 @@ export const ManageChallengesContent = () => {
                 {t({ id: 'common.editChallenge', defaultMessage: 'Edit challenge' })}
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => archiveChallenge(challenge)}
-              className="flex cursor-pointer items-center gap-2"
-            >
-              <Archive className="h-4 w-4" />
-              {challenge.archived
-                ? t({ id: 'common.unarchiveChallenge', defaultMessage: 'Unarchive challenge' })
-                : t({ id: 'common.archiveChallenge', defaultMessage: 'Archive challenge' })}
-            </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link
                 to="/manage/challenge/$challengeId/tasks"
@@ -149,15 +125,37 @@ export const ManageChallengesContent = () => {
               <Copy className="h-4 w-4" />
               {t({ id: 'common.copyUrl', defaultMessage: 'Copy URL' })}
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              onClick={() => setDeleteChallengeId(challenge.id)}
-              variant="destructive"
-              className="flex cursor-pointer items-center gap-2"
-            >
-              <Trash2 className="h-4 w-4" />
-              {t({ id: 'common.deleteChallenge', defaultMessage: 'Delete challenge' })}
-            </DropdownMenuItem>
+            {(canChange || deletable) && <DropdownMenuSeparator />}
+            {canChange && (
+              <DropdownMenuItem
+                onClick={() => togglePaused(challenge)}
+                className="flex cursor-pointer items-center gap-2"
+              >
+                {challenge.paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+                {challenge.paused
+                  ? t({ id: 'common.resumeChallenge', defaultMessage: 'Resume challenge' })
+                  : t({ id: 'common.pauseChallenge', defaultMessage: 'Pause challenge' })}
+              </DropdownMenuItem>
+            )}
+            {canChange && (
+              <DropdownMenuItem
+                onClick={() => setPendingAction({ challenge, action: 'archive' })}
+                className="flex cursor-pointer items-center gap-2"
+              >
+                <Archive className="h-4 w-4" />
+                {t({ id: 'common.archiveChallenge', defaultMessage: 'Archive challenge' })}
+              </DropdownMenuItem>
+            )}
+            {deletable && (
+              <DropdownMenuItem
+                onClick={() => setPendingAction({ challenge, action: 'delete' })}
+                variant="destructive"
+                className="flex cursor-pointer items-center gap-2"
+              >
+                <Trash2 className="h-4 w-4" />
+                {t({ id: 'common.deleteChallenge', defaultMessage: 'Delete challenge' })}
+              </DropdownMenuItem>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -237,6 +235,23 @@ export const ManageChallengesContent = () => {
                       linkTo="/manage/challenge/$challengeId"
                       linkParams={{ challengeId: challenge.id.toString() }}
                       actions={buildChallengeActions(challenge)}
+                      badges={<ChallengeStateBadges challenge={challenge} />}
+                      dateLine={
+                        challenge.last_activity_at
+                          ? t(
+                              {
+                                id: 'manageChallenges.content.lastActivity',
+                                defaultMessage: 'Last activity {date}',
+                                description:
+                                  'When a mapper last resolved, skipped or commented on one of its tasks',
+                              },
+                              { date: formatDate(new Date(challenge.last_activity_at), locale) }
+                            )
+                          : t({
+                              id: 'manageChallenges.content.noActivity',
+                              defaultMessage: 'No activity yet',
+                            })
+                      }
                     />
                   )}
                   getItemKey={(challenge) => challenge.id}
@@ -266,33 +281,7 @@ export const ManageChallengesContent = () => {
           </div>
         </div>
       </div>
-      <AlertDialog
-        open={deleteChallengeId != null}
-        onOpenChange={(open) => !open && setDeleteChallengeId(null)}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {t({ id: 'common.deleteChallenge2', defaultMessage: 'Delete challenge?' })}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {t({
-                id: 'common.deleteChallengeWarning',
-                defaultMessage:
-                  'This will delete this challenge and all its tasks. This action cannot be undone.',
-              })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>
-              {t({ id: 'common.cancel', defaultMessage: 'Cancel' })}
-            </AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDeleteChallenge} variant="destructive">
-              {t({ id: 'common.delete', defaultMessage: 'Delete' })}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmLifecycleDialog pending={pendingAction} onClose={() => setPendingAction(null)} />
     </div>
   )
 }
