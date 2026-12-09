@@ -340,6 +340,7 @@ export interface components {
        * @description When tasks were last uploaded, or null if they never were.
        */
       tasks_refreshed_at: string | null
+      viewer: components['schemas']['ViewerDto'] | null
       visibility: components['schemas']['Visibility']
     }
     /**
@@ -692,6 +693,7 @@ export interface components {
          * @description When tasks were last uploaded, or null if they never were.
          */
         tasks_refreshed_at: string | null
+        viewer: components['schemas']['ViewerDto'] | null
         visibility: components['schemas']['Visibility']
       }[]
       /** @description Pass this as `cursor` to get the next page. If it's null, this is the last page. */
@@ -759,10 +761,10 @@ export interface components {
       not_an_issue: number
     }
     /**
-     * @description The roles `role=` can ask for.
+     * @description A role on a challenge. Each includes the ones before it: `read`, `write`, `admin`.
      * @enum {string}
      */
-    RoleFilter: 'read' | 'write' | 'admin'
+    RoleDto: 'read' | 'write' | 'admin'
     /**
      * @description What a token may be used for. A session may do anything its user's role
      *     allows; a token is limited to its scopes.
@@ -850,6 +852,9 @@ export interface components {
      * @description A MapRoulette user (`users.id`).
      */
     UserId: number
+    ViewerDto: {
+      role: components['schemas']['RoleDto'] | null
+    }
     /** @enum {string} */
     Visibility: 'public' | 'unlisted'
   }
@@ -865,7 +870,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Only return challenges the caller has been granted at least this role on. */
-        role?: components['schemas']['RoleFilter']
+        role?: components['schemas']['RoleDto']
         /** @description Only return challenges with this visibility. */
         visibility?: components['schemas']['Visibility']
         /** @description Only return archived challenges (`true`), or only unarchived ones (`false`). */

@@ -1,8 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
-import turfBbox from '@turf/bbox'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { challengeOptions, useLastUploadError, useUpdateChallenge } from '@/api/challenge'
+import {
+  type ChallengeV3,
+  challengeV3Options,
+  useLastUploadError,
+  usePatchChallenge,
+} from '@/api/challenge'
 import { OverpassWorkbench } from '@/components/Pages/ManagementPages/OverpassWorkbench'
 import type { LngLatBounds } from '@/components/Pages/ManagementPages/OverpassWorkbench/ResultsMap'
 import { DocsLink } from '@/components/shared/DocsLink'
@@ -15,7 +19,6 @@ import { useIntl } from '@/i18n'
 import { getErrorMessage } from '@/lib/apiError'
 import type { TaskFeature } from '@/lib/overpassTasks'
 import { encodeTasks, taskUploadBody } from '@/lib/taskFile'
-import type { Challenge } from '@/types/Challenge'
 import { TaskFilePicker, useFilePicker, useFilePreview } from './TaskFilePicker'
 import { UploadError } from './UploadError'
 import { useTaskUpload } from './useTaskUpload'
@@ -23,7 +26,7 @@ import { useTaskUpload } from './useTaskUpload'
 /** Replaces a challenge's tasks, from its Overpass query or a new GeoJSON file. */
 export const ManageChallengeTasks = ({ challengeId }: { challengeId: number }) => {
   const { t } = useIntl()
-  const { data: challenge, isLoading, isError } = useQuery(challengeOptions(challengeId))
+  const { data: challenge, isLoading, isError } = useQuery(challengeV3Options(challengeId))
   useSetPageTitle(challenge?.name ?? null)
 
   if (isLoading) {
@@ -43,7 +46,7 @@ export const ManageChallengeTasks = ({ challengeId }: { challengeId: number }) =
 
   return (
     <ManageFormLayout>
-      {challenge.overpassQL ? (
+      {challenge.metadata[OVERPASS_QUERY_KEY] ? (
         <OverpassTasks challenge={challenge} />
       ) : (
         <FileTasks challenge={challenge} />
@@ -52,7 +55,10 @@ export const ManageChallengeTasks = ({ challengeId }: { challengeId: number }) =
   )
 }
 
-const useHeading = (challenge: Challenge) => {
+const OVERPASS_QUERY_KEY = 'maproulette.org/overpass_query'
+const REMOTE_GEOJSON_URL_KEY = 'maproulette.org/remote_geojson_url'
+
+const useHeading = (challenge: ChallengeV3) => {
   const { t } = useIntl()
   return {
     title: t({
@@ -65,26 +71,27 @@ const useHeading = (challenge: Challenge) => {
         id: 'challengeTasks.openCount',
         defaultMessage: '{count, plural, one {# open task} other {# open tasks}}',
       },
-      { count: challenge.completionMetrics.tasksRemaining }
+      { count: challenge.counts.open }
     ),
   }
 }
 
-const OverpassTasks = ({ challenge }: { challenge: Challenge }) => {
+const OverpassTasks = ({ challenge }: { challenge: ChallengeV3 }) => {
   const { t } = useIntl()
   const heading = useHeading(challenge)
   const { uploadTasks, openChallenge, isUploading } = useTaskUpload()
   const lastError = useLastUploadError(challenge.id)
-  const updateChallenge = useUpdateChallenge()
+  const patchChallenge = usePatchChallenge()
+  const savedQuery = challenge.metadata[OVERPASS_QUERY_KEY]
 
   // The query is saved after the upload, so a failed upload leaves it as it was.
   const submit = async (query: string, tasks: TaskFeature[]) => {
     if (!(await uploadTasks(challenge.id, await encodeTasks(tasks)))) return
-    if (query !== challenge.overpassQL) {
+    if (query !== savedQuery) {
       try {
-        await updateChallenge.mutateAsync({
+        await patchChallenge.mutateAsync({
           challengeId: challenge.id,
-          updates: { overpassQL: query },
+          patch: { metadata: { [OVERPASS_QUERY_KEY]: query } },
         })
       } catch (error) {
         toast.error(
@@ -114,15 +121,11 @@ const OverpassTasks = ({ challenge }: { challenge: Challenge }) => {
           })}
         />
       }
-      initialQuery={challenge.overpassQL ?? ''}
-      initialBounds={
-        // The API spec types `bounding` as an opaque record, but it's GeoJSON
-        challenge.bounding
-          ? (turfBbox(challenge.bounding as unknown as GeoJSON.Geometry) as LngLatBounds)
-          : undefined
-      }
+      initialQuery={savedQuery}
+      // the spec types bbox as any length of array, but it's always four numbers
+      initialBounds={(challenge.bbox as LngLatBounds | null) ?? undefined}
       submitLabel={t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
-      isSubmitting={isUploading || updateChallenge.isPending}
+      isSubmitting={isUploading || patchChallenge.isPending}
       onSubmit={submit}
       cancelLabel={t({ id: 'common.cancel', defaultMessage: 'Cancel' })}
       onCancel={() => openChallenge(challenge.id)}
@@ -131,7 +134,8 @@ const OverpassTasks = ({ challenge }: { challenge: Challenge }) => {
   )
 }
 
-const FileTasks = ({ challenge }: { challenge: Challenge }) => {
+const FileTasks = ({ challenge }: { challenge: ChallengeV3 }) => {
+  const remoteUrl = challenge.metadata[REMOTE_GEOJSON_URL_KEY]
   const { t } = useIntl()
   const heading = useHeading(challenge)
   const { uploadTasks, openChallenge, isUploading } = useTaskUpload()
@@ -167,7 +171,7 @@ const FileTasks = ({ challenge }: { challenge: Challenge }) => {
     >
       <div className="absolute inset-0 flex min-h-0 flex-col gap-4">
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 py-1">
-          {challenge.remoteGeoJson && <RemoteSourceNotice url={challenge.remoteGeoJson} />}
+          {remoteUrl && <RemoteSourceNotice url={remoteUrl} />}
           {lastError && <UploadError error={lastError} />}
           {picker.input}
           <TaskFilePicker

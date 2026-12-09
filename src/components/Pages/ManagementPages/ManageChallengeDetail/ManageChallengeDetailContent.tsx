@@ -12,8 +12,7 @@ import {
   Users,
 } from 'lucide-react'
 import { type ReactNode, useMemo } from 'react'
-import { challengeOptions, challengeStatsOptions, useUpdateChallenge } from '@/api/challenge'
-import { ChallengeStatusIndicator } from '@/components/Pages/ManagementPages/ManageChallengeDetail/ChallengeStatusIndicator'
+import { type ChallengeV3, challengeV3Options, useUpdateChallenge } from '@/api/challenge'
 import { VisibilityToggle } from '@/components/Pages/ManagementPages/shared/VisibilityToggle'
 import { ChallengeTaxonomy } from '@/components/shared/ChallengeTaxonomy'
 import { MarkdownContent } from '@/components/shared/MarkdownContent'
@@ -30,14 +29,12 @@ import {
 } from '@/components/ui/Dialog'
 import { Progress } from '@/components/ui/Progress'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/Resizable'
-import { useAuthContext } from '@/contexts/AuthContext'
 import { useSetBreadcrumbs, useSetPageTitle } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
+import { cooperativeTypeId, DIFFICULTY_ID, isGlobalBbox, percentDone } from '@/lib/challengeV3'
 import { formatDate } from '@/lib/date'
 import { getDifficultyColor, getDifficultyLabel } from '@/lib/difficultyLevelData'
-import { isSuperUser } from '@/lib/SuperAdminGuard'
 import { cn } from '@/lib/utils'
-import type { ChallengeGetResponse } from '@/types/Challenge'
 import { ChallengeManagersPanel } from './ChallengeManagersPanel'
 import { ChallengeRecentActivity } from './ChallengeRecentActivity'
 import { ChallengeTasksExplorerMain } from './ChallengeTasksExplorer'
@@ -66,84 +63,51 @@ const DialogActionButton = ({ icon, label, title, children }: DialogActionButton
   </Dialog>
 )
 
-const ChallengeStats = ({
-  challengeId,
-  challengeData,
-}: {
-  challengeId: number
-  challengeData: ChallengeGetResponse | undefined
-}) => {
+const ChallengeStats = ({ challenge }: { challenge: ChallengeV3 }) => {
   const { t, locale } = useIntl()
-  const { data: statsData, isLoading } = useQuery(challengeStatsOptions(challengeId))
-  const challengeStats = statsData?.[0]
-  const stats = challengeStats?.actions
-  const tasksRemaining = challengeData?.completionMetrics?.tasksRemaining ?? stats?.available ?? 0
-  const totalTasks = stats?.total ?? 0
-  const completedTasks = totalTasks > 0 ? totalTasks - tasksRemaining : 0
-  const completionPercentage =
-    challengeData?.completionPercentage ??
-    (totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0)
+  const { counts } = challenge
+  const completionPercentage = percentDone(counts)
 
-  const statusCounts: Array<{ id: string; label: string; value: number | undefined }> = [
+  const statusCounts: Array<{ id: string; label: string; value: number }> = [
     {
-      id: 'common.available',
+      id: 'open',
       label: t({
-        id: 'common.available',
-        defaultMessage: 'Available',
+        id: 'manageChallengeDetail.detail.statistics.open',
+        defaultMessage: 'Open',
+        description: 'Tasks still waiting for a mapper',
       }),
-      value: stats?.available,
+      value: counts.open,
     },
     {
-      id: 'common.fixed',
+      id: 'fixed',
       label: t({ id: 'common.fixed', defaultMessage: 'Fixed' }),
-      value: stats?.fixed,
+      value: counts.by_resolution.fixed,
     },
     {
-      id: 'common.notAnIssue',
+      id: 'notAnIssue',
       label: t({ id: 'common.notAnIssue', defaultMessage: 'Not an Issue' }),
-      value: stats?.falsePositive,
+      value: counts.by_resolution.not_an_issue,
     },
     {
-      id: 'common.skipped',
-      label: t({
-        id: 'common.skipped',
-        defaultMessage: 'Skipped',
-      }),
-      value: stats?.skipped,
+      id: 'alreadyFixed',
+      label: t({ id: 'common.alreadyFixed', defaultMessage: 'Already Fixed' }),
+      value: counts.by_resolution.already_fixed,
     },
     {
-      id: 'common.alreadyFixed',
-      label: t({
-        id: 'common.alreadyFixed',
-        defaultMessage: 'Already Fixed',
-      }),
-      value: stats?.alreadyFixed,
+      id: 'cantComplete',
+      label: t({ id: 'common.cantComplete', defaultMessage: "Can't Complete" }),
+      value: counts.by_resolution.cant_complete,
     },
     {
-      id: 'common.cantComplete',
+      id: 'closed',
       label: t({
-        id: 'common.cantComplete',
-        defaultMessage: "Can't Complete",
+        id: 'manageChallengeDetail.detail.statistics.closed',
+        defaultMessage: 'Closed',
+        description: 'Tasks the challenge author took out of the queue',
       }),
-      value: stats?.tooHard,
-    },
-    {
-      id: 'common.disabled',
-      label: t({
-        id: 'common.disabled',
-        defaultMessage: 'Disabled',
-      }),
-      value: stats?.disabled,
+      value: counts.closed,
     },
   ]
-
-  if (isLoading) {
-    return (
-      <p className="text-fg-muted text-sm">
-        {t({ id: 'common.loading', defaultMessage: 'Loading...' })}
-      </p>
-    )
-  }
 
   return (
     <div className="space-y-2 text-sm">
@@ -161,23 +125,18 @@ const ChallengeStats = ({
       </div>
 
       <Collapsible>
-        <CollapsibleTrigger
-          disabled={!stats}
-          className="group flex w-full items-center justify-between rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
+        <CollapsibleTrigger className="group flex w-full items-center justify-between rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <span className="flex items-center gap-1 text-fg-muted">
             {t({ id: 'common.tasksRemaining', defaultMessage: 'Tasks remaining' })}
-            {stats && (
-              <ChevronDown
-                className="h-4 w-4 opacity-70 transition-transform group-data-[state=open]:rotate-180"
-                aria-hidden="true"
-              />
-            )}
+            <ChevronDown
+              className="h-4 w-4 opacity-70 transition-transform group-data-[state=open]:rotate-180"
+              aria-hidden="true"
+            />
           </span>
           <span className="font-semibold tabular-nums">
-            {tasksRemaining}
-            {totalTasks > 0 ? (
-              <span className="font-normal text-fg-muted"> / {totalTasks}</span>
+            {counts.open}
+            {counts.open + counts.resolved > 0 ? (
+              <span className="font-normal text-fg-muted"> / {counts.open + counts.resolved}</span>
             ) : null}
           </span>
         </CollapsibleTrigger>
@@ -192,7 +151,7 @@ const ChallengeStats = ({
             {statusCounts.map(({ id, label, value }) => (
               <div key={id} className="flex items-center justify-between">
                 <span className="text-fg-muted">{label}</span>
-                <span className="font-semibold tabular-nums">{value || 0}</span>
+                <span className="font-semibold tabular-nums">{value}</span>
               </div>
             ))}
           </fieldset>
@@ -204,9 +163,7 @@ const ChallengeStats = ({
           <Calendar className="h-4 w-4 opacity-70" />
           {t({ id: 'common.created', defaultMessage: 'Created' })}
         </span>
-        <span className="font-medium">
-          {challengeData?.created ? formatDate(new Date(challengeData.created), locale) : '—'}
-        </span>
+        <span className="font-medium">{formatDate(new Date(challenge.created_at), locale)}</span>
       </div>
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-2 text-fg-muted">
@@ -216,9 +173,7 @@ const ChallengeStats = ({
             defaultMessage: 'Last modified',
           })}
         </span>
-        <span className="font-medium">
-          {challengeData?.modified ? formatDate(new Date(challengeData.modified), locale) : '—'}
-        </span>
+        <span className="font-medium">{formatDate(new Date(challenge.modified_at), locale)}</span>
       </div>
     </div>
   )
@@ -229,38 +184,27 @@ export const ManageChallengeDetailContent = () => {
   const { challengeId } = useParams({ from: '/_app/manage/challenge/$challengeId/' })
 
   const { data: challengeData, isLoading: isLoadingChallenge } = useQuery(
-    challengeOptions(Number(challengeId))
+    challengeV3Options(Number(challengeId))
   )
-  const { user } = useAuthContext()
-  const canSetFeatured = isSuperUser(user)
   const updateChallengeMutation = useUpdateChallenge()
-  const toggleField = (field: 'enabled' | 'paused' | 'featured') => (id: number, value: boolean) =>
+  const toggleField = (field: 'enabled' | 'paused') => (id: number, value: boolean) =>
     updateChallengeMutation.mutateAsync({ challengeId: id, updates: { [field]: value } })
 
   useSetPageTitle(challengeData?.name ?? null)
 
-  const projectId = challengeData?.parent
   const breadcrumbs = useMemo(
-    () =>
-      projectId != null
-        ? [
-            {
-              label: t({ id: 'common.createManage', defaultMessage: 'create & manage' }),
-              href: '/manage',
-            },
-            {
-              label: t({ id: 'common.projects2', defaultMessage: 'projects' }),
-              href: '/manage/projects',
-            },
-            { label: String(projectId), href: `/manage/project/${projectId}` },
-            {
-              label: t({ id: 'common.challenges2', defaultMessage: 'challenges' }),
-              href: '/manage/challenges',
-            },
-            { label: challengeId, href: `/manage/challenge/${challengeId}` },
-          ]
-        : null,
-    [projectId, challengeId, t]
+    () => [
+      {
+        label: t({ id: 'common.createManage', defaultMessage: 'create & manage' }),
+        href: '/manage',
+      },
+      {
+        label: t({ id: 'common.challenges2', defaultMessage: 'challenges' }),
+        href: '/manage/challenges',
+      },
+      { label: challengeId, href: `/manage/challenge/${challengeId}` },
+    ],
+    [challengeId, t]
   )
   useSetBreadcrumbs(breadcrumbs)
 
@@ -275,7 +219,12 @@ export const ManageChallengeDetailContent = () => {
               {/* Header */}
               <div className="space-y-2.5 px-6 pt-6 pb-4">
                 {!isLoadingChallenge && challengeData && (
-                  <ChallengeTaxonomy challenge={challengeData} />
+                  <ChallengeTaxonomy
+                    challenge={{
+                      cooperativeType: cooperativeTypeId(challengeData.cooperative),
+                      isGlobal: isGlobalBbox(challengeData.bbox),
+                    }}
+                  />
                 )}
 
                 <h1 className="line-clamp-2 font-bold text-base text-fg leading-tight tracking-tight">
@@ -284,20 +233,22 @@ export const ManageChallengeDetailContent = () => {
 
                 {!isLoadingChallenge && (
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0 font-medium text-fg-muted text-xs">
-                    <StatusBadge enabled={challengeData?.enabled || false} />
+                    <StatusBadge enabled={challengeData?.visibility === 'public'} />
                     <span className="text-fg-subtle">•</span>
                     <span className="whitespace-nowrap">
                       {t({ id: 'common.idNumber', defaultMessage: 'ID {id}' }, { id: challengeId })}
                     </span>
                     <span className="text-fg-subtle">•</span>
-                    <span
-                      className={cn(
-                        'font-medium',
-                        getDifficultyColor(challengeData?.difficulty as number)
-                      )}
-                    >
-                      {getDifficultyLabel(t, challengeData?.difficulty as number)}
-                    </span>
+                    {challengeData && (
+                      <span
+                        className={cn(
+                          'font-medium',
+                          getDifficultyColor(DIFFICULTY_ID[challengeData.difficulty])
+                        )}
+                      >
+                        {getDifficultyLabel(t, DIFFICULTY_ID[challengeData.difficulty])}
+                      </span>
+                    )}
                   </div>
                 )}
 
@@ -305,7 +256,7 @@ export const ManageChallengeDetailContent = () => {
                   <div className="flex flex-wrap items-center gap-4 pt-1">
                     <VisibilityToggle
                       id={challengeData.id}
-                      enabled={challengeData.enabled}
+                      enabled={challengeData.visibility === 'public'}
                       onToggle={toggleField('enabled')}
                       label={t({ id: 'common.enabled', defaultMessage: 'Enabled' })}
                       errorMessage={t({
@@ -323,18 +274,6 @@ export const ManageChallengeDetailContent = () => {
                         defaultMessage: 'Could not update paused state',
                       })}
                     />
-                    {canSetFeatured && (
-                      <VisibilityToggle
-                        id={challengeData.id}
-                        enabled={challengeData.featured}
-                        onToggle={toggleField('featured')}
-                        label={t({ id: 'common.featured', defaultMessage: 'Featured' })}
-                        errorMessage={t({
-                          id: 'manageChallengeDetail.detail.featuredError',
-                          defaultMessage: 'Could not update featured state',
-                        })}
-                      />
-                    )}
                   </div>
                 )}
               </div>
@@ -347,9 +286,11 @@ export const ManageChallengeDetailContent = () => {
                 </div>
               )}
 
-              <div className="px-6 pb-4">
-                <ChallengeStats challengeId={Number(challengeId)} challengeData={challengeData} />
-              </div>
+              {challengeData && (
+                <div className="px-6 pb-4">
+                  <ChallengeStats challenge={challengeData} />
+                </div>
+              )}
 
               <div className="border-line border-t">
                 <div className="flex flex-col gap-2 px-6 py-4">
@@ -400,7 +341,10 @@ export const ManageChallengeDetailContent = () => {
                     >
                       <Link to="/manage/challenge/$challengeId/tasks" params={{ challengeId }}>
                         <Hammer className="h-4 w-4" />
-                        {(challengeData.completionMetrics?.total ?? 0) === 0
+                        {challengeData.counts.open +
+                          challengeData.counts.resolved +
+                          challengeData.counts.closed ===
+                        0
                           ? t({ id: 'common.addTasks', defaultMessage: 'Add tasks' })
                           : t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
                       </Link>
@@ -431,12 +375,6 @@ export const ManageChallengeDetailContent = () => {
                     >
                       <ChallengeRecentActivity challengeId={challengeData.id} />
                     </DialogActionButton>
-                  )}
-
-                  {!isLoadingChallenge && challengeData?.id && (
-                    <div className="pt-2">
-                      <ChallengeStatusIndicator challenge={challengeData} />
-                    </div>
                   )}
                 </div>
               </div>

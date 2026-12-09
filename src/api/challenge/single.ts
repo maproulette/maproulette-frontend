@@ -21,7 +21,7 @@ import type { ManagingTeam } from '@/types/Team'
 import { apiRequest, apiV3Request } from '../client'
 import { projectKeys } from '../project'
 import { taskKeys } from '../task/keys'
-import { challengeListKey } from './list'
+import { challengeKeys } from './keys'
 
 /**
  * Surgically update a single task's entry in the cached `taskMarkers` list for
@@ -176,7 +176,7 @@ export const fetchChallengeTagsBatch = (challengeIds: number[]) =>
 
 export const invalidateChallengeListings = (queryClient: QueryClient) => {
   void queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-  void queryClient.invalidateQueries({ queryKey: challengeListKey })
+  void queryClient.invalidateQueries({ queryKey: challengeKeys.list })
   void queryClient.invalidateQueries({ queryKey: ['challenge', 'exploreInfinite'] })
   void queryClient.invalidateQueries({ queryKey: ['challenge', 'tags'] })
 }
@@ -491,6 +491,7 @@ export const useUpdateChallenge = () => {
         ['challenge', updatedChallenge.id],
         updatedChallenge
       )
+      void queryClient.invalidateQueries({ queryKey: challengeKeys.v3(updatedChallenge.id) })
       invalidateChallengeListings(queryClient)
     },
   })
@@ -554,7 +555,7 @@ export const useDeleteChallenge = () => {
     onSuccess: (_, challengeId) => {
       queryClient.removeQueries({ queryKey: ['challenge', challengeId] })
       queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-      queryClient.invalidateQueries({ queryKey: challengeListKey })
+      queryClient.invalidateQueries({ queryKey: challengeKeys.list })
     },
   })
 }
@@ -575,7 +576,7 @@ export const useArchiveChallenge = () => {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['challenge', variables.challengeId] })
       queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-      queryClient.invalidateQueries({ queryKey: challengeListKey })
+      queryClient.invalidateQueries({ queryKey: challengeKeys.list })
     },
   })
 }
@@ -596,7 +597,7 @@ export const usePauseChallenge = () => {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['challenge', variables.challengeId] })
       queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-      queryClient.invalidateQueries({ queryKey: challengeListKey })
+      queryClient.invalidateQueries({ queryKey: challengeKeys.list })
       queryClient.invalidateQueries({ queryKey: ['challenge', 'exploreInfinite'] })
     },
   })
