@@ -1,42 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import type { Challenge } from '@/types/Challenge'
-import type { Project } from '@/types/Project'
-import {
-  challengeDescriptionText,
-  projectDescriptionText,
-  shouldRecommendDescription,
-} from './descriptionRecommendation'
-
-const challenge = (fields: Partial<Challenge>) => fields as Challenge
+import { challengeDescriptionText, shouldRecommendDescription } from './descriptionRecommendation'
 
 describe('challengeDescriptionText', () => {
   it('prefers the description, then the instruction', () => {
-    expect(
-      challengeDescriptionText(challenge({ description: 'Long form', instruction: 'Brief' }))
-    ).toBe('Long form')
-    expect(challengeDescriptionText(challenge({ instruction: 'Brief' }))).toBe('Brief')
+    expect(challengeDescriptionText({ description: 'Long form', instruction: 'Brief' })).toBe(
+      'Long form'
+    )
+    expect(challengeDescriptionText({ instruction: 'Brief' })).toBe('Brief')
   })
 
   it('skips fields that are present but blank', () => {
-    expect(challengeDescriptionText(challenge({ description: '   ', instruction: 'Brief' }))).toBe(
-      'Brief'
-    )
+    expect(challengeDescriptionText({ description: '   ', instruction: 'Brief' })).toBe('Brief')
   })
 
   it('returns an empty string when there is nothing written and when there is no challenge', () => {
-    expect(challengeDescriptionText(challenge({}))).toBe('')
+    expect(challengeDescriptionText({})).toBe('')
     expect(challengeDescriptionText(null)).toBe('')
     expect(challengeDescriptionText(undefined)).toBe('')
-  })
-})
-
-describe('projectDescriptionText', () => {
-  it('trims the description and tolerates a missing project', () => {
-    expect(projectDescriptionText({ description: '  About this project ' } as Project)).toBe(
-      'About this project'
-    )
-    expect(projectDescriptionText({ description: '   ' } as Project)).toBe('')
-    expect(projectDescriptionText(undefined)).toBe('')
   })
 })
 

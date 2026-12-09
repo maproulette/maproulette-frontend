@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { challengeOptions, challengeTaskMarkersOptions } from '@/api/challenge'
+import { challengeTaskMarkersOptions, challengeV3Options } from '@/api/challenge'
 import { apiRequest } from '@/api/client'
 import { projectOptions } from '@/api/project'
 import { taskOptions } from '@/api/task'
@@ -85,7 +85,7 @@ const PluginContext = createContext<PluginContextType | null>(null)
 const useCurrentUser = () => useQuery(whoamiOptions())
 const useProject = (projectId: number) => useQuery(projectOptions(projectId))
 const useTask = (taskId: number) => useQuery(taskOptions(taskId))
-const useChallenge = (challengeId: number) => useQuery(challengeOptions(challengeId))
+const useChallenge = (challengeId: number) => useQuery(challengeV3Options(challengeId))
 const useChallengeTaskMarkers = (challengeId: number) =>
   useQuery(challengeTaskMarkersOptions(challengeId))
 

@@ -74,6 +74,17 @@ export const basemapStyle = ({
 }
 
 /**
+ * A challenge's `imagery` (an ELI id or a tile template) as the basemap settings v2 stored.
+ * TODO: replace with ELI lookups
+ */
+export const imageryBasemap = (imagery: string | null): BasemapSettings =>
+  imagery == null
+    ? { defaultBasemap: CHALLENGE_BASEMAP.none }
+    : imagery.startsWith('https://')
+      ? { defaultBasemap: CHALLENGE_BASEMAP.custom, customBasemap: imagery }
+      : { defaultBasemap: CHALLENGE_BASEMAP.identified, defaultBasemapId: imagery }
+
+/**
  * The style a map should open on: a challenge's basemap wins, then the user's
  * account default, then whichever style they last picked with the Map style
  * control. Mirrors MR3's `WithVisibleLayer.defaultLayer`.

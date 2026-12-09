@@ -2,6 +2,7 @@ import type { APIRequestContext, BrowserContext, Page } from '@playwright/test'
 import {
   createChallenge,
   createTask,
+  runSql,
   TASK_POINT,
   type TaskFields,
   type TestChallenge,
@@ -118,10 +119,9 @@ export const test = base.extend<{ editorTask: EditorTask; josmCommands: URL[] }>
   },
 
   editorTask: async ({ request, project }, use) => {
-    const challenge = await createEditorChallenge(request, project.id, {
-      defaultBasemap: 4,
-      defaultBasemapId: 'Bing Aerial',
-    })
+    const challenge = await createEditorChallenge(request, project.id)
+    // v2 can't set the imagery that the task page reads from v3
+    runSql(`UPDATE challenges SET imagery = 'Bing' WHERE id = ${challenge.id}`)
     const task = await createEditorTask(request, challenge.id)
     await use({ challenge, task })
   },
