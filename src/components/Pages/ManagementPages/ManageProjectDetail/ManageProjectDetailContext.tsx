@@ -3,24 +3,12 @@ import { useNavigate, useParams } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import {
-  useArchiveChallenge,
-  useDeleteChallenge,
-  usePauseChallenge,
-  useUpdateChallenge,
-} from '@/api/challenge'
-import {
   projectChallengesOptions,
   projectOptions,
   useDeleteProject,
   useUpdateProject,
 } from '@/api/project'
-import { useUpdateUserSettings } from '@/api/user'
-import {
-  buildPropertiesWithPinnedChallenges,
-  getPinnedChallengeIds,
-} from '@/components/Pages/ManagementPages/ManageProjects/pinnedProjects'
 import { useManageActionErrors } from '@/components/Pages/ManagementPages/shared/useManageActionErrors'
-import { useAuthContext } from '@/contexts/AuthContext'
 import { useSetPageTitle } from '@/contexts/ChromeContext'
 import type { Challenge } from '@/types/Challenge'
 import type { Project } from '@/types/Project'
@@ -35,24 +23,15 @@ export interface ManageProjectDetailContextType {
   isLoadingChallenges: boolean
   filteredChallenges: Challenge[]
   challengeSummary: { total: number; enabled: number; tasksRemaining: number }
-  pinnedChallengeIds: number[]
 
   // Filter state
   searchQuery: string
   setSearchQuery: (query: string) => void
-  onlyDiscoverable: boolean
-  setOnlyDiscoverable: (value: boolean) => void
-  onlyArchived: boolean
-  setOnlyArchived: (value: boolean) => void
-  onlyPinned: boolean
-  setOnlyPinned: (value: boolean) => void
   viewMode: 'grid' | 'list'
   setViewMode: (mode: 'grid' | 'list') => void
 
   // Modal state
   cloneChallenge: (challenge: { id: number; name: string } | null) => void
-  deleteChallengeId: number | null
-  setDeleteChallengeId: (id: number | null) => void
   deleteProjectConfirm: boolean
   setDeleteProjectConfirm: (open: boolean) => void
   managersModalOpen: boolean
@@ -62,11 +41,6 @@ export interface ManageProjectDetailContextType {
   handleArchiveProject: () => void
   handleToggleEnabled: () => void
   confirmDeleteProject: () => void
-  confirmDeleteChallenge: () => void
-  toggleChallengePin: (challengeId: number) => void
-  toggleChallengeEnabled: (challenge: Challenge) => void
-  togglePaused: (challengeId: number, paused: boolean) => void
-  archiveChallenge: (challengeId: number, isArchived: boolean) => void
 }
 
 const ManageProjectDetailContext = createContext<ManageProjectDetailContextType | undefined>(
@@ -84,16 +58,11 @@ export const useManageProjectDetailContext = () => {
 export const ManageProjectDetailProvider = ({ children }: { children: ReactNode }) => {
   const { projectId } = useParams({ from: '/_app/manage/project/$projectId/' })
   const navigate = useNavigate()
-  const { user } = useAuthContext()
 
   // Local state
   const [searchQuery, setSearchQuery] = useState('')
   const [deleteProjectConfirm, setDeleteProjectConfirm] = useState(false)
   const [managersModalOpen, setManagersModalOpen] = useState(false)
-  const [deleteChallengeId, setDeleteChallengeId] = useState<number | null>(null)
-  const [onlyDiscoverable, setOnlyDiscoverable] = useState(false)
-  const [onlyArchived, setOnlyArchived] = useState(false)
-  const [onlyPinned, setOnlyPinned] = useState(false)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
 
   // API queries
@@ -107,38 +76,18 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
   )
 
   // API mutations
-  const updateSettingsMutation = useUpdateUserSettings()
   const updateProjectMutation = useUpdateProject()
   const deleteProjectMutation = useDeleteProject()
-  const deleteChallengeMutation = useDeleteChallenge()
-  const archiveChallengeMutation = useArchiveChallenge()
-  const pauseChallengeMutation = usePauseChallenge()
   const actionErrors = useManageActionErrors()
-  const updateChallengeMutation = useUpdateChallenge()
 
   // Derived values
-  const pinnedChallengeIds = useMemo(() => getPinnedChallengeIds(user), [user])
-
-  const filteredChallenges = useMemo(() => {
-    const list = challenges
-      ?.filter((challenge) => challenge.name.toLowerCase().includes(searchQuery.toLowerCase()))
-      .filter((challenge) => (onlyDiscoverable ? !!challenge.enabled : true))
-      .filter((challenge) => (onlyArchived ? !!challenge.isArchived : true))
-      .filter((challenge) =>
-        onlyPinned
-          ? challenge.id != null
-            ? pinnedChallengeIds.includes(challenge.id)
-            : false
-          : true
-      )
-    if (!list?.length) return list ?? []
-    const set = new Set(pinnedChallengeIds)
-    return [...list].sort((a, b) => {
-      const aPinned = a.id != null && set.has(a.id) ? 1 : 0
-      const bPinned = b.id != null && set.has(b.id) ? 1 : 0
-      return bPinned - aPinned
-    })
-  }, [challenges, searchQuery, pinnedChallengeIds, onlyDiscoverable, onlyArchived, onlyPinned])
+  const filteredChallenges = useMemo(
+    () =>
+      (challenges ?? []).filter((challenge) =>
+        challenge.name.toLowerCase().includes(searchQuery.toLowerCase())
+      ),
+    [challenges, searchQuery]
+  )
 
   const challengeSummary = useMemo(() => {
     const list = challenges ?? []
@@ -187,64 +136,6 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
     )
   }, [projectData?.id, deleteProjectMutation, navigate, actionErrors])
 
-  const confirmDeleteChallenge = useCallback(() => {
-    if (deleteChallengeId == null) return
-    deleteChallengeMutation.mutate(deleteChallengeId, {
-      onSettled: () => setDeleteChallengeId(null),
-      onError: actionErrors.challengeDelete,
-    })
-  }, [deleteChallengeId, deleteChallengeMutation, actionErrors])
-
-  const toggleChallengePin = useCallback(
-    (challengeId: number) => {
-      if (!user?.id) return
-      const next = pinnedChallengeIds.includes(challengeId)
-        ? pinnedChallengeIds.filter((id) => id !== challengeId)
-        : [...pinnedChallengeIds, challengeId]
-      const properties = buildPropertiesWithPinnedChallenges(user, next)
-      updateSettingsMutation.mutate({
-        userId: user.id,
-        settings: user.settings ?? {},
-        properties,
-      })
-    },
-    [user, pinnedChallengeIds, updateSettingsMutation]
-  )
-
-  const toggleChallengeEnabled = useCallback(
-    (challenge: Challenge) => {
-      if (challenge.id == null) return
-      updateChallengeMutation.mutate(
-        {
-          challengeId: challenge.id,
-          updates: { enabled: !(challenge.enabled ?? false) },
-        },
-        { onError: actionErrors.challengeSave }
-      )
-    },
-    [updateChallengeMutation, actionErrors]
-  )
-
-  const archiveChallenge = useCallback(
-    (challengeId: number, isArchived: boolean) => {
-      archiveChallengeMutation.mutate(
-        { challengeId, isArchived: !isArchived },
-        { onError: actionErrors.challengeArchive }
-      )
-    },
-    [archiveChallengeMutation, actionErrors]
-  )
-
-  const togglePaused = useCallback(
-    (challengeId: number, paused: boolean) => {
-      pauseChallengeMutation.mutate(
-        { challengeId, paused: !paused },
-        { onError: actionErrors.challengeSave }
-      )
-    },
-    [pauseChallengeMutation, actionErrors]
-  )
-
   const cloneChallenge = useCallback(
     (challenge: { id: number; name: string } | null) => {
       if (!challenge) return
@@ -267,20 +158,11 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
       isLoadingChallenges,
       filteredChallenges,
       challengeSummary,
-      pinnedChallengeIds,
       searchQuery,
       setSearchQuery,
-      onlyDiscoverable,
-      setOnlyDiscoverable,
-      onlyArchived,
-      setOnlyArchived,
-      onlyPinned,
-      setOnlyPinned,
       viewMode,
       setViewMode,
       cloneChallenge,
-      deleteChallengeId,
-      setDeleteChallengeId,
       deleteProjectConfirm,
       setDeleteProjectConfirm,
       managersModalOpen,
@@ -288,11 +170,6 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
       handleArchiveProject,
       handleToggleEnabled,
       confirmDeleteProject,
-      confirmDeleteChallenge,
-      toggleChallengePin,
-      toggleChallengeEnabled,
-      togglePaused,
-      archiveChallenge,
     }),
     [
       projectId,
@@ -303,24 +180,14 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
       isLoadingChallenges,
       filteredChallenges,
       challengeSummary,
-      pinnedChallengeIds,
       searchQuery,
-      onlyDiscoverable,
-      onlyArchived,
-      onlyPinned,
       viewMode,
       cloneChallenge,
-      deleteChallengeId,
       deleteProjectConfirm,
       managersModalOpen,
       handleArchiveProject,
       handleToggleEnabled,
       confirmDeleteProject,
-      confirmDeleteChallenge,
-      toggleChallengePin,
-      toggleChallengeEnabled,
-      togglePaused,
-      archiveChallenge,
     ]
   )
 

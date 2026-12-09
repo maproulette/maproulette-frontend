@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router'
 import { Archive, BookOpen, Eye, EyeOff, Pencil, Plus, Trash2, Users } from 'lucide-react'
 import { DocsLink } from '@/components/shared/DocsLink'
 import { MarkdownContent } from '@/components/shared/MarkdownContent'
-import { StatusBadge } from '@/components/shared/StatusBadge'
 import { Button } from '@/components/ui/Button'
 import { Separator } from '@/components/ui/Separator'
 import { useIntl } from '@/i18n'
@@ -31,7 +30,7 @@ export const ProjectDetailSidebar = () => {
     // teams, and the docs footer below them would otherwise be cut off.
     <div className="flex h-full flex-col overflow-y-auto rounded-lg border-gradient bg-panel">
       {/* Header */}
-      <div className="shrink-0 space-y-2.5 px-6 pt-6 pb-4">
+      <div className="shrink-0 space-y-2.5 px-6 pt-6 pb-3">
         {/* Taxonomy badges */}
         {!isLoadingProject && (project?.featured || project?.isArchived) && (
           <ul className="flex flex-wrap items-center gap-2.5">
@@ -52,25 +51,19 @@ export const ProjectDetailSidebar = () => {
           </ul>
         )}
 
-        {/* Title */}
         <h1 className="line-clamp-2 font-bold text-base text-fg leading-tight tracking-tight">
-          {projectData?.displayName || projectData?.name}
+          {projectData?.displayName || projectData?.name}{' '}
+          <span
+            className="font-normal text-fg-muted"
+            title={t({ id: 'manageProjectDetail.content.projectId', defaultMessage: 'Project ID' })}
+          >
+            #{projectId}
+          </span>
         </h1>
-
-        {/* Metadata line */}
-        {!isLoadingProject && (
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0 font-medium text-fg-muted text-xs">
-            <StatusBadge enabled={projectData?.enabled || false} />
-            <span className="text-fg-subtle">•</span>
-            <span className="whitespace-nowrap">
-              {t({ id: 'common.idNumber', defaultMessage: 'ID {id}' }, { id: projectId })}
-            </span>
-          </div>
-        )}
       </div>
 
       {projectData?.description && (
-        <div className="shrink-0 px-6 py-4">
+        <div className="shrink-0 px-6 pb-4">
           <MarkdownContent className="text-pretty text-fg">
             {projectData.description}
           </MarkdownContent>
@@ -136,12 +129,12 @@ export const ProjectDetailSidebar = () => {
                 {project?.enabled ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 {project?.enabled
                   ? t({
-                      id: 'manageProjectDetail.content.disableProject',
-                      defaultMessage: 'Disable project',
+                      id: 'manageProjectDetail.content.hideFromSearch',
+                      defaultMessage: 'Hide from project search',
                     })
                   : t({
-                      id: 'manageProjectDetail.content.enableProject',
-                      defaultMessage: 'Enable project',
+                      id: 'manageProjectDetail.content.showInSearch',
+                      defaultMessage: 'Show in project search',
                     })}
               </Button>
               <Button
@@ -189,7 +182,11 @@ export const ProjectDetailSidebar = () => {
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-fg-muted">
-                  {t({ id: 'common.discoverable', defaultMessage: 'Discoverable' })}
+                  {t({
+                    id: 'manageProjectDetail.content.publicChallenges',
+                    defaultMessage: 'Public',
+                    description: "How many of the project's challenges are public",
+                  })}
                 </span>
                 <span className="font-semibold tabular-nums">{challengeSummary.enabled}</span>
               </div>

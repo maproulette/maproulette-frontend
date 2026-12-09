@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Archive, Eye, FolderKanban, PanelLeftOpen, Pin, Plus, User } from 'lucide-react'
+import { Archive, FolderKanban, PanelLeftOpen, Plus, User } from 'lucide-react'
 import { useState } from 'react'
 import { ManageListNav } from '@/components/Pages/ManagementPages/shared/ManageListNav'
 import { ClearManageFiltersButton } from '@/components/shared/ClearManageFiltersButton'
@@ -23,25 +23,19 @@ import { ProjectsTableView } from './ProjectsTableView'
 export const ManageProjectsContent = () => {
   const { t } = useIntl()
   const {
-    projectsToShow,
+    projects,
     isLoading,
     isFetching,
     hasNextPage,
     searchQuery,
     setSearchQuery,
-    onlyEnabled,
-    setOnlyEnabled,
     onlyOwned,
     setOnlyOwned,
     onlyShowArchived,
     setOnlyShowArchived,
-    onlyShowPinned,
-    setOnlyShowPinned,
     viewMode,
     setViewMode,
     loadMore,
-    pinnedProjectIds,
-    toggleProjectPin,
     challengeCountsByProjectId,
   } = useManageProjectsContext()
 
@@ -104,22 +98,10 @@ export const ManageProjectsContent = () => {
                 className="w-auto min-w-48 max-w-sm flex-1 md:w-auto"
               />
               <FilterToggle
-                label={t({ id: 'common.discoverable', defaultMessage: 'Discoverable' })}
-                icon={Eye}
-                checked={onlyEnabled}
-                onCheckedChange={setOnlyEnabled}
-              />
-              <FilterToggle
                 label={t({ id: 'common.owned', defaultMessage: 'Owned' })}
                 icon={User}
                 checked={onlyOwned}
                 onCheckedChange={setOnlyOwned}
-              />
-              <FilterToggle
-                label={t({ id: 'common.pinned', defaultMessage: 'Pinned' })}
-                icon={Pin}
-                checked={onlyShowPinned}
-                onCheckedChange={setOnlyShowPinned}
               />
               <FilterToggle
                 label={t({ id: 'common.archived', defaultMessage: 'Archived' })}
@@ -128,11 +110,9 @@ export const ManageProjectsContent = () => {
                 onCheckedChange={setOnlyShowArchived}
               />
               <ClearManageFiltersButton
-                hasActiveFilters={onlyEnabled || onlyOwned || onlyShowPinned || onlyShowArchived}
+                hasActiveFilters={onlyOwned || onlyShowArchived}
                 onClear={() => {
-                  setOnlyEnabled(false)
                   setOnlyOwned(false)
-                  setOnlyShowPinned(false)
                   setOnlyShowArchived(false)
                 }}
               />
@@ -145,12 +125,10 @@ export const ManageProjectsContent = () => {
           <div className="flex-1 overflow-y-auto">
             {/* Projects: List or Grid */}
             {isLoading ? null : viewMode === 'list' ? (
-              (projectsToShow?.length ?? 0) > 0 ? (
+              (projects?.length ?? 0) > 0 ? (
                 <ProjectsTableView
-                  projects={projectsToShow}
+                  projects={projects}
                   challengeCountsByProjectId={challengeCountsByProjectId}
-                  pinnedProjectIds={pinnedProjectIds}
-                  onTogglePin={toggleProjectPin}
                 />
               ) : (
                 <Empty>
@@ -178,10 +156,9 @@ export const ManageProjectsContent = () => {
                 style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))' }}
               >
                 <EntityGrid
-                  items={projectsToShow}
+                  items={projects}
                   renderItem={(proj) => {
                     const projectId = proj.id
-                    const isPinned = projectId != null && pinnedProjectIds.includes(projectId)
                     const totalTasks = proj.completionMetrics?.total ?? 0
                     const completed = totalTasks - (proj.completionMetrics?.tasksRemaining ?? 0)
                     const challengeStats = challengeCountsByProjectId[projectId]
@@ -197,7 +174,7 @@ export const ManageProjectsContent = () => {
                         completedChallenges={challengeStats?.completed}
                         linkTo="/manage/project/$projectId"
                         linkParams={{ projectId: String(projectId) }}
-                        actions={<ProjectActions project={proj} isPinned={isPinned} />}
+                        actions={<ProjectActions project={proj} />}
                       />
                     )
                   }}
@@ -215,7 +192,7 @@ export const ManageProjectsContent = () => {
               </div>
             )}
 
-            {!isLoading && (projectsToShow?.length ?? 0) > 0 && (
+            {!isLoading && (projects?.length ?? 0) > 0 && (
               <LoadMoreFooter
                 hasNextPage={hasNextPage}
                 isFetching={isFetching}
