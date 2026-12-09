@@ -23,7 +23,8 @@ import { buildChallengeSubmission, buildNewChallenge } from '@/contexts/challeng
 import { useIntl } from '@/i18n'
 import { getErrorMessage } from '@/lib/apiError'
 import { isHomeProject } from '@/lib/challengeParent'
-import { OVERPASS_QUERY_KEY } from '@/lib/challengeV3'
+import { mergeMetadata, metadataFits } from '@/lib/challengeV3'
+import { overpassMetadata, queryTooLong, type SavedArea } from '@/lib/overpassArea'
 import type { TaskFeature } from '@/lib/overpassTasks'
 import { encodeTasks, taskUploadBody } from '@/lib/taskFile'
 import type { Challenge } from '@/types/Challenge'
@@ -33,7 +34,7 @@ import type { Challenge } from '@/types/Challenge'
  * Overpass query, or a GeoJSON file.
  */
 export type NewChallengeTasks =
-  | { kind: 'overpass'; query: string; tasks: TaskFeature[] }
+  | { kind: 'overpass'; query: string; area: SavedArea | null; tasks: TaskFeature[] }
   | { kind: 'geojson'; file: File; featureCount: number }
 
 interface ChallengeFormContextType {
@@ -94,8 +95,11 @@ export const CreateChallengeFormProvider = ({
     async (values: ChallengeFormValues) => {
       if (!newTasks) throw new Error('There are no tasks to create the challenge with')
       if (!user) throw new Error('Only a signed-in user can create a challenge')
-      const metadata: Record<string, string> =
-        newTasks.kind === 'overpass' ? { [OVERPASS_QUERY_KEY]: newTasks.query } : {}
+      const metadata =
+        newTasks.kind === 'overpass'
+          ? mergeMetadata({}, overpassMetadata(newTasks.query, newTasks.area))
+          : {}
+      if (!metadataFits(metadata)) throw new Error(queryTooLong(t))
       const body =
         newTasks.kind === 'overpass'
           ? await encodeTasks(newTasks.tasks)

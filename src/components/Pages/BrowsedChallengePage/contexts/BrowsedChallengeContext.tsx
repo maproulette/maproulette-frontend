@@ -11,8 +11,9 @@ import {
 import { managedProjectsOptions } from '@/api/project'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useIntl } from '@/i18n'
-import { canManage, OVERPASS_QUERY_KEY } from '@/lib/challengeV3'
+import { canManage } from '@/lib/challengeV3'
 import { formatLongDate } from '@/lib/date'
+import { runnableQuery } from '@/lib/overpassArea'
 import { type ChallengeReport, isOpenReport } from '@/types/ChallengeReport'
 import type { User } from '@/types/User'
 
@@ -84,7 +85,7 @@ export const BrowsedChallengeProvider = ({ children }: { children: ReactNode }) 
       canClone: !!user && managedProjects && managedProjects.length > 0,
       canManage: canManage(challenge),
       formattedDate,
-      overpassQuery: challenge.metadata[OVERPASS_QUERY_KEY],
+      overpassQuery: runnableQuery(challenge.metadata),
       hasOpenReport,
       openReport,
       isCheckingReport,

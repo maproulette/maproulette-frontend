@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
+import { toast } from 'sonner'
+import { placeOutlineOptions } from '@/api/nominatim'
 import { whoamiOptions } from '@/api/user'
 import { fitTo } from '@/components/Map/FeatureLayers'
 import { Button } from '@/components/ui/Button'
@@ -8,6 +10,7 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/componen
 import { Spinner } from '@/components/ui/Spinner'
 import { useIsDesktopLayoutContext } from '@/contexts/LayoutContext'
 import { useIntl } from '@/i18n'
+import type { SavedArea } from '@/lib/overpassArea'
 import { type Bbox, placeholders } from '@/lib/overpassQuery'
 import { overpassUrl } from '@/lib/overpassServer'
 import { isBlocking, type TaskFeature } from '@/lib/overpassTasks'
@@ -15,7 +18,7 @@ import { isQueryProblem, RunErrorCard } from './errors'
 import { IssueList } from './IssueList'
 import { PanelHeading, QueryPanel } from './QueryPanel'
 import { type LngLatBounds, type PopupTarget, ResultsMap } from './ResultsMap'
-import { type AreaChoice, bboxArea, toSearchArea } from './searchArea'
+import { type AreaChoice, bboxArea, toSavedArea, toSearchArea } from './searchArea'
 import { useElapsedSeconds, useOverpassRun } from './useOverpassRun'
 
 export const EXAMPLE_QUERY = `[timeout:60];
@@ -41,11 +44,11 @@ const viewBbox = (map: Pick<MapRef, 'getBounds'>): Bbox => {
 interface OverpassWorkbenchProps {
   header: ReactNode
   initialQuery: string
+  initialArea?: AreaChoice
   initialBounds?: LngLatBounds
   submitLabel: string
   isSubmitting: boolean
-  /** Gets the query with its search area filled in, so it can be run again as it is. */
-  onSubmit: (query: string, tasks: TaskFeature[]) => void
+  onSubmit: (query: string, area: SavedArea | null, tasks: TaskFeature[]) => void
   cancelLabel: string
   onCancel: () => void
   /** Shown above the query and map, e.g. why the last upload failed. */
@@ -55,6 +58,7 @@ interface OverpassWorkbenchProps {
 export const OverpassWorkbench = ({
   header,
   initialQuery,
+  initialArea,
   initialBounds,
   submitLabel,
   isSubmitting,
@@ -68,14 +72,34 @@ export const OverpassWorkbench = ({
   const mapRef = useRef<MapRef | null>(null)
   const [query, setQuery] = useState(initialQuery)
   const [view, setView] = useState<Bbox | null>(null)
-  const [area, setArea] = useState<AreaChoice>({ kind: 'view' })
+  const [area, setArea] = useState<AreaChoice>(initialArea ?? { kind: 'view' })
   const [ranArea, setRanArea] = useState<AreaChoice | null>(null)
   const [popup, setPopup] = useState<PopupTarget | null>(null)
-  // Refetched on focus, in case the user just changed their Overpass server
-  // in another tab.
+  // Refetched on focus, in case the user just changed their Overpass server in another tab.
   const { data: user } = useQuery({ ...whoamiOptions(), refetchOnWindowFocus: 'always' })
   const url = overpassUrl(user?.properties)
   const { run, cancel, dismissError, result, error, isRunning, startedAt } = useOverpassRun()
+
+  const needsOutline = area.kind === 'place' && area.geometry === undefined
+  const outline = useQuery({
+    ...placeOutlineOptions(area.kind === 'place' ? area.place : undefined),
+    enabled: needsOutline,
+  })
+  useEffect(() => {
+    if (outline.isError) {
+      toast.error(
+        t({
+          id: 'overpassWorkbench.area.outlineError',
+          defaultMessage: 'Failed to load the geometry for the search area',
+        })
+      )
+    }
+  }, [outline.isError])
+
+  const shownArea: AreaChoice =
+    needsOutline && area.kind === 'place'
+      ? { ...area, geometry: outline.isError ? null : outline.data }
+      : area
 
   const updateView = (map: Pick<MapRef, 'getBounds'>) => setView(viewBbox(map))
 
@@ -163,7 +187,7 @@ export const OverpassWorkbench = ({
           mapRef={mapRef}
           initialBounds={initialBounds}
           tasks={result?.build.tasks ?? []}
-          area={area}
+          area={shownArea}
           setArea={setArea}
           searchedView={area.kind === 'view' ? (result?.searchedView ?? null) : null}
           areaTooLarge={
@@ -213,10 +237,14 @@ export const OverpassWorkbench = ({
         </Button>
         <Button
           disabled={blocked || isSubmitting}
-          // TODO: save the query as written, with its search area stored
-          // next to it in the challenge's metadata (milestone 4), so the
-          // area can be changed without editing coordinates in the query.
-          onClick={() => result && onSubmit(result.preparedQuery, result.build.tasks)}
+          onClick={() =>
+            result &&
+            onSubmit(
+              result.query,
+              placeholders(result.query).size > 0 ? toSavedArea(area, result.area) : null,
+              result.build.tasks
+            )
+          }
         >
           {submitLabel}
         </Button>

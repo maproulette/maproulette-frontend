@@ -7,8 +7,8 @@ import { buildTasks, type OverpassResponse, type TaskBuild } from '@/lib/overpas
 export interface OverpassRun {
   /** The query as the user wrote it, before placeholders were filled in. */
   query: string
-  /** The query as it was sent to Overpass, with the search area filled in. */
-  preparedQuery: string
+  /** The area the query searched. */
+  area: SearchArea
   response: OverpassResponse
   build: TaskBuild
   /** The map view that was searched, if the query searched the view. */
@@ -33,11 +33,10 @@ export const useOverpassRun = () => {
     mutationFn: async ({ url, query, area, isView }: RunInput): Promise<OverpassRun> => {
       abort.current = new AbortController()
       const started = performance.now()
-      const sentQuery = prepareQuery(query, area)
-      const response = await runQuery(url, sentQuery, abort.current.signal)
+      const response = await runQuery(url, prepareQuery(query, area), abort.current.signal)
       return {
         query,
-        preparedQuery: sentQuery,
+        area,
         response,
         build: buildTasks(response),
         searchedView: isView && placeholders(query).size > 0 ? area.bbox : null,

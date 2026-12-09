@@ -9,6 +9,7 @@ import {
 } from '@/api/challenge'
 import { OverpassWorkbench } from '@/components/Pages/ManagementPages/OverpassWorkbench'
 import type { LngLatBounds } from '@/components/Pages/ManagementPages/OverpassWorkbench/ResultsMap'
+import { fromSavedArea } from '@/components/Pages/ManagementPages/OverpassWorkbench/searchArea'
 import { DocsLink } from '@/components/shared/DocsLink'
 import { FormCard, FormHeader, ManageFormLayout } from '@/components/shared/ManageFormLayout'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/Alert'
@@ -17,7 +18,14 @@ import { Spinner } from '@/components/ui/Spinner'
 import { useSetPageTitle } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
 import { getErrorMessage } from '@/lib/apiError'
-import { OVERPASS_QUERY_KEY, REMOTE_GEOJSON_URL_KEY } from '@/lib/challengeV3'
+import {
+  mergeMetadata,
+  metadataFits,
+  OVERPASS_AREA_KEY,
+  OVERPASS_QUERY_KEY,
+  REMOTE_GEOJSON_URL_KEY,
+} from '@/lib/challengeV3'
+import { overpassMetadata, parseSavedArea, queryTooLong, type SavedArea } from '@/lib/overpassArea'
 import type { TaskFeature } from '@/lib/overpassTasks'
 import { encodeTasks, taskUploadBody } from '@/lib/taskFile'
 import { TaskFilePicker, useFilePicker, useFilePreview } from './TaskFilePicker'
@@ -81,16 +89,22 @@ const OverpassTasks = ({ challenge }: { challenge: ChallengeV3 }) => {
   const lastError = useLastUploadError(challenge.id)
   const patchChallenge = usePatchChallenge()
   const savedQuery = challenge.metadata[OVERPASS_QUERY_KEY]
+  const savedArea = parseSavedArea(challenge.metadata[OVERPASS_AREA_KEY])
 
   // The query is saved after the upload, so a failed upload leaves it as it was.
-  const submit = async (query: string, tasks: TaskFeature[]) => {
+  const submit = async (query: string, area: SavedArea | null, tasks: TaskFeature[]) => {
+    const metadata = overpassMetadata(query, area)
+    const changed =
+      query !== savedQuery ||
+      metadata[OVERPASS_AREA_KEY] !== (challenge.metadata[OVERPASS_AREA_KEY] ?? null)
+    if (changed && !metadataFits(mergeMetadata(challenge.metadata, metadata))) {
+      toast.error(queryTooLong(t))
+      return
+    }
     if (!(await uploadTasks(challenge.id, await encodeTasks(tasks)))) return
-    if (query !== savedQuery) {
+    if (changed) {
       try {
-        await patchChallenge.mutateAsync({
-          challengeId: challenge.id,
-          patch: { metadata: { [OVERPASS_QUERY_KEY]: query } },
-        })
+        await patchChallenge.mutateAsync({ challengeId: challenge.id, patch: { metadata } })
       } catch (error) {
         toast.error(
           await getErrorMessage(
@@ -120,6 +134,7 @@ const OverpassTasks = ({ challenge }: { challenge: ChallengeV3 }) => {
         />
       }
       initialQuery={savedQuery}
+      initialArea={savedArea ? fromSavedArea(savedArea) : undefined}
       // the spec types bbox as any length of array, but it's always four numbers
       initialBounds={(challenge.bbox as LngLatBounds | null) ?? undefined}
       submitLabel={t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}

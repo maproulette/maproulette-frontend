@@ -3,7 +3,32 @@ import type { CompletionMetrics } from '@/types/Challenge'
 import { COOPERATIVE_TYPE_CHANGEFILE, COOPERATIVE_TYPE_TAGS } from './challengeTaxonomy'
 
 export const OVERPASS_QUERY_KEY = 'maproulette.org/overpass_query'
+/** The area that the query applies to, as JSON (`SavedArea`); absent for queries with no placeholders. */
+export const OVERPASS_AREA_KEY = 'maproulette.org/overpass_area'
 export const REMOTE_GEOJSON_URL_KEY = 'maproulette.org/remote_geojson_url'
+
+export const mergeMetadata = (
+  metadata: Record<string, string>,
+  patch: Record<string, string | null>
+): Record<string, string> => {
+  const merged = { ...metadata }
+  for (const [key, value] of Object.entries(patch)) {
+    if (value === null) delete merged[key]
+    else merged[key] = value
+  }
+  return merged
+}
+
+const MAX_METADATA_BYTES = 64 * 1024
+
+export const metadataFits = (metadata: Record<string, string>): boolean => {
+  const encoder = new TextEncoder()
+  let bytes = 0
+  for (const [key, value] of Object.entries(metadata)) {
+    bytes += encoder.encode(key).length + encoder.encode(value).length
+  }
+  return bytes <= MAX_METADATA_BYTES
+}
 
 /** Whether the caller may change the challenge: they have write access or more. */
 export const canManage = (challenge: ChallengeV3): boolean =>
