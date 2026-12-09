@@ -1331,20 +1331,25 @@
   "manageChallengeDetail.detail.configurePrioritization": {
     "string": "Configure prioritization"
   },
-  "manageChallengeDetail.detail.featuredError": {
-    "string": "Could not update featured state"
-  },
   "manageChallengeDetail.detail.managersLabel": {
     "string": "Managers"
   },
   "manageChallengeDetail.detail.pausedError": {
     "string": "Could not update paused state"
   },
+  "manageChallengeDetail.detail.statistics.closed": {
+    "developer_comment": "Tasks the challenge author took out of the queue",
+    "string": "Closed"
+  },
   "manageChallengeDetail.detail.statistics.completion": {
     "string": "Completion"
   },
   "manageChallengeDetail.detail.statistics.lastModified": {
     "string": "Last modified"
+  },
+  "manageChallengeDetail.detail.statistics.open": {
+    "developer_comment": "Tasks still waiting for a mapper",
+    "string": "Open"
   },
   "manageChallengeDetail.detail.statistics.taskCountsByStatus": {
     "string": "Task counts by status"
@@ -1408,24 +1413,6 @@
   },
   "manageChallengeDetail.recentActivity.loadError": {
     "string": "Could not load activity."
-  },
-  "manageChallengeDetail.statusIndicator.deletingBody": {
-    "string": "Tasks are being deleted. Please wait..."
-  },
-  "manageChallengeDetail.statusIndicator.deletingTitle": {
-    "string": "Deleting Tasks..."
-  },
-  "manageChallengeDetail.statusIndicator.failedBody": {
-    "string": "The challenge failed to build tasks. Please check the challenge configuration and try again."
-  },
-  "manageChallengeDetail.statusIndicator.failedTitle": {
-    "string": "Tasks Failed to Build"
-  },
-  "manageChallengeDetail.statusIndicator.partiallyLoadedBody": {
-    "string": "This challenge is partially loaded. Some tasks may not be available yet."
-  },
-  "manageChallengeDetail.statusIndicator.partiallyLoadedTitle": {
-    "string": "Challenge Partially Loaded"
   },
   "manageChallengeDetail.tasksExplorer.changeStatusLabel": {
     "string": "Change status of task {id}"

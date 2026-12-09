@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
-import { challengeOptions } from '@/api/challenge'
+import { challengeV3Options } from '@/api/challenge'
 import { DrawerPortalProvider } from '@/components/TaskInfoPanel/DrawerPortalContext'
 import { useChallengeSubscription } from '@/contexts/WebSocketContext'
 import { ChallengeTasksExplorerProvider } from './ChallengeTasksExplorer'
@@ -11,7 +11,7 @@ export const ManageChallengeDetail = () => {
   useChallengeSubscription(Number(challengeId))
 
   const { data: challengeData, isLoading: isLoadingChallenge } = useQuery(
-    challengeOptions(Number(challengeId))
+    challengeV3Options(Number(challengeId))
   )
 
   return (
