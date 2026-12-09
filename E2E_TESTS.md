@@ -1,6 +1,6 @@
 # Playwright E2E Tests
 
-What `npm run test:e2e` covers, grouped by feature. **157 tests across 42 spec
+What `npm run test:e2e` covers, grouped by feature. **163 tests across 44 spec
 files**.
 
 Specs live in [`e2e/`](e2e/); shared setup and API helpers are in
@@ -226,6 +226,20 @@ picks them up from `MR_SUPER_ACCOUNTS`, which it reads only at boot.
 - A user can be added as a manager and shows up with their role
 - A manager's role can be changed, and they keep just the one
 - A manager can be removed again
+
+## Who can manage
+
+**Access** — [`manage-access.spec.ts`](e2e/manage-access.spec.ts)
+- Someone with no role on a challenge is refused every one of its management pages
+- Someone with no role on a project is refused every one of its management pages
+- The server refuses challenge and project updates from someone with no role on them
+- The public project page hides Manage from someone who cannot manage the project
+- Someone given write access on a challenge can open its editor
+- Write access on a project opens its management page, but not its admin actions
+- Admin access on a project enables its admin actions
+- A manager of the team that owns a project can open its challenges' editors
+- A manager of the team that owns a project sees Manage on its saved challenges
+- Creating a challenge is refused in a project the user cannot manage
 
 ## Settings
 
