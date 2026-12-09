@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isGlobalBbox, percentDone } from './challengeV3'
+import { isGlobalBbox, mergeMetadata, metadataFits, percentDone } from './challengeV3'
 
 const counts = (open: number, resolved: number, closed = 0) => ({
   open,
@@ -29,5 +29,22 @@ describe('isGlobalBbox', () => {
     expect(isGlobalBbox([0, -50, 1, 50])).toBe(true)
     expect(isGlobalBbox([-10, -10, 10, 10])).toBe(false)
     expect(isGlobalBbox(null)).toBe(false)
+  })
+})
+
+describe('metadataFits', () => {
+  it('allows 64 KB of keys and values', () => {
+    expect(metadataFits({ k: 'x'.repeat(64 * 1024 - 1) })).toBe(true)
+    expect(metadataFits({ k: 'x'.repeat(64 * 1024) })).toBe(false)
+  })
+
+  it('counts bytes, not characters', () => {
+    expect(metadataFits({ k: 'é'.repeat(32 * 1024) })).toBe(false)
+  })
+})
+
+describe('mergeMetadata', () => {
+  it('sets keys given a string and deletes keys given null', () => {
+    expect(mergeMetadata({ a: '1', b: '2' }, { b: null, c: '3' })).toEqual({ a: '1', c: '3' })
   })
 })

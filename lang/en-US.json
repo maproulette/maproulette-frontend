@@ -2184,6 +2184,9 @@
   "notificationsPage.selectedCount": {
     "string": "{count, plural, one {# selected} other {# selected}}"
   },
+  "overpassArea.queryTooLong": {
+    "string": "The Overpass query is too long; shorten it to less than 64 KB."
+  },
   "overpassWorkbench.area.clearPlace": {
     "string": "Clear place"
   },
@@ -2195,6 +2198,9 @@
   },
   "overpassWorkbench.area.noPlaces": {
     "string": "No places with a boundary match that search."
+  },
+  "overpassWorkbench.area.outlineError": {
+    "string": "Failed to load the geometry for the search area"
   },
   "overpassWorkbench.area.redraw": {
     "string": "Redraw box"

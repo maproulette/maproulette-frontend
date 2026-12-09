@@ -76,6 +76,26 @@ test('a challenge made from an Overpass query gets a task per element, and keeps
   )
 })
 
+test('a query with a placeholder is saved as written, with the area it searched', async ({
+  page,
+  request,
+  project,
+}) => {
+  const query = 'node["natural"="spring"]({{bbox}});\nout geom;'
+  await stubOverpass(page, SPRINGS)
+  await startCreate(page, project.id, 'Overpass')
+  await runQuery(page, query, 3)
+  await page.getByRole('button', { name: 'Next' }).click()
+  await fillBasics(page, uniqueName('e2e-overpass-area'))
+  const id = await submitAndReadId(page)
+
+  const { metadata } = await readChallengeV3(request, id)
+  expect(metadata['maproulette.org/overpass_query']).toBe(query)
+  expect(JSON.parse(metadata['maproulette.org/overpass_area'])).toEqual({
+    bbox: [expect.any(Number), expect.any(Number), expect.any(Number), expect.any(Number)],
+  })
+})
+
 test('a file the upload refuses leaves the challenge empty, with the problems on its tasks page', async ({
   page,
   request,
