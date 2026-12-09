@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { isGlobalBbox, mergeMetadata, metadataFits, percentDone } from './challengeV3'
+import type { ChallengeV3 } from '@/api/challenge'
+import { canDelete, isGlobalBbox, mergeMetadata, metadataFits, percentDone } from './challengeV3'
 
 const counts = (open: number, resolved: number, closed = 0) => ({
   open,
@@ -46,5 +47,20 @@ describe('metadataFits', () => {
 describe('mergeMetadata', () => {
   it('sets keys given a string and deletes keys given null', () => {
     expect(mergeMetadata({ a: '1', b: '2' }, { b: null, c: '3' })).toEqual({ a: '1', c: '3' })
+  })
+})
+
+describe('canDelete', () => {
+  const challenge = (role: 'admin' | 'write' | null, lastActivity: string | null) =>
+    ({ viewer: { role }, last_activity_at: lastActivity }) as ChallengeV3
+
+  it('lets an admin delete a challenge nobody has worked on', () => {
+    expect(canDelete(challenge('admin', null))).toBe(true)
+  })
+
+  it('refuses once someone has worked on it, or to anyone but an admin', () => {
+    expect(canDelete(challenge('admin', '2026-12-01T00:00:00Z'))).toBe(false)
+    expect(canDelete(challenge('write', null))).toBe(false)
+    expect(canDelete({ viewer: null, last_activity_at: null } as ChallengeV3)).toBe(false)
   })
 })

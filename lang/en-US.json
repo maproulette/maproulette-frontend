@@ -637,9 +637,6 @@
   "common.copyUrl": {
     "string": "Copy URL"
   },
-  "common.couldNotUpdateVisibility": {
-    "string": "Could not update visibility"
-  },
   "common.createChallenge": {
     "string": "Create Challenge"
   },
@@ -1325,14 +1322,14 @@
   "keyboardShortcuts.unavailable.statusNotAllowed": {
     "string": "Not available for this task"
   },
+  "manageChallengeDetail.detail.challengeId": {
+    "string": "Challenge ID"
+  },
   "manageChallengeDetail.detail.configurePrioritization": {
     "string": "Configure prioritization"
   },
   "manageChallengeDetail.detail.managersLabel": {
     "string": "Managers"
-  },
-  "manageChallengeDetail.detail.pausedError": {
-    "string": "Could not update paused state"
   },
   "manageChallengeDetail.detail.statistics.closed": {
     "developer_comment": "Tasks the challenge author took out of the queue",
@@ -1341,8 +1338,15 @@
   "manageChallengeDetail.detail.statistics.completion": {
     "string": "Completion"
   },
-  "manageChallengeDetail.detail.statistics.lastModified": {
-    "string": "Last modified"
+  "manageChallengeDetail.detail.statistics.lastActivity": {
+    "developer_comment": "When a mapper last resolved, skipped or commented on one of its tasks",
+    "string": "Last mapper activity"
+  },
+  "manageChallengeDetail.detail.statistics.never": {
+    "string": "Never"
+  },
+  "manageChallengeDetail.detail.statistics.noActivity": {
+    "string": "None yet"
   },
   "manageChallengeDetail.detail.statistics.open": {
     "developer_comment": "Tasks still waiting for a mapper",
@@ -1350,6 +1354,10 @@
   },
   "manageChallengeDetail.detail.statistics.taskCountsByStatus": {
     "string": "Task counts by status"
+  },
+  "manageChallengeDetail.detail.statistics.tasksUpdated": {
+    "developer_comment": "When the challenge author last uploaded its tasks",
+    "string": "Tasks updated"
   },
   "manageChallengeDetail.detail.viewChallengePage": {
     "string": "View challenge page"
@@ -1410,6 +1418,31 @@
   },
   "manageChallengeDetail.recentActivity.loadError": {
     "string": "Could not load activity."
+  },
+  "manageChallengeDetail.status.archived": {
+    "string": "This challenge is archived. Mappers can't work on it, and it can't be changed."
+  },
+  "manageChallengeDetail.status.cantDelete": {
+    "string": "Mappers have worked on this challenge, so it can't be deleted. Archive it when it's over."
+  },
+  "manageChallengeDetail.status.pause": {
+    "string": "Pause"
+  },
+  "manageChallengeDetail.status.public": {
+    "developer_comment": "Visibility of a challenge that is listed in discovery",
+    "string": "Public"
+  },
+  "manageChallengeDetail.status.publicDescription": {
+    "string": "Mappers can find it by browsing and searching."
+  },
+  "manageChallengeDetail.status.resume": {
+    "string": "Resume"
+  },
+  "manageChallengeDetail.status.unlistedDescription": {
+    "string": "Not shown when browsing or searching, but anyone with the link can find it."
+  },
+  "manageChallengeDetail.status.visibility": {
+    "string": "Visibility"
   },
   "manageChallengeDetail.tasksExplorer.changeStatusLabel": {
     "string": "Change status of task {id}"
@@ -1651,6 +1684,13 @@
   "manageChallenges.content.challengeCreationGuideLink": {
     "string": "Challenge Creation Guide"
   },
+  "manageChallenges.content.lastActivity": {
+    "developer_comment": "When a mapper last resolved, skipped or commented on one of its tasks",
+    "string": "Last activity {date}"
+  },
+  "manageChallenges.content.noActivity": {
+    "string": "No activity yet"
+  },
   "manageChallenges.content.taskPriorityRulesLink": {
     "string": "Task Priority Rules"
   },
@@ -1823,6 +1863,34 @@
   "managementPages.bulkActionsToolbar.selectedCount": {
     "developer_comment": "Number of tasks selected in the task table",
     "string": "{count, number} selected"
+  },
+  "managementPages.challengeState.archive": {
+    "string": "Archive"
+  },
+  "managementPages.challengeState.archiveDescription": {
+    "string": "This makes the challenge read-only. It is permanent and cannot be undone. Are you sure?"
+  },
+  "managementPages.challengeState.archiveError": {
+    "string": "The challenge could not be archived."
+  },
+  "managementPages.challengeState.archiveTitle": {
+    "string": "Archive challenge \"{name}\"?"
+  },
+  "managementPages.challengeState.deleteDescription": {
+    "string": "This deletes the challenge and all its tasks. It cannot be undone. Are you sure?"
+  },
+  "managementPages.challengeState.deleteError": {
+    "string": "The challenge could not be deleted."
+  },
+  "managementPages.challengeState.deleteTitle": {
+    "string": "Delete challenge \"{name}\"?"
+  },
+  "managementPages.challengeState.saveError": {
+    "string": "The challenge could not be updated."
+  },
+  "managementPages.challengeState.unlisted": {
+    "developer_comment": "A challenge that is not discoverable but still reachable by its URL",
+    "string": "Unlisted"
   },
   "managementPages.manageInfoPanel.documentation": {
     "string": "Documentation"

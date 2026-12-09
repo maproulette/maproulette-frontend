@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { challengeExists, expect, readChallenge, test } from './helpers/challenge'
+import { challengeExists, expect, readChallenge, readChallengeV3, test } from './helpers/challenge'
 
 async function openRowMenu(page: Page, projectId: number, challengeName: string) {
   await page.goto(`/manage/project/${projectId}`)
@@ -11,36 +11,67 @@ async function openRowMenu(page: Page, projectId: number, challengeName: string)
   return row
 }
 
-test('the enabled and paused switches save straight away and survive a reload', async ({
+test('visibility and pausing save straight away and survive a reload', async ({
   page,
   request,
   challenge,
 }) => {
   await page.goto(`/manage/challenge/${challenge.id}`)
-  const enabled = page.getByRole('switch', { name: 'Enabled' })
-  const paused = page.getByRole('switch', { name: 'Paused' })
-  await expect(enabled).toBeChecked({ timeout: 15_000 })
-  await expect(paused).not.toBeChecked()
-  await expect(page.getByTitle('Discoverable', { exact: true })).toBeVisible()
+  const publicItem = page.getByRole('radio', { name: 'Public' })
+  const unlisted = page.getByRole('radio', { name: 'Unlisted' })
+  await expect(publicItem).toBeChecked({ timeout: 15_000 })
 
-  await enabled.click()
-  await expect.poll(async () => (await readChallenge(request, challenge.id)).enabled).toBe(false)
-  await paused.click()
-  await expect.poll(async () => (await readChallenge(request, challenge.id)).paused).toBe(true)
+  await unlisted.click()
+  await expect
+    .poll(async () => (await readChallengeV3(request, challenge.id)).visibility)
+    .toBe('unlisted')
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await expect.poll(async () => (await readChallengeV3(request, challenge.id)).paused).toBe(true)
 
   await page.reload()
-  await expect(enabled).not.toBeChecked({ timeout: 15_000 })
-  await expect(paused).toBeChecked()
-  await expect(page.getByTitle('Not discoverable', { exact: true })).toBeVisible()
+  await expect(unlisted).toBeChecked({ timeout: 15_000 })
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
 
-  await enabled.click()
-  await paused.click()
+  await publicItem.click()
+  await page.getByRole('button', { name: 'Resume' }).click()
   await expect
     .poll(async () => {
-      const stored = await readChallenge(request, challenge.id)
-      return [stored.enabled, stored.paused]
+      const stored = await readChallengeV3(request, challenge.id)
+      return [stored.visibility, stored.paused]
     })
-    .toEqual([true, false])
+    .toEqual(['public', false])
+})
+
+test('archiving from the challenges list asks first and is final', async ({
+  page,
+  request,
+  challenge,
+}) => {
+  await page.goto(`/manage/challenges?q=${encodeURIComponent(challenge.name)}`)
+  await page.getByRole('button', { name: 'Open menu' }).click({ timeout: 20_000 })
+  await page.getByRole('menuitem', { name: 'Archive challenge' }).click()
+
+  const dialog = page.getByRole('alertdialog')
+  await expect(dialog).toContainText('Archiving is final.')
+  await dialog.getByRole('button', { name: 'Archive' }).click()
+  await expect.poll(async () => (await readChallengeV3(request, challenge.id)).archived).toBe(true)
+
+  await page.goto(`/manage/challenge/${challenge.id}`)
+  await expect(page.getByText('This challenge is archived.')).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByRole('button', { name: 'Pause' })).toHaveCount(0)
+})
+
+test('an unworked challenge can be deleted from its page, which returns to the list', async ({
+  page,
+  request,
+  challenge,
+}) => {
+  await page.goto(`/manage/challenge/${challenge.id}`)
+  await page.getByRole('button', { name: 'Delete', exact: true }).click({ timeout: 15_000 })
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click()
+
+  await expect(page).toHaveURL(/\/manage\/challenges/, { timeout: 15_000 })
+  expect(await challengeExists(request, challenge.id)).toBe(false)
 })
 
 test('archiving from the project page sets the archived flag and unarchiving clears it', async ({

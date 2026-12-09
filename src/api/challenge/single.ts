@@ -476,19 +476,6 @@ export const useMoveChallenge = () => {
   })
 }
 
-export const useDeleteChallenge = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (challengeId: number) =>
-      apiRequest.delete(`api/v2/challenge/${challengeId}`).then(() => ({ challengeId })),
-    onSuccess: (_, challengeId) => {
-      queryClient.removeQueries({ queryKey: ['challenge', challengeId] })
-      queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-      queryClient.invalidateQueries({ queryKey: challengeKeys.list })
-    },
-  })
-}
-
 export const useArchiveChallenge = () => {
   const queryClient = useQueryClient()
   return useMutation({

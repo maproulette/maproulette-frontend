@@ -34,6 +34,10 @@ export const metadataFits = (metadata: Record<string, string>): boolean => {
 export const canManage = (challenge: ChallengeV3): boolean =>
   challenge.viewer?.role === 'write' || challenge.viewer?.role === 'admin'
 
+/** Whether the caller may delete the challenge: they're an admin and nobody has worked on it. */
+export const canDelete = (challenge: ChallengeV3): boolean =>
+  challenge.viewer?.role === 'admin' && challenge.last_activity_at === null
+
 /**
  * How much of the challenge's work is done, as an integer percent. Excludes tasks which
  * were taken out of the queue (status 9 / closed). Rounded down so that 100% is only

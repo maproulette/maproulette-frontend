@@ -65,3 +65,14 @@ export const usePatchChallenge = () => {
     },
   })
 }
+
+export const useDeleteChallenge = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (challengeId: number) => apiV3Request.delete(`challenges/${challengeId}`),
+    onSuccess: (_, challengeId) => {
+      queryClient.removeQueries({ queryKey: ['challenge', challengeId] })
+      invalidateChallengeListings(queryClient)
+    },
+  })
+}

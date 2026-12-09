@@ -2,15 +2,11 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { type ChallengeV3, challengeListInfiniteOptions } from '@/api/challenge'
 import {
-  type ChallengeV3,
-  challengeListInfiniteOptions,
-  useArchiveChallenge,
-  useDeleteChallenge,
-  usePauseChallenge,
-  useUpdateChallenge,
-} from '@/api/challenge'
-import { useManageActionErrors } from '@/components/Pages/ManagementPages/shared/useManageActionErrors'
+  type PendingLifecycleAction,
+  usePatchChallengeState,
+} from '@/components/Pages/ManagementPages/shared/ChallengeLifecycle'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { type ManageChallengesSearch, toListParams } from './filters'
@@ -25,13 +21,9 @@ export interface ManageChallengesContextType {
   filters: ManageChallengesSearch
   setFilters: (filters: Partial<ManageChallengesSearch>) => void
 
-  deleteChallengeId: number | null
-  setDeleteChallengeId: (id: number | null) => void
-  confirmDeleteChallenge: () => void
-
-  toggleChallengeEnabled: (challenge: ChallengeV3) => void
+  pendingAction: PendingLifecycleAction | null
+  setPendingAction: (pending: PendingLifecycleAction | null) => void
   togglePaused: (challenge: ChallengeV3) => void
-  archiveChallenge: (challenge: ChallengeV3) => void
 }
 
 const ManageChallengesContext = createContext<ManageChallengesContextType | undefined>(undefined)
@@ -40,7 +32,7 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
   const { user } = useAuthContext()
   const filters = useSearch({ from: '/_app/manage/challenges' })
   const navigate = useNavigate({ from: '/manage/challenges' })
-  const [deleteChallengeId, setDeleteChallengeId] = useState<number | null>(null)
+  const [pendingAction, setPendingAction] = useState<PendingLifecycleAction | null>(null)
 
   const setFilters = useCallback(
     (next: Partial<ManageChallengesSearch>) =>
@@ -60,48 +52,10 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
     void fetchNextPage()
   }, [fetchNextPage])
 
-  const deleteChallengeMutation = useDeleteChallenge()
-  const archiveChallengeMutation = useArchiveChallenge()
-  const pauseChallengeMutation = usePauseChallenge()
-  const updateChallengeMutation = useUpdateChallenge()
-  const actionErrors = useManageActionErrors()
-
-  const confirmDeleteChallenge = useCallback(() => {
-    if (deleteChallengeId == null) return
-    deleteChallengeMutation.mutate(deleteChallengeId, {
-      onSettled: () => setDeleteChallengeId(null),
-      onError: actionErrors.challengeDelete,
-    })
-  }, [deleteChallengeId, deleteChallengeMutation, actionErrors])
-
-  const toggleChallengeEnabled = useCallback(
-    (challenge: ChallengeV3) =>
-      updateChallengeMutation.mutate(
-        {
-          challengeId: challenge.id,
-          updates: { enabled: challenge.visibility !== 'public' },
-        },
-        { onError: actionErrors.challengeSave }
-      ),
-    [updateChallengeMutation, actionErrors]
-  )
-
-  const archiveChallenge = useCallback(
-    (challenge: ChallengeV3) =>
-      archiveChallengeMutation.mutate(
-        { challengeId: challenge.id, isArchived: !challenge.archived },
-        { onError: actionErrors.challengeArchive }
-      ),
-    [archiveChallengeMutation, actionErrors]
-  )
-
+  const patchState = usePatchChallengeState()
   const togglePaused = useCallback(
-    (challenge: ChallengeV3) =>
-      pauseChallengeMutation.mutate(
-        { challengeId: challenge.id, paused: !challenge.paused },
-        { onError: actionErrors.challengeSave }
-      ),
-    [pauseChallengeMutation, actionErrors]
+    (challenge: ChallengeV3) => patchState(challenge, { paused: !challenge.paused }),
+    [patchState]
   )
 
   const value = useMemo<ManageChallengesContextType>(
@@ -113,12 +67,9 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
       loadMore,
       filters,
       setFilters,
-      deleteChallengeId,
-      setDeleteChallengeId,
-      confirmDeleteChallenge,
-      toggleChallengeEnabled,
+      pendingAction,
+      setPendingAction,
       togglePaused,
-      archiveChallenge,
     }),
     [
       challenges,
@@ -128,11 +79,8 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
       loadMore,
       filters,
       setFilters,
-      deleteChallengeId,
-      confirmDeleteChallenge,
-      toggleChallengeEnabled,
+      pendingAction,
       togglePaused,
-      archiveChallenge,
     ]
   )
 
