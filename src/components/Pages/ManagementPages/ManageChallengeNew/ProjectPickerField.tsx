@@ -1,5 +1,7 @@
+import { X } from 'lucide-react'
 import { ProjectPickerButton } from '@/components/shared/ProjectPickerButton'
 import { ProjectPickerModal } from '@/components/shared/ProjectPickerModal'
+import { Button } from '@/components/ui/Button'
 import {
   FormControl,
   FormDescription,
@@ -29,14 +31,36 @@ export const ProjectPickerField = ({
 
   return (
     <FormItem>
-      <FormLabel>{t({ id: 'common.project', defaultMessage: 'Project' })}</FormLabel>
-      <FormControl>
-        <ProjectPickerButton projectId={value} onClick={() => onOpenChange(true)} />
-      </FormControl>
+      <FormLabel>
+        {t({
+          id: 'manageChallengeNew.challengeForm.projectPicker.label',
+          defaultMessage: 'Project (optional)',
+        })}
+      </FormLabel>
+      <div className="flex gap-2">
+        <FormControl>
+          <ProjectPickerButton projectId={value} onClick={() => onOpenChange(true)} />
+        </FormControl>
+        {value > 0 && (
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={() => onChange(0)}
+            aria-label={t({
+              id: 'manageChallengeNew.challengeForm.projectPicker.clear',
+              defaultMessage: 'No project',
+            })}
+          >
+            <X className="h-4 w-4" />
+          </Button>
+        )}
+      </div>
       <FormDescription>
         {t({
           id: 'manageChallengeNew.challengeForm.projectPicker.description',
-          defaultMessage: 'Select the project this challenge belongs to',
+          defaultMessage:
+            "Add the challenge to a project if you wish to share control of it with that project's managers.",
         })}
       </FormDescription>
       <FormMessage />

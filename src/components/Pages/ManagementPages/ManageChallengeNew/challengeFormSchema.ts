@@ -11,9 +11,7 @@ type T = ReturnType<typeof useIntl>['t']
 // rather than as a static module-level constant.
 const makeBaseChallengeFormSchema = (t: T) =>
   z.object({
-    projectId: z
-      .number()
-      .min(1, t({ id: 'common.pleaseSelectAProject', defaultMessage: 'Please select a project' })),
+    projectId: z.number(), // 0 means leave the challenge in the user's default (home) project
     name: z
       .string()
       .min(

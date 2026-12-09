@@ -12,7 +12,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/Popover
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useChallengeFormContext } from '@/contexts/ChallengeFormContext'
 import { useIntl } from '@/i18n'
-import { getErrorMessage, isConflictError } from '@/lib/apiError'
+import { getErrorMessage } from '@/lib/apiError'
 import { flattenFieldErrors } from '@/lib/formErrors'
 import { logger } from '@/lib/logger'
 import { AgreementSection } from './AgreementSection'
@@ -92,19 +92,6 @@ export const ChallengeForm = () => {
           defaultMessage: 'Failed to save challenge. Please try again.',
         })
       )
-      if (isConflictError(error)) {
-        form.setError(
-          'name',
-          {
-            type: 'server',
-            message: t({
-              id: 'manageChallengeNew.challengeForm.nameTaken',
-              defaultMessage: 'A challenge with this name already exists in this project',
-            }),
-          },
-          { shouldFocus: true }
-        )
-      }
       form.setError('root.serverError', { type: 'server', message: errorMessage })
       toast.error(errorMessage)
       logger.error('Failed to save challenge', { error })
@@ -137,6 +124,7 @@ export const ChallengeForm = () => {
           )}
 
           <BasicInfoFields
+            showKeywords={isEdit}
             namePlaceholder={t(
               {
                 id: 'manageChallengeNew.challengeForm.namePlaceholder',
@@ -150,18 +138,20 @@ export const ChallengeForm = () => {
 
           <TaskDataSection challenge={challenge} newTasks={newTasks} />
 
-          <OwnerTeamSection
-            description={t({
-              id: 'manageChallengeNew.challengeForm.teamDescription',
-              defaultMessage:
-                "An optional team to own this challenge. Everyone who manages that team can edit it, and the team's image becomes the picture on its card.",
-            })}
-            noneAvailable={t({
-              id: 'manageChallengeNew.challengeForm.teamNoneAvailable',
-              defaultMessage:
-                "You don't manage any teams yet. Only a team's owners, admins and managers can give it a challenge.",
-            })}
-          />
+          {isEdit && (
+            <OwnerTeamSection
+              description={t({
+                id: 'manageChallengeNew.challengeForm.teamDescription',
+                defaultMessage:
+                  "An optional team to own this challenge. Everyone who manages that team can edit it, and the team's image becomes the picture on its card.",
+              })}
+              noneAvailable={t({
+                id: 'manageChallengeNew.challengeForm.teamNoneAvailable',
+                defaultMessage:
+                  "You don't manage any teams yet. Only a team's owners, admins and managers can give it a challenge.",
+              })}
+            />
+          )}
 
           <BasemapFields />
 

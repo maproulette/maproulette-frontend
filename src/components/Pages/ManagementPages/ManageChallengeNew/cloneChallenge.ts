@@ -1,42 +1,18 @@
-import type { Challenge } from '@/types/Challenge'
+import type { ChallengeV3 } from '@/api/challenge'
+import { basemapSelection, imageryBasemap } from '@/components/Map/basemap'
+import { DIFFICULTY_ID } from '@/lib/challengeV3'
 import { buildFormValues, type ChallengeFormValues } from './challengeFormSchema'
 
-const CLONED_SETTINGS = [
-  'cooperativeType',
-  'customBasemap',
-  'defaultBasemap',
-  'defaultBasemapId',
-  'defaultPriority',
-  'enabled',
-  'featured',
-  'highPriorityBounds',
-  'highPriorityRule',
-  'lowPriorityBounds',
-  'lowPriorityRule',
-  'mediumPriorityBounds',
-  'mediumPriorityRule',
-  'paused',
-  'updateTasks',
-] as const
-
 export const buildCloneFormValues = (
-  source: Challenge,
+  source: ChallengeV3,
   projectId: number | undefined
-): ChallengeFormValues => {
-  const values = buildFormValues(source, source.parent ?? 0)
-  return {
-    ...values,
-    projectId: projectId ?? values.projectId,
-    name: '',
-    automatedEditsCodeAgreement: false,
-  }
-}
-
-export const clonedChallengeSettings = (source: Challenge): Record<string, unknown> => {
-  const record = source as unknown as Record<string, unknown>
-  const settings: Record<string, unknown> = {}
-  for (const key of CLONED_SETTINGS) {
-    if (record[key] !== undefined && record[key] !== null) settings[key] = record[key]
-  }
-  return settings
-}
+): ChallengeFormValues => ({
+  ...buildFormValues(undefined, projectId ?? 0),
+  description: source.description,
+  instruction: source.instruction,
+  difficulty: DIFFICULTY_ID[source.difficulty],
+  checkinComment: source.changeset_comment,
+  checkinSource: source.changeset_source ?? '',
+  basemap: basemapSelection(imageryBasemap(source.imagery)),
+  basemapUrl: source.imagery?.startsWith('https://') ? source.imagery : '',
+})

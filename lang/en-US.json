@@ -440,11 +440,14 @@
   "challengeCard.progress": {
     "string": "{count, plural, one {<b>{count, number}</b> task · <b>{percent, number, percent}</b> complete} other {<b>{count, number}</b> tasks · <b>{percent, number, percent}</b> complete}}"
   },
-  "challengeForm.errors.projectIdRequired": {
-    "string": "Project ID is required to create a challenge"
+  "challengeForm.moveFailed": {
+    "string": "The challenge was created, but it couldn't be added to the project."
+  },
+  "challengeForm.publishFailed": {
+    "string": "The challenge was created, but it couldn't be made public."
   },
   "challengeForm.uploadFailed": {
-    "string": "The challenge was created, but its tasks couldn't be uploaded."
+    "string": "The challenge was created, but its tasks couldn't be uploaded. It stays unlisted until you make it public."
   },
   "challengeProgress.segmentTitle": {
     "string": "{status}: {count, number}"
@@ -879,9 +882,6 @@
   },
   "common.pleaseEnterAComment": {
     "string": "Please enter a comment"
-  },
-  "common.pleaseSelectAProject": {
-    "string": "Please select a project"
   },
   "common.plugins": {
     "string": "Plugins"
@@ -1585,17 +1585,20 @@
   "manageChallengeNew.challengeForm.namePlaceholder": {
     "string": "{user}'s Challenge"
   },
-  "manageChallengeNew.challengeForm.nameTaken": {
-    "string": "A challenge with this name already exists in this project"
-  },
   "manageChallengeNew.challengeForm.overpassQueryReadOnlyLabel": {
     "string": "Overpass query"
   },
   "manageChallengeNew.challengeForm.overpassTaskCount": {
     "string": "{count, plural, one {# task} other {# tasks}} from your Overpass query."
   },
+  "manageChallengeNew.challengeForm.projectPicker.clear": {
+    "string": "No project"
+  },
   "manageChallengeNew.challengeForm.projectPicker.description": {
-    "string": "Select the project this challenge belongs to"
+    "string": "Add the challenge to a project if you wish to share control of it with that project's managers."
+  },
+  "manageChallengeNew.challengeForm.projectPicker.label": {
+    "string": "Project (optional)"
   },
   "manageChallengeNew.challengeForm.saveErrorToast": {
     "string": "Failed to save challenge. Please try again."

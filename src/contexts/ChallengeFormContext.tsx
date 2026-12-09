@@ -1,24 +1,29 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useMemo } from 'react'
 import { toast } from 'sonner'
 import {
+  type ChallengeV3,
   challengeOptions,
   challengeTagsOptions,
   useCreateChallenge,
+  useMoveChallenge,
+  usePatchChallenge,
   useRemoveChallengeKeywords,
   useUpdateChallenge,
 } from '@/api/challenge'
+import { projectOptions } from '@/api/project'
 import { useTaskUpload } from '@/components/Pages/ManagementPages/ChallengeTasks/useTaskUpload'
 import type { ChallengeFormValues } from '@/components/Pages/ManagementPages/ManageChallengeNew/ChallengeForm'
 import { removedKeywords } from '@/components/Pages/ManagementPages/ManageChallengeNew/challengeKeywords'
-import {
-  buildCloneFormValues,
-  clonedChallengeSettings,
-} from '@/components/Pages/ManagementPages/ManageChallengeNew/cloneChallenge'
-import { buildChallengeSubmission } from '@/contexts/challengeSubmission'
+import { buildCloneFormValues } from '@/components/Pages/ManagementPages/ManageChallengeNew/cloneChallenge'
+import { useAuthContext } from '@/contexts/AuthContext'
+import { buildChallengeSubmission, buildNewChallenge } from '@/contexts/challengeSubmission'
 import { useIntl } from '@/i18n'
+import { getErrorMessage } from '@/lib/apiError'
+import { isHomeProject } from '@/lib/challengeParent'
+import { OVERPASS_QUERY_KEY } from '@/lib/challengeV3'
 import type { TaskFeature } from '@/lib/overpassTasks'
 import { encodeTasks, taskUploadBody } from '@/lib/taskFile'
 import type { Challenge } from '@/types/Challenge'
@@ -61,72 +66,106 @@ const useChallengeWithKeywords = (challengeId: number) => {
 export const CreateChallengeFormProvider = ({
   children,
   projectId,
-  cloneFromChallengeId,
+  cloneSource,
   newTasks,
   onBack,
 }: {
   children: ReactNode
   projectId?: number
-  cloneFromChallengeId?: number
+  cloneSource?: ChallengeV3
   /** Null only while the form is hidden, before the step that picks them. */
   newTasks: NewChallengeTasks | null
   onBack: () => void
 }) => {
   const navigate = useNavigate()
   const { t } = useIntl()
-  const { challenge: cloneSource, isLoading: isLoadingCloneSource } = useChallengeWithKeywords(
-    cloneFromChallengeId ?? 0
-  )
+  const queryClient = useQueryClient()
+  const { user } = useAuthContext()
   const initialValues = useMemo(
     () => (cloneSource ? buildCloneFormValues(cloneSource, projectId) : undefined),
     [cloneSource, projectId]
   )
-  const createChallengeMutation = useCreateChallenge()
+  const createChallenge = useCreateChallenge()
+  const moveChallenge = useMoveChallenge()
+  const patchChallenge = usePatchChallenge()
   const { uploadTasks, openChallenge, openTasks } = useTaskUpload()
 
   const onSubmit = useCallback(
     async (values: ChallengeFormValues) => {
-      const selectedProjectId = values.projectId
-      if (!selectedProjectId) {
-        throw new Error(
-          t({
-            id: 'challengeForm.errors.projectIdRequired',
-            defaultMessage: 'Project ID is required to create a challenge',
-          })
-        )
-      }
-
       if (!newTasks) throw new Error('There are no tasks to create the challenge with')
-      const challengeData = buildChallengeSubmission(values, true, cloneSource)
-      if (newTasks.kind === 'overpass') challengeData.overpassQL = newTasks.query
+      if (!user) throw new Error('Only a signed-in user can create a challenge')
+      const metadata: Record<string, string> =
+        newTasks.kind === 'overpass' ? { [OVERPASS_QUERY_KEY]: newTasks.query } : {}
       const body =
         newTasks.kind === 'overpass'
           ? await encodeTasks(newTasks.tasks)
           : await taskUploadBody(newTasks.file)
 
-      const newChallenge = await createChallengeMutation.mutateAsync({
-        projectId: selectedProjectId,
-        challengeData: cloneSource
-          ? { ...clonedChallengeSettings(cloneSource), ...challengeData }
-          : challengeData,
-      })
+      const { id } = await createChallenge.mutateAsync(
+        buildNewChallenge(values, cloneSource?.imagery ?? null, metadata)
+      )
 
-      // A failed upload leaves the challenge empty rather than deleting it, so
-      // the user can fix the file and upload it from the tasks page, which
-      // shows why it failed.
-      if (await uploadTasks(newChallenge.id, body)) {
-        openChallenge(newChallenge.id)
-      } else {
+      // The challenge exists from here on, so subsequent failures are reported
+      // with the form left intact so the user can fix it.
+      const reportFailure = async (error: unknown, message: string) =>
+        toast.error(message, { description: await getErrorMessage(error, '') })
+
+      if (values.projectId) {
+        const project = await queryClient.fetchQuery(projectOptions(values.projectId))
+        if (!isHomeProject(project, user.osmProfile.id)) {
+          await moveChallenge
+            .mutateAsync({ challengeId: id, toProjectId: values.projectId })
+            .catch((error) =>
+              reportFailure(
+                error,
+                t({
+                  id: 'challengeForm.moveFailed',
+                  defaultMessage:
+                    "The challenge was created, but it couldn't be added to the project.",
+                })
+              )
+            )
+        }
+      }
+
+      if (!(await uploadTasks(id, body))) {
         toast.error(
           t({
             id: 'challengeForm.uploadFailed',
-            defaultMessage: "The challenge was created, but its tasks couldn't be uploaded.",
+            defaultMessage:
+              "The challenge was created, but its tasks couldn't be uploaded. It stays unlisted until you make it public.",
           })
         )
-        openTasks(newChallenge.id)
+        openTasks(id)
+        return
       }
+
+      await patchChallenge
+        .mutateAsync({ challengeId: id, patch: { visibility: 'public' } })
+        .catch((error) =>
+          reportFailure(
+            error,
+            t({
+              id: 'challengeForm.publishFailed',
+              defaultMessage: "The challenge was created, but it couldn't be made public.",
+            })
+          )
+        )
+      openChallenge(id)
     },
-    [createChallengeMutation, uploadTasks, openChallenge, openTasks, t, cloneSource, newTasks]
+    [
+      createChallenge,
+      moveChallenge,
+      patchChallenge,
+      uploadTasks,
+      openChallenge,
+      openTasks,
+      queryClient,
+      t,
+      user,
+      cloneSource,
+      newTasks,
+    ]
   )
 
   const onCancel = useCallback(() => {
@@ -142,12 +181,12 @@ export const CreateChallengeFormProvider = ({
       newTasks,
       initialValues,
       projectId,
-      isLoading: isLoadingCloneSource,
+      isLoading: false,
       onSubmit,
       onCancel,
       onBack,
     }),
-    [newTasks, initialValues, projectId, isLoadingCloneSource, onSubmit, onCancel, onBack]
+    [newTasks, initialValues, projectId, onSubmit, onCancel, onBack]
   )
 
   return <ChallengeFormContext.Provider value={value}>{children}</ChallengeFormContext.Provider>
@@ -167,7 +206,7 @@ export const EditChallengeFormProvider = ({
 
   const onSubmit = useCallback(
     async (values: ChallengeFormValues) => {
-      const challengeData = buildChallengeSubmission(values, false, challenge)
+      const challengeData = buildChallengeSubmission(values, challenge)
 
       const removed = removedKeywords(challenge?.tags ?? [], challengeData.tags ?? [])
       if (removed.length > 0) {

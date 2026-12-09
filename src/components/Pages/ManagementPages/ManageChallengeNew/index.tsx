@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useNavigate, useRouter } from '@tanstack/react-router'
 import { FileUp, Search } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useState } from 'react'
-import { challengeOptions } from '@/api/challenge'
+import { type ChallengeV3, challengeV3Options } from '@/api/challenge'
 import {
   TaskFilePicker,
   useFilePicker,
@@ -23,9 +23,9 @@ import {
   type NewChallengeTasks,
 } from '@/contexts/ChallengeFormContext'
 import { useIntl } from '@/i18n'
+import { OVERPASS_QUERY_KEY } from '@/lib/challengeV3'
 import type { TaskFeature } from '@/lib/overpassTasks'
 import { cn } from '@/lib/utils'
-import type { Challenge } from '@/types/Challenge'
 
 type Step = 1 | 2 | 3
 
@@ -47,7 +47,7 @@ export const ManageChallengeNew = ({
   step,
 }: ManageChallengeNewProps) => {
   const cloneSource = useQuery({
-    ...challengeOptions(cloneFromChallengeId ?? 0),
+    ...challengeV3Options(cloneFromChallengeId ?? 0),
     enabled: !!cloneFromChallengeId,
   })
 
@@ -74,12 +74,12 @@ const Wizard = ({
   cloneFromChallengeId,
   cloneSource,
   urlStep,
-}: Omit<ManageChallengeNewProps, 'step'> & { cloneSource?: Challenge; urlStep: Step }) => {
+}: Omit<ManageChallengeNewProps, 'step'> & { cloneSource?: ChallengeV3; urlStep: Step }) => {
   const { t } = useIntl()
   const navigate = useNavigate()
   const router = useRouter()
   const [source, setSource] = useState<Source>(
-    cloneSource && !cloneSource.overpassQL ? 'geojson' : 'overpass'
+    cloneSource && !cloneSource.metadata[OVERPASS_QUERY_KEY] ? 'geojson' : 'overpass'
   )
   const [results, setResults] = useState<{ query: string; tasks: TaskFeature[] } | null>(null)
   const [file, setFile] = useState<File | null>(null)
@@ -188,7 +188,7 @@ const Wizard = ({
                 })}
               />
             }
-            initialQuery={cloneSource?.overpassQL || EXAMPLE_QUERY}
+            initialQuery={cloneSource?.metadata[OVERPASS_QUERY_KEY] || EXAMPLE_QUERY}
             submitLabel={nextLabel}
             isSubmitting={false}
             onSubmit={(query, tasks) => {
@@ -252,7 +252,7 @@ const Wizard = ({
         <div className={cn('flex min-h-0 flex-1 flex-col', step !== 3 && 'hidden')}>
           <CreateChallengeFormProvider
             projectId={projectId}
-            cloneFromChallengeId={cloneFromChallengeId}
+            cloneSource={cloneSource}
             newTasks={newTasks}
             onBack={back}
           >

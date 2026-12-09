@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getParentId, getParentInfo } from './challengeParent'
+import { getParentId, getParentInfo, isHomeProject } from './challengeParent'
 
 describe('getParentInfo', () => {
   it('extracts id and name from a parent object', () => {
@@ -89,5 +89,17 @@ describe('getParentId', () => {
     expect(getParentId(null)).toBeUndefined()
     expect(getParentId(undefined)).toBeUndefined()
     expect(getParentId(true)).toBeUndefined()
+  })
+})
+
+describe('isHomeProject', () => {
+  it('matches the home project by name, ignoring case', () => {
+    expect(isHomeProject({ name: 'Home_14329' }, 14329)).toBe(true)
+    expect(isHomeProject({ name: 'home_14329' }, 14329)).toBe(true)
+  })
+
+  it("doesn't match another user's home project or a shared one", () => {
+    expect(isHomeProject({ name: 'Home_14329' }, 1432)).toBe(false)
+    expect(isHomeProject({ name: 'Roads in Ohio' }, 14329)).toBe(false)
   })
 })

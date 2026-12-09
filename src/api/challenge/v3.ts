@@ -12,6 +12,7 @@ import { invalidateChallengeListings } from './single'
 
 export type ChallengeV3 = components['schemas']['ChallengeDto']
 export type ChallengePatch = components['schemas']['ChallengePatch']
+export type NewChallenge = components['schemas']['NewChallenge']
 type ChallengePage = components['schemas']['Page_ChallengeDto']
 export type ChallengeListParams = Omit<
   NonNullable<paths['/challenges']['get']['parameters']['query']>,
@@ -39,6 +40,18 @@ export const challengeV3Options = (challengeId: number) =>
     queryFn: () => apiV3Request.get(`challenges/${challengeId}`).json<ChallengeV3>(),
     enabled: !!challengeId,
   })
+
+export const useCreateChallenge = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (challenge: NewChallenge) =>
+      apiV3Request.post('challenges', { json: challenge }).json<ChallengeV3>(),
+    onSuccess: (challenge) => {
+      queryClient.setQueryData(challengeKeys.v3(challenge.id), challenge)
+      invalidateChallengeListings(queryClient)
+    },
+  })
+}
 
 export const usePatchChallenge = () => {
   const queryClient = useQueryClient()
