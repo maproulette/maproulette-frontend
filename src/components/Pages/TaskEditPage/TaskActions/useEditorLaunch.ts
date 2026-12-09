@@ -89,7 +89,7 @@ export const useEditorLaunch = (task: Task) => {
         const imagery = editorImageryForStyle(mapView?.mapRef.current?.getMap().getStyle())
 
         const checkinComment = buildChangesetComment(challenge, task)
-        const checkinSource = challenge?.checkinSource ?? ''
+        const checkinSource = challenge.changeset_source ?? ''
         const layerName = activeBundle
           ? `MR Bundle ${task.id} (${tasks.length} tasks)`
           : `MR Task ${task.id}`

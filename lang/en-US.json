@@ -2821,12 +2821,6 @@
   "taskEditPage.descriptionPanel.noChallengeDescription": {
     "string": "This challenge has no description."
   },
-  "taskEditPage.descriptionPanel.noProjectDescription": {
-    "string": "This project has no description."
-  },
-  "taskEditPage.descriptionPanel.projectTitle": {
-    "string": "About this project"
-  },
   "taskEditPage.idEditor.closeEditor": {
     "string": "Close editor"
   },
@@ -3148,9 +3142,6 @@
   "taskEditPage.taskInfoHeader.noChallengeDescription": {
     "string": "This challenge has no description"
   },
-  "taskEditPage.taskInfoHeader.noProjectDescription": {
-    "string": "This project has no description"
-  },
   "taskEditPage.taskInfoHeader.readChallengeDescription": {
     "string": "Make sure that you have read the challenge description as it could have important information not mentioned in the task instructions"
   },
@@ -3159,9 +3150,6 @@
   },
   "taskEditPage.taskInfoHeader.viewChallengeDescription": {
     "string": "View challenge description"
-  },
-  "taskEditPage.taskInfoHeader.viewProjectDescription": {
-    "string": "View project description"
   },
   "taskEditPage.taskMap.editInId": {
     "string": "Edit in iD (inline)"

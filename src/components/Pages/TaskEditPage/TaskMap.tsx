@@ -3,6 +3,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Layer, Source } from 'react-map-gl/maplibre'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { taskTilesUrl } from '@/api/urls'
+import { imageryBasemap } from '@/components/Map/basemap'
 import { MapControls } from '@/components/Map/MapControls'
 import { MapGL } from '@/components/Map/MapGL'
 import { ScaleBar } from '@/components/Map/ScaleBar'
@@ -75,7 +76,10 @@ export const TaskMap = () => {
   const isChangeFile = isChangeFileTask(task)
   const { challenge } = useChallengeContext()
   const { user } = useAuthContext()
-  const mapStyle = useInitialMapStyle(challenge, user)
+  const mapStyle = useInitialMapStyle(
+    { id: challenge.id, ...imageryBasemap(challenge.imagery) },
+    user
+  )
 
   const { openIdEditor, idEditorMounted, idUnsavedCount, activeView, idViewportRef } =
     useEditorContext()

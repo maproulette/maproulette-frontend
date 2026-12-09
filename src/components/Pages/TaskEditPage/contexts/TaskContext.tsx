@@ -3,6 +3,7 @@ import { useLoaderData, useNavigate, useSearch } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { challengeV3Options } from '@/api/challenge'
 import { taskKeys, taskOptions, useLockTask, useRefreshLock, useUnlockTask } from '@/api/task'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { usePluginContext } from '@/contexts/PluginContext'
@@ -41,7 +42,8 @@ export interface TaskContextType {
 const TaskContext = createContext<TaskContextType | undefined>(undefined)
 
 export const TaskProvider = ({ children }: { children: ReactNode }) => {
-  const { task: loaderTask, challenge } = useLoaderData({ from: '/_app/tasks/$taskId/' })
+  const { task: loaderTask } = useLoaderData({ from: '/_app/tasks/$taskId/' })
+  const { data: challenge } = useQuery(challengeV3Options(loaderTask.parent))
   const { claimTask: shouldClaimTask } = useSearch({ from: '/_app/tasks/$taskId/' })
   const navigate = useNavigate()
   const { data: liveTask } = useQuery(taskOptions(loaderTask.id))

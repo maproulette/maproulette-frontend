@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { HTTPError } from 'ky'
 import { z } from 'zod'
-import { challengeOptions } from '@/api/challenge'
+import { challengeV3Options } from '@/api/challenge'
 import { taskOptions } from '@/api/task'
 import { Task } from '@/components/Pages/TaskEditPage'
 import { logger } from '@/lib/logger'
@@ -20,7 +20,7 @@ export const Route = createFileRoute('/_app/tasks/$taskId/')({
     const { taskId } = params
     try {
       const task = await queryClient.ensureQueryData(taskOptions(Number(taskId)))
-      const challenge = await queryClient.ensureQueryData(challengeOptions(task.parent))
+      const challenge = await queryClient.ensureQueryData(challengeV3Options(task.parent))
       return { task, challenge }
     } catch (error) {
       if (error instanceof HTTPError && error.response.status === 404) {

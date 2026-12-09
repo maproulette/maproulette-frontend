@@ -2,13 +2,13 @@
 import type { QueryClient } from '@tanstack/react-query'
 import { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { ChallengeV3 } from '@/api/challenge'
 import { type LockedTaskData, lockedTasksOptions } from '@/api/user'
 import { useChallengeContext } from '@/components/Pages/TaskEditPage/contexts/ChallengeContext'
 import { useTaskContext } from '@/components/Pages/TaskEditPage/contexts/TaskContext'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { createTestQueryClient, queryClientWrapper } from '@/test/queryClient'
 import { renderHook } from '@/test/renderHook'
-import type { Challenge } from '@/types/Challenge'
 import type { TaskGetResponse } from '@/types/Task'
 import { useDescriptionRecommendation } from './useDescriptionRecommendation'
 
@@ -37,7 +37,7 @@ const setup = ({
   heldLocks: LockList | undefined
 }) => {
   vi.mocked(useChallengeContext).mockReturnValue({
-    challenge: { id: CHALLENGE_ID, description: 'Read me first' } as Challenge,
+    challenge: { id: CHALLENGE_ID, description: 'Read me first' } as ChallengeV3,
   } as ReturnType<typeof useChallengeContext>)
   vi.mocked(useTaskContext).mockReturnValue({
     task: { id: TASK_ID, parent: CHALLENGE_ID, lockedBy } as TaskGetResponse,
@@ -176,7 +176,7 @@ describe('useDescriptionRecommendation', () => {
   it('never nudges towards a challenge with nothing written about it', () => {
     setup({ heldLocks: [] })
     vi.mocked(useChallengeContext).mockReturnValue({
-      challenge: { id: CHALLENGE_ID } as Challenge,
+      challenge: { id: CHALLENGE_ID } as ChallengeV3,
     } as ReturnType<typeof useChallengeContext>)
     const { result } = render()
 

@@ -1,21 +1,13 @@
-import type { Challenge } from '@/types/Challenge'
-import type { Project } from '@/types/Project'
-
 /**
  * The prose describing a challenge: its description, or its instruction for the few
  * challenges that have no description.
  */
 export const challengeDescriptionText = (
-  challenge: Pick<Challenge, 'description' | 'instruction'> | null | undefined
+  challenge: { description?: string | null; instruction?: string | null } | null | undefined
 ): string => {
   const candidates = [challenge?.description, challenge?.instruction]
   return candidates.find((text) => text?.trim())?.trim() ?? ''
 }
-
-/** The prose describing a project, which only carries the one field. */
-export const projectDescriptionText = (
-  project: Pick<Project, 'description'> | null | undefined
-): string => project?.description?.trim() ?? ''
 
 export interface RecommendationState {
   /** Text there'd be to read; nothing written means nothing to recommend. */
