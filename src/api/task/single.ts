@@ -141,11 +141,6 @@ export const useSkipTask = () => {
   })
 }
 
-/**
- * Set a task's status. `completionResponses` holds the mapper's answers to
- * the form fields in the challenge's instructions; the backend stores them on
- * the task.
- */
 export const useUpdateTaskStatus = () => {
   const queryClient = useQueryClient()
   return useMutation({
@@ -157,7 +152,6 @@ export const useUpdateTaskStatus = () => {
       taskId: number
       status: number
       options?: {
-        completionResponses?: Record<string, unknown>
         /** Opaque query params contributed by plugins */
         queryParams?: Record<string, string | boolean | number | undefined | null>
       }
@@ -167,10 +161,7 @@ export const useUpdateTaskStatus = () => {
         if (value !== undefined && value !== null) searchParams[key] = String(value)
       }
 
-      const response = await apiRequest.put(`api/v2/task/${taskId}/${status}`, {
-        searchParams,
-        ...(options?.completionResponses ? { json: options.completionResponses } : {}),
-      })
+      const response = await apiRequest.put(`api/v2/task/${taskId}/${status}`, { searchParams })
 
       // Handle case where response might be empty (204 No Content)
       const contentType = response.headers.get('content-type')

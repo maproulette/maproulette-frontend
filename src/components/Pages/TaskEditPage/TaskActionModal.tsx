@@ -29,7 +29,6 @@ import {
 } from '@/components/ui/Select'
 import { Textarea } from '@/components/ui/Textarea'
 import { useAuthContext } from '@/contexts/AuthContext'
-import { useCompletionResponses } from '@/contexts/CompletionResponsesContext'
 import { type KeyboardShortcut, useRegisterShortcuts } from '@/contexts/KeyboardShortcutsContext'
 import { usePluginContext } from '@/contexts/PluginContext'
 import { useLockConflict } from '@/hooks/useLockConflict'
@@ -119,7 +118,6 @@ export const TaskActionModal = ({
   const addTaskCommentMutation = useAddTaskComment()
   const addTaskBundleCommentMutation = useAddTaskBundleComment()
   const updateTaskStatusMutation = useUpdateTaskStatus()
-  const completionResponses = useCompletionResponses()
   const updateBundleStatusMutation = useUpdateTaskBundleStatus()
   const createBundleMutation = useCreateTaskBundle()
   const updateBundleMutation = useUpdateTaskBundle()
@@ -191,27 +189,18 @@ export const TaskActionModal = ({
         )
       )
 
-      const responses =
-        completionResponses && Object.keys(completionResponses.responses).length > 0
-          ? completionResponses.responses
-          : undefined
-
       if (resolvedBundleId != null) {
         await updateBundleStatusMutation.mutateAsync({
           bundleId: resolvedBundleId,
           primaryId: task.id,
           status: newStatus,
-          completionResponses: responses,
           queryParams: pluginQueryParams,
         })
       } else {
         await updateTaskStatusMutation.mutateAsync({
           taskId: task.id,
           status: newStatus,
-          options: {
-            completionResponses: responses,
-            queryParams: pluginQueryParams,
-          },
+          options: { queryParams: pluginQueryParams },
         })
       }
 

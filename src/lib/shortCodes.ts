@@ -1,32 +1,19 @@
 /**
- * Short codes that challenge owners can embed in task instructions to collect
- * a response from the mapper or to offer a value for copying. See the docs'
+ * Short codes that challenge owners can embed in task instructions to offer a
+ * value for copying, or to link OSM elements and map views. See the docs'
  * "Templating in Challenge Instructions" page.
  *
  * Codes are written in square brackets — `[copyable "text"]` — but must not be
  * immediately followed by `(`, so a Markdown link like `[label](url)` is left
- * alone. A legacy triple-curly-brace form (`{{{checkbox "…" name="…"}}}`) is
- * still recognised for challenges that predate the bracket syntax. Ordinary
- * mustache tags (`{{property}}`) are untouched.
+ * alone. A legacy triple-curly-brace form (`{{{copyable "…"}}}`) is still
+ * recognised for challenges that predate the bracket syntax. Ordinary mustache
+ * tags (`{{property}}`) are untouched.
  */
 
 import { getOsmServerUrl } from '@/components/TaskInfoPanel/taskUtils/osmUtils'
 
 const SHORT_CODE_PATTERN = /(\{\{\{[^}]+\}\}\}|\[[^\]]+\](?![(]))/
 const SHORT_CODE_PATTERN_GLOBAL = new RegExp(SHORT_CODE_PATTERN.source, 'g')
-
-export interface CheckboxToken {
-  kind: 'checkbox'
-  label: string
-  name: string
-}
-
-export interface SelectToken {
-  kind: 'select'
-  label: string
-  name: string
-  values: string[]
-}
 
 interface CopyableToken {
   kind: 'copyable'
@@ -52,25 +39,8 @@ interface TextToken {
   text: string
 }
 
-export type InstructionToken =
-  | TextToken
-  | CheckboxToken
-  | SelectToken
-  | CopyableToken
-  | OsmElementsToken
-  | ViewportToken
+export type InstructionToken = TextToken | CopyableToken | OsmElementsToken | ViewportToken
 
-/** Names of the form fields a set of tokens asks the mapper to fill in. */
-export const responseFieldNames = (tokens: InstructionToken[]): string[] =>
-  tokens
-    .filter(
-      (token): token is CheckboxToken | SelectToken =>
-        token.kind === 'checkbox' || token.kind === 'select'
-    )
-    .map((token) => token.name)
-
-const CHECKBOX = /^checkbox[/ ]?"([^"]+)"\s+name="([^"]+)"$/
-const SELECT = /^select[/ ]?"([^"]+)"\s+name="([^"]+)"\s+values="([^"]*)"$/
 const COPYABLE = /^copyable[/ ]?"([^"]*)"$/
 
 // `[n123]`, `[w/456]`, `[relation 789]`, and comma-separated combinations.
@@ -99,22 +69,6 @@ const innerText = (token: string): string =>
 
 const parseShortCode = (token: string): InstructionToken => {
   const inner = innerText(token)
-
-  const checkbox = CHECKBOX.exec(inner)
-  if (checkbox) return { kind: 'checkbox', label: checkbox[1], name: checkbox[2] }
-
-  const select = SELECT.exec(inner)
-  if (select) {
-    return {
-      kind: 'select',
-      label: select[1],
-      name: select[2],
-      values: select[3]
-        .split(',')
-        .map((value) => value.trim())
-        .filter(Boolean),
-    }
-  }
 
   const copyable = COPYABLE.exec(inner)
   if (copyable) return { kind: 'copyable', text: copyable[1] }
@@ -175,8 +129,7 @@ export const hasShortCodes = (content: string | null | undefined): boolean =>
 /**
  * Rewrite OSM element and viewport short codes as Markdown links, for text
  * that goes through a Markdown renderer rather than being tokenized into
- * components — comments, in practice. Form-field short codes are deliberately
- * untouched here: a comment is not a place to collect responses.
+ * components — comments, in practice.
  */
 const linkifyOsmShortCodes = (text: string): string => {
   const base = getOsmServerUrl()
