@@ -1,40 +1,30 @@
-import { useQuery } from '@tanstack/react-query'
-import { useLoaderData } from '@tanstack/react-router'
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
+import { useParams } from '@tanstack/react-router'
 import { createContext, type ReactNode, useContext, useMemo } from 'react'
 import {
+  type ChallengeV3,
   challengeFavoritedOptions,
   challengeLikedOptions,
   challengeReportsOptions,
+  challengeV3Options,
 } from '@/api/challenge'
-import { managedProjectsOptions, projectOptions } from '@/api/project'
-import { teamOptions } from '@/api/team'
-import { publicUserOptions } from '@/api/user'
+import { managedProjectsOptions } from '@/api/project'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useIntl } from '@/i18n'
-import { canManageChallenge } from '@/lib/challengePermissions'
+import { canManage, OVERPASS_QUERY_KEY } from '@/lib/challengeV3'
 import { formatLongDate } from '@/lib/date'
-import type { Challenge } from '@/types/Challenge'
 import { type ChallengeReport, isOpenReport } from '@/types/ChallengeReport'
 import type { User } from '@/types/User'
 
 type BrowsedChallengeContextType = {
-  challenge: Challenge
+  challenge: ChallengeV3
   user: User | undefined
   isFavorited?: boolean
   isLiked?: boolean
   canClone?: boolean
-  canManage?: boolean
-  projectId?: number
-  projectName?: string | null
-  ownerName?: string
-  /**
-   * The team that owns this challenge, if one does. A team-owned challenge is
-   * credited to the team rather than to the person who created it.
-   */
-  ownerTeamId?: number
-  ownerTeamName?: string
-  formattedDate?: string | null
-  hasOverpass?: boolean
+  canManage: boolean
+  formattedDate: string
+  overpassQuery: string | undefined
   /**
    * Whether anyone has an open report against this challenge, which is what the
    * footer notice announces. Reports are public: filing one also posts a
@@ -53,16 +43,14 @@ const BrowsedChallengeContext = createContext<BrowsedChallengeContextType | unde
 
 export const BrowsedChallengeProvider = ({ children }: { children: ReactNode }) => {
   const { locale } = useIntl()
-  const { challenge: loadedChallenge } = useLoaderData({ from: '/_app/challenge/$challengeId/' })
-  // The loader is typed from the OpenAPI spec, which doesn't declare every field
-  // the backend writes (see the notes on `Challenge`), so read it through the
-  // augmented type rather than the generated one.
-  const challenge: Challenge = loadedChallenge
+  const { challengeId } = useParams({ from: '/_app/challenge/$challengeId/' })
+  // the route loader has already fetched it, so this doesn't suspend
+  const { data: challenge } = useSuspenseQuery(challengeV3Options(Number(challengeId)))
   const { user } = useAuthContext()
 
-  const { data: favoriteData } = useQuery(challengeFavoritedOptions(challenge.id ?? 0))
+  const { data: favoriteData } = useQuery(challengeFavoritedOptions(challenge.id))
 
-  const { data: likeData } = useQuery(challengeLikedOptions(challenge.id ?? 0))
+  const { data: likeData } = useQuery(challengeLikedOptions(challenge.id))
 
   const { data: managedProjects } = useQuery(
     managedProjectsOptions({
@@ -74,22 +62,7 @@ export const BrowsedChallengeProvider = ({ children }: { children: ReactNode }) 
     })
   )
 
-  const { data: projectData } = useQuery(projectOptions(challenge.parent))
-
-  const { data: ownerData } = useQuery(publicUserOptions(challenge.owner))
-
-  // A team-owned challenge is the team's work, so the byline credits the team
-  // instead of whoever happened to create it.
-  const ownerTeamId = challenge.ownerTeamId ?? undefined
-  const { data: ownerTeam } = useQuery(teamOptions(ownerTeamId))
-
-  const projectName = projectData?.displayName || projectData?.name
-
-  const formattedDate = challenge.created
-    ? formatLongDate(new Date(challenge.created), locale)
-    : null
-  const hasOverpass = !!challenge.overpassQL
-  const canManage = canManageChallenge(user, challenge)
+  const formattedDate = formatLongDate(new Date(challenge.created_at), locale)
 
   // One listing answers both questions the page asks about reports: whether the
   // challenge has been reported at all, and whether this reader is the one who
@@ -109,14 +82,9 @@ export const BrowsedChallengeProvider = ({ children }: { children: ReactNode }) 
       isFavorited: favoriteData?.isFavorited,
       isLiked: likeData?.isLiked,
       canClone: !!user && managedProjects && managedProjects.length > 0,
-      canManage,
-      projectId: challenge.parent,
-      projectName,
-      ownerName: ownerData?.osmProfile?.displayName,
-      ownerTeamId,
-      ownerTeamName: ownerTeam?.name,
+      canManage: canManage(challenge),
       formattedDate,
-      hasOverpass,
+      overpassQuery: challenge.metadata[OVERPASS_QUERY_KEY],
       hasOpenReport,
       openReport,
       isCheckingReport,
@@ -127,13 +95,7 @@ export const BrowsedChallengeProvider = ({ children }: { children: ReactNode }) 
       favoriteData?.isFavorited,
       likeData?.isLiked,
       managedProjects,
-      canManage,
-      projectName,
-      ownerData?.osmProfile?.displayName,
-      ownerTeamId,
-      ownerTeam?.name,
       formattedDate,
-      hasOverpass,
       hasOpenReport,
       openReport,
       isCheckingReport,

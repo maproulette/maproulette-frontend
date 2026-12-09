@@ -38,7 +38,7 @@ export const ChallengeComments = () => {
   const { t, locale } = useIntl()
   const { challenge } = useBrowsedChallengeContext()
   const challengeId = challenge.id ?? 0
-  const ownerId = challenge.owner
+  const ownerId = challenge.owner.osm_id
   const { user } = useAuthContext()
   const [commentText, setCommentText] = useState('')
   const [showTaskComments, setShowTaskComments] = useState(false)

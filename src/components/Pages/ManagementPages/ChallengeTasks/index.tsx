@@ -17,6 +17,7 @@ import { Spinner } from '@/components/ui/Spinner'
 import { useSetPageTitle } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
 import { getErrorMessage } from '@/lib/apiError'
+import { OVERPASS_QUERY_KEY, REMOTE_GEOJSON_URL_KEY } from '@/lib/challengeV3'
 import type { TaskFeature } from '@/lib/overpassTasks'
 import { encodeTasks, taskUploadBody } from '@/lib/taskFile'
 import { TaskFilePicker, useFilePicker, useFilePreview } from './TaskFilePicker'
@@ -54,9 +55,6 @@ export const ManageChallengeTasks = ({ challengeId }: { challengeId: number }) =
     </ManageFormLayout>
   )
 }
-
-const OVERPASS_QUERY_KEY = 'maproulette.org/overpass_query'
-const REMOTE_GEOJSON_URL_KEY = 'maproulette.org/remote_geojson_url'
 
 const useHeading = (challenge: ChallengeV3) => {
   const { t } = useIntl()

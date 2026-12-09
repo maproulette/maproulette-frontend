@@ -2,7 +2,6 @@ import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query
 import type { Challenge } from '@/types/Challenge'
 import type { components } from '@/types/openApiTypes'
 import type {
-  PublicUser,
   User,
   UserContribution,
   UserMetricsResponse,
@@ -23,13 +22,6 @@ export type LockedTaskData = Omit<RawLockedTaskData, 'bundledTasks'> & {
 export type TeamUser = components['schemas']['org.maproulette.framework.model.TeamUser']
 export type LeaderboardChallenge =
   components['schemas']['org.maproulette.framework.model.LeaderboardChallenge']
-
-export const publicUserOptions = (userId: number) =>
-  queryOptions({
-    queryKey: [...userKeys.user(userId), 'public'],
-    queryFn: () => apiRequest.get(`api/v2/user/${userId}/public`).json<PublicUser>(),
-    enabled: !!userId,
-  })
 
 /** The current user's recent contributions. */
 export const contributionsOptions = () =>

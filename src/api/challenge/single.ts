@@ -12,7 +12,6 @@ import type {
   ChallengeActivityEntry,
   ChallengeGetResponse,
   ChallengeManager,
-  ChallengeStatsResponse,
   ChallengeTaskMarkersResponse,
 } from '@/types/Challenge'
 import type { components } from '@/types/openApiV3Types'
@@ -268,14 +267,6 @@ export const challengeTagsBatchOptions = (queryClient: QueryClient, challengeIds
     // The id list changes whenever a challenge enters or leaves the view;
     // keep the last answer meanwhile so known challenges don't drop out.
     placeholderData: keepPreviousData,
-  })
-
-export const challengeStatsOptions = (challengeId: number) =>
-  queryOptions({
-    queryKey: ['challenge', 'stats', challengeId],
-    queryFn: () =>
-      apiRequest.get(`api/v2/data/challenge/${challengeId}`).json<ChallengeStatsResponse>(),
-    enabled: !!challengeId,
   })
 
 export const challengeActivityOptions = (challengeId: number) =>

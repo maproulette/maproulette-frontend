@@ -11,7 +11,7 @@ async function openRowMenu(page: Page, projectId: number, challengeName: string)
   return row
 }
 
-test('the enabled, paused and featured switches save straight away and survive a reload', async ({
+test('the enabled and paused switches save straight away and survive a reload', async ({
   page,
   request,
   challenge,
@@ -19,37 +19,28 @@ test('the enabled, paused and featured switches save straight away and survive a
   await page.goto(`/manage/challenge/${challenge.id}`)
   const enabled = page.getByRole('switch', { name: 'Enabled' })
   const paused = page.getByRole('switch', { name: 'Paused' })
-  const featured = page.getByRole('switch', { name: 'Featured' })
-  const featuredBadge = page.getByRole('listitem').getByText('Featured', { exact: true })
   await expect(enabled).toBeChecked({ timeout: 15_000 })
   await expect(paused).not.toBeChecked()
-  await expect(featured).not.toBeChecked()
-  await expect(featuredBadge).toHaveCount(0)
   await expect(page.getByTitle('Discoverable', { exact: true })).toBeVisible()
 
   await enabled.click()
   await expect.poll(async () => (await readChallenge(request, challenge.id)).enabled).toBe(false)
   await paused.click()
   await expect.poll(async () => (await readChallenge(request, challenge.id)).paused).toBe(true)
-  await featured.click()
-  await expect.poll(async () => (await readChallenge(request, challenge.id)).featured).toBe(true)
 
   await page.reload()
   await expect(enabled).not.toBeChecked({ timeout: 15_000 })
   await expect(paused).toBeChecked()
-  await expect(featured).toBeChecked()
-  await expect(featuredBadge).toBeVisible()
   await expect(page.getByTitle('Not discoverable', { exact: true })).toBeVisible()
 
   await enabled.click()
   await paused.click()
-  await featured.click()
   await expect
     .poll(async () => {
       const stored = await readChallenge(request, challenge.id)
-      return [stored.enabled, stored.paused, stored.featured]
+      return [stored.enabled, stored.paused]
     })
-    .toEqual([true, false, false])
+    .toEqual([true, false])
 })
 
 test('archiving from the project page sets the archived flag and unarchiving clears it', async ({

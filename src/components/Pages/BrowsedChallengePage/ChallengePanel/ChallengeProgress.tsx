@@ -1,16 +1,13 @@
-import { useQuery } from '@tanstack/react-query'
 import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
-import { challengeStatsOptions } from '@/api/challenge'
 import { useBrowsedChallengeContext } from '@/components/Pages/BrowsedChallengePage/contexts/BrowsedChallengeContext'
 import { ProgressBar } from '@/components/shared/ProgressBar'
 import { Button } from '@/components/ui/Button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/Collapsible'
-import { useAuthContext } from '@/contexts/AuthContext'
-import { type ActionCounts, useActionSummary } from '@/hooks/useActionSummary'
+import { useActionSummary } from '@/hooks/useActionSummary'
 import { useChallengeProgress } from '@/hooks/useChallengeProgress'
 import { useIntl } from '@/i18n'
-import { formatDurationMs } from '@/lib/date'
+import { completionMetricsOf } from '@/lib/challengeV3'
 import { cn } from '@/lib/utils'
 
 const formatPercent = (percent: number) =>
@@ -18,26 +15,11 @@ const formatPercent = (percent: number) =>
 
 export const ChallengeProgress = () => {
   const { challenge } = useBrowsedChallengeContext()
-  const { isAuthenticated } = useAuthContext()
-  const { completionPercentage, segments, hasActions } = useChallengeProgress(
-    challenge.completionMetrics
-  )
-  const { t, locale, formatNumber } = useIntl()
+  const metrics = completionMetricsOf(challenge.counts)
+  const { completionPercentage, segments, hasActions } = useChallengeProgress(metrics)
+  const { t, formatNumber } = useIntl()
   const [open, setOpen] = useState(false)
-
-  // /api/v2/data/challenge/:id requires auth, so logged-out users get the
-  // listing-provided completion metrics instead (which have no timing data).
-  const { data: statsData } = useQuery({
-    ...challengeStatsOptions(challenge.id),
-    enabled: !!challenge.id && isAuthenticated && open,
-  })
-  const stats = statsData?.[0]?.actions
-  const actions: ActionCounts | undefined = stats ?? challenge.completionMetrics
-  const summary = useActionSummary(actions)
-  const avgTimeSpent = stats?.avgTimeSpent ?? 0
-  const validated = actions?.validated ?? 0
-  const hasAvgTime = avgTimeSpent > 0
-  const hasValidated = validated > 0
+  const summary = useActionSummary(metrics)
 
   if (!hasActions) return null
 
@@ -91,31 +73,6 @@ export const ChallengeProgress = () => {
             </div>
           ))}
         </dl>
-        {(hasAvgTime || hasValidated) && (
-          <dl className="mt-2 flex flex-col gap-1 border-line border-t pt-2 text-sm">
-            {hasAvgTime && (
-              <div className="flex items-center justify-between gap-2.5">
-                <dt className="text-fg-muted">
-                  {t({
-                    id: 'browsedChallengePage.progress.avgTimeSpent',
-                    defaultMessage: 'Average time spent',
-                  })}
-                </dt>
-                <dd className="font-semibold text-fg tabular-nums">
-                  {formatDurationMs(avgTimeSpent, locale)}
-                </dd>
-              </div>
-            )}
-            {hasValidated && (
-              <div className="flex items-center justify-between gap-2.5">
-                <dt className="text-fg-muted">
-                  {t({ id: 'common.validated', defaultMessage: 'Validated' })}
-                </dt>
-                <dd className="font-semibold text-fg tabular-nums">{formatNumber(validated)}</dd>
-              </div>
-            )}
-          </dl>
-        )}
       </CollapsibleContent>
     </Collapsible>
   )

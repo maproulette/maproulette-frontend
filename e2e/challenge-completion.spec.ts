@@ -106,12 +106,13 @@ test('working through every task of a challenge records the results everywhere',
     })
   })
 
-  await test.step('the challenge page shows three of four tasks complete', async () => {
+  // "can't complete" is a resolution, so the frontend counts all four as done
+  await test.step('the challenge page shows all four tasks complete', async () => {
     await dismissDialogs(page)
     await page.goto(`/challenge/${challenge.id}`)
-    await expect(page.getByText('75%').first()).toBeVisible({ timeout: 20_000 })
+    await expect(page.getByText('100%').first()).toBeVisible({ timeout: 20_000 })
     await page.getByRole('button', { name: 'Details' }).click()
-    await expect(page.getByText('3 of 4 tasks completed')).toBeVisible()
+    await expect(page.getByText('4 of 4 tasks completed')).toBeVisible()
   })
 
   await test.step('the challenge is marked finished at 75% complete', async () => {
@@ -135,20 +136,20 @@ test('working through every task of a challenge records the results everywhere',
   await test.step('the manage page statistics match', async () => {
     await page.goto(`/manage/challenge/${challenge.id}`)
     const sidebar = page.getByRole('complementary')
-    await expect(sidebar.getByRole('progressbar')).toHaveAccessibleName('75% complete', {
+    await expect(sidebar.getByRole('progressbar')).toHaveAccessibleName('100% complete', {
       timeout: 20_000,
     })
     const remaining = sidebar.getByRole('button', { name: /Tasks remaining/ })
-    await expect(remaining).toHaveText('Tasks remaining1 / 4')
+    await expect(remaining).toHaveText('Tasks remaining0 / 4')
     await remaining.click()
     const stats = sidebar.getByRole('group', { name: 'Task counts by status' })
     for (const [label, count] of [
-      ['Available', 0],
+      ['Open', 0],
       ['Fixed', 1],
       ['Not an Issue', 1],
-      ['Skipped', 0],
       ['Already Fixed', 1],
       ["Can't Complete", 1],
+      ['Closed', 0],
     ] as const) {
       await expect(stats.getByText(label, { exact: true }).locator('xpath=..')).toContainText(
         String(count)
