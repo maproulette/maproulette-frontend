@@ -64,13 +64,11 @@ export const useUpdateTaskBundleStatus = () => {
       bundleId,
       primaryId,
       status,
-      completionResponses,
       queryParams,
     }: {
       bundleId: number
       primaryId: number
       status: number
-      completionResponses?: Record<string, unknown>
       /** Opaque query params contributed by plugins */
       queryParams?: Record<string, string | boolean | number | undefined | null>
     }) => {
@@ -82,10 +80,7 @@ export const useUpdateTaskBundleStatus = () => {
           }
         }
       }
-      await apiRequest.put(`api/v2/taskBundle/${bundleId}/${status}`, {
-        searchParams,
-        ...(completionResponses ? { json: completionResponses } : {}),
-      })
+      await apiRequest.put(`api/v2/taskBundle/${bundleId}/${status}`, { searchParams })
     },
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['taskBundle', variables.bundleId] })
