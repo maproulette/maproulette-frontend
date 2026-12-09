@@ -5,21 +5,17 @@ import { createContext, useCallback, useContext, useMemo } from 'react'
 import { toast } from 'sonner'
 import {
   type ChallengeV3,
-  challengeOptions,
-  challengeTagsOptions,
+  challengeV3Options,
   useCreateChallenge,
   useMoveChallenge,
   usePatchChallenge,
-  useRemoveChallengeKeywords,
-  useUpdateChallenge,
 } from '@/api/challenge'
 import { projectOptions } from '@/api/project'
 import { useTaskUpload } from '@/components/Pages/ManagementPages/ChallengeTasks/useTaskUpload'
 import type { ChallengeFormValues } from '@/components/Pages/ManagementPages/ManageChallengeNew/ChallengeForm'
-import { removedKeywords } from '@/components/Pages/ManagementPages/ManageChallengeNew/challengeKeywords'
 import { buildCloneFormValues } from '@/components/Pages/ManagementPages/ManageChallengeNew/cloneChallenge'
 import { useAuthContext } from '@/contexts/AuthContext'
-import { buildChallengeSubmission, buildNewChallenge } from '@/contexts/challengeSubmission'
+import { buildChallengePatch, buildNewChallenge } from '@/contexts/challengeSubmission'
 import { useIntl } from '@/i18n'
 import { getErrorMessage } from '@/lib/apiError'
 import { isHomeProject } from '@/lib/challengeParent'
@@ -27,7 +23,6 @@ import { mergeMetadata, metadataFits } from '@/lib/challengeV3'
 import { overpassMetadata, queryTooLong, type SavedArea } from '@/lib/overpassArea'
 import type { TaskFeature } from '@/lib/overpassTasks'
 import { encodeTasks, taskUploadBody } from '@/lib/taskFile'
-import type { Challenge } from '@/types/Challenge'
 
 /**
  * A new challenge's tasks, from the step before the form: the results of an
@@ -38,7 +33,7 @@ export type NewChallengeTasks =
   | { kind: 'geojson'; file: File; featureCount: number }
 
 interface ChallengeFormContextType {
-  challenge?: Challenge
+  challenge?: ChallengeV3
   newTasks?: NewChallengeTasks | null
   initialValues?: ChallengeFormValues
   projectId?: number
@@ -50,19 +45,6 @@ interface ChallengeFormContextType {
 }
 
 const ChallengeFormContext = createContext<ChallengeFormContextType | undefined>(undefined)
-
-const useChallengeWithKeywords = (challengeId: number) => {
-  const { data, isLoading } = useQuery(challengeOptions(challengeId))
-  const keywords = useQuery(challengeTagsOptions(challengeId))
-  const challenge = useMemo<Challenge | undefined>(
-    () =>
-      data && !keywords.isPending
-        ? { ...data, tags: keywords.data?.map(({ name }) => name) ?? [] }
-        : undefined,
-    [data, keywords.isPending, keywords.data]
-  )
-  return { challenge, isLoading: isLoading || keywords.isLoading }
-}
 
 export const CreateChallengeFormProvider = ({
   children,
@@ -204,22 +186,15 @@ export const EditChallengeFormProvider = ({
   challengeId: number
 }) => {
   const navigate = useNavigate()
-  const { challenge, isLoading } = useChallengeWithKeywords(challengeId)
-  const updateChallengeMutation = useUpdateChallenge()
-  const removeKeywordsMutation = useRemoveChallengeKeywords()
+  const { data: challenge, isLoading } = useQuery(challengeV3Options(challengeId))
+  const patchChallenge = usePatchChallenge()
 
   const onSubmit = useCallback(
     async (values: ChallengeFormValues) => {
-      const challengeData = buildChallengeSubmission(values, challenge)
-
-      const removed = removedKeywords(challenge?.tags ?? [], challengeData.tags ?? [])
-      if (removed.length > 0) {
-        await removeKeywordsMutation.mutateAsync({ challengeId, keywords: removed })
-      }
-
-      await updateChallengeMutation.mutateAsync({
+      if (!challenge) throw new Error('The challenge has not loaded yet')
+      await patchChallenge.mutateAsync({
         challengeId,
-        updates: challengeData,
+        patch: buildChallengePatch(values, challenge),
       })
 
       navigate({
@@ -227,7 +202,7 @@ export const EditChallengeFormProvider = ({
         params: { challengeId: String(challengeId) },
       })
     },
-    [challenge, challengeId, navigate, removeKeywordsMutation, updateChallengeMutation]
+    [challenge, challengeId, navigate, patchChallenge]
   )
 
   const onCancel = useCallback(() => {
@@ -240,7 +215,6 @@ export const EditChallengeFormProvider = ({
   const value = useMemo<ChallengeFormContextType>(
     () => ({
       challenge,
-      projectId: challenge?.parent,
       isLoading,
       onSubmit,
       onCancel,

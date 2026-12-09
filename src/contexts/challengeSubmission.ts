@@ -1,8 +1,6 @@
-import type { NewChallenge } from '@/api/challenge'
-import { type BasemapSettings, basemapImagery, basemapSubmission } from '@/components/Map/basemap'
+import type { ChallengePatch, ChallengeV3, NewChallenge } from '@/api/challenge'
+import { basemapImagery } from '@/components/Map/basemap'
 import type { ChallengeFormValues } from '@/components/Pages/ManagementPages/ManageChallengeNew/ChallengeForm'
-import { buildChallengeTags } from '@/components/Pages/ManagementPages/ManageChallengeNew/challengeKeywords'
-import type { Challenge } from '@/types/Challenge'
 
 const MAPROULETTE_HASHTAG = /(^|\s)#maproulette(?![\w-])/i
 
@@ -30,30 +28,24 @@ export const buildNewChallenge = (
   metadata,
 })
 
-/** The body of v2's `PUT /challenge/:id`. */
-export const buildChallengeSubmission = (
+/**
+ * The body of `PATCH /challenges/:id`: only the fields that differ from the
+ * stored challenge. Unlike create, the changeset comment is saved as entered.
+ */
+export const buildChallengePatch = (
   values: ChallengeFormValues,
-  storedBasemap?: BasemapSettings | null
-) => {
-  const challengeData: Partial<Challenge> & Record<string, unknown> = {
+  challenge: ChallengeV3
+): ChallengePatch => {
+  const fields = {
     name: values.name,
-    description: values.description || undefined,
-    instruction: values.instruction || undefined,
-    difficulty: values.difficulty,
-    tags: buildChallengeTags(values.category, values.additionalKeywords),
-  }
-
-  // Always sent, including as an explicit null: the backend treats a missing
-  // key as "leave ownership alone", so omitting it would make handing a
-  // challenge back from a team impossible.
-  challengeData.ownerTeamId = values.ownerTeamId ?? null
-
-  challengeData.checkinComment = values.checkinComment.trim()
-  challengeData.checkinSource = values.checkinSource.trim()
-  Object.assign(
-    challengeData,
-    basemapSubmission(values.basemap, values.basemapUrl ?? '', storedBasemap)
+    description: values.description,
+    instruction: values.instruction,
+    difficulty: DIFFICULTIES[values.difficulty - 1],
+    changeset_comment: values.checkinComment.trim(),
+    changeset_source: values.checkinSource.trim(),
+    imagery: basemapImagery(values.basemap, values.basemapUrl ?? '', challenge.imagery),
+  } satisfies ChallengePatch
+  return Object.fromEntries(
+    Object.entries(fields).filter(([key, value]) => value !== challenge[key as keyof typeof fields])
   )
-
-  return challengeData
 }

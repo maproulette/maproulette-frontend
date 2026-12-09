@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import type { ChallengeV3 } from '@/api/challenge'
 import type { ChallengeFormValues } from '@/components/Pages/ManagementPages/ManageChallengeNew/ChallengeForm'
-import { buildChallengeSubmission, buildNewChallenge } from './challengeSubmission'
+import { buildChallengePatch, buildNewChallenge } from './challengeSubmission'
 
 const baseValues: ChallengeFormValues = {
   projectId: 1,
@@ -8,13 +9,10 @@ const baseValues: ChallengeFormValues = {
   description: 'A description',
   instruction: 'Some instructions',
   difficulty: 2,
-  category: 'other',
-  additionalKeywords: '',
   checkinComment: 'Fixed roads #maproulette',
   checkinSource: 'Bing',
   basemap: 'none',
   basemapUrl: '',
-  ownerTeamId: null,
   automatedEditsCodeAgreement: true,
 }
 
@@ -61,82 +59,48 @@ describe('buildNewChallenge', () => {
   })
 })
 
-describe('buildChallengeSubmission', () => {
-  it('sends only the metadata the form edits', () => {
-    expect(buildChallengeSubmission(baseValues)).toEqual({
-      name: 'A challenge',
-      description: 'A description',
-      instruction: 'Some instructions',
-      difficulty: 2,
-      tags: [],
-      checkinComment: 'Fixed roads #maproulette',
-      checkinSource: 'Bing',
-      ownerTeamId: null,
-      defaultBasemap: -1,
-      defaultBasemapId: null,
-      customBasemap: null,
-    })
+describe('buildChallengePatch', () => {
+  const stored = {
+    name: 'A challenge',
+    description: 'A description',
+    instruction: 'Some instructions',
+    difficulty: 'normal',
+    changeset_comment: 'Fixed roads #maproulette',
+    changeset_source: 'Bing',
+    imagery: null,
+  } as unknown as ChallengeV3
+
+  it('sends nothing when nothing changed', () => {
+    expect(buildChallengePatch(baseValues, stored)).toEqual({})
   })
 
-  it('sets description and instruction to undefined (not empty string) when blank', () => {
-    const result = buildChallengeSubmission({ ...baseValues, description: '', instruction: '' })
-
-    expect(result.description).toBeUndefined()
-    expect(result.instruction).toBeUndefined()
+  it('sends only the changed fields', () => {
+    expect(
+      buildChallengePatch(
+        { ...baseValues, name: 'Renamed', difficulty: 1, basemap: 'Bing Aerial' },
+        stored
+      )
+    ).toEqual({ name: 'Renamed', difficulty: 'easy', imagery: 'Bing' })
   })
 
   it('leaves the changeset comment as entered, without appending the hashtag', () => {
-    const result = buildChallengeSubmission({ ...baseValues, checkinComment: 'Fixed roads' })
-    expect(result.checkinComment).toBe('Fixed roads')
-  })
-
-  it('sends the owning team', () => {
-    expect(buildChallengeSubmission({ ...baseValues, ownerTeamId: 7 }).ownerTeamId).toBe(7)
-  })
-
-  it('sends an explicit null to clear the owning team', () => {
-    const result = buildChallengeSubmission({ ...baseValues, ownerTeamId: null })
-    // Omitting the key would mean "leave it alone" server-side, so clearing
-    // has to be an explicit null rather than an absent field.
-    expect('ownerTeamId' in result).toBe(true)
-    expect(result.ownerTeamId).toBeNull()
-  })
-
-  it('leaves the basemap alone when the basemap field was not changed', () => {
-    const challengeData = buildChallengeSubmission(
-      { ...baseValues, basemap: 'Esri World Imagery' },
-      { defaultBasemap: 4, defaultBasemapId: 'EsriWorldImagery' }
+    expect(buildChallengePatch({ ...baseValues, checkinComment: ' Fixed roads ' }, stored)).toEqual(
+      { changeset_comment: 'Fixed roads' }
     )
-
-    expect(challengeData).not.toHaveProperty('defaultBasemap')
-    expect(challengeData).not.toHaveProperty('defaultBasemapId')
-    expect(challengeData).not.toHaveProperty('customBasemap')
   })
 
-  it('treats a missing custom basemap url as no custom basemap', () => {
-    const challengeData = buildChallengeSubmission({
-      ...baseValues,
-      basemap: 'custom',
-      basemapUrl: undefined,
-    })
-
-    expect(challengeData).toMatchObject({
-      defaultBasemap: -1,
-      defaultBasemapId: null,
-      customBasemap: null,
-    })
+  it('leaves imagery the form has no option for alone', () => {
+    expect(
+      buildChallengePatch(
+        { ...baseValues, basemap: 'current' },
+        { ...stored, imagery: 'King_WA_2021' }
+      )
+    ).toEqual({})
   })
 
-  it('sends the category keywords plus the additional keywords as tags', () => {
-    const challengeData = buildChallengeSubmission({
-      ...baseValues,
-      category: 'water',
-      additionalKeywords: 'lakes,,rivers',
+  it('clears the imagery when the basemap is no longer overridden', () => {
+    expect(buildChallengePatch(baseValues, { ...stored, imagery: 'Bing' })).toEqual({
+      imagery: null,
     })
-    expect(challengeData.tags).toEqual(['natural', 'water', 'lakes', 'rivers'])
-  })
-
-  it('sends no keywords for the Other category without additional keywords', () => {
-    expect(buildChallengeSubmission(baseValues).tags).toEqual([])
   })
 })

@@ -219,18 +219,9 @@ export const challengeTeamManagersOptions = (challengeId: number | undefined) =>
     enabled: !!challengeId,
   })
 
-export const challengeTagsOptions = (challengeId: number) =>
-  queryOptions({
-    queryKey: tagsKey(challengeId),
-    queryFn: () => apiRequest.get(`api/v2/challenge/${challengeId}/tags`).json<ChallengeTags>(),
-    enabled: !!challengeId,
-    staleTime: 5 * 60 * 1000,
-  })
-
 /**
  * Tags for many challenges in a single request instead of one request per
- * challenge id. Reuses and backfills the per-challenge `challengeTagsOptions`
- * cache entries so single-challenge lookups can hit the cache too.
+ * challenge id. Reuses and backfills the per-challenge cache entries.
  */
 export const challengeTagsBatchOptions = (queryClient: QueryClient, challengeIds: number[]) =>
   queryOptions({

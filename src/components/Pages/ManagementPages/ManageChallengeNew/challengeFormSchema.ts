@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import { basemapSelection } from '@/components/Map/basemap'
+import type { ChallengeV3 } from '@/api/challenge'
+import { basemapSelection, imageryBasemap } from '@/components/Map/basemap'
 import type { useIntl } from '@/i18n'
-import type { Challenge } from '@/types/Challenge'
-import { CHALLENGE_CATEGORIES, splitChallengeKeywords } from './challengeKeywords'
+import { DIFFICULTY_ID } from '@/lib/challengeV3'
 
 type T = ReturnType<typeof useIntl>['t']
 
@@ -37,8 +37,6 @@ const makeBaseChallengeFormSchema = (t: T) =>
       })
     ),
     difficulty: z.number().min(1).max(3),
-    category: z.enum(CHALLENGE_CATEGORIES),
-    additionalKeywords: z.string().optional().or(z.literal('')),
     checkinComment: z
       .string()
       .trim()
@@ -59,16 +57,11 @@ const makeBaseChallengeFormSchema = (t: T) =>
           defaultMessage: 'A changeset source is required',
         })
       ),
-    // The team that owns this challenge, or null for no team. Owning it hands
-    // the team's managers the run of the challenge and puts the team's image
-    // on its card. Whether the id is one the user may actually use is enforced
-    // server-side, since the picker only ever offers teams they manage.
     // Basemap the challenge forces on its maps: a bundled style's name,
     // `custom` (paired with basemapUrl), or `none` to leave the mapper's own
     // preference in charge.
     basemap: z.string(),
     basemapUrl: z.string().optional().or(z.literal('')),
-    ownerTeamId: z.number().nullable(),
     automatedEditsCodeAgreement: z.boolean(),
   })
 
@@ -89,20 +82,18 @@ export const makeChallengeFormSchema = (isEdit: boolean, t: T) =>
   })
 
 export const buildFormValues = (
-  challenge: Challenge | undefined,
+  challenge: ChallengeV3 | undefined,
   projectId: number
 ): ChallengeFormValues => ({
-  projectId: challenge?.parent ?? projectId,
+  projectId,
   name: challenge?.name ?? '',
   description: challenge?.description ?? '',
   instruction: challenge?.instruction ?? '',
-  difficulty: challenge?.difficulty ?? 2,
-  ...splitChallengeKeywords(challenge?.tags),
-  checkinComment: challenge?.checkinComment ?? '',
-  checkinSource: challenge?.checkinSource ?? '',
-  basemap: basemapSelection(challenge),
-  basemapUrl: challenge?.customBasemap ?? '',
-  ownerTeamId: challenge?.ownerTeamId ?? null,
+  difficulty: challenge ? DIFFICULTY_ID[challenge.difficulty] : 2,
+  checkinComment: challenge?.changeset_comment ?? '',
+  checkinSource: challenge?.changeset_source ?? '',
+  basemap: basemapSelection(imageryBasemap(challenge?.imagery ?? null)),
+  basemapUrl: challenge?.imagery?.startsWith('https://') ? challenge.imagery : '',
   // Editing an existing challenge isn't an automated edit, so the agreement is
   // pre-satisfied; new challenges must explicitly accept it (see schema).
   automatedEditsCodeAgreement: challenge !== undefined,

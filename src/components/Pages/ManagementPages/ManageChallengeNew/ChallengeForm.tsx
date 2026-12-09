@@ -3,7 +3,6 @@ import { CircleAlert } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
-import { OwnerTeamSection } from '@/components/Pages/ManagementPages/shared/OwnerTeamSection'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { Form, FormField, formSubmitDisabled } from '@/components/ui/Form'
@@ -124,7 +123,6 @@ export const ChallengeForm = () => {
           )}
 
           <BasicInfoFields
-            showKeywords={isEdit}
             namePlaceholder={t(
               {
                 id: 'manageChallengeNew.challengeForm.namePlaceholder',
@@ -137,21 +135,6 @@ export const ChallengeForm = () => {
           <ChangesetFieldsSection isEdit={isEdit} />
 
           <TaskDataSection challenge={challenge} newTasks={newTasks} />
-
-          {isEdit && (
-            <OwnerTeamSection
-              description={t({
-                id: 'manageChallengeNew.challengeForm.teamDescription',
-                defaultMessage:
-                  "An optional team to own this challenge. Everyone who manages that team can edit it, and the team's image becomes the picture on its card.",
-              })}
-              noneAvailable={t({
-                id: 'manageChallengeNew.challengeForm.teamNoneAvailable',
-                defaultMessage:
-                  "You don't manage any teams yet. Only a team's owners, admins and managers can give it a challenge.",
-              })}
-            />
-          )}
 
           <BasemapFields />
 

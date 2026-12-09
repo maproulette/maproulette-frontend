@@ -10,7 +10,7 @@ const CHALLENGE_CATEGORY_KEYWORDS = {
 
 export type ChallengeCategory = keyof typeof CHALLENGE_CATEGORY_KEYWORDS
 
-export const CHALLENGE_CATEGORIES = Object.keys(CHALLENGE_CATEGORY_KEYWORDS) as [
+const CHALLENGE_CATEGORIES = Object.keys(CHALLENGE_CATEGORY_KEYWORDS) as [
   ChallengeCategory,
   ...ChallengeCategory[],
 ]
