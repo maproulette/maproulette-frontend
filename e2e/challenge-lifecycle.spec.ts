@@ -74,67 +74,6 @@ test('an unworked challenge can be deleted from its page, which returns to the l
   expect(await challengeExists(request, challenge.id)).toBe(false)
 })
 
-test('archiving from the project page sets the archived flag and unarchiving clears it', async ({
-  page,
-  request,
-  project,
-  challenge,
-}) => {
-  await openRowMenu(page, project.id, challenge.name)
-  await page.getByRole('menuitem', { name: 'Archive challenge' }).click()
-  await expect.poll(async () => (await readChallenge(request, challenge.id)).isArchived).toBe(true)
-
-  const row = page.getByRole('row', { name: challenge.name })
-  await row.getByRole('button', { name: 'Open menu' }).click()
-  await page.getByRole('menuitem', { name: 'Unarchive challenge' }).click()
-  await expect.poll(async () => (await readChallenge(request, challenge.id)).isArchived).toBe(false)
-})
-
-test('disabling from the project page marks the challenge not discoverable and enabling restores it', async ({
-  page,
-  request,
-  project,
-  challenge,
-}) => {
-  await openRowMenu(page, project.id, challenge.name)
-  await page.getByRole('menuitem', { name: 'Disable challenge' }).click()
-  await expect.poll(async () => (await readChallenge(request, challenge.id)).enabled).toBe(false)
-
-  const row = page.getByRole('row', { name: challenge.name })
-  await expect(row.getByTitle('Not discoverable', { exact: true })).toBeVisible()
-  await row.getByRole('button', { name: 'Open menu' }).click()
-  await page.getByRole('menuitem', { name: 'Enable challenge' }).click()
-  await expect.poll(async () => (await readChallenge(request, challenge.id)).enabled).toBe(true)
-  await expect(row.getByTitle('Discoverable', { exact: true })).toBeVisible()
-})
-
-test('deleting from the project page asks first, and only removes the challenge once confirmed', async ({
-  page,
-  request,
-  project,
-  challenge,
-}) => {
-  await openRowMenu(page, project.id, challenge.name)
-  await page.getByRole('menuitem', { name: 'Delete challenge' }).click()
-
-  const dialog = page.getByRole('alertdialog')
-  await expect(dialog).toContainText('Delete challenge?')
-  await expect(dialog).toContainText('This will delete this challenge and all its tasks.')
-  await dialog.getByRole('button', { name: 'Cancel' }).click()
-  await expect(dialog).toHaveCount(0)
-  expect(await challengeExists(request, challenge.id)).toBe(true)
-
-  const row = page.getByRole('row', { name: challenge.name })
-  await row.getByRole('button', { name: 'Open menu' }).click()
-  await page.getByRole('menuitem', { name: 'Delete challenge' }).click()
-  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click()
-
-  await expect.poll(() => challengeExists(request, challenge.id), { timeout: 20_000 }).toBe(false)
-  await expect(page.getByRole('row', { name: challenge.name })).toHaveCount(0, {
-    timeout: 15_000,
-  })
-})
-
 test('moving a challenge to another project takes its tasks with it', async ({
   page,
   request,
@@ -159,6 +98,6 @@ test('moving a challenge to another project takes its tasks with it', async ({
   await expect(page.getByText(challenge.name)).toBeVisible({ timeout: 20_000 })
   await page.getByRole('radio', { name: 'List view' }).click()
   const row = page.getByRole('row', { name: challenge.name })
-  await expect(row.getByRole('cell').nth(4)).toHaveText(String(challenge.id))
-  await expect(row.getByRole('cell').nth(6)).toHaveText('1')
+  await expect(row.getByRole('cell').nth(1)).toHaveText(String(challenge.id))
+  await expect(row.getByRole('cell').nth(3)).toHaveText('1')
 })

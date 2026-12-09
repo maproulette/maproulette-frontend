@@ -667,12 +667,6 @@
   "common.deleteChallenge": {
     "string": "Delete challenge"
   },
-  "common.deleteChallenge2": {
-    "string": "Delete challenge?"
-  },
-  "common.deleteChallengeWarning": {
-    "string": "This will delete this challenge and all its tasks. This action cannot be undone."
-  },
   "common.deleteProject": {
     "string": "Delete project"
   },
@@ -688,14 +682,8 @@
   "common.difficulty": {
     "string": "Difficulty"
   },
-  "common.disableChallenge": {
-    "string": "Disable challenge"
-  },
   "common.disabled": {
     "string": "Disabled"
-  },
-  "common.discoverable": {
-    "string": "Discoverable"
   },
   "common.easy": {
     "string": "Easy"
@@ -711,12 +699,6 @@
   },
   "common.email": {
     "string": "Email"
-  },
-  "common.enableChallenge": {
-    "string": "Enable challenge"
-  },
-  "common.enabled": {
-    "string": "Enabled"
   },
   "common.error": {
     "string": "Something went wrong"
@@ -790,12 +772,6 @@
   "common.loadingChallenges": {
     "string": "Loading challenges..."
   },
-  "common.makeDiscoverable": {
-    "string": "Make discoverable"
-  },
-  "common.makeNotDiscoverable": {
-    "string": "Make not discoverable"
-  },
   "common.manage": {
     "string": "Manage"
   },
@@ -867,15 +843,6 @@
   },
   "common.paused": {
     "string": "Paused"
-  },
-  "common.pinChallenge": {
-    "string": "Pin challenge"
-  },
-  "common.pinProject": {
-    "string": "Pin project"
-  },
-  "common.pinned": {
-    "string": "Pinned"
   },
   "common.pleaseEnterAComment": {
     "string": "Please enter a comment"
@@ -1027,9 +994,6 @@
   "common.type": {
     "string": "Type"
   },
-  "common.unarchiveChallenge": {
-    "string": "Unarchive challenge"
-  },
   "common.unarchiveProject": {
     "string": "Unarchive project"
   },
@@ -1038,12 +1002,6 @@
   },
   "common.unknown": {
     "string": "Unknown"
-  },
-  "common.unpinChallenge": {
-    "string": "Unpin challenge"
-  },
-  "common.unpinProject": {
-    "string": "Unpin project"
   },
   "common.unread": {
     "string": "Unread ({count})"
@@ -1749,14 +1707,21 @@
   "manageProjectDetail.content.deleteProjectDescription": {
     "string": "This will delete this project and all its challenges and tasks. This action cannot be undone."
   },
-  "manageProjectDetail.content.disableProject": {
-    "string": "Disable project"
-  },
-  "manageProjectDetail.content.enableProject": {
-    "string": "Enable project"
+  "manageProjectDetail.content.hideFromSearch": {
+    "string": "Hide from project search"
   },
   "manageProjectDetail.content.playbookDocsLink": {
     "string": "Open project management docs"
+  },
+  "manageProjectDetail.content.projectId": {
+    "string": "Project ID"
+  },
+  "manageProjectDetail.content.publicChallenges": {
+    "developer_comment": "How many of the project's challenges are public",
+    "string": "Public"
+  },
+  "manageProjectDetail.content.showInSearch": {
+    "string": "Show in project search"
   },
   "manageProjectDetail.content.viewProjectPage": {
     "string": "View project page"
@@ -1801,7 +1766,10 @@
     "string": "My Project"
   },
   "manageProjectNew.projectForm.enabledDescription": {
-    "string": "Make this project visible and accessible to users"
+    "string": "Does not affect the visibility of challenges in the project."
+  },
+  "manageProjectNew.projectForm.enabledLabel": {
+    "string": "Show in project search"
   },
   "manageProjectNew.projectForm.featuredDescription": {
     "string": "Mark this project as featured"
@@ -1844,15 +1812,6 @@
   },
   "manageProjects.content.projectManagement": {
     "string": "Project Management"
-  },
-  "managementPages.actionErrors.challengeArchive": {
-    "string": "Unable to update archive status"
-  },
-  "managementPages.actionErrors.challengeDelete": {
-    "string": "Unable to delete challenge."
-  },
-  "managementPages.actionErrors.challengeSave": {
-    "string": "Unable to save your changes."
   },
   "managementPages.actionErrors.projectDelete": {
     "string": "Unable to delete project."
@@ -2627,9 +2586,6 @@
   },
   "shared.signIn.title": {
     "string": "Please sign in"
-  },
-  "shared.statusBadge.notDiscoverable": {
-    "string": "Not discoverable"
   },
   "statusBreakdownBar.status.alreadyFixed": {
     "string": "Already fixed"

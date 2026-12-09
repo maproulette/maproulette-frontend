@@ -1,28 +1,10 @@
 import { Link } from '@tanstack/react-router'
-import {
-  Archive,
-  ArrowRightLeft,
-  Copy,
-  Hammer,
-  MoreHorizontal,
-  Pencil,
-  Pin,
-  Play,
-  Trash2,
-} from 'lucide-react'
-import {
-  ArchiveButton,
-  DiscoverableButton,
-  PauseButton,
-  PinButton,
-} from '@/components/Pages/ManagementPages/shared/QuickActionButtons'
-import { StatusBadge } from '@/components/shared/StatusBadge'
+import { ArrowRightLeft, Copy, Hammer, MoreHorizontal, Pencil, Play } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/DropdownMenu'
 import {
@@ -40,25 +22,10 @@ import type { Challenge } from '@/types/Challenge'
 
 interface ChallengesTableViewProps {
   challenges: Challenge[]
-  pinnedChallengeIds: number[]
-  onTogglePin: (challengeId: number) => void
-  onToggleEnabled: (challenge: Challenge) => void
-  onTogglePaused: (challengeId: number, paused: boolean) => void
   onClone: (challenge: { id: number; name: string }) => void
-  onArchive: (challengeId: number, isArchived: boolean) => void
-  onDelete: (challengeId: number) => void
 }
 
-export const ChallengesTableView = ({
-  challenges,
-  pinnedChallengeIds,
-  onTogglePin,
-  onToggleEnabled,
-  onTogglePaused,
-  onClone,
-  onArchive,
-  onDelete,
-}: ChallengesTableViewProps) => {
+export const ChallengesTableView = ({ challenges, onClone }: ChallengesTableViewProps) => {
   const { t } = useIntl()
   const { openMoveModal } = useMoveChallengeContext()
   return (
@@ -66,17 +33,6 @@ export const ChallengesTableView = ({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[80px]">
-              {t({ id: 'common.status', defaultMessage: 'Status' })}
-            </TableHead>
-            <TableHead className="w-12">
-              <span
-                title={t({ id: 'common.pinned', defaultMessage: 'Pinned' })}
-                className="flex justify-center"
-              >
-                <Pin className="h-4 w-4 text-warning" />
-              </span>
-            </TableHead>
             <TableHead>{t({ id: 'common.name', defaultMessage: 'Name' })}</TableHead>
             <TableHead className="hidden w-20 md:table-cell">
               {t({ id: 'common.id', defaultMessage: 'ID' })}
@@ -100,25 +56,9 @@ export const ChallengesTableView = ({
         </TableHeader>
         <TableBody>
           {challenges.map((challenge) => {
-            const pinned = challenge.id != null && pinnedChallengeIds.includes(challenge.id)
             const canStart = (challenge.completionMetrics?.tasksRemaining ?? 0) > 0
             return (
               <TableRow key={challenge.id}>
-                <TableCell>
-                  <StatusBadge enabled={challenge.enabled ?? false} />
-                </TableCell>
-                <TableCell className="text-center">
-                  {challenge.id != null ? (
-                    <PinButton
-                      pinned={pinned}
-                      entity="challenge"
-                      onClick={() => onTogglePin(challenge.id)}
-                      className="mx-auto"
-                    />
-                  ) : (
-                    <span className="text-line-strong">—</span>
-                  )}
-                </TableCell>
                 <TableCell>
                   <Link
                     to="/manage/challenge/$challengeId"
@@ -142,24 +82,6 @@ export const ChallengesTableView = ({
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex items-center justify-end gap-1">
-                    {challenge.id != null && (
-                      <PauseButton
-                        paused={challenge.paused ?? false}
-                        onClick={() => onTogglePaused(challenge.id, challenge.paused ?? false)}
-                      />
-                    )}
-                    {challenge.id != null && (
-                      <ArchiveButton
-                        archived={challenge.isArchived ?? false}
-                        onClick={() => onArchive(challenge.id, challenge.isArchived ?? false)}
-                      />
-                    )}
-                    {challenge.id != null && (
-                      <DiscoverableButton
-                        enabled={challenge.enabled ?? false}
-                        onClick={() => onToggleEnabled(challenge)}
-                      />
-                    )}
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" size="icon" className="h-8 w-8">
@@ -215,23 +137,6 @@ export const ChallengesTableView = ({
                           </DropdownMenuItem>
                         )}
                         {challenge.id != null && (
-                          <DropdownMenuItem
-                            onClick={() => onArchive(challenge.id, challenge.isArchived ?? false)}
-                            className="flex cursor-pointer items-center gap-2"
-                          >
-                            <Archive className="h-4 w-4" />
-                            {challenge.isArchived
-                              ? t({
-                                  id: 'common.unarchiveChallenge',
-                                  defaultMessage: 'Unarchive challenge',
-                                })
-                              : t({
-                                  id: 'common.archiveChallenge',
-                                  defaultMessage: 'Archive challenge',
-                                })}
-                          </DropdownMenuItem>
-                        )}
-                        {challenge.id != null && (
                           <DropdownMenuItem asChild>
                             <Link
                               to="/manage/challenge/$challengeId/tasks"
@@ -242,38 +147,6 @@ export const ChallengesTableView = ({
                               {t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
                             </Link>
                           </DropdownMenuItem>
-                        )}
-                        {challenge.id != null && (
-                          <DropdownMenuItem
-                            onClick={() => onToggleEnabled(challenge)}
-                            className="flex cursor-pointer items-center gap-2"
-                          >
-                            {challenge.enabled
-                              ? t({
-                                  id: 'common.disableChallenge',
-                                  defaultMessage: 'Disable challenge',
-                                })
-                              : t({
-                                  id: 'common.enableChallenge',
-                                  defaultMessage: 'Enable challenge',
-                                })}
-                          </DropdownMenuItem>
-                        )}
-                        {challenge.id != null && (
-                          <>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem
-                              onClick={() => onDelete(challenge.id)}
-                              variant="destructive"
-                              className="flex cursor-pointer items-center gap-2"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                              {t({
-                                id: 'common.deleteChallenge',
-                                defaultMessage: 'Delete challenge',
-                              })}
-                            </DropdownMenuItem>
-                          </>
                         )}
                       </DropdownMenuContent>
                     </DropdownMenu>

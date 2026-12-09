@@ -1,7 +1,6 @@
 import {
   keepPreviousData,
   type QueryClient,
-  type QueryKey,
   queryOptions,
   useMutation,
   useMutationState,
@@ -71,75 +70,6 @@ const holdsChallengeRecords = (queryKey: readonly unknown[]) => {
 }
 
 /**
- * Merge `patch` into the matching challenge wherever it sits in a cached
- * payload. Returns the original reference untouched when nothing matched, so
- * callers can skip writing (and snapshotting) unaffected queries.
- */
-const patchCachedChallenges = (
-  data: unknown,
-  challengeId: number,
-  patch: Record<string, unknown>
-): unknown => {
-  if (Array.isArray(data)) {
-    let changed = false
-    const next = data.map((entry) => {
-      if (!entry || typeof entry !== 'object') return entry
-      if ((entry as { id?: number }).id !== challengeId) return entry
-      changed = true
-      return { ...entry, ...patch }
-    })
-    return changed ? next : data
-  }
-
-  if (data && typeof data === 'object') {
-    const record = data as { id?: number; pages?: unknown[] }
-    if (Array.isArray(record.pages)) {
-      let changed = false
-      const pages = record.pages.map((page) => {
-        const nextPage = patchCachedChallenges(page, challengeId, patch)
-        if (nextPage !== page) changed = true
-        return nextPage
-      })
-      return changed ? { ...record, pages } : data
-    }
-    if (record.id === challengeId) return { ...record, ...patch }
-  }
-
-  return data
-}
-
-/**
- * Optimistically apply a challenge change to every cache that already holds
- * that challenge, so card toggles (pause, archive, discoverable) repaint on
- * click instead of after the round trip plus the listing refetch that follows
- * it. Returns a rollback that restores the pre-patch snapshots — call it from
- * the mutation's `onError` so a failed write doesn't leave a lie on screen.
- */
-export const patchChallengeInCaches = (
-  queryClient: QueryClient,
-  challengeId: number,
-  patch: Partial<Challenge> | Record<string, unknown>
-) => {
-  if (!challengeId) return () => {}
-
-  const snapshots: Array<[QueryKey, unknown]> = []
-  for (const query of queryClient.getQueryCache().findAll()) {
-    if (!holdsChallengeRecords(query.queryKey)) continue
-    const current = query.state.data
-    const next = patchCachedChallenges(current, challengeId, patch as Record<string, unknown>)
-    if (next === current) continue
-    snapshots.push([query.queryKey, current])
-    queryClient.setQueryData(query.queryKey, next)
-  }
-
-  return () => {
-    for (const [queryKey, data] of snapshots) {
-      queryClient.setQueryData(queryKey, data)
-    }
-  }
-}
-
-/**
  * Invalidate the per-challenge aggregate caches that depend on task counts
  * (stats, activity, completionMetrics on challenge). Call only when a task's
  * status actually changed — lock/unlock and comment-only events leave counts
@@ -155,16 +85,6 @@ export const invalidateChallengeAggregates = (queryClient: QueryClient, challeng
     refetchType: 'none',
   })
 }
-
-const putChallenge = (challengeId: number, updates: Partial<Challenge>) =>
-  apiRequest
-    .put(`api/v2/challenge/${challengeId}`, {
-      json: {
-        id: challengeId,
-        ...updates,
-      },
-    })
-    .json<Challenge>()
 
 const fetchChallengeTagsBatch = (challengeIds: number[]) =>
   apiRequest
@@ -404,28 +324,6 @@ export const useRemoveChallengeUser = () => {
   })
 }
 
-export const useUpdateChallenge = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ challengeId, updates }: { challengeId: number; updates: Partial<Challenge> }) =>
-      putChallenge(challengeId, updates),
-    // Repaint the edited fields everywhere the challenge is cached before the
-    // request goes out; the invalidations below reconcile with the server.
-    onMutate: ({ challengeId, updates }) => ({
-      rollback: patchChallengeInCaches(queryClient, challengeId, updates),
-    }),
-    onError: (_error, _variables, context) => context?.rollback(),
-    onSuccess: (updatedChallenge) => {
-      queryClient.setQueryData<ChallengeGetResponse>(
-        ['challenge', updatedChallenge.id],
-        updatedChallenge
-      )
-      void queryClient.invalidateQueries({ queryKey: challengeKeys.v3(updatedChallenge.id) })
-      invalidateChallengeListings(queryClient)
-    },
-  })
-}
-
 export const useUpdatePriorities = () => {
   const queryClient = useQueryClient()
   return useMutation({
@@ -472,49 +370,6 @@ export const useMoveChallenge = () => {
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['challenge', variables.challengeId] })
       queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-    },
-  })
-}
-
-export const useArchiveChallenge = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ challengeId, isArchived }: { challengeId: number; isArchived: boolean }) =>
-      apiRequest
-        .post(`api/v2/challenge/${challengeId}/archive`, {
-          json: { isArchived },
-        })
-        .json<void>(),
-    onMutate: ({ challengeId, isArchived }) => ({
-      rollback: patchChallengeInCaches(queryClient, challengeId, { isArchived }),
-    }),
-    onError: (_error, _variables, context) => context?.rollback(),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['challenge', variables.challengeId] })
-      queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-      queryClient.invalidateQueries({ queryKey: challengeKeys.list })
-    },
-  })
-}
-
-export const usePauseChallenge = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ challengeId, paused }: { challengeId: number; paused: boolean }) =>
-      apiRequest
-        .put(`api/v2/challenge/${challengeId}`, {
-          json: { id: challengeId, paused },
-        })
-        .json<Challenge>(),
-    onMutate: ({ challengeId, paused }) => ({
-      rollback: patchChallengeInCaches(queryClient, challengeId, { paused }),
-    }),
-    onError: (_error, _variables, context) => context?.rollback(),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['challenge', variables.challengeId] })
-      queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-      queryClient.invalidateQueries({ queryKey: challengeKeys.list })
-      queryClient.invalidateQueries({ queryKey: ['challenge', 'exploreInfinite'] })
     },
   })
 }

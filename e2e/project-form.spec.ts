@@ -18,7 +18,7 @@ test('creating a project with every field filled in stores each value', async ({
   await page.getByLabel('Display Name').fill(displayName)
   await page.getByLabel('Description').fill(description)
 
-  const enabled = page.getByRole('switch', { name: 'Enabled' })
+  const enabled = page.getByRole('switch', { name: 'Show in project search' })
   const featured = page.getByRole('switch', { name: 'Featured' })
   await expect(enabled).toBeChecked()
   await expect(featured).not.toBeChecked()
@@ -52,9 +52,9 @@ test('creating a project with every field filled in stores each value', async ({
       timeout: 15_000,
     })
     await expect(page.getByText(description)).toBeVisible()
-    await expect(page.getByText(`ID ${projectId}`)).toBeVisible()
+    await expect(page.getByText(`#${projectId}`)).toBeVisible()
     await expect(page.getByText('Featured', { exact: true }).first()).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Enable project' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Show in project search' })).toBeVisible()
   } finally {
     await deleteProject(request, projectId)
   }
@@ -114,7 +114,7 @@ test('the edit form loads the stored values and only allows saving once somethin
   await expect(page.getByLabel('Project Name')).toHaveValue(project.name, { timeout: 15_000 })
   await expect(page.getByLabel('Display Name')).toHaveValue(project.name)
   await expect(page.getByLabel('Description')).toHaveValue('E2E test project')
-  await expect(page.getByRole('switch', { name: 'Enabled' })).toBeChecked()
+  await expect(page.getByRole('switch', { name: 'Show in project search' })).toBeChecked()
   await expect(page.getByRole('switch', { name: 'Featured' })).not.toBeChecked()
 
   const update = page.getByRole('button', { name: 'Update Project' })
@@ -142,7 +142,7 @@ test('editing every field of a project is saved and shown again on reload', asyn
   await page.getByLabel('Project Name').fill(name)
   await page.getByLabel('Display Name').fill(displayName)
   await page.getByLabel('Description').fill(description)
-  await page.getByRole('switch', { name: 'Enabled' }).click()
+  await page.getByRole('switch', { name: 'Show in project search' }).click()
   await page.getByRole('switch', { name: 'Featured' }).click()
 
   await page.getByRole('button', { name: 'Update Project' }).click()
@@ -166,10 +166,10 @@ test('editing every field of a project is saved and shown again on reload', asyn
   await expect(page.getByLabel('Project Name')).toHaveValue(name, { timeout: 15_000 })
   await expect(page.getByLabel('Display Name')).toHaveValue(displayName)
   await expect(page.getByLabel('Description')).toHaveValue(description)
-  await expect(page.getByRole('switch', { name: 'Enabled' })).not.toBeChecked()
+  await expect(page.getByRole('switch', { name: 'Show in project search' })).not.toBeChecked()
   await expect(page.getByRole('switch', { name: 'Featured' })).toBeChecked()
 
-  await page.getByRole('switch', { name: 'Enabled' }).click()
+  await page.getByRole('switch', { name: 'Show in project search' }).click()
   await page.getByRole('switch', { name: 'Featured' }).click()
   await page.getByRole('button', { name: 'Update Project' }).click()
   await expect(page).toHaveURL(new RegExp(`/manage/project/${project.id}$`), { timeout: 30_000 })
@@ -199,7 +199,7 @@ test('cancelling an edit leaves the project as it was', async ({ page, project, 
   await expect(page.getByLabel('Project Name')).toHaveValue(project.name, { timeout: 15_000 })
 
   await page.getByLabel('Display Name').fill('This should never be saved')
-  await page.getByRole('switch', { name: 'Enabled' }).click()
+  await page.getByRole('switch', { name: 'Show in project search' }).click()
   await page.getByRole('button', { name: 'Cancel' }).click()
 
   await expect(page).toHaveURL(new RegExp(`/manage/project/${project.id}$`), { timeout: 15_000 })

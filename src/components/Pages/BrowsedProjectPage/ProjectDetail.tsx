@@ -4,7 +4,6 @@ import { Pencil, Share2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { projectChallengesOptions } from '@/api/project'
 import { useBrowsedProjectContext } from '@/components/Pages/BrowsedProjectPage/contexts/BrowsedProjectContext'
-import { StatusBadge } from '@/components/shared/StatusBadge'
 import { Button } from '@/components/ui/Button'
 import { Progress } from '@/components/ui/Progress'
 import { ScrollArea } from '@/components/ui/ScrollArea'
@@ -90,8 +89,6 @@ export const ProjectDetail = () => {
           </h1>
 
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0 font-medium text-fg-muted text-xs">
-            <StatusBadge enabled={project.enabled || false} />
-            <span className="text-fg-subtle">•</span>
             <span className="whitespace-nowrap">
               {t({ id: 'common.idNumber', defaultMessage: 'ID {id}' }, { id: project.id ?? '' })}
             </span>

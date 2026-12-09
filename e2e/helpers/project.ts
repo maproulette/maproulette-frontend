@@ -58,12 +58,3 @@ export async function addChallenge(
 
   return { id: challenge.id, name }
 }
-
-export async function archiveChallenge(request: APIRequestContext, challengeId: number) {
-  await expectOk(
-    await request.post(`${BACKEND_URL}/api/v2/challenge/${challengeId}/archive`, {
-      data: { isArchived: true },
-    }),
-    'Archive challenge'
-  )
-}

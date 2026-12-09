@@ -111,10 +111,7 @@ describe('managedProjectsInfiniteOptions', () => {
     const { result, rerender } = renderHook(
       () =>
         useInfiniteQuery(
-          managedProjectsInfiniteOptions(
-            { searchString: 'roads', isArchived: false, projectIds: '1,2' },
-            2
-          )
+          managedProjectsInfiniteOptions({ searchString: 'roads', isArchived: false }, 2)
         ),
       { wrapper: queryClientWrapper() }
     )
@@ -125,7 +122,6 @@ describe('managedProjectsInfiniteOptions', () => {
     expect(firstCall.url).toContain('limit=2')
     expect(firstCall.url).toContain('searchString=roads')
     expect(firstCall.url).toContain('isArchived=false')
-    expect(firstCall.url).toContain('projectIds=1%2C2')
     expect(result.current.hasNextPage).toBe(true)
 
     await act(async () => {

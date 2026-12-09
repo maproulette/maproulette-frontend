@@ -2,7 +2,7 @@ import type { components, operations } from './openApiTypes'
 
 export type ManagedProjectsFilters = Pick<
   NonNullable<operations['project_list_all_the_managed_projects']['parameters']['query']>,
-  'searchString' | 'onlyEnabled' | 'onlyOwned' | 'projectIds'
+  'searchString' | 'onlyOwned'
 > & { isArchived?: boolean }
 
 type ProjectChallengeCounts = NonNullable<
