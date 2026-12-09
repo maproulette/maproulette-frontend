@@ -1648,9 +1648,6 @@
   "manageChallengeNew.wizard.step": {
     "string": "Step {step} of 3"
   },
-  "manageChallenges.content.bulkEditingLink": {
-    "string": "Bulk Editing Challenges"
-  },
   "manageChallenges.content.challengeCreationGuideLink": {
     "string": "Challenge Creation Guide"
   },
@@ -1702,117 +1699,6 @@
   },
   "manageChallenges.filters.visibility": {
     "string": "Visibility"
-  },
-  "manageChallengesBulkEdit.confirm.cancel": {
-    "string": "Cancel edit"
-  },
-  "manageChallengesBulkEdit.confirm.description": {
-    "string": "{count, plural, one {These values will overwrite the current ones on # challenge.} other {These values will overwrite the current ones on # challenges.}}"
-  },
-  "manageChallengesBulkEdit.confirm.noRule": {
-    "string": "No rule"
-  },
-  "manageChallengesBulkEdit.confirm.submit": {
-    "string": "Submit bulk edit"
-  },
-  "manageChallengesBulkEdit.confirm.title": {
-    "string": "Confirm bulk edit"
-  },
-  "manageChallengesBulkEdit.context.saveError": {
-    "string": "The challenge could not be saved."
-  },
-  "manageChallengesBulkEdit.context.saveSuccess": {
-    "string": "{count, plural, one {Updated # challenge} other {Updated # challenges}}"
-  },
-  "manageChallengesBulkEdit.field.additionalKeywords": {
-    "string": "Additional keywords"
-  },
-  "manageChallengesBulkEdit.field.basemap": {
-    "string": "Basemap"
-  },
-  "manageChallengesBulkEdit.field.instruction": {
-    "string": "Instructions"
-  },
-  "manageChallengesBulkEdit.field.priorities": {
-    "string": "Priorities"
-  },
-  "manageChallengesBulkEdit.form.additionalKeywordsDescription": {
-    "string": "Comma-separated. Replaces each challenge's additional keywords; its category is kept."
-  },
-  "manageChallengesBulkEdit.form.backToProject": {
-    "string": "Back to {project}"
-  },
-  "manageChallengesBulkEdit.form.basemapUnchanged": {
-    "string": "Leave each challenge's basemap as it is"
-  },
-  "manageChallengesBulkEdit.form.basemapUrlRequired": {
-    "string": "Enter a tile URL for the custom basemap"
-  },
-  "manageChallengesBulkEdit.form.cancel": {
-    "string": "Cancel"
-  },
-  "manageChallengesBulkEdit.form.discoveryTitle": {
-    "string": "Discovery and exports"
-  },
-  "manageChallengesBulkEdit.form.failureNoneSaved": {
-    "string": "No challenges were changed."
-  },
-  "manageChallengesBulkEdit.form.failureSaved": {
-    "string": "Saved before the error: {names}. The rest were not changed."
-  },
-  "manageChallengesBulkEdit.form.failureTitle": {
-    "string": "\"{name}\" could not be saved"
-  },
-  "manageChallengesBulkEdit.form.instructionDescription": {
-    "string": "Markdown is supported."
-  },
-  "manageChallengesBulkEdit.form.noChallenges": {
-    "string": "Select at least one challenge to edit"
-  },
-  "manageChallengesBulkEdit.form.noChanges": {
-    "string": "Fill in at least one field to change"
-  },
-  "manageChallengesBulkEdit.form.noneSelected": {
-    "string": "No challenges are selected. Go back to the project and select the challenges to edit."
-  },
-  "manageChallengesBulkEdit.form.removeChallenge": {
-    "string": "Remove {name} from this edit"
-  },
-  "manageChallengesBulkEdit.form.replacePriorities": {
-    "string": "Replace the default priority and all three priority rules. Location bounds are kept."
-  },
-  "manageChallengesBulkEdit.form.review": {
-    "string": "Review changes"
-  },
-  "manageChallengesBulkEdit.form.saving": {
-    "string": "Saving {saved} of {total}"
-  },
-  "manageChallengesBulkEdit.form.selectedTitle": {
-    "string": "{count, plural, one {Editing # challenge} other {Editing # challenges}}"
-  },
-  "manageChallengesBulkEdit.form.warningDescription": {
-    "string": "Any field you fill in replaces that field's current value on every selected challenge, and you can't see here what you are overwriting. Fields you leave blank keep each challenge's own value."
-  },
-  "manageChallengesBulkEdit.form.warningTitle": {
-    "string": "Filled-in fields overwrite each challenge"
-  },
-  "manageChallengesBulkEdit.pageDescription": {
-    "string": "Change several challenges in this project at once"
-  },
-  "manageChallengesBulkEdit.pageTitle": {
-    "string": "Bulk Edit Challenges"
-  },
-  "manageProjectDetail.challengeSelection.editSelected": {
-    "string": "{count, plural, =0 {Edit selected challenges} one {Edit # selected challenge} other {Edit # selected challenges}}"
-  },
-  "manageProjectDetail.challengeSelection.noneSelected": {
-    "string": "Select challenges in the list to edit them together"
-  },
-  "manageProjectDetail.challengeSelection.selectAll": {
-    "string": "Select all challenges"
-  },
-  "manageProjectDetail.challengeSelection.selectChallenge": {
-    "string": "Select {name}"
   },
   "manageProjectDetail.challengesTable.columnTasksLeft": {
     "string": "Tasks Left"

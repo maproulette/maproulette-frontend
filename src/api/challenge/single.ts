@@ -156,7 +156,7 @@ export const invalidateChallengeAggregates = (queryClient: QueryClient, challeng
   })
 }
 
-export const putChallenge = (challengeId: number, updates: Partial<Challenge>) =>
+const putChallenge = (challengeId: number, updates: Partial<Challenge>) =>
   apiRequest
     .put(`api/v2/challenge/${challengeId}`, {
       json: {
@@ -166,7 +166,7 @@ export const putChallenge = (challengeId: number, updates: Partial<Challenge>) =
     })
     .json<Challenge>()
 
-export const fetchChallengeTagsBatch = (challengeIds: number[]) =>
+const fetchChallengeTagsBatch = (challengeIds: number[]) =>
   apiRequest
     .get('api/v2/challenges/tags/batch', {
       searchParams: { challengeIds: challengeIds.join(',') },
@@ -401,20 +401,6 @@ export const useRemoveChallengeUser = () => {
       apiRequest.delete(`api/v2/challenge/${challengeId}/user/${userId}`).json(),
     onSuccess: (_data, { challengeId }) =>
       queryClient.invalidateQueries({ queryKey: ['challenge', challengeId, 'managers'] }),
-  })
-}
-
-export const useRemoveChallengeKeywords = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ challengeId, keywords }: { challengeId: number; keywords: string[] }) =>
-      apiRequest
-        .delete(`api/v2/challenge/${challengeId}/tags`, {
-          searchParams: { tags: keywords.join(',') },
-        })
-        .text(),
-    onSuccess: (_data, { challengeId }) =>
-      queryClient.invalidateQueries({ queryKey: tagsKey(challengeId) }),
   })
 }
 
