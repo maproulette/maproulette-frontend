@@ -24,29 +24,19 @@ export interface BulkPriorities {
 export interface BulkEditValues {
   instruction: string
   additionalKeywords: string
-  exportableProperties: string
   basemap: string
   basemapUrl: string
-  dataOriginDate: string
   replacePriorities: boolean
   priorities: BulkPriorities
 }
 
-export type BulkEditField =
-  | 'instruction'
-  | 'additionalKeywords'
-  | 'exportableProperties'
-  | 'basemap'
-  | 'dataOriginDate'
-  | 'priorities'
+export type BulkEditField = 'instruction' | 'additionalKeywords' | 'basemap' | 'priorities'
 
 export const emptyBulkEditValues = (): BulkEditValues => ({
   instruction: '',
   additionalKeywords: '',
-  exportableProperties: '',
   basemap: BASEMAP_UNCHANGED,
   basemapUrl: '',
-  dataOriginDate: '',
   replacePriorities: false,
   priorities: { defaultPriority: TaskPriority.MEDIUM, high: null, medium: null, low: null },
 })
@@ -64,9 +54,7 @@ export const changedBulkEditFields = (
   const fields: BulkEditField[] = []
   if (values.instruction.trim() !== '') fields.push('instruction')
   if (normalizeKeywords(values.additionalKeywords) !== '') fields.push('additionalKeywords')
-  if (values.exportableProperties.trim() !== '') fields.push('exportableProperties')
   if (values.basemap !== BASEMAP_UNCHANGED) fields.push('basemap')
-  if (values.dataOriginDate !== '') fields.push('dataOriginDate')
   if (values.replacePriorities) fields.push('priorities')
   return fields
 }
@@ -93,16 +81,8 @@ export const buildChallengeBulkUpdate = (
     removed = removedKeywords(existingKeywords, tags)
   }
 
-  if (fields.has('exportableProperties')) {
-    updates.exportableProperties = values.exportableProperties.trim()
-  }
-
   if (fields.has('basemap')) {
     Object.assign(updates, basemapSubmission(values.basemap, values.basemapUrl.trim()))
-  }
-
-  if (fields.has('dataOriginDate')) {
-    updates.dataOriginDate = Date.parse(`${values.dataOriginDate}T00:00:00Z`)
   }
 
   return { updates, removedKeywords: removed }

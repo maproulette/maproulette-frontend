@@ -39,7 +39,7 @@ export const useScrollIndicator = () => {
         window.removeEventListener('resize', checkScrollPosition)
       }
     }
-  }, [challenge.description, challenge.blurb])
+  }, [challenge.description])
 
   return {
     hasMoreToScroll,

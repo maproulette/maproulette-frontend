@@ -68,8 +68,6 @@ export type Challenge = Omit<
    */
   ownerTeamId?: number | null
   tags?: string[]
-  presets?: string[] | null
-  datasetUrl?: string | null
   completionMetrics?: CompletionMetrics
 }
 

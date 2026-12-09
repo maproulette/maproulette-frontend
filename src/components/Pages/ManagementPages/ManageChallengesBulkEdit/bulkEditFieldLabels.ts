@@ -12,18 +12,8 @@ export const bulkEditFieldLabel = (t: T, field: BulkEditField): string => {
         id: 'manageChallengesBulkEdit.field.additionalKeywords',
         defaultMessage: 'Additional keywords',
       })
-    case 'exportableProperties':
-      return t({
-        id: 'manageChallengesBulkEdit.field.exportableProperties',
-        defaultMessage: 'Exportable properties',
-      })
     case 'basemap':
       return t({ id: 'manageChallengesBulkEdit.field.basemap', defaultMessage: 'Basemap' })
-    case 'dataOriginDate':
-      return t({
-        id: 'manageChallengesBulkEdit.field.dataOriginDate',
-        defaultMessage: 'Data origin date',
-      })
     case 'priorities':
       return t({ id: 'manageChallengesBulkEdit.field.priorities', defaultMessage: 'Priorities' })
   }

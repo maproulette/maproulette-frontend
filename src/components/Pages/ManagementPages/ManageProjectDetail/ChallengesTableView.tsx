@@ -150,7 +150,7 @@ export const ChallengesTableView = ({
                   </span>
                 </TableCell>
                 <TableCell className="hidden max-w-[200px] truncate text-fg-muted lg:table-cell">
-                  {challenge.blurb || challenge.description || '—'}
+                  {challenge.description || '—'}
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex items-center justify-end gap-1">

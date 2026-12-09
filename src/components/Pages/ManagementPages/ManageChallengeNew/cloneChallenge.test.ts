@@ -57,13 +57,13 @@ describe('clonedChallengeSettings', () => {
       paused: true,
       highPriorityRule: '{"condition":"AND","rules":[]}',
       defaultPriority: 1,
-      defaultZoom: 16,
-      exportableProperties: 'name',
     })
   })
 
-  it('never copies the source id, status or name', () => {
+  it('never copies the source id, status or name, or dropped settings', () => {
     const settings = clonedChallengeSettings(source)
+    expect(settings).not.toHaveProperty('defaultZoom')
+    expect(settings).not.toHaveProperty('exportableProperties')
     expect(settings).not.toHaveProperty('id')
     expect(settings).not.toHaveProperty('status')
     expect(settings).not.toHaveProperty('name')

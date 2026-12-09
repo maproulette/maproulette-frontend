@@ -23,9 +23,7 @@ describe('changedBulkEditFields', () => {
 
   it('ignores whitespace-only text and empty keyword lists', () => {
     expect(
-      changedBulkEditFields(
-        values({ instruction: '   ', additionalKeywords: ' , ,', exportableProperties: ' ' })
-      )
+      changedBulkEditFields(values({ instruction: '   ', additionalKeywords: ' , ,' }))
     ).toEqual([])
   })
 
@@ -35,20 +33,11 @@ describe('changedBulkEditFields', () => {
         values({
           instruction: 'Fix it',
           additionalKeywords: 'roads',
-          exportableProperties: 'name',
           basemap: 'none',
-          dataOriginDate: '2024-03-01',
           replacePriorities: true,
         })
       )
-    ).toEqual([
-      'instruction',
-      'additionalKeywords',
-      'exportableProperties',
-      'basemap',
-      'dataOriginDate',
-      'priorities',
-    ])
+    ).toEqual(['instruction', 'additionalKeywords', 'basemap', 'priorities'])
   })
 })
 
@@ -106,18 +95,6 @@ describe('buildChallengeBulkUpdate', () => {
       customBasemap: 'https://tiles.example/{z}/{x}/{y}.png',
     })
     expect(buildChallengeBulkUpdate(values({ basemap: BASEMAP_UNCHANGED }), []).updates).toEqual({})
-  })
-
-  it('sends the data origin date as midnight UTC', () => {
-    expect(
-      buildChallengeBulkUpdate(values({ dataOriginDate: '2024-03-01' }), []).updates.dataOriginDate
-    ).toBe(Date.UTC(2024, 2, 1))
-  })
-
-  it('trims exportable properties', () => {
-    expect(
-      buildChallengeBulkUpdate(values({ exportableProperties: ' name,ref ' }), []).updates
-    ).toEqual({ exportableProperties: 'name,ref' })
   })
 })
 
