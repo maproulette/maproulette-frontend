@@ -32,6 +32,7 @@ const PLAN = [
 
 test('working through every task of a challenge records the results everywhere', async ({
   mapper,
+  page: ownerPage,
   request,
   challenge,
   task,
@@ -133,8 +134,8 @@ test('working through every task of a challenge records the results everywhere',
   })
 
   await test.step('the manage page statistics match', async () => {
-    await page.goto(`/manage/challenge/${challenge.id}`)
-    const sidebar = page.getByRole('complementary')
+    await ownerPage.goto(`/manage/challenge/${challenge.id}`)
+    const sidebar = ownerPage.getByRole('complementary')
     await expect(sidebar.getByRole('progressbar')).toHaveAccessibleName('75% complete', {
       timeout: 20_000,
     })
@@ -159,7 +160,7 @@ test('working through every task of a challenge records the results everywhere',
   await test.step('the manage task table lists each task with its status', async () => {
     for (const [id, status] of statusById) {
       await expect(
-        page.getByRole('row', { name: new RegExp(`Show task ${id} on map`) })
+        ownerPage.getByRole('row', { name: new RegExp(`Show task ${id} on map`) })
       ).toContainText(TABLE_LABEL[status], { timeout: 20_000 })
     }
   })

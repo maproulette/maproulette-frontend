@@ -7,6 +7,7 @@ import {
   createChallenge,
   createProject,
   deleteProject,
+  expectOk,
   type TestUser,
 } from './fixtures'
 import { expect, test } from './helpers/misc'
@@ -139,6 +140,10 @@ test('dates and decimal numbers follow the chosen language', async ({
   memberPage: page,
   memberRequest,
 }) => {
+  await expectOk(
+    await request.post(`${BACKEND_URL}/api/v2/user/${member.id}/project/${project.id}/2`),
+    'Granting the member write access on the project'
+  )
   const { created: createdAt } = await getProject(request, project.id)
   if (createdAt === undefined) throw new Error(`Project ${project.id} has no created date`)
   const created = new Date(createdAt)

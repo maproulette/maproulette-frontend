@@ -4,7 +4,7 @@ import type { User } from '@/types/User'
 // Grant role constants (mirrors backend org.maproulette.framework.model.Grant).
 // Lower is more powerful, so every check reads `role <= REQUIRED`.
 const ROLE_SUPER_USER = -1
-export const ROLE_WRITE_ACCESS = 2
+const ROLE_WRITE_ACCESS = 2
 
 // Item type constants (mirrors org.maproulette.data.Actions).
 const ITEM_TYPE_PROJECT = 0
@@ -29,7 +29,7 @@ interface WireGrant {
 const grantsOf = (user: User | null | undefined): WireGrant[] =>
   ((user?.grants ?? []) as unknown as WireGrant[]) ?? []
 
-export const isSuperUser = (user: User | null | undefined): boolean =>
+const isSuperUser = (user: User | null | undefined): boolean =>
   grantsOf(user).some((grant) => grant.role === ROLE_SUPER_USER)
 
 /**
@@ -131,11 +131,11 @@ export const effectiveProjectRole = (
 /**
  * The strongest role a user holds on a challenge itself — by a grant to them,
  * by a team attached to it, or by the team that owns it. Does not consider the
- * parent project; `canManageChallenge` falls back to that.
+ * parent project; `challengeRole` adds that.
  */
 export const effectiveChallengeRole = (
   user: User | null | undefined,
-  challenge: Challenge | null | undefined
+  challenge: Pick<Challenge, 'id' | 'ownerTeamId'> | null | undefined
 ): number | undefined => {
   if (!user || challenge?.id == null) return undefined
   if (isSuperUser(user)) return ROLE_SUPER_USER
