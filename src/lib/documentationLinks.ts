@@ -51,7 +51,6 @@ export const DOCS_PAGES = {
   taskSourcedDate: 'documentation/defining-task-sourced-date',
   mustacheTagReplacement: 'documentation/mustache-tag-replacement',
   taskAttachments: 'documentation/task-attachments',
-  bulkEditingChallenges: 'documentation/bulk-editing-challenges',
   // Teams
   teams: 'documentation/teams',
   // Advanced

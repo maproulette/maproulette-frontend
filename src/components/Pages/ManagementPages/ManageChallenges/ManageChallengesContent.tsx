@@ -189,13 +189,6 @@ export const ManageChallengesContent = () => {
                   defaultMessage: 'Task Priority Rules',
                 }),
               },
-              {
-                page: 'bulkEditingChallenges',
-                text: t({
-                  id: 'manageChallenges.content.bulkEditingLink',
-                  defaultMessage: 'Bulk Editing Challenges',
-                }),
-              },
             ]}
             onClose={() => setShowPanel(false)}
           />

@@ -13,7 +13,6 @@ import {
   previewPrioritiesOptions,
   useArchiveChallenge,
   usePauseChallenge,
-  useRemoveChallengeKeywords,
   useUpdateChallenge,
 } from './single'
 
@@ -174,25 +173,6 @@ describe('getChallengeTagsBatch', () => {
 
     expect(result.current.data).toEqual(new Map([[3, []]]))
     expect(queryClient.getQueryData(['challenge', 'tags', 3])).toEqual([])
-  })
-})
-
-describe('useRemoveChallengeKeywords', () => {
-  it('DELETEs the comma-joined keywords from the challenge', async () => {
-    const fetchMock = stubFetch(new Response('', { status: 200 }))
-    const { result } = renderHook(() => useRemoveChallengeKeywords(), {
-      wrapper: queryClientWrapper(),
-    })
-
-    result.current.mutate({ challengeId: 4, keywords: ['roads', 'lanes'] })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-
-    const [request] = fetchMock.mock.calls[0]
-    expect(request.method).toBe('DELETE')
-    const url = new URL(request.url)
-    expect(url.pathname).toBe('/api/v2/challenge/4/tags')
-    expect(url.searchParams.get('tags')).toBe('roads,lanes')
   })
 })
 
