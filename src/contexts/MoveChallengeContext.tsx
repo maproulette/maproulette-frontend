@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { useMoveChallenge } from '@/api/challenge'
+import { useAuthContext } from '@/contexts/AuthContext'
+import { canAdminProject } from '@/lib/challengePermissions'
+import type { Project } from '@/types/Project'
 
 interface MoveChallengeTarget {
   id: number
@@ -14,6 +17,7 @@ interface MoveChallengeContextType {
   openMoveModal: (challenge: MoveChallengeTarget) => void
   closeMoveModal: () => void
   moveChallengeTo: (toProjectId: number) => void
+  canMoveTo: (project: Project) => boolean
   isPending: boolean
   isError: boolean
 }
@@ -33,6 +37,8 @@ export const MoveChallengeProvider = ({
 }: MoveChallengeProviderProps) => {
   const [challenge, setChallenge] = useState<MoveChallengeTarget | null>(null)
   const moveChallenge = useMoveChallenge()
+  const { user } = useAuthContext()
+  const canMoveTo = useCallback((project: Project) => canAdminProject(user, project), [user])
 
   const openMoveModal = useCallback((target: MoveChallengeTarget) => {
     setChallenge(target)
@@ -66,6 +72,7 @@ export const MoveChallengeProvider = ({
       openMoveModal,
       closeMoveModal,
       moveChallengeTo,
+      canMoveTo,
       isPending: moveChallenge.isPending,
       isError: moveChallenge.isError,
     }),
@@ -75,6 +82,7 @@ export const MoveChallengeProvider = ({
       openMoveModal,
       closeMoveModal,
       moveChallengeTo,
+      canMoveTo,
       moveChallenge.isPending,
       moveChallenge.isError,
     ]

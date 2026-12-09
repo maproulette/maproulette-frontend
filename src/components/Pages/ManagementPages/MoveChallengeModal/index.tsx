@@ -12,6 +12,7 @@ export const MoveChallengeModal = () => {
     isOpen,
     closeMoveModal,
     moveChallengeTo,
+    canMoveTo,
     isPending,
     isError,
   } = useMoveChallengeContext()
@@ -36,6 +37,7 @@ export const MoveChallengeModal = () => {
         { challengeName: challenge?.name ?? '' }
       )}
       excludeProjectIds={excludeProjectIds}
+      canSelect={canMoveTo}
       onSelectProject={handleSelectProject}
       closeOnSelect={false}
       disabled={isPending}

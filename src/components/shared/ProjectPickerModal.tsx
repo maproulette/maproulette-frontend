@@ -35,6 +35,7 @@ interface ProjectPickerModalProps {
   title?: string
   description?: string
   excludeProjectIds?: number[]
+  canSelect?: (project: Project) => boolean
   closeOnSelect?: boolean
   disabled?: boolean
   children?: ReactNode
@@ -48,6 +49,7 @@ export const ProjectPickerModal = ({
   title,
   description,
   excludeProjectIds,
+  canSelect,
   closeOnSelect = true,
   disabled = false,
   children,
@@ -94,13 +96,13 @@ export const ProjectPickerModal = ({
   const projectsToShow = useMemo(() => {
     const set = new Set(pinnedProjectIds)
     return projects
-      .filter((p) => !(p.id != null && excluded.has(p.id)))
+      .filter((p) => !(p.id != null && excluded.has(p.id)) && (canSelect?.(p) ?? true))
       .sort((a, b) => {
         const aPinned = a.id != null && set.has(a.id) ? 1 : 0
         const bPinned = b.id != null && set.has(b.id) ? 1 : 0
         return bPinned - aPinned
       })
-  }, [projects, pinnedProjectIds, excluded])
+  }, [projects, pinnedProjectIds, excluded, canSelect])
 
   const handleSelect = (project: Project) => {
     onSelectProject(project)
