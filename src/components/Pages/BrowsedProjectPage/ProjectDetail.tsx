@@ -16,7 +16,7 @@ import { logger } from '@/lib/logger'
 
 export const ProjectDetail = () => {
   const { t, locale, formatNumber } = useIntl()
-  const { project } = useBrowsedProjectContext()
+  const { project, canManage } = useBrowsedProjectContext()
   const { data: challenges = [] } = useQuery(projectChallengesOptions(project.id))
 
   const remainingTasks = challenges.reduce(
@@ -113,12 +113,14 @@ export const ProjectDetail = () => {
 
           {/* Action button row — mirrors browse challenge panel's pill row */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Button asChild variant="outline" size="sm" className="gap-1.5 rounded-full">
-              <Link to="/manage/project/$projectId" params={{ projectId: String(project.id) }}>
-                <Pencil className="size-4" />
-                {t({ id: 'common.manage', defaultMessage: 'Manage' })}
-              </Link>
-            </Button>
+            {canManage && (
+              <Button asChild variant="outline" size="sm" className="gap-1.5 rounded-full">
+                <Link to="/manage/project/$projectId" params={{ projectId: String(project.id) }}>
+                  <Pencil className="size-4" />
+                  {t({ id: 'common.manage', defaultMessage: 'Manage' })}
+                </Link>
+              </Button>
+            )}
             <Button
               variant="outline"
               size="sm"
