@@ -1764,12 +1764,6 @@
   "manageChallengesBulkEdit.field.basemap": {
     "string": "Basemap"
   },
-  "manageChallengesBulkEdit.field.dataOriginDate": {
-    "string": "Data origin date"
-  },
-  "manageChallengesBulkEdit.field.exportableProperties": {
-    "string": "Exportable properties"
-  },
   "manageChallengesBulkEdit.field.instruction": {
     "string": "Instructions"
   },
@@ -1791,14 +1785,8 @@
   "manageChallengesBulkEdit.form.cancel": {
     "string": "Cancel"
   },
-  "manageChallengesBulkEdit.form.dataOriginDateDescription": {
-    "string": "The date the task data was sourced."
-  },
   "manageChallengesBulkEdit.form.discoveryTitle": {
     "string": "Discovery and exports"
-  },
-  "manageChallengesBulkEdit.form.exportablePropertiesDescription": {
-    "string": "Comma-separated task properties to include in CSV and GeoJSON exports."
   },
   "manageChallengesBulkEdit.form.failureNoneSaved": {
     "string": "No challenges were changed."

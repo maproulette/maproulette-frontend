@@ -2,14 +2,13 @@ import type { Challenge } from '@/types/Challenge'
 import type { Project } from '@/types/Project'
 
 /**
- * The prose describing a challenge. Challenges don't all fill in the same field:
- * `description` is the long form, `blurb` the short teaser, and `instruction` the mapping
- * brief - take the first one that has anything in it.
+ * The prose describing a challenge: its description, or its instruction for the few
+ * challenges that have no description.
  */
 export const challengeDescriptionText = (
-  challenge: Pick<Challenge, 'description' | 'blurb' | 'instruction'> | null | undefined
+  challenge: Pick<Challenge, 'description' | 'instruction'> | null | undefined
 ): string => {
-  const candidates = [challenge?.description, challenge?.blurb, challenge?.instruction]
+  const candidates = [challenge?.description, challenge?.instruction]
   return candidates.find((text) => text?.trim())?.trim() ?? ''
 }
 

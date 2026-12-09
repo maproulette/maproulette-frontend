@@ -86,9 +86,6 @@ export const useEditorLaunch = (task: Task) => {
           mapView || tasks.length > 1 ? bboxCenter(taskBounds) : task.location.coordinates
         const zoom = mapView ? mapView.mapZoom + 1 : DEFAULT_EDITOR_ZOOM
         const mapHash = `map=${zoom.toFixed(2)}/${lat.toFixed(5)}/${lng.toFixed(5)}`
-        const presets = challenge?.presets?.length
-          ? `presets=${encodeURIComponent(challenge.presets.join(','))}`
-          : null
         const imagery = editorImageryForStyle(mapView?.mapRef.current?.getMap().getStyle())
 
         const checkinComment = buildChangesetComment(challenge, task)
@@ -116,7 +113,6 @@ export const useEditorLaunch = (task: Task) => {
             if (checkinComment) hashParts.push(`comment=${encodeURIComponent(checkinComment)}`)
             if (checkinSource) hashParts.push(`source=${encodeURIComponent(checkinSource)}`)
             if (imagery) hashParts.push(editorBackgroundParam(imagery))
-            if (presets) hashParts.push(presets)
             const query = selectionParts.length ? `&${selectionParts.join('&')}` : ''
             editorUrl = `${idEditorUrl}?editor=id${query}#${hashParts.join('&')}`
             break
@@ -217,10 +213,7 @@ export const useEditorLaunch = (task: Task) => {
             if (checkinComment) parts.push(`comment=${encodeURIComponent(checkinComment)}`)
             if (checkinSource) parts.push(`source=${encodeURIComponent(checkinSource)}`)
             if (imagery) parts.push(editorBackgroundParam(imagery))
-            if (presets) parts.push(presets)
             parts.push(mapHash)
-            if (challenge?.datasetUrl)
-              parts.push(`data=${encodeURIComponent(challenge.datasetUrl)}`)
             editorUrl = `${rapidEditorUrl}#${parts.join('&')}`
             break
           }

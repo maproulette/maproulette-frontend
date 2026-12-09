@@ -61,31 +61,15 @@ const ReviewButton = ({
   hasChallenges: boolean
 }) => {
   const { t } = useIntl()
-  const [
-    instruction,
-    additionalKeywords,
-    exportableProperties,
-    basemap,
-    dataOriginDate,
-    replacePriorities,
-  ] = useWatch({
+  const [instruction, additionalKeywords, basemap, replacePriorities] = useWatch({
     control,
-    name: [
-      'instruction',
-      'additionalKeywords',
-      'exportableProperties',
-      'basemap',
-      'dataOriginDate',
-      'replacePriorities',
-    ],
+    name: ['instruction', 'additionalKeywords', 'basemap', 'replacePriorities'],
   })
   const hasChanges =
     changedBulkEditFields({
       instruction,
       additionalKeywords,
-      exportableProperties,
       basemap,
-      dataOriginDate,
       replacePriorities,
     }).length > 0
   const submitBlockedReason = !hasChallenges
@@ -283,25 +267,6 @@ export const BulkEditForm = () => {
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="exportableProperties"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{bulkEditFieldLabel(t, 'exportableProperties')}</FormLabel>
-                  <FormControl>
-                    <Input {...field} />
-                  </FormControl>
-                  <FormDescription>
-                    {t({
-                      id: 'manageChallengesBulkEdit.form.exportablePropertiesDescription',
-                      defaultMessage:
-                        'Comma-separated task properties to include in CSV and GeoJSON exports.',
-                    })}
-                  </FormDescription>
-                </FormItem>
-              )}
-            />
           </FormSection>
 
           <FormSection title={bulkEditFieldLabel(t, 'basemap')}>
@@ -368,26 +333,6 @@ export const BulkEditForm = () => {
                 )}
               />
             )}
-          </FormSection>
-
-          <FormSection title={bulkEditFieldLabel(t, 'dataOriginDate')}>
-            <FormField
-              control={form.control}
-              name="dataOriginDate"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <Input type="date" className="w-auto" {...field} />
-                  </FormControl>
-                  <FormDescription>
-                    {t({
-                      id: 'manageChallengesBulkEdit.form.dataOriginDateDescription',
-                      defaultMessage: 'The date the task data was sourced.',
-                    })}
-                  </FormDescription>
-                </FormItem>
-              )}
-            />
           </FormSection>
 
           <FormSection title={bulkEditFieldLabel(t, 'priorities')}>

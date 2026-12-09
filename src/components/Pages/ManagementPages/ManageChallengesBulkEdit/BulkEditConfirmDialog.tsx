@@ -43,8 +43,6 @@ export const BulkEditConfirmDialog = ({ values, onCancel, onConfirm }: Props) =>
         return current.instruction
       case 'additionalKeywords':
         return normalizeKeywords(current.additionalKeywords)
-      case 'exportableProperties':
-        return current.exportableProperties.trim()
       case 'basemap':
         if (current.basemap === BASEMAP_NONE) {
           return t({
@@ -53,8 +51,6 @@ export const BulkEditConfirmDialog = ({ values, onCancel, onConfirm }: Props) =>
           })
         }
         return current.basemap === BASEMAP_CUSTOM ? current.basemapUrl.trim() : current.basemap
-      case 'dataOriginDate':
-        return current.dataOriginDate
       case 'priorities':
         return [
           `${t({

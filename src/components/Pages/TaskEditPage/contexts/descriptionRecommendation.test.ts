@@ -10,22 +10,17 @@ import {
 const challenge = (fields: Partial<Challenge>) => fields as Challenge
 
 describe('challengeDescriptionText', () => {
-  it('prefers the description, then the blurb, then the instruction', () => {
+  it('prefers the description, then the instruction', () => {
     expect(
-      challengeDescriptionText(
-        challenge({ description: 'Long form', blurb: 'Teaser', instruction: 'Brief' })
-      )
+      challengeDescriptionText(challenge({ description: 'Long form', instruction: 'Brief' }))
     ).toBe('Long form')
-    expect(challengeDescriptionText(challenge({ blurb: 'Teaser', instruction: 'Brief' }))).toBe(
-      'Teaser'
-    )
     expect(challengeDescriptionText(challenge({ instruction: 'Brief' }))).toBe('Brief')
   })
 
   it('skips fields that are present but blank', () => {
-    expect(
-      challengeDescriptionText(challenge({ description: '   ', blurb: '', instruction: 'Brief' }))
-    ).toBe('Brief')
+    expect(challengeDescriptionText(challenge({ description: '   ', instruction: 'Brief' }))).toBe(
+      'Brief'
+    )
   })
 
   it('returns an empty string when there is nothing written and when there is no challenge', () => {

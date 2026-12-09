@@ -99,7 +99,7 @@ const ChallengesTableRow = ({ challenge, actions }: ChallengesTableRowProps) => 
         </Link>
       </TableCell>
       <TableCell className="hidden max-w-[240px] truncate text-fg-muted lg:table-cell">
-        {challenge.blurb || challenge.description || '—'}
+        {challenge.description || '—'}
       </TableCell>
       <TableCell className="hidden text-center text-fg-muted md:table-cell">
         {getDifficultyLabel(t, challenge.difficulty)}

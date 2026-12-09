@@ -339,18 +339,11 @@ export const ManageChallengeDetailContent = () => {
                 )}
               </div>
 
-              {(challengeData?.description || challengeData?.blurb) && (
+              {challengeData?.description && (
                 <div className="space-y-2 px-6 py-4">
-                  {challengeData.description && (
-                    <MarkdownContent shortCodes className="text-pretty text-fg">
-                      {challengeData.description}
-                    </MarkdownContent>
-                  )}
-                  {challengeData.blurb && challengeData.blurb !== challengeData.description && (
-                    <p className="text-pretty text-fg text-sm leading-relaxed">
-                      {challengeData.blurb}
-                    </p>
-                  )}
+                  <MarkdownContent shortCodes className="text-pretty text-fg">
+                    {challengeData.description}
+                  </MarkdownContent>
                 </div>
               )}
 
