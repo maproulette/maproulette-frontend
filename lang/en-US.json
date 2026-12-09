@@ -1474,12 +1474,6 @@
   "manageChallengeEdit.pageTitle": {
     "string": "Challenge Editor"
   },
-  "manageChallengeNew.challengeForm.additionalKeywordsDescription": {
-    "string": "You can optionally provide additional keywords that can be used to aid discovery of your challenge."
-  },
-  "manageChallengeNew.challengeForm.additionalKeywordsLabel": {
-    "string": "Additional Categorization Keywords"
-  },
   "manageChallengeNew.challengeForm.agreementCheckboxLabel": {
     "string": "I have read and understand the OSM Automated Edits code of conduct"
   },
@@ -1515,15 +1509,6 @@
   },
   "manageChallengeNew.challengeForm.basemapUrlLabel": {
     "string": "Custom basemap URL"
-  },
-  "manageChallengeNew.challengeForm.category.other": {
-    "string": "Other"
-  },
-  "manageChallengeNew.challengeForm.categoryDescription": {
-    "string": "Selecting an appropriate category for your challenge can help users discover challenges that match their interests. Choose the Other category if nothing seems appropriate."
-  },
-  "manageChallengeNew.challengeForm.categoryLabel": {
-    "string": "How should your Challenge be Categorized?"
   },
   "manageChallengeNew.challengeForm.changesetSectionDescription": {
     "string": "Pre-filled in the editor when a mapper saves their changes to OpenStreetMap."
@@ -1605,12 +1590,6 @@
   },
   "manageChallengeNew.challengeForm.taskDataTitle": {
     "string": "Task data"
-  },
-  "manageChallengeNew.challengeForm.teamDescription": {
-    "string": "An optional team to own this challenge. Everyone who manages that team can edit it, and the team's image becomes the picture on its card."
-  },
-  "manageChallengeNew.challengeForm.teamNoneAvailable": {
-    "string": "You don't manage any teams yet. Only a team's owners, admins and managers can give it a challenge."
   },
   "manageChallengeNew.challengeForm.updateButton": {
     "string": "Update Challenge"

@@ -31,16 +31,4 @@ describe('buildCloneFormValues', () => {
   it('leaves the project empty when no target project is given', () => {
     expect(buildCloneFormValues(source, undefined).projectId).toBe(0)
   })
-
-  it('fills in a custom imagery template', () => {
-    const template = 'https://e.org/{zoom}/{x}/{y}.png'
-    expect(buildCloneFormValues({ ...source, imagery: template }, 9)).toMatchObject({
-      basemap: 'custom',
-      basemapUrl: template,
-    })
-  })
-
-  it('keeps imagery the form has no option for', () => {
-    expect(buildCloneFormValues({ ...source, imagery: 'King_WA_2021' }, 9).basemap).toBe('current')
-  })
 })

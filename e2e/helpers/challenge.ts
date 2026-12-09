@@ -1,6 +1,5 @@
 import type { APIRequestContext, Page } from '@playwright/test'
 import type { Challenge } from '@/types/Challenge'
-import type { components } from '@/types/openApiTypes'
 import type { components as v3 } from '@/types/openApiV3Types'
 import {
   API_V3_URL,
@@ -12,9 +11,6 @@ import {
   type TestProject,
   uniqueName,
 } from '../fixtures'
-
-export const BASEMAP_IDENTIFIED = 4
-export const BASEMAP_NONE = -1
 
 export const PRIORITY_HIGH = 0
 export const PRIORITY_LOW = 2
@@ -39,17 +35,6 @@ export async function challengeExists(request: APIRequestContext, id: number): P
   if (response.status() === 404) return false
   const body = (await response.json()) as Challenge
   return body.deleted !== true
-}
-
-export async function readChallengeKeywords(
-  request: APIRequestContext,
-  id: number
-): Promise<string[]> {
-  const response = await request.get(`${BACKEND_URL}/api/v2/challenge/${id}/tags`)
-  expect(response.ok()).toBe(true)
-  const tags =
-    (await response.json()) as components['schemas']['org.maproulette.framework.model.Tag'][]
-  return tags.map((tag) => tag.name).sort()
 }
 
 export async function updateChallenge(

@@ -1,15 +1,6 @@
 import type { Page } from '@playwright/test'
-import { challengeTasks } from './fixtures'
-import {
-  BASEMAP_IDENTIFIED,
-  BASEMAP_NONE,
-  expect,
-  pickOption,
-  readChallenge,
-  readChallengeKeywords,
-  test,
-  updateChallenge,
-} from './helpers/challenge'
+import { challengeTasks, runSql } from './fixtures'
+import { expect, pickOption, readChallengeV3, test, updateChallenge } from './helpers/challenge'
 
 async function openEditForm(page: Page, challengeId: number, name: string) {
   await page.goto(`/manage/challenge/${challengeId}/edit`)
@@ -30,7 +21,6 @@ test('editing every field saves each one and the form reloads with them', async 
   page,
   request,
   challenge,
-  team,
 }) => {
   const name = `${challenge.name} (edited)`
   await openEditForm(page, challenge.id, challenge.name)
@@ -39,31 +29,21 @@ test('editing every field saves each one and the form reloads with them', async 
   await page.getByLabel('Description').fill('Edited description.')
   await page.getByLabel('Instructions').fill('Edited instructions for {{name}}.')
   await pickOption(page, 'Difficulty', 'Easy')
-  await pickOption(page, 'How should your Challenge be Categorized?', 'Transit')
-  await page.getByLabel('Additional Categorization Keywords').fill('e2e-edited')
   await page.getByLabel('Changeset comment').fill('Edited changeset')
   await page.getByLabel('Changeset source').fill('Mapillary')
-  await page.getByRole('button', { name: new RegExp(team.name) }).click()
   await pickOption(page, 'Challenge basemap', 'Esri World Imagery')
 
   await saveEdits(page, challenge.id)
 
-  expect(await readChallenge(request, challenge.id)).toMatchObject({
+  expect(await readChallengeV3(request, challenge.id)).toMatchObject({
     name,
     description: 'Edited description.',
     instruction: 'Edited instructions for {{name}}.',
-    difficulty: 1,
-    checkinComment: 'Edited changeset',
-    checkinSource: 'Mapillary',
-    ownerTeamId: team.id,
-    defaultBasemap: BASEMAP_IDENTIFIED,
-    defaultBasemapId: 'Esri World Imagery',
+    difficulty: 'easy',
+    changeset_comment: 'Edited changeset',
+    changeset_source: 'Mapillary',
+    imagery: 'EsriWorldImagery',
   })
-  expect(await readChallengeKeywords(request, challenge.id)).toEqual([
-    'e2e-edited',
-    'public_transport',
-    'railway',
-  ])
   await expect(page.getByRole('complementary')).toContainText('Edited description.')
 
   await openEditForm(page, challenge.id, name)
@@ -73,57 +53,29 @@ test('editing every field saves each one and the form reloads with them', async 
   await expect(page.getByLabel('Changeset source')).toHaveValue('Mapillary')
   await expect(page.getByLabel('Difficulty')).toHaveText('Easy')
   await expect(page.getByLabel('Challenge basemap')).toHaveText('Esri World Imagery')
-  await expect(page.getByLabel('How should your Challenge be Categorized?')).toHaveText('Transit')
-  await expect(page.getByLabel('Additional Categorization Keywords')).toHaveValue('e2e-edited')
-  await expect(page.getByRole('button', { name: new RegExp(team.name) })).toHaveAttribute(
-    'aria-pressed',
-    'true'
-  )
 })
 
 test('renaming a challenge leaves its other settings alone', async ({
   page,
   request,
   challenge,
-  team,
 }) => {
-  await updateChallenge(request, challenge.id, {
-    difficulty: 3,
-    ownerTeamId: team.id,
-    osmIdProperty: '@id',
-    taskBundleIdProperty: 'bundle',
-    defaultBasemap: BASEMAP_IDENTIFIED,
-    defaultBasemapId: 'Bing Aerial',
-    tags: ['natural', 'water', 'e2e-kept'],
-  })
-  const before = await readChallenge(request, challenge.id)
+  await updateChallenge(request, challenge.id, { difficulty: 3 })
+  runSql(`UPDATE challenges SET imagery = 'King_WA_2021' WHERE id = ${challenge.id}`)
+  const before = await readChallengeV3(request, challenge.id)
 
   await openEditForm(page, challenge.id, challenge.name)
   await page.getByLabel('Name').fill(`${challenge.name} renamed`)
   await saveEdits(page, challenge.id)
 
-  const after = await readChallenge(request, challenge.id)
-  expect(after.name).toBe(`${challenge.name} renamed`)
-  expect(after).toMatchObject({
-    description: before.description,
-    instruction: before.instruction,
-    difficulty: 3,
-    checkinComment: before.checkinComment,
-    checkinSource: before.checkinSource,
-    ownerTeamId: team.id,
-    osmIdProperty: '@id',
-    taskBundleIdProperty: 'bundle',
-    defaultBasemap: BASEMAP_IDENTIFIED,
-    defaultBasemapId: 'Bing Aerial',
-    enabled: before.enabled,
-    featured: before.featured,
-    paused: before.paused,
+  const after = await readChallengeV3(request, challenge.id)
+  expect(after).toEqual({
+    ...before,
+    name: `${challenge.name} renamed`,
+    modified_at: after.modified_at,
+    viewer: after.viewer,
   })
-  expect(await readChallengeKeywords(request, challenge.id)).toEqual([
-    'e2e-kept',
-    'natural',
-    'water',
-  ])
+  expect(after.imagery).toBe('King_WA_2021')
 })
 
 test('choosing not to override the basemap clears the stored one', async ({
@@ -131,37 +83,13 @@ test('choosing not to override the basemap clears the stored one', async ({
   request,
   challenge,
 }) => {
-  await updateChallenge(request, challenge.id, {
-    defaultBasemap: BASEMAP_IDENTIFIED,
-    defaultBasemapId: 'Bing Aerial',
-  })
+  runSql(`UPDATE challenges SET imagery = 'Bing' WHERE id = ${challenge.id}`)
 
   await openEditForm(page, challenge.id, challenge.name)
   await pickOption(page, 'Challenge basemap', /Don't override/)
   await saveEdits(page, challenge.id)
 
-  expect((await readChallenge(request, challenge.id)).defaultBasemap).toBe(BASEMAP_NONE)
-})
-
-test('choosing No team hands a team-owned challenge back', async ({
-  page,
-  request,
-  challenge,
-  team,
-}) => {
-  await updateChallenge(request, challenge.id, { ownerTeamId: team.id })
-
-  await openEditForm(page, challenge.id, challenge.name)
-  const noTeam = page.getByRole('button', { name: /No team/ })
-  await expect(page.getByRole('button', { name: new RegExp(team.name) })).toHaveAttribute(
-    'aria-pressed',
-    'true'
-  )
-  await noTeam.click()
-  await expect(noTeam).toHaveAttribute('aria-pressed', 'true')
-  await saveEdits(page, challenge.id)
-
-  expect((await readChallenge(request, challenge.id)).ownerTeamId ?? null).toBeNull()
+  expect((await readChallengeV3(request, challenge.id)).imagery).toBeNull()
 })
 
 test('the edit form shows the task source read-only, links to its tasks page, and keeps the tasks on save', async ({
@@ -181,14 +109,13 @@ test('the edit form shows the task source read-only, links to its tasks page, an
   await saveEdits(page, challenge.id)
 
   expect((await challengeTasks(request, challenge.id)).map((t) => t.id)).toEqual([task.id])
-  const stored = await readChallenge(request, challenge.id)
+  const stored = await readChallengeV3(request, challenge.id)
   expect(stored.description).toBe('Edited with tasks in place.')
-  expect(stored.overpassQL ?? '').toBe('')
-  expect(stored.remoteGeoJson ?? '').toBe('')
+  expect(stored.metadata).toEqual({})
 })
 
 test('an edit with a required field emptied is not saved', async ({ page, request, challenge }) => {
-  const before = await readChallenge(request, challenge.id)
+  const before = await readChallengeV3(request, challenge.id)
   await openEditForm(page, challenge.id, challenge.name)
 
   await page.getByLabel('Instructions').fill('')
@@ -200,9 +127,9 @@ test('an edit with a required field emptied is not saved', async ({ page, reques
   await expect(page.getByRole('button', { name: '2 fields need attention' })).toBeVisible()
   await expect(page).toHaveURL(/\/edit$/)
 
-  const after = await readChallenge(request, challenge.id)
+  const after = await readChallengeV3(request, challenge.id)
   expect(after.instruction).toBe(before.instruction)
-  expect(after.checkinSource).toBe(before.checkinSource)
+  expect(after.changeset_source).toBe(before.changeset_source)
 })
 
 test('cancelling an edit returns to the challenge without saving', async ({
@@ -216,7 +143,7 @@ test('cancelling an edit returns to the challenge without saving', async ({
   await page.getByRole('button', { name: 'Cancel' }).click()
 
   await expect(page).toHaveURL(new RegExp(`/manage/challenge/${challenge.id}$`))
-  expect((await readChallenge(request, challenge.id)).name).toBe(challenge.name)
+  expect((await readChallengeV3(request, challenge.id)).name).toBe(challenge.name)
 })
 
 test('the update button stays disabled until something changes', async ({ page, challenge }) => {
