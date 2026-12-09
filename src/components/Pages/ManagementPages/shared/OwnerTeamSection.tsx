@@ -8,6 +8,7 @@ import { resolveTeamImageUrl } from '@/api/urls'
 import { FormField, FormItem, FormMessage } from '@/components/ui/Form'
 import { FormSection } from '@/components/ui/FormSection'
 import { Skeleton } from '@/components/ui/Skeleton'
+import { useAdminOnly } from '@/contexts/ManageAccessContext'
 import { useIntl } from '@/i18n'
 import { cn } from '@/lib/utils'
 import type { ManagedTeam } from '@/types/Team'
@@ -99,6 +100,7 @@ export const OwnerTeamSection = ({
 }) => {
   const form = useFormContext<{ ownerTeamId: number | null }>()
   const { t } = useIntl()
+  const blocked = useAdminOnly(true)
   const { data: teams, isLoading, isError } = useQuery(managedTeamsOptions())
 
   const options = teams ?? []
@@ -128,30 +130,35 @@ export const OwnerTeamSection = ({
               </p>
             ) : (
               <div className="space-y-3">
-                <ul className={TILE_GRID}>
-                  <TeamTile
-                    label={t({
-                      id: 'ownerTeam.noneOption',
-                      defaultMessage: 'No team',
-                    })}
-                    selected={field.value == null}
-                    onSelect={() => field.onChange(null)}
-                  >
-                    <UsersRound className="h-6 w-6 text-fg-subtle" aria-hidden="true" />
-                  </TeamTile>
-
-                  {options.map((managed) => (
+                <fieldset
+                  disabled={blocked}
+                  className="m-0 min-w-0 border-0 p-0 disabled:opacity-60"
+                >
+                  <ul className={TILE_GRID}>
                     <TeamTile
-                      key={managed.team.id}
-                      label={managed.team.name}
-                      caption={managed.roleName}
-                      selected={field.value === managed.team.id}
-                      onSelect={() => field.onChange(managed.team.id)}
+                      label={t({
+                        id: 'ownerTeam.noneOption',
+                        defaultMessage: 'No team',
+                      })}
+                      selected={field.value == null}
+                      onSelect={() => field.onChange(null)}
                     >
-                      <TeamArt team={managed} />
+                      <UsersRound className="h-6 w-6 text-fg-subtle" aria-hidden="true" />
                     </TeamTile>
-                  ))}
-                </ul>
+
+                    {options.map((managed) => (
+                      <TeamTile
+                        key={managed.team.id}
+                        label={managed.team.name}
+                        caption={managed.roleName}
+                        selected={field.value === managed.team.id}
+                        onSelect={() => field.onChange(managed.team.id)}
+                      >
+                        <TeamArt team={managed} />
+                      </TeamTile>
+                    ))}
+                  </ul>
+                </fieldset>
 
                 {options.length === 0 && (
                   <p className="rounded-lg border border-line border-dashed p-3 text-fg-muted text-sm">

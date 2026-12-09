@@ -17,6 +17,7 @@ import {
 import { useManageActionErrors } from '@/components/Pages/ManagementPages/shared/useManageActionErrors'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
+import { canAdminChallenge } from '@/lib/challengePermissions'
 import { isSuperUser } from '@/lib/SuperAdminGuard'
 import type { ChallengeListing } from '@/types/Challenge'
 
@@ -47,6 +48,8 @@ export interface ManageChallengesContextType {
   deleteChallengeId: number | null
   setDeleteChallengeId: (id: number | null) => void
   confirmDeleteChallenge: () => void
+
+  canAdminChallenge: (challenge: ChallengeListing) => boolean
 
   // Actions
   toggleChallengePin: (challengeId: number) => void
@@ -82,6 +85,15 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
     [managedProjects]
   )
   const pinnedChallengeIds = useMemo(() => getPinnedChallengeIds(user), [user])
+  const projectOwnerTeamIds = useMemo(
+    () => new Map(managedProjects?.map((p) => [p.id, p.ownerTeamId]) ?? []),
+    [managedProjects]
+  )
+  const canAdminListedChallenge = useCallback(
+    (challenge: ChallengeListing) =>
+      canAdminChallenge(user, challenge, projectOwnerTeamIds.get(challenge.parent)),
+    [user, projectOwnerTeamIds]
+  )
   const canList =
     !!user &&
     (superUser || managedProjectIds.length > 0) &&
@@ -211,6 +223,7 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
       deleteChallengeId,
       setDeleteChallengeId,
       confirmDeleteChallenge,
+      canAdminChallenge: canAdminListedChallenge,
       toggleChallengePin,
       toggleChallengeEnabled,
       togglePaused,
@@ -230,6 +243,7 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
       onlyPinned,
       deleteChallengeId,
       confirmDeleteChallenge,
+      canAdminListedChallenge,
       toggleChallengePin,
       toggleChallengeEnabled,
       togglePaused,

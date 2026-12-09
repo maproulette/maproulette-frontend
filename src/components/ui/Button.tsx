@@ -2,6 +2,7 @@ import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 import type * as React from 'react'
 
+import { useAdminOnly } from '@/contexts/ManageAccessContext'
 import { cn } from '@/lib/utils'
 
 export const buttonVariants = cva(
@@ -39,17 +40,22 @@ export const Button = ({
   variant,
   size,
   asChild = false,
+  adminOnly,
+  disabled,
   ...props
 }: React.ComponentProps<'button'> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
+    adminOnly?: boolean
   }) => {
   const Comp = asChild ? Slot : 'button'
+  const blocked = useAdminOnly(adminOnly)
 
   return (
     <Comp
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
+      disabled={disabled || blocked}
       {...props}
     />
   )

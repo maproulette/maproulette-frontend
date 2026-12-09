@@ -10,6 +10,7 @@ interface QuickActionButtonProps {
   activeClassName: string
   onClick: () => void
   className?: string
+  adminOnly?: boolean
 }
 
 const QuickActionButton = ({
@@ -19,10 +20,12 @@ const QuickActionButton = ({
   activeClassName,
   onClick,
   className,
+  adminOnly,
 }: QuickActionButtonProps) => (
   <Button
     variant="ghost"
     size="icon"
+    adminOnly={adminOnly}
     className={cn('h-8 w-8', className)}
     onClick={(e) => {
       e.preventDefault()
@@ -114,9 +117,11 @@ export const ArchiveButton = ({
 export const DiscoverableButton = ({
   enabled,
   onClick,
+  adminOnly,
 }: {
   enabled: boolean
   onClick: () => void
+  adminOnly?: boolean
 }) => {
   const { t } = useIntl()
   return (
@@ -130,6 +135,7 @@ export const DiscoverableButton = ({
       icon={enabled ? Eye : EyeOff}
       activeClassName="text-success"
       onClick={onClick}
+      adminOnly={adminOnly}
     />
   )
 }

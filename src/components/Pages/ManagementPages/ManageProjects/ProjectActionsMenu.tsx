@@ -94,6 +94,7 @@ export const ProjectActionsMenu = ({ project }: ProjectActionsMenuProps) => {
         )}
         {projectId != null && (
           <DropdownMenuItem
+            adminOnly
             onClick={() => handleDeleteProject(projectId, project.displayName || project.name)}
             variant="destructive"
             className="flex cursor-pointer items-center gap-2"

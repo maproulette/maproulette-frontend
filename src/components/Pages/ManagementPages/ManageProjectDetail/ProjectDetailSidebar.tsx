@@ -130,6 +130,7 @@ export const ProjectDetailSidebar = () => {
                   : t({ id: 'common.archiveProject', defaultMessage: 'Archive project' })}
               </Button>
               <Button
+                adminOnly
                 variant="outline"
                 size="sm"
                 onClick={handleToggleEnabled}
@@ -146,6 +147,7 @@ export const ProjectDetailSidebar = () => {
                       defaultMessage: 'Enable project',
                     })}
               </Button>
+
               <Button
                 variant="outline"
                 size="sm"
@@ -159,6 +161,7 @@ export const ProjectDetailSidebar = () => {
                 })}
               </Button>
               <Button
+                adminOnly
                 variant="outline"
                 size="sm"
                 onClick={() => setDeleteProjectConfirm(true)}

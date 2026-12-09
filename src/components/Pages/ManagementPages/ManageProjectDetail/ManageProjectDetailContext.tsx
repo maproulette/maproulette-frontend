@@ -23,6 +23,7 @@ import { useManageActionErrors } from '@/components/Pages/ManagementPages/shared
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useSetPageTitle } from '@/contexts/ChromeContext'
 import { useRowSelection } from '@/hooks/useRowSelection'
+import { canAdminChallenge } from '@/lib/challengePermissions'
 import type { Challenge } from '@/types/Challenge'
 import type { Project } from '@/types/Project'
 
@@ -37,6 +38,7 @@ export interface ManageProjectDetailContextType {
   filteredChallenges: Challenge[]
   challengeSummary: { total: number; enabled: number; tasksRemaining: number }
   pinnedChallengeIds: number[]
+  canAdminChallenge: (challenge: Challenge) => boolean
 
   // Filter state
   searchQuery: string
@@ -164,6 +166,10 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
   }, [challenges])
 
   const project = projectData as Project | undefined
+  const canAdminChallengeInProject = useCallback(
+    (challenge: Challenge) => canAdminChallenge(user, challenge, projectData?.ownerTeamId),
+    [user, projectData?.ownerTeamId]
+  )
 
   // All useCallback hooks below are stored in the context value — stable references
   // prevent all context consumers from re-rendering on every provider render.
@@ -291,6 +297,7 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
       filteredChallenges,
       challengeSummary,
       pinnedChallengeIds,
+      canAdminChallenge: canAdminChallengeInProject,
       searchQuery,
       setSearchQuery,
       onlyDiscoverable,
@@ -332,6 +339,7 @@ export const ManageProjectDetailProvider = ({ children }: { children: ReactNode 
       filteredChallenges,
       challengeSummary,
       pinnedChallengeIds,
+      canAdminChallengeInProject,
       searchQuery,
       onlyDiscoverable,
       onlyArchived,

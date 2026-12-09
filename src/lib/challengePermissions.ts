@@ -44,7 +44,18 @@ export const canManageChallenge = (
   projectOwnerTeamId?: number | null
 ) => atLeast(challengeRole(user, challenge, projectOwnerTeamId), PROJECT_ROLE.write)
 
+export const canAdminChallenge = (
+  user: User | null | undefined,
+  challenge: ChallengeRef | null | undefined,
+  projectOwnerTeamId?: number | null
+) => atLeast(challengeRole(user, challenge, projectOwnerTeamId), PROJECT_ROLE.admin)
+
 export const canManageProject = (
   user: User | null | undefined,
   project: ProjectRef | null | undefined
 ) => atLeast(projectRole(user, project), PROJECT_ROLE.write)
+
+export const canAdminProject = (
+  user: User | null | undefined,
+  project: ProjectRef | null | undefined
+) => atLeast(projectRole(user, project), PROJECT_ROLE.admin)

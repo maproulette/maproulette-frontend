@@ -11,10 +11,10 @@ import {
   Pin,
   Play,
   Plus,
-  Trash2,
   User,
 } from 'lucide-react'
 import { useState } from 'react'
+import { DeleteChallengeMenuItem } from '@/components/Pages/ManagementPages/shared/ChallengeAdminMenuItems'
 import { ManageListNav } from '@/components/Pages/ManagementPages/shared/ManageListNav'
 import {
   ArchiveButton,
@@ -47,6 +47,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/DropdownMenu'
 import { useSetHeaderActions } from '@/contexts/ChromeContext'
+import { ManageAccessProvider } from '@/contexts/ManageAccessContext'
 import { useIntl } from '@/i18n'
 import { isStartableChallengeStatus } from '@/lib/challengeStatus'
 import { cn } from '@/lib/utils'
@@ -80,6 +81,7 @@ export const ManageChallengesContent = () => {
     toggleChallengeEnabled,
     togglePaused,
     archiveChallenge,
+    canAdminChallenge,
   } = useManageChallengesContext()
 
   const [showPanel, setShowPanel] = useState(true)
@@ -96,110 +98,108 @@ export const ManageChallengesContent = () => {
   const buildChallengeActions = (challenge: ChallengeListing, isPinned: boolean) => {
     const canStart = isStartableChallengeStatus(challenge.status)
     return (
-      <div className="flex items-center gap-1">
-        {challenge.id != null && (
-          <PauseButton paused={challenge.paused ?? false} onClick={() => togglePaused(challenge)} />
-        )}
-        {challenge.id != null && (
-          <ArchiveButton
-            archived={challenge.isArchived ?? false}
-            onClick={() => archiveChallenge(challenge)}
-          />
-        )}
-        {challenge.id != null && (
-          <PinButton
-            pinned={isPinned}
-            entity="challenge"
-            onClick={() => toggleChallengePin(challenge.id)}
-          />
-        )}
-        {challenge.id != null && (
-          <DiscoverableButton
-            enabled={challenge.enabled ?? false}
-            onClick={() => toggleChallengeEnabled(challenge)}
-          />
-        )}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="h-8 w-8">
-              <MoreHorizontal className="h-4 w-4" />
-              <span className="sr-only">
-                {t({ id: 'common.openMenu', defaultMessage: 'Open menu' })}
-              </span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {canStart && (
-              <DropdownMenuItem asChild>
-                <Link
-                  to="/challenge/$challengeId"
-                  params={{ challengeId: String(challenge.id) }}
-                  className="flex cursor-pointer items-center gap-2"
-                >
-                  <Play className="h-4 w-4" />
-                  {t({ id: 'common.startChallenge', defaultMessage: 'Start challenge' })}
-                </Link>
-              </DropdownMenuItem>
-            )}
-            <DropdownMenuItem asChild>
-              <Link
-                to="/manage/challenge/$challengeId/edit"
-                params={{ challengeId: String(challenge.id) }}
-                className="flex cursor-pointer items-center gap-2"
-              >
-                <Pencil className="h-4 w-4" />
-                {t({ id: 'common.editChallenge', defaultMessage: 'Edit challenge' })}
-              </Link>
-            </DropdownMenuItem>
-            {challenge.id != null && (
-              <DropdownMenuItem
-                onClick={() => archiveChallenge(challenge)}
-                className="flex cursor-pointer items-center gap-2"
-              >
-                <Archive className="h-4 w-4" />
-                {challenge.isArchived
-                  ? t({ id: 'common.unarchiveChallenge', defaultMessage: 'Unarchive challenge' })
-                  : t({ id: 'common.archiveChallenge', defaultMessage: 'Archive challenge' })}
-              </DropdownMenuItem>
-            )}
-            {challenge.id != null && (
-              <DropdownMenuItem asChild>
-                <Link
-                  to="/manage/challenge/$challengeId/tasks"
-                  params={{ challengeId: String(challenge.id) }}
-                  className="flex cursor-pointer items-center gap-2"
-                >
-                  <Hammer className="h-4 w-4" />
-                  {t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
-                </Link>
-              </DropdownMenuItem>
-            )}
-            <DropdownMenuItem
-              onClick={() => {
-                const url = `${window.location.origin}/challenge/${challenge.id}`
-                void navigator.clipboard.writeText(url)
-              }}
-              className="flex cursor-pointer items-center gap-2"
-            >
-              <Copy className="h-4 w-4" />
-              {t({ id: 'common.copyUrl', defaultMessage: 'Copy URL' })}
-            </DropdownMenuItem>
-            {challenge.id != null && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => setDeleteChallengeId(challenge.id)}
-                  variant="destructive"
-                  className="flex cursor-pointer items-center gap-2"
-                >
-                  <Trash2 className="h-4 w-4" />
-                  {t({ id: 'common.deleteChallenge', defaultMessage: 'Delete challenge' })}
+      <ManageAccessProvider canAdmin={canAdminChallenge(challenge)}>
+        <div className="flex items-center gap-1">
+          {challenge.id != null && (
+            <PauseButton
+              paused={challenge.paused ?? false}
+              onClick={() => togglePaused(challenge)}
+            />
+          )}
+          {challenge.id != null && (
+            <ArchiveButton
+              archived={challenge.isArchived ?? false}
+              onClick={() => archiveChallenge(challenge)}
+            />
+          )}
+          {challenge.id != null && (
+            <PinButton
+              pinned={isPinned}
+              entity="challenge"
+              onClick={() => toggleChallengePin(challenge.id)}
+            />
+          )}
+          {challenge.id != null && (
+            <DiscoverableButton
+              enabled={challenge.enabled ?? false}
+              onClick={() => toggleChallengeEnabled(challenge)}
+            />
+          )}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-8 w-8">
+                <MoreHorizontal className="h-4 w-4" />
+                <span className="sr-only">
+                  {t({ id: 'common.openMenu', defaultMessage: 'Open menu' })}
+                </span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {canStart && (
+                <DropdownMenuItem asChild>
+                  <Link
+                    to="/challenge/$challengeId"
+                    params={{ challengeId: String(challenge.id) }}
+                    className="flex cursor-pointer items-center gap-2"
+                  >
+                    <Play className="h-4 w-4" />
+                    {t({ id: 'common.startChallenge', defaultMessage: 'Start challenge' })}
+                  </Link>
                 </DropdownMenuItem>
-              </>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
+              )}
+              <DropdownMenuItem asChild>
+                <Link
+                  to="/manage/challenge/$challengeId/edit"
+                  params={{ challengeId: String(challenge.id) }}
+                  className="flex cursor-pointer items-center gap-2"
+                >
+                  <Pencil className="h-4 w-4" />
+                  {t({ id: 'common.editChallenge', defaultMessage: 'Edit challenge' })}
+                </Link>
+              </DropdownMenuItem>
+              {challenge.id != null && (
+                <DropdownMenuItem
+                  onClick={() => archiveChallenge(challenge)}
+                  className="flex cursor-pointer items-center gap-2"
+                >
+                  <Archive className="h-4 w-4" />
+                  {challenge.isArchived
+                    ? t({ id: 'common.unarchiveChallenge', defaultMessage: 'Unarchive challenge' })
+                    : t({ id: 'common.archiveChallenge', defaultMessage: 'Archive challenge' })}
+                </DropdownMenuItem>
+              )}
+              {challenge.id != null && (
+                <DropdownMenuItem asChild>
+                  <Link
+                    to="/manage/challenge/$challengeId/tasks"
+                    params={{ challengeId: String(challenge.id) }}
+                    className="flex cursor-pointer items-center gap-2"
+                  >
+                    <Hammer className="h-4 w-4" />
+                    {t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
+                  </Link>
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem
+                onClick={() => {
+                  const url = `${window.location.origin}/challenge/${challenge.id}`
+                  void navigator.clipboard.writeText(url)
+                }}
+                className="flex cursor-pointer items-center gap-2"
+              >
+                <Copy className="h-4 w-4" />
+                {t({ id: 'common.copyUrl', defaultMessage: 'Copy URL' })}
+              </DropdownMenuItem>
+              {challenge.id != null && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DeleteChallengeMenuItem onDelete={() => setDeleteChallengeId(challenge.id)} />
+                </>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </ManageAccessProvider>
     )
   }
 

@@ -11,6 +11,7 @@ import { useUpdateUserSettings } from '@/api/user'
 import { useManageActionErrors } from '@/components/Pages/ManagementPages/shared/useManageActionErrors'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
+import { canAdminProject } from '@/lib/challengePermissions'
 import type { Project } from '@/types/Project'
 import { buildPropertiesWithPinnedProjects, getPinnedProjectIds } from './pinnedProjects'
 import { useProjectChallengeCounts } from './useProjectChallengeCounts'
@@ -129,6 +130,8 @@ const useManageProjectsState = () => {
     [user, pinnedProjectIds, updateSettingsMutation]
   )
 
+  const canAdmin = useCallback((project: Project) => canAdminProject(user, project), [user])
+
   const loadMore = useCallback(() => {
     void fetchNextPage()
   }, [fetchNextPage])
@@ -164,6 +167,7 @@ const useManageProjectsState = () => {
       handleDeleteProject,
       confirmDeleteProject,
       setDeleteProjectConfirm,
+      canAdmin,
     }),
     [
       projects,
@@ -187,6 +191,7 @@ const useManageProjectsState = () => {
       deleteProjectConfirm,
       handleDeleteProject,
       confirmDeleteProject,
+      canAdmin,
     ]
   )
 }

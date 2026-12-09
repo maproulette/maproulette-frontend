@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/Select'
 import { Separator } from '@/components/ui/Separator'
+import { useAdminOnly } from '@/contexts/ManageAccessContext'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { useIntl } from '@/i18n'
 import { logger } from '@/lib/logger'
@@ -89,6 +90,7 @@ export const ManagersPanel = ({
   removeTeam,
 }: ManagersPanelProps) => {
   const { t } = useIntl()
+  const blocked = useAdminOnly(true)
 
   const [userQuery, setUserQuery] = useState('')
   const [newRole, setNewRole] = useState<number>(PROJECT_ROLE.write)
@@ -141,152 +143,157 @@ export const ManagersPanel = ({
       </div>
       {description && <p className="text-fg-muted text-xs">{description}</p>}
 
-      {isLoading ? (
-        <Loader message={t({ id: 'managers.loading', defaultMessage: 'Loading managers...' })} />
-      ) : (
+      <fieldset
+        disabled={blocked}
+        className="m-0 min-w-0 space-y-3 border-0 p-0 disabled:opacity-60"
+      >
+        {isLoading ? (
+          <Loader message={t({ id: 'managers.loading', defaultMessage: 'Loading managers...' })} />
+        ) : (
+          <ul className="space-y-2">
+            {(managers ?? []).map((manager) => (
+              <li key={manager.userId} className="flex items-center gap-2">
+                <Avatar className="size-7">
+                  <AvatarImage src={manager.avatarURL} alt={manager.name} />
+                  <AvatarFallback>{initials(manager.name)}</AvatarFallback>
+                </Avatar>
+                <span className="min-w-0 flex-1 truncate text-sm">
+                  <OsmUserLink username={manager.name} className="hover:underline" />
+                </span>
+                <RoleSelect
+                  value={manager.role}
+                  disabled={isSettingRole}
+                  onChange={(role) => setUserRole(manager.userId, role)}
+                />
+                <button
+                  type="button"
+                  className="rounded p-1.5 text-fg-subtle hover:text-danger"
+                  onClick={() => removeUser(manager)}
+                  aria-label={t(
+                    { id: 'common.removeWithName', defaultMessage: 'Remove {name}' },
+                    { name: manager.name }
+                  )}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </li>
+            ))}
+            {managers?.length === 0 && (
+              <li className="text-fg-muted text-sm">
+                {t({ id: 'managers.none', defaultMessage: 'No managers yet.' })}
+              </li>
+            )}
+          </ul>
+        )}
+
+        <div className="space-y-2">
+          <Label htmlFor={addManagerId}>
+            {t({ id: 'managers.addLabel', defaultMessage: 'Add a manager' })}
+          </Label>
+          <div className="flex gap-2">
+            <Input
+              id={addManagerId}
+              value={userQuery}
+              onChange={(e) => setUserQuery(e.target.value)}
+              placeholder={t({
+                id: 'managers.searchPlaceholder',
+                defaultMessage: 'OpenStreetMap username',
+              })}
+            />
+            <RoleSelect value={newRole} onChange={setNewRole} />
+          </div>
+          {userQuery.length > 2 && (
+            <ul className="max-h-40 overflow-y-auto rounded-md border border-line">
+              {(userMatches ?? []).map((match) => (
+                <li key={match.id}>
+                  <button
+                    type="button"
+                    className="flex w-full items-center gap-2 px-2 py-1.5 text-left text-sm hover:bg-muted"
+                    onClick={() => handleAddUser(match.id, match.displayName)}
+                  >
+                    <UserPlus className="h-3.5 w-3.5 text-fg-subtle" />
+                    {match.displayName}
+                  </button>
+                </li>
+              ))}
+              {userMatches?.length === 0 && (
+                <li className="px-2 py-1.5 text-fg-muted text-sm">
+                  {t({ id: 'managers.noMatches', defaultMessage: 'No matching users' })}
+                </li>
+              )}
+            </ul>
+          )}
+        </div>
+
+        <Separator />
+        <h4 className="font-medium text-fg text-sm">
+          {t({ id: 'common.teams', defaultMessage: 'Teams' })}
+        </h4>
+        <p className="text-fg-muted text-xs">
+          {t({
+            id: 'managers.teamsDescription',
+            defaultMessage:
+              'Team owners and admins get admin access, and team managers get write access. Other team members get no access.',
+          })}
+        </p>
         <ul className="space-y-2">
-          {(managers ?? []).map((manager) => (
-            <li key={manager.userId} className="flex items-center gap-2">
-              <Avatar className="size-7">
-                <AvatarImage src={manager.avatarURL} alt={manager.name} />
-                <AvatarFallback>{initials(manager.name)}</AvatarFallback>
-              </Avatar>
-              <span className="min-w-0 flex-1 truncate text-sm">
-                <OsmUserLink username={manager.name} className="hover:underline" />
-              </span>
-              <RoleSelect
-                value={manager.role}
-                disabled={isSettingRole}
-                onChange={(role) => setUserRole(manager.userId, role)}
-              />
+          {(teams ?? []).map((team) => (
+            <li key={team.id} className="flex items-center gap-2">
+              <Users className="h-4 w-4 shrink-0 text-fg-subtle" />
+              <span className="min-w-0 flex-1 truncate text-sm">{team.name}</span>
               <button
                 type="button"
                 className="rounded p-1.5 text-fg-subtle hover:text-danger"
-                onClick={() => removeUser(manager)}
+                onClick={() => removeTeam(team.id)}
                 aria-label={t(
                   { id: 'common.removeWithName', defaultMessage: 'Remove {name}' },
-                  { name: manager.name }
+                  { name: team.name }
                 )}
               >
                 <Trash2 className="h-4 w-4" />
               </button>
             </li>
           ))}
-          {managers?.length === 0 && (
+          {teams?.length === 0 && (
             <li className="text-fg-muted text-sm">
-              {t({ id: 'managers.none', defaultMessage: 'No managers yet.' })}
+              {t({ id: 'managers.noTeams', defaultMessage: 'No teams yet.' })}
             </li>
           )}
         </ul>
-      )}
 
-      <div className="space-y-2">
-        <Label htmlFor={addManagerId}>
-          {t({ id: 'managers.addLabel', defaultMessage: 'Add a manager' })}
-        </Label>
-        <div className="flex gap-2">
+        <div className="space-y-2">
+          <Label htmlFor={addTeamId}>
+            {t({ id: 'managers.addTeamLabel', defaultMessage: 'Add a team' })}
+          </Label>
           <Input
-            id={addManagerId}
-            value={userQuery}
-            onChange={(e) => setUserQuery(e.target.value)}
-            placeholder={t({
-              id: 'managers.searchPlaceholder',
-              defaultMessage: 'OpenStreetMap username',
-            })}
+            id={addTeamId}
+            value={teamQuery}
+            onChange={(e) => setTeamQuery(e.target.value)}
+            placeholder={t({ id: 'managers.teamSearchPlaceholder', defaultMessage: 'Team name' })}
           />
-          <RoleSelect value={newRole} onChange={setNewRole} />
-        </div>
-        {userQuery.length > 2 && (
-          <ul className="max-h-40 overflow-y-auto rounded-md border border-line">
-            {(userMatches ?? []).map((match) => (
-              <li key={match.id}>
-                <button
-                  type="button"
-                  className="flex w-full items-center gap-2 px-2 py-1.5 text-left text-sm hover:bg-muted"
-                  onClick={() => handleAddUser(match.id, match.displayName)}
-                >
-                  <UserPlus className="h-3.5 w-3.5 text-fg-subtle" />
-                  {match.displayName}
-                </button>
-              </li>
-            ))}
-            {userMatches?.length === 0 && (
-              <li className="px-2 py-1.5 text-fg-muted text-sm">
-                {t({ id: 'managers.noMatches', defaultMessage: 'No matching users' })}
-              </li>
-            )}
-          </ul>
-        )}
-      </div>
-
-      <Separator />
-      <h4 className="font-medium text-fg text-sm">
-        {t({ id: 'common.teams', defaultMessage: 'Teams' })}
-      </h4>
-      <p className="text-fg-muted text-xs">
-        {t({
-          id: 'managers.teamsDescription',
-          defaultMessage:
-            'Team owners and admins get admin access, and team managers get write access. Other team members get no access.',
-        })}
-      </p>
-      <ul className="space-y-2">
-        {(teams ?? []).map((team) => (
-          <li key={team.id} className="flex items-center gap-2">
-            <Users className="h-4 w-4 shrink-0 text-fg-subtle" />
-            <span className="min-w-0 flex-1 truncate text-sm">{team.name}</span>
-            <button
-              type="button"
-              className="rounded p-1.5 text-fg-subtle hover:text-danger"
-              onClick={() => removeTeam(team.id)}
-              aria-label={t(
-                { id: 'common.removeWithName', defaultMessage: 'Remove {name}' },
-                { name: team.name }
+          {teamQuery.length > 2 && (
+            <ul className="max-h-40 overflow-y-auto rounded-md border border-line">
+              {newTeamMatches.map((match) => (
+                <li key={match.id}>
+                  <button
+                    type="button"
+                    className="flex w-full items-center gap-2 px-2 py-1.5 text-left text-sm hover:bg-muted"
+                    onClick={() => handleAddTeam(match.id, match.name)}
+                  >
+                    <Users className="h-3.5 w-3.5 text-fg-subtle" />
+                    {match.name}
+                  </button>
+                </li>
+              ))}
+              {newTeamMatches.length === 0 && (
+                <li className="px-2 py-1.5 text-fg-muted text-sm">
+                  {t({ id: 'managers.noTeamMatches', defaultMessage: 'No matching teams' })}
+                </li>
               )}
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
-          </li>
-        ))}
-        {teams?.length === 0 && (
-          <li className="text-fg-muted text-sm">
-            {t({ id: 'managers.noTeams', defaultMessage: 'No teams yet.' })}
-          </li>
-        )}
-      </ul>
-
-      <div className="space-y-2">
-        <Label htmlFor={addTeamId}>
-          {t({ id: 'managers.addTeamLabel', defaultMessage: 'Add a team' })}
-        </Label>
-        <Input
-          id={addTeamId}
-          value={teamQuery}
-          onChange={(e) => setTeamQuery(e.target.value)}
-          placeholder={t({ id: 'managers.teamSearchPlaceholder', defaultMessage: 'Team name' })}
-        />
-        {teamQuery.length > 2 && (
-          <ul className="max-h-40 overflow-y-auto rounded-md border border-line">
-            {newTeamMatches.map((match) => (
-              <li key={match.id}>
-                <button
-                  type="button"
-                  className="flex w-full items-center gap-2 px-2 py-1.5 text-left text-sm hover:bg-muted"
-                  onClick={() => handleAddTeam(match.id, match.name)}
-                >
-                  <Users className="h-3.5 w-3.5 text-fg-subtle" />
-                  {match.name}
-                </button>
-              </li>
-            ))}
-            {newTeamMatches.length === 0 && (
-              <li className="px-2 py-1.5 text-fg-muted text-sm">
-                {t({ id: 'managers.noTeamMatches', defaultMessage: 'No matching teams' })}
-              </li>
-            )}
-          </ul>
-        )}
-      </div>
+            </ul>
+          )}
+        </div>
+      </fieldset>
     </div>
   )
 }

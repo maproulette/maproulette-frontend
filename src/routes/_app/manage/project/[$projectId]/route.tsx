@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { projectOptions } from '@/api/project'
 import { whoamiOptions } from '@/api/user'
-import { canManageProject } from '@/lib/challengePermissions'
+import { canAdminProject, canManageProject } from '@/lib/challengePermissions'
 import { ForbiddenError, requireIds } from '@/lib/routeParams'
 
 export const Route = createFileRoute('/_app/manage/project/$projectId')({
@@ -12,6 +12,7 @@ export const Route = createFileRoute('/_app/manage/project/$projectId')({
       queryClient.ensureQueryData(projectOptions(Number(params.projectId))),
     ])
     if (!canManageProject(user, project)) throw new ForbiddenError()
+    return { canAdmin: canAdminProject(user, project) }
   },
   head: () => ({
     meta: [

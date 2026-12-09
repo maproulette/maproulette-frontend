@@ -207,7 +207,7 @@ export const ProjectForm = ({ project, onSubmit, onCancel }: ProjectFormProps) =
                     </FormDescription>
                   </div>
                   <FormControl>
-                    <Switch checked={field.value} onCheckedChange={field.onChange} />
+                    <Switch adminOnly checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
                 </FormItem>
               )}

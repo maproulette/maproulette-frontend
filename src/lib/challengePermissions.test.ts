@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { Challenge } from '@/types/Challenge'
 import type { User } from '@/types/User'
-import { canManageChallenge, canManageProject } from './challengePermissions.ts'
+import {
+  canAdminChallenge,
+  canAdminProject,
+  canManageChallenge,
+  canManageProject,
+} from './challengePermissions.ts'
 
 const ROLE_SUPER_USER = -1
 const ROLE_ADMIN = 1
@@ -275,5 +280,31 @@ describe('canManageProject', () => {
     ['nobody', null, project, false],
   ])('%s', (_label, user, target, expected) => {
     expect(canManageProject(user, target)).toBe(expected)
+  })
+})
+
+describe('admin-level checks', () => {
+  const project = { id: 10, ownerTeamId: 77 }
+  const roleInTeam = (role: number) => ({ role, targetId: 77, targetType: TYPE_GROUP })
+
+  it.each([
+    ['a super user', makeUser({ osmId: 1, grants: [{ role: ROLE_SUPER_USER }] }), true],
+    ['a project admin', makeUser({ osmId: 1, grants: [{ role: ROLE_ADMIN, targetId: 10 }] }), true],
+    ['an admin of the owning team', makeUser({ osmId: 1, grants: [roleInTeam(ROLE_ADMIN)] }), true],
+    [
+      'a project writer',
+      makeUser({ osmId: 1, grants: [{ role: ROLE_WRITE_ACCESS, targetId: 10 }] }),
+      false,
+    ],
+    [
+      'a manager of the owning team',
+      makeUser({ osmId: 1, grants: [roleInTeam(ROLE_WRITE_ACCESS)] }),
+      false,
+    ],
+  ])('%s', (_label, user, expected) => {
+    expect(canAdminProject(user, project)).toBe(expected)
+    expect(
+      canAdminChallenge(user, makeChallenge({ owner: 999, parent: 10, id: 500, ownerTeamId: 77 }))
+    ).toBe(expected)
   })
 })
