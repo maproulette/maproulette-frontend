@@ -30,7 +30,8 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report",
     "i18n:extract": "formatjs extract 'src/**/*.{ts,tsx}' --ignore 'src/**/*.test.{ts,tsx}' --ignore 'src/**/*.d.ts' --additional-function-names t --format transifex --preserve-whitespace --throws --out-file lang/en-US.json",
-    "i18n:check": "npm run i18n:extract && git diff --exit-code -- lang/en-US.json"
+    "i18n:check": "npm run i18n:extract && git diff --exit-code -- lang/en-US.json",
+    "imagery": "node scripts/build-imagery.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -86,6 +87,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.2.4",
     "@formatjs/cli": "^6.16.34",
+    "@openstreetmap/editor-layer-index": "github:osmlab/editor-layer-index#gh-pages",
     "@playwright/test": "^1.64.0",
     "@storybook/addon-a11y": "^10.6.0",
     "@storybook/addon-docs": "^10.6.0",

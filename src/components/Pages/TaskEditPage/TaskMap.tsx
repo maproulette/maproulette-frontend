@@ -1,9 +1,10 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { Map as MapIcon } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Layer, Source } from 'react-map-gl/maplibre'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { taskTilesUrl } from '@/api/urls'
-import { imageryBasemap } from '@/components/Map/basemap'
+import { imageryStyleOptions } from '@/components/Map/imagery'
 import { MapControls } from '@/components/Map/MapControls'
 import { MapGL } from '@/components/Map/MapGL'
 import { ScaleBar } from '@/components/Map/ScaleBar'
@@ -76,10 +77,8 @@ export const TaskMap = () => {
   const isChangeFile = isChangeFileTask(task)
   const { challenge } = useChallengeContext()
   const { user } = useAuthContext()
-  const mapStyle = useInitialMapStyle(
-    { id: challenge.id, ...imageryBasemap(challenge.imagery) },
-    user
-  )
+  const { data: imageryStyle } = useSuspenseQuery(imageryStyleOptions(challenge.imagery))
+  const mapStyle = useInitialMapStyle({ id: challenge.id, style: imageryStyle }, user)
 
   const { openIdEditor, idEditorMounted, idUnsavedCount, activeView, idViewportRef } =
     useEditorContext()
