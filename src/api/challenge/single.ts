@@ -7,9 +7,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 import type {
-  Challenge,
   ChallengeActivityEntry,
-  ChallengeGetResponse,
   ChallengeManager,
   ChallengeTaskMarkersResponse,
 } from '@/types/Challenge'
@@ -18,7 +16,6 @@ import type { Task } from '@/types/Task'
 import type { ManagingTeam } from '@/types/Team'
 import { apiRequest, apiV3Request } from '../client'
 import { projectKeys } from '../project'
-import { taskKeys } from '../task/keys'
 import { challengeKeys } from './keys'
 
 /**
@@ -103,13 +100,6 @@ export const invalidateChallengeListings = (queryClient: QueryClient) => {
 type ChallengeTags = Array<{ id: number; name: string }>
 
 const tagsKey = (challengeId: number) => ['challenge', 'tags', challengeId] as const
-
-export const challengeOptions = (challengeId: number) =>
-  queryOptions({
-    queryKey: ['challenge', challengeId],
-    queryFn: () => apiRequest.get(`api/v2/challenge/${challengeId}`).json<ChallengeGetResponse>(),
-    enabled: !!challengeId,
-  })
 
 /**
  * The users granted a role on this challenge itself, as opposed to those who
@@ -229,43 +219,6 @@ export const tasksNearbyOptions = (challengeId: number, taskId: number, limit = 
     enabled: !!challengeId && !!taskId,
   })
 
-interface PriorityRules {
-  defaultPriority: number
-  highPriorityRule: string
-  highPriorityBounds: string
-  mediumPriorityRule: string
-  mediumPriorityBounds: string
-  lowPriorityRule: string
-  lowPriorityBounds: string
-}
-
-/**
- * Dry-run priority recompute. Takes the same body as `useUpdatePriorities`
- * and returns the priority each task would receive, without writing. The
- * editor calls this (debounced) so the preview map and match counts match
- * what a subsequent save would actually persist — client-side `evaluatePriority`
- * can't evaluate rule-based tiers since the frontend doesn't load OSM tags.
- */
-export const previewPrioritiesOptions = (challengeId: number, draft: PriorityRules | null) =>
-  queryOptions({
-    // Include the draft in the key so React Query dedupes identical drafts
-    // and fetches anew when the user actually edits — no manual debounce
-    // state plumbing needed on the caller side.
-    queryKey: ['challenge', 'priorities', 'preview', challengeId, draft],
-    queryFn: () =>
-      apiRequest
-        .post(`api/v2/challenge/${challengeId}/priorities/preview`, { json: draft ?? {} })
-        .json<{
-          priorities: Record<string, number>
-          counts: { high: number; medium: number; low: number }
-        }>(),
-    enabled: Number.isFinite(challengeId) && challengeId > 0 && draft != null,
-    // Keep the previous result rendered while a new preview is in flight,
-    // so pins don't flicker to default between keystrokes.
-    placeholderData: keepPreviousData,
-    staleTime: 0,
-  })
-
 /**
  * Set a team's role on a challenge, replacing whatever it held before. PUT
  * rather than POST, so changing a role doesn't leave the team holding two.
@@ -321,29 +274,6 @@ export const useRemoveChallengeUser = () => {
       apiRequest.delete(`api/v2/challenge/${challengeId}/user/${userId}`).json(),
     onSuccess: (_data, { challengeId }) =>
       queryClient.invalidateQueries({ queryKey: ['challenge', challengeId, 'managers'] }),
-  })
-}
-
-export const useUpdatePriorities = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    // The body must always include every priority key, even when a tier's
-    // rule or bounds have been cleared. Empty strings tell the backend
-    // "unset this field"; omitting them makes the DAL fall back to the
-    // cached value and persist stale config the user thought they deleted.
-    mutationFn: ({ challengeId, priorities }: { challengeId: number; priorities: PriorityRules }) =>
-      apiRequest
-        .put(`api/v2/challenge/${challengeId}/priorities`, { json: priorities })
-        .json<Challenge>(),
-    onSuccess: (updated, variables) => {
-      queryClient.setQueryData<ChallengeGetResponse>(['challenge', updated.id], updated)
-      // Backend re-evaluates every task's priority; force a refetch so the
-      // map markers and any per-task views show the new tier values.
-      void queryClient.invalidateQueries({
-        queryKey: ['challenge', 'taskMarkers', variables.challengeId],
-      })
-      void queryClient.invalidateQueries({ queryKey: taskKeys.all })
-    },
   })
 }
 

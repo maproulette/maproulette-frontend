@@ -4,7 +4,6 @@ import { toast } from 'sonner'
 import { useExportChallenge } from '@/api/challenge'
 import type { ExportFormat } from '@/api/challenge/exports'
 import { DocsLink } from '@/components/shared/DocsLink'
-import { binaryToTaskPropertySearch } from '@/components/shared/TaskPropertyQueryBuilder/taskPropertySearch'
 import { Button } from '@/components/ui/Button'
 import {
   Dialog,
@@ -30,13 +29,12 @@ import { useExplorerContext } from './ChallengeTasksExplorerContext'
 
 /**
  * Downloads this challenge's tasks, in CSV or GeoJSON, with the task table's
- * status, priority and property filters applied and timestamps rendered in a
+ * status and priority filters applied and timestamps rendered in a
  * chosen timezone.
  */
 export const ExportTasksButton = () => {
   const { t } = useIntl()
-  const { challengeId, challengeName, statusEnabled, priorityEnabled, propertyRule } =
-    useExplorerContext()
+  const { challengeId, challengeName, statusEnabled, priorityEnabled } = useExplorerContext()
   const exportMutation = useExportChallenge()
   const [open, setOpen] = useState(false)
   const [format, setFormat] = useState<ExportFormat>('csv')
@@ -56,7 +54,6 @@ export const ExportTasksButton = () => {
         priorities: Object.keys(priorityEnabled)
           .filter((key) => priorityEnabled[Number(key)])
           .map(Number),
-        taskPropertySearch: binaryToTaskPropertySearch(propertyRule),
       })
       setOpen(false)
     } catch (error) {

@@ -1,11 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { createContext, type ReactNode, useCallback, useContext, useMemo, useState } from 'react'
 import { challengeTaskMarkersOptions } from '@/api/challenge'
-import { taskIdsMatchingPropertiesOptions } from '@/api/task'
 import { coordInBbox, parseBoundsString } from '@/components/Map/mapUtils'
 import { flattenTaskMarkers } from '@/components/Map/TaskMarkers/utils'
-import type { BinaryNode } from '@/components/shared/TaskPropertyQueryBuilder/propertyRuleTypes'
-import { binaryToTaskPropertySearch } from '@/components/shared/TaskPropertyQueryBuilder/taskPropertySearch'
 import { DEFAULT_PRIORITY_FILTER, DEFAULT_TASK_STATUS_FILTER } from '@/lib/challengeTaskTableSearch'
 import type { Bbox2D } from '@/types/Map'
 import type { TaskMarker } from '@/types/Task'
@@ -74,10 +71,6 @@ type ExplorerContextValue = {
   setStatusChecked: (s: number, checked: boolean) => void
   priorityEnabled: Record<number, boolean>
   setPriorityChecked: (p: number, checked: boolean) => void
-  propertyRule: BinaryNode | null
-  setPropertyRule: (rule: BinaryNode | null) => void
-  propertyFilterActive: boolean
-  propertyMatchesLoading: boolean
   sortField: SortField
   sortDesc: boolean
   /** Advances `field`'s header-click sort cycle (see `nextSort`). */
@@ -120,7 +113,6 @@ export const ChallengeTasksExplorerProvider = ({
   const [priorityEnabled, setPriorityEnabled] = useState(() =>
     initialEnabledRecord(DEFAULT_PRIORITY_FILTER)
   )
-  const [propertyRule, setPropertyRule] = useState<BinaryNode | null>(null)
   const [sortField, setSortField] = useState<SortField>(DEFAULT_SORT.field)
   const [sortDesc, setSortDesc] = useState(DEFAULT_SORT.desc)
   const [viewportBounds, setViewportBoundsRaw] = useState<Bbox2D | null>(null)
@@ -132,29 +124,14 @@ export const ChallengeTasksExplorerProvider = ({
 
   const { data: taskMarkersData, isLoading } = useQuery(challengeTaskMarkersOptions(challengeId))
 
-  // Feature properties live server-side, so the property rule is resolved to a
-  // set of matching task ids and intersected with the markers below.
-  const taskPropertySearch = useMemo(() => binaryToTaskPropertySearch(propertyRule), [propertyRule])
-  const { data: propertyMatches, isFetching: propertyMatchesLoading } = useQuery({
-    ...taskIdsMatchingPropertiesOptions(challengeId, taskPropertySearch),
-    enabled: enabled && !!taskPropertySearch,
-  })
-  const propertyFilterActive = !!taskPropertySearch
-
   const markers = useMemo(() => flattenTaskMarkers(taskMarkersData), [taskMarkersData])
 
   // Markers passed to the map: filtered by status/priority only (not viewport,
   // to avoid a feedback loop where panning the map hides tasks that would then
   // no longer be in bounds on the next pan).
   const mapMarkers = useMemo(
-    () =>
-      markers
-        .filter((m) => statusEnabled[m.status])
-        .filter((m) => priorityEnabled[m.priority])
-        // While the matches are still loading, show nothing rather than the
-        // unfiltered list, so the table never briefly contradicts the filter.
-        .filter((m) => !propertyFilterActive || !!propertyMatches?.has(m.id)),
-    [markers, statusEnabled, priorityEnabled, propertyFilterActive, propertyMatches]
+    () => markers.filter((m) => statusEnabled[m.status]).filter((m) => priorityEnabled[m.priority]),
+    [markers, statusEnabled, priorityEnabled]
   )
 
   const filteredMarkers = useMemo(() => {
@@ -175,7 +152,6 @@ export const ChallengeTasksExplorerProvider = ({
   }, [])
 
   const clearFilters = useCallback(() => {
-    setPropertyRule(null)
     setStatusEnabled(initialEnabledRecord(DEFAULT_TASK_STATUS_FILTER))
     setPriorityEnabled(initialEnabledRecord(DEFAULT_PRIORITY_FILTER))
   }, [])
@@ -191,8 +167,7 @@ export const ChallengeTasksExplorerProvider = ({
 
   const filtersDirty =
     DEFAULT_TASK_STATUS_FILTER.some((s) => !statusEnabled[s]) ||
-    DEFAULT_PRIORITY_FILTER.some((p) => !priorityEnabled[p]) ||
-    propertyFilterActive
+    DEFAULT_PRIORITY_FILTER.some((p) => !priorityEnabled[p])
 
   const value = useMemo(
     (): ExplorerContextValue => ({
@@ -203,10 +178,6 @@ export const ChallengeTasksExplorerProvider = ({
       setStatusChecked,
       priorityEnabled,
       setPriorityChecked,
-      propertyRule,
-      setPropertyRule,
-      propertyFilterActive,
-      propertyMatchesLoading,
       sortField,
       sortDesc,
       cycleSort,
@@ -226,9 +197,6 @@ export const ChallengeTasksExplorerProvider = ({
       challengeName,
       statusEnabled,
       priorityEnabled,
-      propertyRule,
-      propertyFilterActive,
-      propertyMatchesLoading,
       sortField,
       sortDesc,
       cycleSort,

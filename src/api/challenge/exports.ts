@@ -1,5 +1,4 @@
 import { useMutation } from '@tanstack/react-query'
-import type { TaskPropertySearch } from '@/components/shared/TaskPropertyQueryBuilder/taskPropertySearch'
 import { apiRequest, convertParamsToSearchParams } from '../client'
 
 export type ExportFormat = 'csv' | 'geojson'
@@ -13,7 +12,6 @@ export interface ChallengeExportOptions {
   taskStatuses?: number[]
   priorities?: number[]
   reviewStatuses?: number[]
-  taskPropertySearch?: TaskPropertySearch | null
 }
 
 /** Filename-safe version of a challenge's name, for the downloaded file. */
@@ -43,8 +41,7 @@ const saveBlob = (blob: Blob, filename: string) => {
 
 /**
  * Download one challenge's tasks as CSV or GeoJSON, honouring the filters
- * currently applied to the task table. A property filter is a nested rule
- * tree, so it travels in the body and the POST form of each endpoint is used.
+ * currently applied to the task table.
  */
 export const useExportChallenge = () =>
   useMutation({
@@ -63,14 +60,7 @@ export const useExportChallenge = () =>
           ? `api/v2/challenge/${options.challengeId}/tasks/extract`
           : `api/v2/challenge/view/${options.challengeId}`
 
-      const blob = await apiRequest
-        .post(path, {
-          searchParams,
-          json: options.taskPropertySearch
-            ? { taskPropertySearch: options.taskPropertySearch }
-            : {},
-        })
-        .blob()
+      const blob = await apiRequest.post(path, { searchParams, json: {} }).blob()
 
       saveBlob(blob, exportFilename(options))
     },

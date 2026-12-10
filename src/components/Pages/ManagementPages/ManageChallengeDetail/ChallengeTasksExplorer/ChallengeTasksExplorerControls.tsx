@@ -15,7 +15,6 @@ import { cn } from '@/lib/utils'
 import { PRIORITY_MESSAGES } from '@/types/Priority'
 import { useExplorerContext } from './ChallengeTasksExplorerContext'
 import { ExportTasksButton } from './ExportTasksButton'
-import { PropertyFilterButton } from './PropertyFilterButton'
 
 /** Filter controls for both the map and the task table, with the matching task count. */
 export const ChallengeTasksExplorerControls = () => {
@@ -122,8 +121,6 @@ export const ChallengeTasksExplorerControls = () => {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-
-        <PropertyFilterButton />
 
         <Button
           type="button"
