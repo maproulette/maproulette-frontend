@@ -35,9 +35,7 @@ export const removeCustomBaseLayer = (id: string): void => {
 export const replaceCustomBaseLayers = (layers: CustomBaseLayer[]): void => stored.set(layers)
 
 export const toUserBasemap = (layer: CustomBaseLayer) => ({
-  // The backend assigns real ids; a client-side layer has a string id, so send
-  // 0 and let it allocate one.
-  id: Number.isFinite(Number(layer.id)) ? Number(layer.id) : 0,
+  id: Number.isFinite(Number(layer.id)) ? Number(layer.id) : -1,
   name: layer.name,
   url: layer.url,
   overlay: false,
