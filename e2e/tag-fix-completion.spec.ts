@@ -3,6 +3,7 @@ import {
   createChallenge,
   createTask,
   TAG_FIX_POINT as ELEMENT_POINT,
+  runSql,
   TAG_FIX_ELEMENT_ID,
   uniqueName,
 } from './fixtures'
@@ -105,6 +106,7 @@ test('working a tag-fix task opens the embedded iD on the element with the chang
   const { page } = mapper
   await stubOsmElement(page.context(), { amenity: 'cafe' })
   const env = await runtimeEnv(page)
+  runSql(`UPDATE challenges SET imagery = 'EsriWorldImagery' WHERE id = ${cooperativeChallenge.id}`)
 
   await startMapping(page, tagFixTask.id)
   const frame = page.locator('iframe[src^="/id-editor.html"]')
@@ -116,7 +118,9 @@ test('working a tag-fix task opens the embedded iD on the element with the chang
     ? ` ${env.shortUrl}/c/${cooperativeChallenge.id}/t/${tagFixTask.id}`
     : ''
   expect(hash.get('comment')).toBe(`E2E test changeset #maproulette${link}`)
-  expect(hash.get('maproulette_task')).toBe(String(tagFixTask.id))
+  expect(hash.get('source')).toBe('Bing')
+  expect(hash.get('background')).toBe('EsriWorldImagery')
+  expect(hash.has('maproulette_task')).toBe(false)
   expect(hash.get('id')).toBe('n2344998584')
   const [, lat, lng] = (hash.get('map') ?? '').split('/').map(Number)
   expect(Math.abs(lat - ELEMENT_POINT[1])).toBeLessThan(0.01)

@@ -18,6 +18,7 @@ import { useDraggablePanel } from '@/hooks/useDraggablePanel'
 import { useIntl } from '@/i18n'
 import { buildChangesetComment } from '@/lib/changesetComment'
 import { tagFixes } from '@/lib/cooperativeWork'
+import { editorBackground } from '@/lib/editorImagery'
 import { changeSignature, pendingEdits } from '@/lib/idChanges'
 import { logger } from '@/lib/logger'
 import { getOSMToken } from '@/plugins/RapidEditorPlugin/editorUtils'
@@ -42,6 +43,7 @@ import { useTaskBundleContext } from './contexts/TaskBundleContext'
 import { useTaskContext } from './contexts/TaskContext'
 import { useTaskMapContext } from './contexts/TaskMapContext'
 import { PendingEditsModal } from './PendingEditsModal'
+import { useEditorImagery } from './useEditorImagery'
 
 /** Height of iD's own toolbar, which the controls start just beneath. */
 const ID_TOOLBAR_HEIGHT = 150
@@ -192,11 +194,15 @@ export const IdEditorView = ({ onClose }: IdEditorViewProps) => {
     return { lng, lat, zoom: 18 }
   }, [task.id])
 
+  const currentEditorImagery = useEditorImagery()
+  const imagery = useMemo(currentEditorImagery, [task.id])
+
   const buildHash = useCallback(() => {
     const params = new URLSearchParams()
     params.set('map', `${position.zoom}/${position.lat}/${position.lng}`)
     params.set('comment', buildChangesetComment(challenge, task))
-    if (task.id) params.set('maproulette_task', task.id.toString())
+    if (challenge.changeset_source) params.set('source', challenge.changeset_source)
+    if (imagery) params.set('background', editorBackground(imagery))
     if (osmEntityIds.length > 0) params.set('id', osmEntityIds.join(','))
 
     const token = getOSMToken()
@@ -206,7 +212,7 @@ export const IdEditorView = ({ onClose }: IdEditorViewProps) => {
     }
 
     return `#${params.toString()}`
-  }, [position, task.id, osmEntityIds, challenge])
+  }, [position, task.id, osmEntityIds, challenge, imagery])
 
   const initialUrl = useMemo(() => `/id-editor.html?v=2${buildHash()}`, [buildHash])
 

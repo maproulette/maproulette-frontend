@@ -1,11 +1,11 @@
-import type { StyleSpecification } from 'maplibre-gl'
 import { describe, expect, it } from 'vitest'
-import BingAerial from '@/components/Map/bing-aerial.json'
-import { type ImageryLayer, imageryStyle } from '@/components/Map/imagery'
-import OsmBright from '@/components/Map/osm-bright.json'
-import { editorBackgroundParam, editorImageryForStyle, josmImageryCommand } from './editorImagery'
-
-const style = (s: unknown) => s as StyleSpecification
+import {
+  type ImageryLayer,
+  imageryStyle,
+  OSM_BRIGHT,
+  osmBrightStyle,
+} from '@/components/Map/imagery'
+import { editorBackground, editorImagery, josmImageryCommand } from './editorImagery'
 
 const ESRI: ImageryLayer = {
   id: 'EsriWorldImagery',
@@ -13,37 +13,55 @@ const ESRI: ImageryLayer = {
   type: 'tms',
   url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{zoom}/{y}/{x}',
 }
-const EsriWorldImagery = imageryStyle(ESRI.id, [ESRI])
+const esriStyle = imageryStyle(ESRI.id, [ESRI])
+const CUSTOM = 'https://tiles.example/{z}/{x}/{y}.png'
+const drawable = { imagery: null, drawable: true }
 
-describe('editorImageryForStyle', () => {
-  it('maps bundled imagery to the editor layer index ids iD and JOSM know', () => {
-    expect(editorImageryForStyle(EsriWorldImagery)?.id).toBe('EsriWorldImagery')
-    expect(editorImageryForStyle(style(BingAerial))).toMatchObject({ id: 'Bing', type: 'bing' })
+describe('editorImagery', () => {
+  it('returns the imagery the task map currently shows', () => {
+    expect(esriStyle && editorImagery(esriStyle, drawable)).toBe('EsriWorldImagery')
+    expect(editorImagery(osmBrightStyle(), { imagery: OSM_BRIGHT, drawable: true })).toBeNull()
   })
 
-  it('passes a custom raster layer by its tile url', () => {
-    const imagery = editorImageryForStyle(imageryStyle('https://tiles.example/{z}/{x}/{y}.png', []))
-    expect(imagery).toMatchObject({ url: 'https://tiles.example/{z}/{x}/{y}.png', type: 'tms' })
-    expect(editorBackgroundParam(imagery as NonNullable<typeof imagery>)).toBe(
-      'background=custom:https%3A%2F%2Ftiles.example%2F%7Bz%7D%2F%7Bx%7D%2F%7By%7D.png'
-    )
+  it("returns the challenge's imagery even when the map couldn't draw it", () => {
+    expect(editorImagery(osmBrightStyle(), { imagery: 'Mapbox', drawable: false })).toBe('Mapbox')
   })
 
-  it('sends nothing for a vector style no editor can show', () => {
-    expect(editorImageryForStyle(style(OsmBright))).toBeNull()
+  it('returns null for OSM Bright', () => {
+    expect(editorImagery(osmBrightStyle(), drawable)).toBeNull()
+  })
+})
+
+describe('editorBackground', () => {
+  it('passes an ELI id as is and a URL as a custom template', () => {
+    expect(editorBackground('Bing')).toBe('Bing')
+    expect(editorBackground(CUSTOM)).toBe(`custom:${CUSTOM}`)
   })
 })
 
 describe('josmImageryCommand', () => {
-  it('builds the imagery remote-control command with the url last', () => {
-    const imagery = editorImageryForStyle(EsriWorldImagery)
-    const command = josmImageryCommand(
-      'http://127.0.0.1:8111/',
-      imagery as NonNullable<typeof imagery>
-    )
-    expect(command.startsWith('http://127.0.0.1:8111/imagery?id=EsriWorldImagery&title=')).toBe(
-      true
-    )
-    expect(command).toMatch(/&url=[^&]+$/)
+  const host = 'http://127.0.0.1:8111/'
+
+  it("sends an ELI layer's own URL template, with the url last", () => {
+    const command = josmImageryCommand(host, ESRI.id, [ESRI])
+    const params = new URL(command ?? '').searchParams
+    expect(Object.fromEntries(params)).toEqual({
+      id: 'EsriWorldImagery',
+      title: 'Esri World Imagery',
+      type: 'tms',
+      url: ESRI.url,
+    })
+    expect([...params.keys()].at(-1)).toBe('url')
+  })
+
+  it('sends a custom URL as tms, or wms when it has a bbox', () => {
+    const tms = new URL(josmImageryCommand(host, CUSTOM, []) ?? '').searchParams
+    expect(tms.get('type')).toBe('tms')
+    const wms = new URL(josmImageryCommand(host, 'https://wms.example/?bbox={bbox}', []) ?? '')
+    expect(wms.searchParams.get('type')).toBe('wms')
+  })
+
+  it("sends nothing for an id the catalog doesn't have", () => {
+    expect(josmImageryCommand(host, 'Maxar-Standard', [ESRI])).toBeNull()
   })
 })
