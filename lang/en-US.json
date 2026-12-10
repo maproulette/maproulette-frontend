@@ -1949,17 +1949,43 @@
   "map.styleSwitcher.addLayer": {
     "string": "Add layer"
   },
+  "map.styleSwitcher.catalogFailed": {
+    "string": "Couldn't load the imagery index."
+  },
+  "map.styleSwitcher.customImagery": {
+    "string": "Custom imagery"
+  },
+  "map.styleSwitcher.listLabel": {
+    "string": "Map styles"
+  },
   "map.styleSwitcher.namePlaceholder": {
     "string": "My imagery"
   },
-  "map.styleSwitcher.typeXyz": {
-    "string": "XYZ tiles"
+  "map.styleSwitcher.noMatches": {
+    "string": "No layers match."
   },
-  "map.styleSwitcher.wmsLayersLabel": {
-    "string": "WMS layers"
+  "map.styleSwitcher.recommended": {
+    "developer_comment": "After the name of the imagery the challenge's author picked",
+    "string": "recommended"
   },
-  "map.styleSwitcher.wmsUrlLabel": {
-    "string": "WMS endpoint"
+  "map.styleSwitcher.searchLabel": {
+    "string": "Search map styles"
+  },
+  "map.styleSwitcher.searchPlaceholder": {
+    "string": "Search {count, plural, one {# layer} other {# layers}}"
+  },
+  "map.styleSwitcher.unusable": {
+    "developer_comment": "After the name of a mapper's own layer whose URL MapRoulette can't use",
+    "string": "can't be shown"
+  },
+  "map.styleSwitcher.urlDescription": {
+    "string": "Use '{z}', '{x}' and '{y}' for tiles, or '{bbox}' for WMS."
+  },
+  "map.styleSwitcher.urlNoPlaceholders": {
+    "string": "The URL has no tile or WMS placeholders"
+  },
+  "map.styleSwitcher.urlNotHttps": {
+    "string": "Enter a URL starting with https://, with no spaces"
   },
   "map.styleSwitcher.xyzUrlLabel": {
     "string": "Tile URL"
@@ -2266,34 +2292,6 @@
   "settings.account.saveSuccess": {
     "string": "User settings updated"
   },
-  "settings.general.basemapCustom": {
-    "string": "Custom tile layer..."
-  },
-  "settings.general.basemapDescription": {
-    "string": "Choose the default map background for your tasks."
-  },
-  "settings.general.basemapDocsLink": {
-    "string": "Learn about base layers"
-  },
-  "settings.general.basemapKeepCurrent": {
-    "string": "Keep current basemap"
-  },
-  "settings.general.basemapLabel": {
-    "string": "Default Basemap"
-  },
-  "settings.general.basemapNone": {
-    "developer_comment": "Default basemap option. It means the map will show the challenge's default basemap",
-    "string": "None"
-  },
-  "settings.general.basemapPlaceholder": {
-    "string": "Select a default basemap"
-  },
-  "settings.general.customBasemapLabel": {
-    "string": "Custom Basemap URL"
-  },
-  "settings.general.customBasemapRequired": {
-    "string": "Enter a tile URL for your custom basemap"
-  },
   "settings.general.editorDescription": {
     "string": "Choose your preferred editor for mapping tasks."
   },
@@ -2305,9 +2303,6 @@
   },
   "settings.general.editorPlaceholder": {
     "string": "Select a default editor"
-  },
-  "settings.general.invalidBasemap": {
-    "string": "Invalid basemap option"
   },
   "settings.general.invalidEditor": {
     "string": "Invalid editor option"

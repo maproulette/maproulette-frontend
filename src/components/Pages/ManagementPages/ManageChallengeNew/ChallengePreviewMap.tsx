@@ -9,9 +9,8 @@ import { FeatureLayers } from '@/components/Map/FeatureLayers'
 import { imageryStyleOptions, templateProblem } from '@/components/Map/imagery'
 import { MapControls } from '@/components/Map/MapControls'
 import { MapGL } from '@/components/Map/MapGL'
-import { useInitialMapStyle } from '@/components/Map/useInitialMapStyle'
+import { getCurrentMapStyle } from '@/components/Map/mapStyles'
 import { MapLoadingIndicator } from '@/components/shared/MapLoadingIndicator'
-import { useAuthContext } from '@/contexts/AuthContext'
 import type { NewChallengeTasks } from '@/contexts/ChallengeFormContext'
 import { formImagery } from '@/contexts/challengeSubmission'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
@@ -43,12 +42,11 @@ export const ChallengePreviewMap = ({
   area: Bbox2D | null
 }) => {
   const { t } = useIntl()
-  const { user } = useAuthContext()
   const sourceId = useId().replace(/:/g, '-')
   const mapRef = useRef<MapRef | null>(null)
   const [map, setMap] = useState<MaplibreMap | null>(null)
   const imagery = useChosenImagery()
-  const basemap = useInitialMapStyle(undefined, user)
+  const [basemap] = useState(getCurrentMapStyle)
   const { data: style, isPlaceholderData } = useQuery({
     ...imageryStyleOptions(imagery),
     enabled: imagery !== null,

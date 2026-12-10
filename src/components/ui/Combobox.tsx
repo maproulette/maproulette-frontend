@@ -48,27 +48,40 @@ export const ComboboxTrigger = ({
   </PopoverTrigger>
 )
 
+const ComboboxProvider = ({ children }: { children: React.ReactNode }) => {
+  const listId = React.useId()
+  const [activeId, setActiveId] = React.useState<string | null>(null)
+  const value = React.useMemo(() => ({ listId, activeId, setActiveId }), [listId, activeId])
+  return <ComboboxContext.Provider value={value}>{children}</ComboboxContext.Provider>
+}
+
 export const ComboboxContent = ({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof PopoverContent>) => {
-  const listId = React.useId()
-  const [activeId, setActiveId] = React.useState<string | null>(null)
-  const value = React.useMemo(() => ({ listId, activeId, setActiveId }), [listId, activeId])
-  return (
-    <PopoverContent
-      align="start"
-      className={cn(
-        'flex w-(--radix-popover-trigger-width) min-w-72 flex-col overflow-hidden',
-        className
-      )}
-      {...props}
-    >
-      <ComboboxContext.Provider value={value}>{children}</ComboboxContext.Provider>
-    </PopoverContent>
-  )
-}
+}: React.ComponentProps<typeof PopoverContent>) => (
+  <PopoverContent
+    align="start"
+    className={cn(
+      'flex w-(--radix-popover-trigger-width) min-w-72 flex-col overflow-hidden',
+      className
+    )}
+    {...props}
+  >
+    <ComboboxProvider>{children}</ComboboxProvider>
+  </PopoverContent>
+)
+
+/** The search box and list without the trigger and popover, for a panel that's already open. */
+export const ComboboxPanel = ({ className, children, ...props }: React.ComponentProps<'div'>) => (
+  <div
+    data-slot="combobox-panel"
+    className={cn('flex min-h-0 flex-col overflow-hidden', className)}
+    {...props}
+  >
+    <ComboboxProvider>{children}</ComboboxProvider>
+  </div>
+)
 
 export const ComboboxInput = ({
   className,

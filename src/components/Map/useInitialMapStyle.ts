@@ -1,24 +1,20 @@
 import type { StyleSpecification } from 'maplibre-gl'
 import { useState } from 'react'
-import { type BasemapSettings, resolveMapStyle } from './basemap'
+import { getCurrentMapStyle } from './mapStyles'
 
 /**
- * The style a challenge's map opens on (see `resolveMapStyle`). Can be
- * changed after the map loads from the style picker.
+ * The initial style for the task map; either challenge's recommended imagery,
+ * or the mapper's current preference if the challenge has none.
  */
-export const useInitialMapStyle = (
-  challenge: { id: number; style: StyleSpecification | null } | undefined,
-  user: { id: number; settings?: BasemapSettings | null } | undefined
-) => {
-  const key = `${challenge?.id}:${user?.id}`
+export const useInitialMapStyle = (challenge: { id: number; style: StyleSpecification | null }) => {
   const [resolved, setResolved] = useState(() => ({
-    key,
-    style: resolveMapStyle(challenge?.style ?? null, user?.settings),
+    id: challenge.id,
+    style: challenge.style ?? getCurrentMapStyle(),
   }))
 
-  if (resolved.key === key) return resolved.style
+  if (resolved.id === challenge.id) return resolved.style
 
-  const next = { key, style: resolveMapStyle(challenge?.style ?? null, user?.settings) }
+  const next = { id: challenge.id, style: challenge.style ?? getCurrentMapStyle() }
   setResolved(next)
   return next.style
 }

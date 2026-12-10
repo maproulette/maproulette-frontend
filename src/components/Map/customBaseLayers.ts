@@ -1,70 +1,16 @@
-import type { StyleSpecification } from 'maplibre-gl'
 import { z } from 'zod'
 import { localStored } from '@/lib/storage'
-
-/**
- * A minimal raster style for a caller-supplied XYZ tile template, so a
- * challenge or user can point the map at imagery we don't bundle. `{z}/{x}/{y}`
- * is MapLibre's own placeholder syntax, so the template is used as given.
- */
-export const customRasterStyle = (url: string, name = 'Custom'): StyleSpecification => ({
-  version: 8,
-  name,
-  sources: {
-    custom: { type: 'raster', tiles: [url], tileSize: 256 },
-  },
-  layers: [{ id: 'custom', type: 'raster', source: 'custom' }],
-})
 
 const CustomBaseLayer = z.object({
   id: z.string(),
   name: z.string(),
-  type: z.enum(['xyz', 'wms']),
-  /** XYZ tile template, or the WMS endpoint URL. */
+  /** A tile template, drawn through `imageryStyle` like a challenge's custom URL. */
   url: z.string(),
-  /** WMS only: comma-separated layer names to request. */
-  layers: z.string().optional(),
-  attribution: z.string().optional(),
 })
 
 export type CustomBaseLayer = z.infer<typeof CustomBaseLayer>
 
-export type CustomLayerType = CustomBaseLayer['type']
-
 const stored = localStored('map.customBaseLayers', z.array(CustomBaseLayer), [])
-
-/**
- * Turn a WMS endpoint into a tile template MapLibre can request. MapLibre
- * substitutes `{bbox-epsg-3857}` per tile, so a WMS layer is just a raster
- * source with a fully-formed GetMap URL.
- */
-export const wmsTileUrl = (endpoint: string, layers: string): string => {
-  const separator = endpoint.includes('?') ? '&' : '?'
-  const params = new URLSearchParams({
-    service: 'WMS',
-    request: 'GetMap',
-    version: '1.1.1',
-    layers,
-    format: 'image/png',
-    transparent: 'true',
-    srs: 'EPSG:3857',
-    width: '256',
-    height: '256',
-  })
-  // bbox is appended raw: MapLibre's placeholder must not be URL-encoded.
-  return `${endpoint}${separator}${params.toString()}&bbox={bbox-epsg-3857}`
-}
-
-/** The MapLibre style document for a custom base layer. */
-export const customBaseLayerStyle = (layer: CustomBaseLayer): StyleSpecification => {
-  const url = layer.type === 'wms' ? wmsTileUrl(layer.url, layer.layers ?? '') : layer.url
-  const style = customRasterStyle(url, layer.name)
-  if (layer.attribution) {
-    const source = style.sources.custom as { attribution?: string }
-    source.attribution = layer.attribution
-  }
-  return style
-}
 
 export const getCustomBaseLayers = (): CustomBaseLayer[] => stored.get()
 
@@ -88,17 +34,12 @@ export const removeCustomBaseLayer = (id: string): void => {
  */
 export const replaceCustomBaseLayers = (layers: CustomBaseLayer[]): void => stored.set(layers)
 
-/**
- * The account stores a custom basemap as a name and a single URL, with no
- * separate WMS fields, so a WMS layer is flattened to its resolved tile
- * template on the way out and read back as a plain XYZ layer.
- */
 export const toUserBasemap = (layer: CustomBaseLayer) => ({
   // The backend assigns real ids; a client-side layer has a string id, so send
   // 0 and let it allocate one.
   id: Number.isFinite(Number(layer.id)) ? Number(layer.id) : 0,
   name: layer.name,
-  url: layer.type === 'wms' ? wmsTileUrl(layer.url, layer.layers ?? '') : layer.url,
+  url: layer.url,
   overlay: false,
 })
 
@@ -109,10 +50,5 @@ export const toStoredLayer = (basemap: {
 }): CustomBaseLayer => ({
   id: String(basemap.id),
   name: basemap.name,
-  type: 'xyz',
   url: basemap.url,
 })
-
-/** Styles for every custom base layer, for appending to the bundled list. */
-export const customBaseLayerStyles = (): StyleSpecification[] =>
-  getCustomBaseLayers().map(customBaseLayerStyle)

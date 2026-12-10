@@ -89,6 +89,8 @@ const bboxes = (geometry: { type: string; coordinates: unknown }): Box[] => {
 
 const toLayer = ({ properties: p, geometry }: EliFeature): ImageryLayer | null => {
   if (p.type !== 'tms' && p.type !== 'wms' && p.type !== 'bing') return null
+  // browsers block http tiles on an https page
+  if (p.url.startsWith('http://')) return null
   const projection =
     p.type === 'wms' ? MERCATOR.find((code) => p.available_projections?.includes(code)) : undefined
   if (p.type === 'wms' && !projection) return null

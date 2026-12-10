@@ -32,17 +32,18 @@ test('the save button stays disabled until something changes', async ({ memberPa
   const submit = page.getByRole('button', { name: 'Save Changes' })
   await expect(submit).toBeDisabled({ timeout: 20_000 })
 
-  const basemap = page.getByRole('combobox', { name: 'Default Basemap' })
-  const original = (await basemap.textContent())?.trim() ?? ''
+  const editor = page.getByRole('combobox', { name: 'Default Editor' })
+  const original = (await editor.textContent())?.trim() ?? ''
+  const other = original === 'Edit in JOSM' ? 'Edit in Rapid' : 'Edit in JOSM'
 
-  await pick(page, 'Default Basemap', 'Custom tile layer...')
+  await pick(page, 'Default Editor', other)
   await expect(submit).toBeEnabled()
 
-  await pick(page, 'Default Basemap', original)
+  await pick(page, 'Default Editor', original)
   await expect(submit).toBeDisabled()
 })
 
-test('the default editor and basemap are saved and shown again after a reload', async ({
+test('the default editor is saved and shown again after a reload', async ({
   memberPage: page,
   memberRequest,
 }) => {
@@ -52,33 +53,13 @@ test('the default editor and basemap are saved and shown again after a reload', 
   })
 
   await pick(page, 'Default Editor', 'Edit in JOSM')
-  await pick(page, 'Default Basemap', 'Esri World Imagery')
   await save(page)
-
-  const settings = await storedSettings(memberRequest)
-  expect(settings.defaultEditor).toBe(1)
-  expect(settings.defaultBasemapId).toBe('EsriWorldImagery')
+  expect((await storedSettings(memberRequest)).defaultEditor).toBe(1)
 
   await page.reload()
   await expect(page.getByRole('combobox', { name: 'Default Editor' })).toHaveText('Edit in JOSM', {
     timeout: 20_000,
   })
-  await expect(page.getByRole('combobox', { name: 'Default Basemap' })).toHaveText(
-    'Esri World Imagery'
-  )
-
-  const customUrl = `https://example.com/tiles/${Date.now()}/{z}/{x}/{y}.png`
-  await pick(page, 'Default Basemap', 'Custom tile layer...')
-  await page.getByLabel('Custom Basemap URL').fill(customUrl)
-  await save(page)
-  expect((await storedSettings(memberRequest)).defaultBasemapId).toBe(customUrl)
-
-  await page.reload()
-  await expect(page.getByRole('combobox', { name: 'Default Basemap' })).toHaveText(
-    'Custom tile layer...',
-    { timeout: 20_000 }
-  )
-  await expect(page.getByLabel('Custom Basemap URL')).toHaveValue(customUrl)
 })
 
 test('an invalid email is refused and a valid one is saved', async ({
