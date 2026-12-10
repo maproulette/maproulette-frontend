@@ -8,7 +8,9 @@ const withHashtag = (comment: string) =>
 
 const DIFFICULTIES = ['easy', 'normal', 'expert'] as const
 
-const imagery = (values: ChallengeFormValues): string | null =>
+export const formImagery = (
+  values: Pick<ChallengeFormValues, 'imagerySource' | 'imageryId' | 'imageryUrl'>
+): string | null =>
   values.imagerySource === 'index'
     ? values.imageryId
     : values.imagerySource === 'custom'
@@ -26,7 +28,7 @@ export const buildNewChallenge = (
   difficulty: DIFFICULTIES[values.difficulty - 1],
   changeset_comment: withHashtag(values.checkinComment.trim()),
   changeset_source: values.checkinSource.trim(),
-  imagery: imagery(values),
+  imagery: formImagery(values),
   metadata,
 })
 
@@ -45,7 +47,7 @@ export const buildChallengePatch = (
     difficulty: DIFFICULTIES[values.difficulty - 1],
     changeset_comment: values.checkinComment.trim(),
     changeset_source: values.checkinSource.trim(),
-    imagery: imagery(values),
+    imagery: formImagery(values),
   } satisfies ChallengePatch
   return Object.fromEntries(
     Object.entries(fields).filter(([key, value]) => value !== challenge[key as keyof typeof fields])
