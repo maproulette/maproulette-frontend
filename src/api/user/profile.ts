@@ -121,7 +121,9 @@ export const useUpdateUserSettings = () => {
     // Settings drive UI that should react on click — pinned challenge/project
     // stars in particular — so patch the cached user before the round trip and
     // let `onSuccess` replace it with the server's copy.
-    onMutate: ({ settings, properties }) => {
+    onMutate: async ({ settings, properties }) => {
+      // otherwise a whoami refetch already in flight can land after this and drop the change
+      await queryClient.cancelQueries({ queryKey: userKeys.whoami })
       const previous = queryClient.getQueryData<User>(userKeys.whoami)
       if (!previous) return { previous }
       queryClient.setQueryData<User>(userKeys.whoami, {

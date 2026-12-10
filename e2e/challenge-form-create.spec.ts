@@ -29,7 +29,7 @@ test('creating a challenge stores every field the form offers, in the chosen pro
   await page.getByLabel('Changeset source').fill('Esri; survey')
   await page.getByRole('radio', { name: 'Pick from the imagery index' }).check()
   await page.getByRole('button', { name: 'Imagery layer' }).click()
-  await page.getByRole('combobox').fill('bing aerial')
+  await page.getByRole('combobox', { name: /^Search .* layers$/ }).fill('bing aerial')
   await page.getByRole('option', { name: 'Bing Maps Aerial' }).click()
   await expect(page.getByRole('button', { name: 'Imagery layer' })).toHaveText('Bing Maps Aerial')
   await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()

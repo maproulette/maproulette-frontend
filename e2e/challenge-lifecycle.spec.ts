@@ -52,7 +52,7 @@ test('archiving from the challenges list asks first and is final', async ({
   await page.getByRole('menuitem', { name: 'Archive challenge' }).click()
 
   const dialog = page.getByRole('alertdialog')
-  await expect(dialog).toContainText('Archiving is final.')
+  await expect(dialog).toContainText('It is permanent and cannot be undone.')
   await dialog.getByRole('button', { name: 'Archive' }).click()
   await expect.poll(async () => (await readChallengeV3(request, challenge.id)).archived).toBe(true)
 
