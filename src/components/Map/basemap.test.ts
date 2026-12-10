@@ -90,17 +90,16 @@ describe('customRasterStyle', () => {
 })
 
 describe('resolveMapStyle', () => {
-  const challenge = { defaultBasemap: CHALLENGE_BASEMAP.bing }
   const userSettings = { defaultBasemap: CHALLENGE_BASEMAP.openStreetMap }
 
-  it("prefers the challenge's basemap over the user's default", () => {
-    expect(resolveMapStyle(challenge, userSettings).name).toBe('Bing Aerial')
+  it("prefers the challenge's imagery over the user's default", () => {
+    expect(resolveMapStyle(customRasterStyle('https://t/{z}/{x}/{y}'), userSettings).name).toBe(
+      'Custom'
+    )
   })
 
-  it("falls back to the user's default when the challenge sets none", () => {
-    expect(resolveMapStyle({ defaultBasemap: CHALLENGE_BASEMAP.none }, userSettings).name).toBe(
-      'OSM Carto'
-    )
+  it("falls back to the user's default when the challenge has no imagery", () => {
+    expect(resolveMapStyle(null, userSettings).name).toBe('OSM Carto')
   })
 
   it('falls back to the last-picked style when neither expresses a preference', () => {

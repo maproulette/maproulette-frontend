@@ -85,17 +85,15 @@ export const imageryBasemap = (imagery: string | null): BasemapSettings =>
       : { defaultBasemap: CHALLENGE_BASEMAP.identified, defaultBasemapId: imagery }
 
 /**
- * The style a map should open on: a challenge's basemap wins, then the user's
+ * The style a map should open on: a challenge's imagery wins, then the user's
  * account default, then whichever style they last picked with the Map style
- * control. Mirrors MR3's `WithVisibleLayer.defaultLayer`.
+ * control.
  */
 export const resolveMapStyle = (
-  challenge?: BasemapSettings | null,
+  challengeStyle: StyleSpecification | null,
   userSettings?: BasemapSettings | null
 ): StyleSpecification =>
-  (challenge ? basemapStyle(challenge) : null) ??
-  (userSettings ? basemapStyle(userSettings) : null) ??
-  getCurrentMapStyle()
+  challengeStyle ?? (userSettings ? basemapStyle(userSettings) : null) ?? getCurrentMapStyle()
 
 /** Form selection meaning "let the mapper's own preference win". */
 export const BASEMAP_NONE = 'none'
