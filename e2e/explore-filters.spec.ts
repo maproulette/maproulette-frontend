@@ -31,13 +31,14 @@ test('the default sort lists saved challenges first, then featured ones, then th
   request,
   project,
 }) => {
-  // Narrowed with the Transit filter rather than a unique tag (the explore page
-  // has no tag filter), so keep 'railway' out of other specs' challenges.
+  // Narrowed with the Easy filter, since the explore page has no filter for a
+  // unique tag, so keep other specs' explore-listed challenges off Easy.
   const tag = keyword('e2esort')
-  const tags = ['railway', tag]
-  const featured = await createWithTask(request, project.id, tags, { name: `${tag}-b` })
-  const saved = await createWithTask(request, project.id, tags, { name: `${tag}-c` })
-  const plain = await createWithTask(request, project.id, tags, { name: `${tag}-a` })
+  const tags = [tag]
+  const easy = { difficulty: 1 }
+  const featured = await createWithTask(request, project.id, tags, { ...easy, name: `${tag}-b` })
+  const saved = await createWithTask(request, project.id, tags, { ...easy, name: `${tag}-c` })
+  const plain = await createWithTask(request, project.id, tags, { ...easy, name: `${tag}-a` })
   listInExplore([featured.id, saved.id, plain.id], [featured.id])
   const save = await mapper.request.post(
     `${BACKEND_URL}/api/v2/user/${mapper.user.id}/save/${saved.id}`
@@ -45,7 +46,7 @@ test('the default sort lists saved challenges first, then featured ones, then th
   expect(save.ok()).toBe(true)
 
   const { page } = mapper
-  await page.goto('/?viewMode=list&workOn=Transit')
+  await page.goto('/?viewMode=list&difficulty=Easy')
   await expect(page.getByRole('combobox').filter({ hasText: 'Recommended' })).toBeVisible({
     timeout: 15_000,
   })

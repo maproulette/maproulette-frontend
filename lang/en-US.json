@@ -568,24 +568,6 @@
   "common.cantComplete": {
     "string": "Can't Complete"
   },
-  "common.category.buildings": {
-    "string": "Buildings"
-  },
-  "common.category.landUse": {
-    "string": "Land Use / Administrative Boundaries"
-  },
-  "common.category.navigation": {
-    "string": "Roads / Pedestrian / Cycleways"
-  },
-  "common.category.pointsOfInterest": {
-    "string": "Points / Areas of Interest"
-  },
-  "common.category.transit": {
-    "string": "Transit"
-  },
-  "common.category.water": {
-    "string": "Water"
-  },
   "common.challengePausedDescription": {
     "string": "This challenge is currently paused."
   },
@@ -1229,12 +1211,6 @@
   },
   "exploreChallenges.filterBar.viewMode.gridMap": {
     "string": "Grid with map view"
-  },
-  "exploreChallenges.filterBar.workOn.anything": {
-    "string": "Anything"
-  },
-  "exploreChallenges.filterBar.workOn.label": {
-    "string": "Work on"
   },
   "exploreChallenges.map.locationIndicator.recenter": {
     "string": "Recenter on the outlined area: {name}"
