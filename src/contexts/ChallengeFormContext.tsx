@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
+import type { Feature } from 'geojson'
 import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useMemo } from 'react'
 import { toast } from 'sonner'
@@ -30,7 +31,7 @@ import { encodeTasks, taskUploadBody } from '@/lib/taskFile'
  */
 export type NewChallengeTasks =
   | { kind: 'overpass'; query: string; area: SavedArea | null; tasks: TaskFeature[] }
-  | { kind: 'geojson'; file: File; featureCount: number }
+  | { kind: 'geojson'; file: File; features: Feature[] }
 
 interface ChallengeFormContextType {
   challenge?: ChallengeV3
@@ -87,9 +88,7 @@ export const CreateChallengeFormProvider = ({
           ? await encodeTasks(newTasks.tasks)
           : await taskUploadBody(newTasks.file)
 
-      const { id } = await createChallenge.mutateAsync(
-        buildNewChallenge(values, cloneSource?.imagery ?? null, metadata)
-      )
+      const { id } = await createChallenge.mutateAsync(buildNewChallenge(values, metadata))
 
       // The challenge exists from here on, so subsequent failures are reported
       // with the form left intact so the user can fix it.

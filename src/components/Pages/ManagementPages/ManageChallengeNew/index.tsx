@@ -99,7 +99,7 @@ const Wizard = ({
   const newTasks: NewChallengeTasks | null =
     source === 'overpass'
       ? results && { kind: 'overpass', ...results }
-      : file && features && { kind: 'geojson', file, featureCount: features.length }
+      : file && features && { kind: 'geojson', file, features }
 
   // Each step gets a history entry, so the browser's back button goes back a
   // step. The steps' state lives in this component, so a page load starts over

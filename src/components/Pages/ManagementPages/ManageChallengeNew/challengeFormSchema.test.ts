@@ -28,8 +28,9 @@ const validValues: ChallengeFormValues = {
   difficulty: 1,
   checkinComment: 'Fixed roads',
   checkinSource: 'Bing',
-  basemap: 'none',
-  basemapUrl: '',
+  imagerySource: 'none',
+  imageryId: '',
+  imageryUrl: '',
   automatedEditsCodeAgreement: true,
 }
 
@@ -53,8 +54,9 @@ describe('buildFormValues', () => {
       difficulty: 2,
       checkinComment: '',
       checkinSource: '',
-      basemap: 'none',
-      basemapUrl: '',
+      imagerySource: 'none',
+      imageryId: '',
+      imageryUrl: '',
       automatedEditsCodeAgreement: false,
     })
   })
@@ -68,8 +70,9 @@ describe('buildFormValues', () => {
       difficulty: 3,
       checkinComment: 'Existing comment #maproulette',
       checkinSource: '',
-      basemap: 'Esri World Imagery',
-      basemapUrl: '',
+      imagerySource: 'index',
+      imageryId: 'EsriWorldImagery',
+      imageryUrl: '',
       automatedEditsCodeAgreement: true,
     })
   })
@@ -77,17 +80,39 @@ describe('buildFormValues', () => {
   it('fills in a custom imagery template', () => {
     const template = 'https://e.org/{zoom}/{x}/{y}.png'
     expect(buildFormValues({ ...existing, imagery: template }, 1)).toMatchObject({
-      basemap: 'custom',
-      basemapUrl: template,
+      imagerySource: 'custom',
+      imageryUrl: template,
     })
-  })
-
-  it('keeps imagery the form has no option for', () => {
-    expect(buildFormValues({ ...existing, imagery: 'King_WA_2021' }, 1).basemap).toBe('current')
   })
 })
 
 describe('makeChallengeFormSchema', () => {
+  describe('imagery', () => {
+    const errorAt = (values: Partial<ChallengeFormValues>) => {
+      const result = makeChallengeFormSchema(true, t).safeParse({ ...validValues, ...values })
+      return result.success ? null : result.error.issues.map((i) => i.path.join('.'))
+    }
+
+    it('needs a layer picked from the index', () => {
+      expect(errorAt({ imagerySource: 'index', imageryId: '' })).toEqual(['imageryId'])
+      expect(errorAt({ imagerySource: 'index', imageryId: 'Bing' })).toBeNull()
+    })
+
+    it.each(['', 'http://t/{zoom}/{x}/{y}.png', 'https://t/tiles.png'])(
+      'refuses the custom URL %s',
+      (url) => {
+        expect(errorAt({ imagerySource: 'custom', imageryUrl: url })).toEqual(['imageryUrl'])
+      }
+    )
+
+    it('accepts a custom template, and ignores the fields of the other sources', () => {
+      expect(
+        errorAt({ imagerySource: 'custom', imageryUrl: 'https://t/{z}/{x}/{y}.png' })
+      ).toBeNull()
+      expect(errorAt({ imagerySource: 'none', imageryUrl: 'nonsense' })).toBeNull()
+    })
+  })
+
   describe('shared field validation (applies in both create and edit mode)', () => {
     it.each([true, false])('accepts a fully valid submission (isEdit=%s)', (isEdit) => {
       const result = makeChallengeFormSchema(isEdit, t).safeParse(validValues)

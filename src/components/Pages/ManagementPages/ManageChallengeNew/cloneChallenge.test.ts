@@ -23,7 +23,8 @@ describe('buildCloneFormValues', () => {
       difficulty: 3,
       checkinComment: 'Fix #maproulette',
       checkinSource: '',
-      basemap: 'Esri World Imagery',
+      imagerySource: 'index',
+      imageryId: 'EsriWorldImagery',
       automatedEditsCodeAgreement: false,
     })
   })

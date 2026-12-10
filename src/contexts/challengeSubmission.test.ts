@@ -11,17 +11,21 @@ const baseValues: ChallengeFormValues = {
   difficulty: 2,
   checkinComment: 'Fixed roads #maproulette',
   checkinSource: 'Bing',
-  basemap: 'none',
-  basemapUrl: '',
+  imagerySource: 'none',
+  imageryId: '',
+  imageryUrl: '',
   automatedEditsCodeAgreement: true,
 }
 
 describe('buildNewChallenge', () => {
   it('sends the settings v3 takes', () => {
     expect(
-      buildNewChallenge({ ...baseValues, difficulty: 3, basemap: 'Bing Aerial' }, null, {
-        'maproulette.org/overpass_query': 'nwr[shop];out;',
-      })
+      buildNewChallenge(
+        { ...baseValues, difficulty: 3, imagerySource: 'index', imageryId: 'Bing' },
+        {
+          'maproulette.org/overpass_query': 'nwr[shop];out;',
+        }
+      )
     ).toEqual({
       name: 'A challenge',
       description: 'A description',
@@ -35,27 +39,29 @@ describe('buildNewChallenge', () => {
   })
 
   it('appends the #maproulette hashtag to the changeset comment when it is missing', () => {
-    const result = buildNewChallenge({ ...baseValues, checkinComment: '  Fixed roads  ' }, null, {})
+    const result = buildNewChallenge({ ...baseValues, checkinComment: '  Fixed roads  ' }, {})
     expect(result.changeset_comment).toBe('Fixed roads #maproulette')
   })
 
   it('does not treat a longer hashtag like #maproulette-beta as the #maproulette hashtag', () => {
     const result = buildNewChallenge(
       { ...baseValues, checkinComment: 'Fixed roads #maproulette-beta' },
-      null,
       {}
     )
     expect(result.changeset_comment).toBe('Fixed roads #maproulette-beta #maproulette')
   })
 
   it('trims surrounding whitespace from the changeset source', () => {
-    const result = buildNewChallenge({ ...baseValues, checkinSource: '  Bing; survey  ' }, null, {})
+    const result = buildNewChallenge({ ...baseValues, checkinSource: '  Bing; survey  ' }, {})
     expect(result.changeset_source).toBe('Bing; survey')
   })
 
-  it('keeps the imagery it was filled from when the basemap is left as it was', () => {
-    const result = buildNewChallenge({ ...baseValues, basemap: 'current' }, 'King_WA_2021', {})
-    expect(result.imagery).toBe('King_WA_2021')
+  it('sends the field of the chosen imagery source only', () => {
+    const values = { ...baseValues, imageryId: 'Bing', imageryUrl: 'https://t/{z}/{x}/{y}' }
+    expect(buildNewChallenge({ ...values, imagerySource: 'custom' }, {}).imagery).toBe(
+      'https://t/{z}/{x}/{y}'
+    )
+    expect(buildNewChallenge({ ...values, imagerySource: 'none' }, {}).imagery).toBeNull()
   })
 })
 
@@ -77,7 +83,13 @@ describe('buildChallengePatch', () => {
   it('sends only the changed fields', () => {
     expect(
       buildChallengePatch(
-        { ...baseValues, name: 'Renamed', difficulty: 1, basemap: 'Bing Aerial' },
+        {
+          ...baseValues,
+          name: 'Renamed',
+          difficulty: 1,
+          imagerySource: 'index',
+          imageryId: 'Bing',
+        },
         stored
       )
     ).toEqual({ name: 'Renamed', difficulty: 'easy', imagery: 'Bing' })
@@ -89,16 +101,16 @@ describe('buildChallengePatch', () => {
     )
   })
 
-  it('leaves imagery the form has no option for alone', () => {
+  it('leaves unchanged imagery alone, even an id the index no longer has', () => {
     expect(
       buildChallengePatch(
-        { ...baseValues, basemap: 'current' },
-        { ...stored, imagery: 'King_WA_2021' }
+        { ...baseValues, imagerySource: 'index', imageryId: 'Gone_2019' },
+        { ...stored, imagery: 'Gone_2019' }
       )
     ).toEqual({})
   })
 
-  it('clears the imagery when the basemap is no longer overridden', () => {
+  it('clears the imagery when it is set to none', () => {
     expect(buildChallengePatch(baseValues, { ...stored, imagery: 'Bing' })).toEqual({
       imagery: null,
     })
