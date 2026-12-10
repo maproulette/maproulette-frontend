@@ -33,7 +33,7 @@ test('editing every field saves each one and the form reloads with them', async 
   await page.getByLabel('Changeset source').fill('Mapillary')
   await page.getByRole('radio', { name: 'Pick from the imagery index' }).check()
   await page.getByRole('button', { name: 'Imagery layer' }).click()
-  await page.getByRole('combobox').fill('esri world imagery')
+  await page.getByRole('combobox', { name: /^Search .* layers$/ }).fill('esri world imagery')
   await page.getByRole('option', { name: 'Esri World Imagery', exact: true }).click()
 
   await saveEdits(page, challenge.id)

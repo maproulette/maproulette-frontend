@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { challengeTasks } from './fixtures'
-import { readChallenge, updateChallenge } from './helpers/challenge'
+import { patchChallengeV3, readChallengeV3 } from './helpers/challenge'
 import {
   chooseFile,
   featureCollection,
@@ -63,7 +63,9 @@ test("an Overpass challenge's tasks page runs its query again and uploads the re
   challenge,
 }) => {
   const query = '[out:json];node["natural"="water"](37.68,-95.46,37.69,-95.45);\nout geom;'
-  await updateChallenge(request, challenge.id, { overpassQL: query })
+  await patchChallengeV3(request, challenge.id, {
+    metadata: { 'maproulette.org/overpass_query': query },
+  })
   await stubOverpass(page, ORIGINAL)
 
   await page.goto(`/manage/challenge/${challenge.id}/tasks`)
@@ -78,5 +80,7 @@ test("an Overpass challenge's tasks page runs its query again and uploads the re
   expect((await challengeTasks(request, challenge.id)).map((t) => t.name).sort()).toEqual(
     ORIGINAL.map((pond) => pond.id)
   )
-  expect((await readChallenge(request, challenge.id)).overpassQL).toContain('"natural"="water"')
+  expect((await readChallengeV3(request, challenge.id)).metadata).toMatchObject({
+    'maproulette.org/overpass_query': query,
+  })
 })

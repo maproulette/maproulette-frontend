@@ -6,6 +6,7 @@ import {
   BACKEND_URL,
   createChallenge,
   createProject,
+  createTask,
   deleteProject,
   type TestUser,
 } from './fixtures'
@@ -35,10 +36,31 @@ const catalog = (locale: Locale) => {
 
 const message = (locale: Locale, id: string) => (catalog(locale)[id] ?? catalog('en-US')[id]).trim()
 
-const pluralBranch = (locale: Locale, id: string, branch: string, count: number) => {
-  const match = message(locale, id).match(new RegExp(`${branch} \\{([^}]*)\\}`))
-  if (!match) throw new Error(`${locale} has no "${branch}" branch for ${id}`)
-  return match[1].replace('#', new Intl.NumberFormat(locale).format(count)).trim()
+// Picks the branch Intl.PluralRules gives for `total` and fills in `#` and any
+// `{name, number}` arguments. Branches may hold nested braces, so this scans for
+// the matching close brace rather than using a regex.
+const pluralMessage = (
+  locale: Locale,
+  id: string,
+  total: number,
+  values: Record<string, number>
+) => {
+  const text = message(locale, id)
+  const branch = new Intl.PluralRules(locale).select(total)
+  const start = text.indexOf(`${branch} {`)
+  if (start < 0) throw new Error(`${locale} has no "${branch}" branch for ${id}`)
+  let depth = 0
+  let end = start + branch.length + 1
+  for (; end < text.length; end++) {
+    if (text[end] === '{') depth++
+    else if (text[end] === '}' && --depth === 0) break
+  }
+  const format = (n: number) => new Intl.NumberFormat(locale).format(n)
+  return text
+    .slice(start + branch.length + 2, end)
+    .replace(/\{(\w+), number\}/g, (_, name: string) => format(values[name]))
+    .replace('#', format(total))
+    .trim()
 }
 
 const storedLocale = async (request: APIRequestContext) => {
@@ -105,26 +127,27 @@ test('counted words take the plural form each language uses for one and for seve
   memberRequest,
 }) => {
   const project = await createProject(memberRequest, { description: 'Localization test project' })
-  const id = 'manageProjectDetail.challengeSelection.editSelected'
+  const id = 'manageChallengeDetail.tasksExplorer.showingCount'
 
   try {
-    const challenges = await Promise.all([
+    const [one, two] = await Promise.all([
       createChallenge(memberRequest, project.id),
       createChallenge(memberRequest, project.id),
     ])
-    for (const locale of ['de', 'es', 'en-US'] as const) {
+    await createTask(memberRequest, one.id)
+    await createTask(memberRequest, two.id)
+    await createTask(memberRequest, two.id)
+    // fr is the language that translates this message
+    for (const locale of ['fr', 'en-US'] as const) {
       await saveLocaleThroughApi(memberRequest, member, locale)
-      await page.goto(`/manage/project/${project.id}`)
-      // The checkbox labels are translated too, so match on the name alone.
-      for (const [i, challenge] of challenges.entries()) {
-        await page.getByRole('checkbox', { name: new RegExp(challenge.name) }).click({
-          timeout: 20_000,
-        })
+      for (const [challenge, total] of [
+        [one, 1],
+        [two, 2],
+      ] as const) {
+        await page.goto(`/manage/challenge/${challenge.id}`)
         await expect(
-          page.getByRole('button', {
-            name: pluralBranch(locale, id, i === 0 ? 'one' : 'other', i + 1),
-          })
-        ).toBeVisible()
+          page.getByText(pluralMessage(locale, id, total, { shown: total }), { exact: true })
+        ).toBeVisible({ timeout: 20_000 })
       }
     }
   } finally {

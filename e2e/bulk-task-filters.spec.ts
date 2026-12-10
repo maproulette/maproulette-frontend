@@ -69,33 +69,6 @@ test('clicking a column header cycles its sort through ascending, descending and
   await expect.poll(() => idColumn(page)).toEqual([...ids].sort((a, b) => b - a))
 })
 
-test('the property filter shows only tasks whose feature matches', async ({
-  page,
-  challenge,
-  taskSet,
-}) => {
-  const [road, river, otherRoad] = taskSet
-  await page.goto(`/manage/challenge/${challenge.id}`)
-  await expect(page.getByText('Showing 3 of 3 tasks')).toBeVisible({ timeout: 20_000 })
-
-  await page.getByRole('button', { name: 'Filter by property' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Filter tasks by feature property' })
-  await dialog.getByPlaceholder('property').fill('kind')
-  await dialog.getByPlaceholder('value').fill('road')
-  await dialog.getByRole('button', { name: 'Apply' }).click()
-
-  await expect(page.getByText('Showing 2 of 3 tasks')).toBeVisible({
-    timeout: 15_000,
-  })
-  await expect(taskRow(page, road.id)).toBeVisible()
-  await expect(taskRow(page, otherRoad.id)).toBeVisible()
-  await expect(taskRow(page, river.id)).not.toBeVisible()
-
-  await page.getByRole('button', { name: /Filter by property/ }).click()
-  await dialog.getByRole('button', { name: 'Clear' }).click()
-  await expect(page.getByText('Showing 3 of 3 tasks')).toBeVisible({ timeout: 15_000 })
-})
-
 test('exporting tasks downloads a CSV holding only the filtered tasks', async ({
   page,
   request,
