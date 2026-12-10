@@ -27,7 +27,7 @@ import {
 } from '@/lib/challengeV3'
 import { overpassMetadata, parseSavedArea, queryTooLong, type SavedArea } from '@/lib/overpassArea'
 import type { TaskFeature } from '@/lib/overpassTasks'
-import { encodeTasks, taskUploadBody } from '@/lib/taskFile'
+import { encodeTasks, setsPriorities, taskUploadBody } from '@/lib/taskFile'
 import { TaskFilePicker, useFilePicker, useFilePreview } from './TaskFilePicker'
 import { UploadError } from './UploadError'
 import { useTaskUpload } from './useTaskUpload'
@@ -142,7 +142,14 @@ const OverpassTasks = ({ challenge }: { challenge: ChallengeV3 }) => {
       onSubmit={submit}
       cancelLabel={t({ id: 'common.cancel', defaultMessage: 'Cancel' })}
       onCancel={() => openChallenge(challenge.id)}
-      notice={lastError && <UploadError error={lastError} />}
+      notice={
+        (lastError || challenge.prioritized) && (
+          <>
+            {lastError && <UploadError error={lastError} />}
+            {challenge.prioritized && <PrioritiesNotice fromOverpass />}
+          </>
+        )
+      }
     />
   )
 }
@@ -186,6 +193,7 @@ const FileTasks = ({ challenge }: { challenge: ChallengeV3 }) => {
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 py-1">
           {remoteUrl && <RemoteSourceNotice url={remoteUrl} />}
           {lastError && <UploadError error={lastError} />}
+          {challenge.prioritized && features && !setsPriorities(features) && <PrioritiesNotice />}
           {picker.input}
           <TaskFilePicker
             file={file}
@@ -211,6 +219,40 @@ const FileTasks = ({ challenge }: { challenge: ChallengeV3 }) => {
         </div>
       </div>
     </FormCard>
+  )
+}
+
+// An upload without mr:priority removes the challenge's priorities, which
+// authors who set them with v2's priority rules may not expect.
+const PrioritiesNotice = ({ fromOverpass = false }: { fromOverpass?: boolean }) => {
+  const { t } = useIntl()
+  return (
+    <Alert variant="warning">
+      <AlertTitle>
+        {t({
+          id: 'challengeTasks.priorities.title',
+          defaultMessage: 'This update will remove task priorities',
+        })}
+      </AlertTitle>
+      <AlertDescription>
+        <p>
+          {fromOverpass
+            ? t({
+                id: 'challengeTasks.priorities.overpass',
+                defaultMessage:
+                  "This challenge's tasks have priorities, but tasks built from an Overpass query don't. Updating will remove all priorities from existing tasks.",
+              })
+            : t(
+                {
+                  id: 'challengeTasks.priorities.file',
+                  defaultMessage:
+                    "This challenge's tasks have priorities, but this file doesn't set any. To keep them, give every feature an <code>mr:priority</code> property of <code>high</code>, <code>medium</code> or <code>low</code>.",
+                },
+                { code: (chunks) => <code className="font-mono">{chunks}</code> }
+              )}
+        </p>
+      </AlertDescription>
+    </Alert>
   )
 }
 
