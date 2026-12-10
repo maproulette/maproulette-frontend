@@ -486,6 +486,15 @@
   "challengeTasks.picker.reading": {
     "string": "Reading the file..."
   },
+  "challengeTasks.priorities.file": {
+    "string": "This challenge's tasks have priorities, but this file doesn't set any. To keep them, give every feature an <code>mr:priority</code> property of <code>high</code>, <code>medium</code> or <code>low</code>."
+  },
+  "challengeTasks.priorities.overpass": {
+    "string": "This challenge's tasks have priorities, but tasks built from an Overpass query don't. Updating will remove all priorities from existing tasks."
+  },
+  "challengeTasks.priorities.title": {
+    "string": "This update will remove task priorities"
+  },
   "challengeTasks.querySaveError": {
     "string": "The tasks were uploaded, but the new query couldn't be saved."
   },

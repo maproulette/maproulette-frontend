@@ -34,6 +34,9 @@ export const taskUploadBody = async (file: File): Promise<Blob> => {
   return features ? encodeTasks(features) : gzip(file)
 }
 
+export const setsPriorities = (features: Feature[]): boolean =>
+  features.some((f) => f.properties?.['mr:priority'] !== undefined)
+
 /**
  * The features in a GeoJSON file, for a preview. Lines that aren't features
  * are skipped, since v3 reports those properly when the file's uploaded.
