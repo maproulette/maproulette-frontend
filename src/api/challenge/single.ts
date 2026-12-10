@@ -62,7 +62,6 @@ const CHALLENGE_LIST_KEYS = new Set(['exploreInfinite', 'search'])
 const holdsChallengeRecords = (queryKey: readonly unknown[]) => {
   if (queryKey[0] === 'project' && queryKey[1] === 'challenges') return true
   if (queryKey[0] !== 'challenge') return false
-  if (queryKey.length === 2 && typeof queryKey[1] === 'number') return true
   return typeof queryKey[1] === 'string' && CHALLENGE_LIST_KEYS.has(queryKey[1])
 }
 
@@ -78,7 +77,7 @@ export const invalidateChallengeAggregates = (queryClient: QueryClient, challeng
   void queryClient.invalidateQueries({ queryKey: ['challenge', 'stats', challengeId] })
   void queryClient.invalidateQueries({ queryKey: ['challenge', 'activity', challengeId] })
   void queryClient.invalidateQueries({
-    predicate: ({ queryKey }) => holdsChallengeRecords(queryKey) && typeof queryKey[1] !== 'number',
+    predicate: ({ queryKey }) => holdsChallengeRecords(queryKey),
     refetchType: 'none',
   })
 }
@@ -94,7 +93,14 @@ export const invalidateChallengeListings = (queryClient: QueryClient) => {
   void queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
   void queryClient.invalidateQueries({ queryKey: challengeKeys.list })
   void queryClient.invalidateQueries({ queryKey: ['challenge', 'exploreInfinite'] })
+  void queryClient.invalidateQueries({ queryKey: ['challenge', 'search'] })
   void queryClient.invalidateQueries({ queryKey: ['challenge', 'tags'] })
+  void queryClient.invalidateQueries({ queryKey: ['search', 'byId'] })
+  void queryClient.invalidateQueries({
+    predicate: ({ queryKey }) =>
+      (queryKey[0] === 'user' && queryKey[2] === 'savedChallenges') ||
+      (queryKey[0] === 'team' && queryKey[2] === 'challenges'),
+  })
 }
 
 type ChallengeTags = Array<{ id: number; name: string }>

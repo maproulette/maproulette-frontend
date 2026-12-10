@@ -60,7 +60,6 @@ export const usePatchChallenge = () => {
       apiV3Request.patch(`challenges/${challengeId}`, { json: patch }).json<ChallengeV3>(),
     onSuccess: (challenge) => {
       queryClient.setQueryData(challengeKeys.v3(challenge.id), challenge)
-      void queryClient.invalidateQueries({ queryKey: ['challenge', challenge.id], exact: true })
       invalidateChallengeListings(queryClient)
     },
   })
