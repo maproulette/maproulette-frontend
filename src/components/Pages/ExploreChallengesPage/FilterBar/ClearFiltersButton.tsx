@@ -5,22 +5,13 @@ import { useIntl } from '@/i18n'
 
 export const ClearFiltersButton = () => {
   const { t } = useIntl()
-  const {
-    difficulty,
-    workOn,
-    global,
-    locationOsmType,
-    locationOsmId,
-    keywords,
-    handleClearFilters,
-  } = useExploreChallengesSearchContext()
+  const { difficulty, global, locationOsmType, locationOsmId, handleClearFilters } =
+    useExploreChallengesSearchContext()
 
   const hasActiveFilters =
     difficulty !== 'Any' ||
-    workOn !== 'Anything' ||
     !global ||
-    (locationOsmType !== undefined && locationOsmId !== undefined) ||
-    keywords !== undefined
+    (locationOsmType !== undefined && locationOsmId !== undefined)
 
   return (
     <Button variant="outline" size="sm" onClick={handleClearFilters} disabled={!hasActiveFilters}>

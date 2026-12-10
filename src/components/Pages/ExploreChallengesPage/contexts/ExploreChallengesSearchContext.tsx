@@ -16,13 +16,8 @@ import {
   type SortBy,
   VIEW_MODES,
   type ViewMode,
-  WORK_ON_CATEGORIES,
-  type WorkOnCategory,
 } from '@/components/Pages/ExploreChallengesPage/FilterBar/filterTypes'
-import {
-  difficultyMap,
-  workOnCategoryMap,
-} from '@/components/Pages/ExploreChallengesPage/FilterBar/filterUtils'
+import { difficultyMap } from '@/components/Pages/ExploreChallengesPage/FilterBar/filterUtils'
 import { localStored } from '@/lib/storage'
 import type { ExploreChallengesRequest } from '@/types/Challenge'
 
@@ -66,13 +61,9 @@ export interface ExploreChallengesSearchContextType {
 
   difficulty: DifficultyLevel
   setDifficulty: Dispatch<SetStateAction<DifficultyLevel>>
-  workOn: WorkOnCategory
-  setWorkOn: Dispatch<SetStateAction<WorkOnCategory>>
 
   sortBy: SortBy
   setSortBy: Dispatch<SetStateAction<SortBy>>
-
-  keywords: string | undefined
 
   cluster: boolean
   setCluster: Dispatch<SetStateAction<boolean>>
@@ -94,14 +85,8 @@ interface ExploreChallengesSearchContextProviderProps {
   children: ReactNode
 }
 
-const buildKeywords = (workOnValue: WorkOnCategory): string | undefined => {
-  const workOnKeywords = workOnCategoryMap[workOnValue]
-  return workOnKeywords && workOnKeywords.length > 0 ? workOnKeywords.join(',') : undefined
-}
-
 const PersistedFilters = z.object({
   difficulty: z.enum(DIFFICULTY_LEVELS).optional(),
-  workOn: z.enum(WORK_ON_CATEGORIES).optional(),
   sortBy: z.enum(SORT_BY_VALUES).optional(),
   global: z.boolean().optional(),
   locationOsmType: z.string().optional(),
@@ -124,7 +109,6 @@ export const ExploreChallengesSearchContextProvider = ({
 }: ExploreChallengesSearchContextProviderProps) => {
   const {
     difficulty: initialDifficulty,
-    workOn: initialWorkOn,
     sortBy: initialSortBy,
     global: initialGlobal,
     osm_type: initialOsmType,
@@ -136,9 +120,6 @@ export const ExploreChallengesSearchContextProvider = ({
 
   const [difficulty, setDifficulty] = useState<DifficultyLevel>(
     initialDifficulty ?? persistedFilters.difficulty ?? 'Any'
-  )
-  const [workOn, setWorkOn] = useState<WorkOnCategory>(
-    initialWorkOn ?? persistedFilters.workOn ?? 'Anything'
   )
   const [sortBy, setSortBy] = useState<SortBy>(
     initialSortBy ?? persistedFilters.sortBy ?? 'default'
@@ -187,9 +168,6 @@ export const ExploreChallengesSearchContextProvider = ({
     if (initialDifficulty === undefined && persistedFilters.difficulty) {
       setDifficulty(persistedFilters.difficulty)
     }
-    if (initialWorkOn === undefined && persistedFilters.workOn) {
-      setWorkOn(persistedFilters.workOn)
-    }
     if (initialSortBy === undefined && persistedFilters.sortBy) {
       setSortBy(persistedFilters.sortBy)
     }
@@ -222,9 +200,6 @@ export const ExploreChallengesSearchContextProvider = ({
     if (initialDifficulty !== undefined) {
       setDifficulty(initialDifficulty)
     }
-    if (initialWorkOn !== undefined) {
-      setWorkOn(initialWorkOn)
-    }
     if (initialSortBy !== undefined) {
       setSortBy(initialSortBy)
     }
@@ -240,14 +215,12 @@ export const ExploreChallengesSearchContextProvider = ({
     }
   }, [
     initialDifficulty,
-    initialWorkOn,
     initialSortBy,
     initialGlobal,
     initialOsmType,
     initialOsmId,
     initialViewMode,
   ])
-  const keywords = useMemo(() => buildKeywords(workOn), [workOn])
   const [isLocationLoading, setIsLocationLoading] = useState(false)
 
   const [locationGeojson, setLocationGeojson] = useState<LocationGeojson>(null)
@@ -298,7 +271,6 @@ export const ExploreChallengesSearchContextProvider = ({
       // markers are unfiltered, so a list narrowed by controls this view
       // doesn't even show would just look like missing data. The filter state
       // itself is kept -- leaving the map view brings it back as it was.
-      keywords: isMapView ? undefined : buildKeywords(workOn),
       difficulty: isMapView ? undefined : difficultyMap[difficulty],
       // Sent explicitly: the server defaults to excluding them. The map's
       // tiles include global challenges, so the list should as well
@@ -306,7 +278,7 @@ export const ExploreChallengesSearchContextProvider = ({
       placeGeometryJson: placeFilter?.geometryJson,
       placeKey: placeFilter?.key,
     }),
-    [effectiveBounds, isMapView, workOn, difficulty, global, placeFilter]
+    [effectiveBounds, isMapView, difficulty, global, placeFilter]
   )
 
   const navigate = useNavigate()
@@ -335,12 +307,10 @@ export const ExploreChallengesSearchContextProvider = ({
         to: '/',
         search: (prev) => ({
           ...prev,
-          workOn: workOn !== 'Anything' ? workOn : undefined,
           sortBy: sortBy !== 'default' ? sortBy : undefined,
           global: global ? undefined : false,
           osm_type: (locationOsmType as 'N' | 'W' | 'R' | undefined) ?? undefined,
           osm_id: locationOsmId ?? undefined,
-          keywords: keywords && keywords !== '' ? keywords : undefined,
           difficulty: difficulty !== 'Any' ? difficulty : undefined,
           viewMode: viewMode !== 'grid-map' ? viewMode : undefined,
         }),
@@ -352,17 +322,7 @@ export const ExploreChallengesSearchContextProvider = ({
     return () => {
       clearTimeout(urlSyncTimeoutRef.current ?? undefined)
     }
-  }, [
-    workOn,
-    sortBy,
-    global,
-    locationOsmType,
-    locationOsmId,
-    keywords,
-    difficulty,
-    viewMode,
-    navigate,
-  ])
+  }, [sortBy, global, locationOsmType, locationOsmId, difficulty, viewMode, navigate])
 
   useEffect(() => {
     if (isInitialPersist.current) {
@@ -372,7 +332,6 @@ export const ExploreChallengesSearchContextProvider = ({
 
     storedFilters.set({
       difficulty: difficulty !== 'Any' ? difficulty : undefined,
-      workOn: workOn !== 'Anything' ? workOn : undefined,
       sortBy: sortBy !== 'default' ? sortBy : undefined,
       global: global ? undefined : false,
       locationOsmType: locationOsmType !== undefined ? locationOsmType : undefined,
@@ -384,7 +343,6 @@ export const ExploreChallengesSearchContextProvider = ({
     })
   }, [
     difficulty,
-    workOn,
     sortBy,
     global,
     locationOsmType,
@@ -403,7 +361,6 @@ export const ExploreChallengesSearchContextProvider = ({
     setResolvedPlaceFilter(null)
     setGlobal(true)
     setDifficulty('Any')
-    setWorkOn('Anything')
     setLocationGeojson(null)
     setPendingFitBounds(null)
   }, [])
@@ -432,15 +389,12 @@ export const ExploreChallengesSearchContextProvider = ({
       requestFitBounds,
       difficulty,
       setDifficulty,
-      workOn,
-      setWorkOn,
       sortBy,
       setSortBy,
       cluster,
       setCluster,
       isLocationLoading,
       setIsLocationLoading,
-      keywords,
       viewMode,
       setViewMode,
       handleClearFilters,
@@ -461,11 +415,9 @@ export const ExploreChallengesSearchContextProvider = ({
       clearPendingFitBounds,
       requestFitBounds,
       difficulty,
-      workOn,
       sortBy,
       cluster,
       isLocationLoading,
-      keywords,
       viewMode,
       handleClearFilters,
     ]

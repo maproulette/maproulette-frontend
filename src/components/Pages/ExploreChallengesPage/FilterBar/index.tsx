@@ -11,7 +11,6 @@ import { DifficultyFilter } from './DifficultyFilter'
 import { GlobalToggle } from './GlobalMapToggles'
 import { LocationSearchFilter } from './LocationSearchFilter'
 import { SortByFilter } from './SortByFilter'
-import { WorkOnFilter } from './WorkOnFilter'
 
 const VIEW_MODES = ['grid-map', 'grid', 'list'] as const
 
@@ -34,7 +33,7 @@ const VIEW_MODES = ['grid-map', 'grid', 'list'] as const
  */
 export const FilterBar = () => {
   const { t } = useIntl()
-  const { viewMode, setViewMode, workOn, difficulty, global, locationOsmType, locationOsmId } =
+  const { viewMode, setViewMode, difficulty, global, locationOsmType, locationOsmId } =
     useExploreChallengesSearchContext()
   const viewModeToggle = (
     <ViewModeToggle value={viewMode} onValueChange={setViewMode} modes={VIEW_MODES} />
@@ -46,7 +45,7 @@ export const FilterBar = () => {
   if (!isDesktop) {
     const hasLocation = locationOsmType !== undefined && locationOsmId !== undefined
     const activeCount = showListFilters
-      ? [hasLocation, workOn !== 'Anything', difficulty !== 'Any', !global].filter(Boolean).length
+      ? [hasLocation, difficulty !== 'Any', !global].filter(Boolean).length
       : Number(hasLocation)
 
     return (
@@ -74,7 +73,6 @@ export const FilterBar = () => {
           <SortByFilter />
           {showListFilters && (
             <>
-              <WorkOnFilter />
               <DifficultyFilter />
               <div className="col-span-2 flex items-center justify-between gap-3">
                 <GlobalToggle />
@@ -98,7 +96,6 @@ export const FilterBar = () => {
       <SortByFilter />
       {showListFilters && (
         <>
-          <WorkOnFilter />
           <DifficultyFilter />
           <GlobalToggle />
           <ClearFiltersButton />
