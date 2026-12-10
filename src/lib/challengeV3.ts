@@ -38,6 +38,25 @@ export const canManage = (challenge: ChallengeV3): boolean =>
 export const canDelete = (challenge: ChallengeV3): boolean =>
   challenge.viewer?.role === 'admin' && challenge.last_activity_at === null
 
+const STALE_MONTHS = 6
+
+/**
+ * Whether nobody has worked on the challenge or uploaded its tasks for 6 months.
+ * Excludes challenges younger than 6mo with no activity, as well as archived and
+ * completed challenges.
+ */
+export const isStale = (challenge: ChallengeV3, now = new Date()): boolean => {
+  if (challenge.archived || challenge.complete) return false
+  const cutoff = new Date(now)
+  cutoff.setMonth(cutoff.getMonth() - STALE_MONTHS)
+  const before = (date: string | null) => date === null || new Date(date) < cutoff
+  return (
+    new Date(challenge.created_at) < cutoff &&
+    before(challenge.tasks_refreshed_at) &&
+    before(challenge.last_activity_at)
+  )
+}
+
 /**
  * How much of the challenge's work is done, as an integer percent. Excludes tasks which
  * were taken out of the queue (status 9 / closed). Rounded down so that 100% is only

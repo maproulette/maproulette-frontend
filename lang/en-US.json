@@ -389,8 +389,8 @@
   "browsedChallengePage.header.signInToSave": {
     "string": "Sign in to save challenges"
   },
-  "browsedChallengePage.header.taxonomy.undiscoverable": {
-    "string": "Undiscoverable"
+  "browsedChallengePage.header.staleDescription": {
+    "string": "Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date."
   },
   "browsedChallengePage.map.tasksAll": {
     "string": "All"
@@ -1288,6 +1288,9 @@
   },
   "manageChallengeDetail.detail.managersLabel": {
     "string": "Managers"
+  },
+  "manageChallengeDetail.detail.staleDescription": {
+    "string": "Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date. Update its tasks, or archive it if it's over"
   },
   "manageChallengeDetail.detail.statistics.closed": {
     "developer_comment": "Tasks the challenge author took out of the queue",
@@ -2586,6 +2589,10 @@
   },
   "shared.signIn.title": {
     "string": "Please sign in"
+  },
+  "shared.staleBadge.label": {
+    "developer_comment": "A challenge whose tasks have probably gone out of date",
+    "string": "Stale"
   },
   "statusBreakdownBar.status.alreadyFixed": {
     "string": "Already fixed"
