@@ -15,7 +15,6 @@ import { getErrorMessage } from '@/lib/apiError'
 import { flattenFieldErrors } from '@/lib/formErrors'
 import { logger } from '@/lib/logger'
 import { AgreementSection } from './AgreementSection'
-import { BasemapFields } from './BasemapFields'
 import { BasicInfoFields } from './BasicInfoFields'
 import { ChangesetFieldsSection } from './ChangesetFieldsSection'
 import {
@@ -23,6 +22,7 @@ import {
   type ChallengeFormValues,
   makeChallengeFormSchema,
 } from './challengeFormSchema'
+import { ImageryFields } from './ImageryFields'
 import { ProjectPickerField } from './ProjectPickerField'
 import { TaskDataSection } from './TaskDataSection'
 
@@ -136,7 +136,7 @@ export const ChallengeForm = () => {
 
           <TaskDataSection challenge={challenge} newTasks={newTasks} />
 
-          <BasemapFields />
+          <ImageryFields challenge={challenge} newTasks={newTasks} />
 
           {!isEdit && <AgreementSection />}
         </FormSectionGroup>

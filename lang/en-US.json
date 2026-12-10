@@ -1453,33 +1453,6 @@
   "manageChallengeNew.challengeForm.agreementSectionTitle": {
     "string": "Automated Edits Code of Conduct Agreement"
   },
-  "manageChallengeNew.challengeForm.basemapCurrent": {
-    "string": "Keep the current basemap"
-  },
-  "manageChallengeNew.challengeForm.basemapCustom": {
-    "string": "Custom tile layer..."
-  },
-  "manageChallengeNew.challengeForm.basemapDescription": {
-    "string": "Force a base layer for this challenge's maps, overriding the mapper's own choice."
-  },
-  "manageChallengeNew.challengeForm.basemapDocsLink": {
-    "string": "About challenge basemaps"
-  },
-  "manageChallengeNew.challengeForm.basemapLabel": {
-    "string": "Challenge basemap"
-  },
-  "manageChallengeNew.challengeForm.basemapNone": {
-    "string": "Don't override — mappers use their own"
-  },
-  "manageChallengeNew.challengeForm.basemapTitle": {
-    "string": "Basemap"
-  },
-  "manageChallengeNew.challengeForm.basemapUrlDescription": {
-    "string": "An XYZ tile template. Leave it blank and the challenge falls back to no override."
-  },
-  "manageChallengeNew.challengeForm.basemapUrlLabel": {
-    "string": "Custom basemap URL"
-  },
   "manageChallengeNew.challengeForm.changesetSectionDescription": {
     "string": "Pre-filled in the editor when a mapper saves their changes to OpenStreetMap."
   },
@@ -1582,6 +1555,18 @@
   "manageChallengeNew.challengeForm.validation.descriptionRequired": {
     "string": "Description is required"
   },
+  "manageChallengeNew.challengeForm.validation.imageryIdRequired": {
+    "string": "Choose a layer"
+  },
+  "manageChallengeNew.challengeForm.validation.imageryNoPlaceholders": {
+    "string": "The URL has no tile or WMS placeholders"
+  },
+  "manageChallengeNew.challengeForm.validation.imageryNotHttps": {
+    "string": "Enter a URL starting with https://, with no spaces"
+  },
+  "manageChallengeNew.challengeForm.validation.imageryUrlRequired": {
+    "string": "Enter the tile URL"
+  },
   "manageChallengeNew.challengeForm.validation.instructionRequired": {
     "string": "Instructions are required"
   },
@@ -1596,6 +1581,53 @@
   },
   "manageChallengeNew.geojson.title": {
     "string": "Upload a GeoJSON file"
+  },
+  "manageChallengeNew.imagery.catalogFailed": {
+    "string": "Couldn't load the imagery index."
+  },
+  "manageChallengeNew.imagery.custom": {
+    "string": "Use a custom tile URL"
+  },
+  "manageChallengeNew.imagery.description": {
+    "string": "Imagery that is shown by default on the task map and in editors. <docs>About challenge imagery</docs>"
+  },
+  "manageChallengeNew.imagery.index": {
+    "string": "Pick from the imagery index"
+  },
+  "manageChallengeNew.imagery.layerLabel": {
+    "string": "Imagery layer"
+  },
+  "manageChallengeNew.imagery.layerPlaceholder": {
+    "string": "Choose a layer"
+  },
+  "manageChallengeNew.imagery.listLabel": {
+    "string": "Imagery layers"
+  },
+  "manageChallengeNew.imagery.noMatches": {
+    "string": "No layers match."
+  },
+  "manageChallengeNew.imagery.none": {
+    "developer_comment": "Imagery source: no imagery set for the challenge",
+    "string": "None"
+  },
+  "manageChallengeNew.imagery.searchPlaceholder": {
+    "string": "Search {count, plural, one {# layer} other {# layers}}"
+  },
+  "manageChallengeNew.imagery.sourceLabel": {
+    "string": "Imagery source"
+  },
+  "manageChallengeNew.imagery.title": {
+    "string": "Imagery"
+  },
+  "manageChallengeNew.imagery.unavailable": {
+    "developer_comment": "After the name of a stored imagery layer that can't be picked now",
+    "string": "unavailable"
+  },
+  "manageChallengeNew.imagery.urlDescription": {
+    "string": "Use '{z}', '{x}' and '{y}' for tiles, or '{bbox}' for WMS."
+  },
+  "manageChallengeNew.imagery.urlLabel": {
+    "string": "Tile URL"
   },
   "manageChallengeNew.overpass.description": {
     "string": "Write a query to find OpenStreetMap elements that need fixing. Each element becomes one MapRoulette task."

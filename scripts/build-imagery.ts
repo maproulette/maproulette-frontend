@@ -23,7 +23,7 @@ interface EliProperties {
 
 interface EliFeature {
   properties: EliProperties
-  geometry: { coordinates: unknown } | null
+  geometry: { type: string; coordinates: unknown } | null
 }
 
 // EPSG codes for Web Mercator (sidenote: why tf does it have so many equivalent codes?!)
@@ -40,7 +40,9 @@ const MERCATOR = [
 
 const round = (n: number) => Math.round(n * 1000) / 1000
 
-const bbox = (coordinates: unknown): [number, number, number, number] => {
+type Box = [number, number, number, number]
+
+const bbox = (coordinates: unknown): Box => {
   let [west, south, east, north] = [180, 90, -180, -90]
   const visit = (c: unknown) => {
     if (!Array.isArray(c)) return
@@ -55,6 +57,34 @@ const bbox = (coordinates: unknown): [number, number, number, number] => {
   }
   visit(coordinates)
   return [round(west), round(south), round(east), round(north)]
+}
+
+const overlap = (a: Box, b: Box) => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3]
+
+// One box per polygon, merged where they overlap. A single box for France,
+// with its overseas regions, would claim most of the world.
+const bboxes = (geometry: { type: string; coordinates: unknown }): Box[] => {
+  const parts =
+    geometry.type === 'MultiPolygon' ? (geometry.coordinates as unknown[]) : [geometry.coordinates]
+  const boxes = parts.map(bbox)
+  for (let merged = true; merged; ) {
+    merged = false
+    for (let i = 0; i < boxes.length && !merged; i++) {
+      for (let j = i + 1; j < boxes.length && !merged; j++) {
+        if (!overlap(boxes[i], boxes[j])) continue
+        const [a, b] = [boxes[i], boxes[j]]
+        boxes[i] = [
+          Math.min(a[0], b[0]),
+          Math.min(a[1], b[1]),
+          Math.max(a[2], b[2]),
+          Math.max(a[3], b[3]),
+        ]
+        boxes.splice(j, 1)
+        merged = true
+      }
+    }
+  }
+  return boxes
 }
 
 const toLayer = ({ properties: p, geometry }: EliFeature): ImageryLayer | null => {
@@ -75,7 +105,7 @@ const toLayer = ({ properties: p, geometry }: EliFeature): ImageryLayer | null =
   }
   if (p.start_date) layer.startDate = p.start_date
   if (p.end_date) layer.endDate = p.end_date
-  if (geometry) layer.bbox = bbox(geometry.coordinates)
+  if (geometry) layer.bboxes = bboxes(geometry)
   return layer
 }
 

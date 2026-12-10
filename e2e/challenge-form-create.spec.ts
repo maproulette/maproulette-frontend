@@ -27,7 +27,11 @@ test('creating a challenge stores every field the form offers, in the chosen pro
   await pickOption(page, 'Difficulty', 'Expert')
   await page.getByLabel('Changeset comment').fill('Checked springs')
   await page.getByLabel('Changeset source').fill('Esri; survey')
-  await pickOption(page, 'Challenge basemap', 'Bing Aerial')
+  await page.getByRole('radio', { name: 'Pick from the imagery index' }).check()
+  await page.getByRole('button', { name: 'Imagery layer' }).click()
+  await page.getByRole('combobox').fill('bing aerial')
+  await page.getByRole('option', { name: 'Bing Maps Aerial' }).click()
+  await expect(page.getByRole('button', { name: 'Imagery layer' })).toHaveText('Bing Maps Aerial')
   await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()
 
   const id = await submitAndReadId(page)
@@ -64,21 +68,21 @@ test('a changeset comment that already has the #maproulette hashtag is not given
   )
 })
 
-test('a custom basemap stores its tile template', async ({ page, request, project }) => {
+test('custom imagery stores its tile template', async ({ page, request, project }) => {
   const template = 'https://tiles.example.com/imagery/{z}/{x}/{y}.png'
   await openDetailsStep(page, project.id)
   await fillRequiredFields(page, uniqueName('e2e-custom-basemap'))
 
-  await expect(page.getByLabel('Custom basemap URL')).toHaveCount(0)
-  await pickOption(page, 'Challenge basemap', 'Custom tile layer...')
-  await page.getByLabel('Custom basemap URL').fill(template)
+  await expect(page.getByRole('textbox', { name: 'Tile URL' })).toHaveCount(0)
+  await page.getByRole('radio', { name: 'Use a custom tile URL' }).check()
+  await page.getByRole('textbox', { name: 'Tile URL' }).fill(template)
 
   const id = await submitAndReadId(page)
 
   expect((await readChallengeV3(request, id)).imagery).toBe(template)
 })
 
-test('a challenge with no basemap stores no imagery', async ({ page, request, project }) => {
+test('a challenge with no imagery stores none', async ({ page, request, project }) => {
   await openDetailsStep(page, project.id)
   await fillRequiredFields(page, uniqueName('e2e-plain'))
 

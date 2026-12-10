@@ -31,7 +31,10 @@ test('editing every field saves each one and the form reloads with them', async 
   await pickOption(page, 'Difficulty', 'Easy')
   await page.getByLabel('Changeset comment').fill('Edited changeset')
   await page.getByLabel('Changeset source').fill('Mapillary')
-  await pickOption(page, 'Challenge basemap', 'Esri World Imagery')
+  await page.getByRole('radio', { name: 'Pick from the imagery index' }).check()
+  await page.getByRole('button', { name: 'Imagery layer' }).click()
+  await page.getByRole('combobox').fill('esri world imagery')
+  await page.getByRole('option', { name: 'Esri World Imagery', exact: true }).click()
 
   await saveEdits(page, challenge.id)
 
@@ -52,7 +55,8 @@ test('editing every field saves each one and the form reloads with them', async 
   await expect(page.getByLabel('Changeset comment')).toHaveValue('Edited changeset')
   await expect(page.getByLabel('Changeset source')).toHaveValue('Mapillary')
   await expect(page.getByLabel('Difficulty')).toHaveText('Easy')
-  await expect(page.getByLabel('Challenge basemap')).toHaveText('Esri World Imagery')
+  await expect(page.getByRole('radio', { name: 'Pick from the imagery index' })).toBeChecked()
+  await expect(page.getByRole('button', { name: 'Imagery layer' })).toHaveText('Esri World Imagery')
 })
 
 test('renaming a challenge leaves its other settings alone', async ({
@@ -78,15 +82,11 @@ test('renaming a challenge leaves its other settings alone', async ({
   expect(after.imagery).toBe('King_WA_2021')
 })
 
-test('choosing not to override the basemap clears the stored one', async ({
-  page,
-  request,
-  challenge,
-}) => {
+test('choosing no imagery clears the stored one', async ({ page, request, challenge }) => {
   runSql(`UPDATE challenges SET imagery = 'Bing' WHERE id = ${challenge.id}`)
 
   await openEditForm(page, challenge.id, challenge.name)
-  await pickOption(page, 'Challenge basemap', /Don't override/)
+  await page.getByRole('radio', { name: 'None', exact: true }).check()
   await saveEdits(page, challenge.id)
 
   expect((await readChallengeV3(request, challenge.id)).imagery).toBeNull()

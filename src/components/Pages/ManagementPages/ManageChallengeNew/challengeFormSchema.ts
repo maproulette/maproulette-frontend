@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { ChallengeV3 } from '@/api/challenge'
-import { basemapSelection, imageryBasemap } from '@/components/Map/basemap'
+import { type TemplateProblem, templateProblem } from '@/components/Map/imagery'
 import type { useIntl } from '@/i18n'
 import { DIFFICULTY_ID } from '@/lib/challengeV3'
 
@@ -57,18 +57,56 @@ const makeBaseChallengeFormSchema = (t: T) =>
           defaultMessage: 'A changeset source is required',
         })
       ),
-    // Basemap the challenge forces on its maps: a bundled style's name,
-    // `custom` (paired with basemapUrl), or `none` to leave the mapper's own
-    // preference in charge.
-    basemap: z.string(),
-    basemapUrl: z.string().optional().or(z.literal('')),
+    imagerySource: z.enum(['none', 'index', 'custom']),
+    imageryId: z.string(),
+    imageryUrl: z.string().trim(),
     automatedEditsCodeAgreement: z.boolean(),
   })
 
 export type ChallengeFormValues = z.infer<ReturnType<typeof makeBaseChallengeFormSchema>>
 
+const templateMessage = (problem: TemplateProblem, t: T): string => {
+  switch (problem) {
+    case 'notHttps':
+      return t({
+        id: 'manageChallengeNew.challengeForm.validation.imageryNotHttps',
+        defaultMessage: 'Enter a URL starting with https://, with no spaces',
+      })
+    case 'noPlaceholders':
+      return t({
+        id: 'manageChallengeNew.challengeForm.validation.imageryNoPlaceholders',
+        defaultMessage: 'The URL has no tile or WMS placeholders',
+      })
+  }
+}
+
 export const makeChallengeFormSchema = (isEdit: boolean, t: T) =>
   makeBaseChallengeFormSchema(t).superRefine((data, ctx) => {
+    if (data.imagerySource === 'index' && !data.imageryId) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['imageryId'],
+        message: t({
+          id: 'manageChallengeNew.challengeForm.validation.imageryIdRequired',
+          defaultMessage: 'Choose a layer',
+        }),
+      })
+    }
+    if (data.imagerySource === 'custom' && !data.imageryUrl) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['imageryUrl'],
+        message: t({
+          id: 'manageChallengeNew.challengeForm.validation.imageryUrlRequired',
+          defaultMessage: 'Enter the tile URL',
+        }),
+      })
+    }
+    const problem =
+      data.imagerySource === 'custom' && data.imageryUrl && templateProblem(data.imageryUrl)
+    if (problem) {
+      ctx.addIssue({ code: 'custom', path: ['imageryUrl'], message: templateMessage(problem, t) })
+    }
     if (!isEdit && data.automatedEditsCodeAgreement !== true) {
       ctx.addIssue({
         code: 'custom',
@@ -81,6 +119,13 @@ export const makeChallengeFormSchema = (isEdit: boolean, t: T) =>
     }
   })
 
+const imageryValues = (imagery: string | null) =>
+  imagery === null
+    ? { imagerySource: 'none' as const, imageryId: '', imageryUrl: '' }
+    : imagery.startsWith('https://')
+      ? { imagerySource: 'custom' as const, imageryId: '', imageryUrl: imagery }
+      : { imagerySource: 'index' as const, imageryId: imagery, imageryUrl: '' }
+
 export const buildFormValues = (
   challenge: ChallengeV3 | undefined,
   projectId: number
@@ -92,8 +137,7 @@ export const buildFormValues = (
   difficulty: challenge ? DIFFICULTY_ID[challenge.difficulty] : 2,
   checkinComment: challenge?.changeset_comment ?? '',
   checkinSource: challenge?.changeset_source ?? '',
-  basemap: basemapSelection(imageryBasemap(challenge?.imagery ?? null)),
-  basemapUrl: challenge?.imagery?.startsWith('https://') ? challenge.imagery : '',
+  ...imageryValues(challenge?.imagery ?? null),
   // Editing an existing challenge isn't an automated edit, so the agreement is
   // pre-satisfied; new challenges must explicitly accept it (see schema).
   automatedEditsCodeAgreement: challenge !== undefined,

@@ -74,17 +74,6 @@ export const basemapStyle = ({
 }
 
 /**
- * A challenge's `imagery` (an ELI id or a tile template) as the basemap settings v2 stored.
- * TODO: replace with ELI lookups
- */
-export const imageryBasemap = (imagery: string | null): BasemapSettings =>
-  imagery == null
-    ? { defaultBasemap: CHALLENGE_BASEMAP.none }
-    : imagery.startsWith('https://')
-      ? { defaultBasemap: CHALLENGE_BASEMAP.custom, customBasemap: imagery }
-      : { defaultBasemap: CHALLENGE_BASEMAP.identified, defaultBasemapId: imagery }
-
-/**
  * The style a map should open on: a challenge's imagery wins, then the user's
  * account default, then whichever style they last picked with the Map style
  * control.
@@ -96,9 +85,9 @@ export const resolveMapStyle = (
   challengeStyle ?? (userSettings ? basemapStyle(userSettings) : null) ?? getCurrentMapStyle()
 
 /** Form selection meaning "let the mapper's own preference win". */
-export const BASEMAP_NONE = 'none'
+const BASEMAP_NONE = 'none'
 /** Form selection meaning "use the tile template typed alongside it". */
-export const BASEMAP_CUSTOM = 'custom'
+const BASEMAP_CUSTOM = 'custom'
 export const BASEMAP_CURRENT = 'current'
 
 /** Names of the bundled styles, in the order the Map style control shows them. */
@@ -159,20 +148,4 @@ export const basemapSubmission = (
     }
   }
   return { defaultBasemap: CHALLENGE_BASEMAP.none, defaultBasemapId: null, customBasemap: null }
-}
-
-const LAYER_ID_FOR_STYLE_NAME: Record<string, string> = Object.fromEntries(
-  Object.entries(STYLE_NAME_FOR_LAYER_ID).map(([id, name]) => [name, id])
-)
-
-export const imageryStyleNames = (): string[] => Object.keys(LAYER_ID_FOR_STYLE_NAME)
-
-export const basemapImagery = (
-  selection: string,
-  customBasemapUrl: string,
-  current: string | null
-): string | null => {
-  if (selection === BASEMAP_CURRENT) return current
-  if (selection === BASEMAP_CUSTOM) return customBasemapUrl.trim() || null
-  return LAYER_ID_FOR_STYLE_NAME[selection] ?? null
 }

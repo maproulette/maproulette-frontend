@@ -1,13 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
-  basemapImagery,
   basemapSelection,
   basemapStyle,
   basemapSubmission,
   bundledStyleNames,
   CHALLENGE_BASEMAP,
-  imageryBasemap,
-  imageryStyleNames,
   resolveMapStyle,
 } from './basemap.ts'
 import { customRasterStyle } from './customBaseLayers.ts'
@@ -215,33 +212,5 @@ describe('basemapSubmission', () => {
       'custom'
     )
     expect(basemapSelection(basemapSubmission('none', ''))).toBe('none')
-  })
-})
-
-describe('basemapImagery', () => {
-  it('names a bundled style by its ELI id', () => {
-    expect(basemapImagery('Bing Aerial', '', null)).toBe('Bing')
-    expect(basemapImagery('OSM Carto', '', null)).toBe('MAPNIK')
-  })
-
-  it('stores a custom template as typed (just trimmed)', () => {
-    expect(basemapImagery('custom', ' https://e.org/{zoom}/{x}/{y} ', null)).toBe(
-      'https://e.org/{zoom}/{x}/{y}'
-    )
-    expect(basemapImagery('custom', '', null)).toBeNull()
-  })
-
-  it('is null for no override', () => {
-    expect(basemapImagery('none', '', 'Bing')).toBeNull()
-  })
-
-  it('keeps the current imagery', () => {
-    expect(basemapImagery('current', '', 'King_WA_2021')).toBe('King_WA_2021')
-  })
-
-  it('round-trips through imageryBasemap for every style it offers', () => {
-    for (const name of imageryStyleNames()) {
-      expect(basemapSelection(imageryBasemap(basemapImagery(name, '', null)))).toBe(name)
-    }
   })
 })

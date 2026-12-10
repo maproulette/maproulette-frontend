@@ -40,7 +40,7 @@ export const TaskDataSection = ({ challenge, newTasks }: TaskDataSectionProps) =
                   defaultMessage:
                     '{count, plural, one {# feature} other {# features}} from {name}.',
                 },
-                { count: newTasks.featureCount, name: newTasks.file.name }
+                { count: newTasks.features.length, name: newTasks.file.name }
               )}
         </p>
       )}
