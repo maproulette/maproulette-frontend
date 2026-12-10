@@ -6,18 +6,24 @@ import { Button } from '@/components/ui/Button'
 import { DisabledTooltip } from '@/components/ui/DisabledTooltip'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useIntl } from '@/i18n'
+import { isWorkable } from '@/lib/challengeV3'
 
 export const LockButton = ({ compact = false }: { compact?: boolean }) => {
   const { t } = useIntl()
   const { isLocked, isLocking, lockTask, unlockTask } = useTaskContext()
   const { isAuthenticated } = useAuthContext()
   const { challenge } = useChallengeContext()
-  const isPaused = challenge.paused
-  const pausedMessage = t({
-    id: 'taskEditPage.taskActions.lockButton.pausedMessage',
-    defaultMessage:
-      'This challenge is currently paused. Tasks cannot be locked until it is resumed.',
-  })
+  const notWorkable = !isWorkable(challenge)
+  const notWorkableMessage = challenge.archived
+    ? t({
+        id: 'taskEditPage.taskActions.lockButton.archivedMessage',
+        defaultMessage: "This challenge is archived, so its tasks can't be locked.",
+      })
+    : t({
+        id: 'taskEditPage.taskActions.lockButton.pausedMessage',
+        defaultMessage:
+          'This challenge is currently paused. Tasks cannot be locked until it is resumed.',
+      })
 
   const handleLockTask = async () => {
     if (await lockTask()) {
@@ -75,12 +81,12 @@ export const LockButton = ({ compact = false }: { compact?: boolean }) => {
   }
 
   return (
-    <DisabledTooltip show={isPaused} message={pausedMessage}>
+    <DisabledTooltip show={notWorkable} message={notWorkableMessage}>
       <Button
         variant="ghost"
         size={compact ? 'icon-sm' : 'sm'}
         onClick={handleLockTask}
-        disabled={isLocking || isPaused}
+        disabled={isLocking || notWorkable}
         className={compact ? undefined : 'gap-1.5'}
         aria-label={t({
           id: 'taskEditPage.taskActions.lockButton.lockTask',

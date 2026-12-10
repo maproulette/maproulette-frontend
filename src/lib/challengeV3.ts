@@ -34,6 +34,10 @@ export const metadataFits = (metadata: Record<string, string>): boolean => {
 export const canManage = (challenge: ChallengeV3): boolean =>
   challenge.viewer?.role === 'write' || challenge.viewer?.role === 'admin'
 
+/** Whether mappers can claim and complete the challenge's tasks. */
+export const isWorkable = (challenge: ChallengeV3): boolean =>
+  !challenge.paused && !challenge.archived
+
 /** Whether the caller may archive the challenge: they're an admin, since it can't be undone. */
 export const canArchive = (challenge: ChallengeV3): boolean =>
   challenge.viewer?.role === 'admin' && !challenge.archived

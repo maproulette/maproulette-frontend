@@ -345,9 +345,6 @@
   "browsedChallengePage.challengeModals.reportModal.textPlaceholder": {
     "string": "Enter text here"
   },
-  "browsedChallengePage.footer.challengePausedMessage": {
-    "string": "This challenge is currently paused. New tasks cannot be started until it is resumed."
-  },
   "browsedChallengePage.footer.failedToLoadTask": {
     "string": "Failed to load task"
   },
@@ -568,11 +565,17 @@
   "common.cantComplete": {
     "string": "Can't Complete"
   },
-  "common.challengePausedDescription": {
-    "string": "This challenge is currently paused."
+  "common.challengeArchivedDescription": {
+    "string": "This challenge is archived, so its tasks can't be worked on."
+  },
+  "common.challengeArchivedTitle": {
+    "string": "Challenge archived"
   },
   "common.challengePausedTitle": {
     "string": "Challenge Paused"
+  },
+  "common.challengePausedWorkDescription": {
+    "string": "This challenge is paused. Its tasks can't be worked on until it's resumed."
   },
   "common.challenges": {
     "string": "Challenges"
@@ -1244,6 +1247,9 @@
   },
   "keyboardShortcuts.unavailable.alreadyDrawing": {
     "string": "Already drawing"
+  },
+  "keyboardShortcuts.unavailable.archived": {
+    "string": "This challenge is archived"
   },
   "keyboardShortcuts.unavailable.noSelection": {
     "string": "Select more than one task first"
@@ -2943,6 +2949,9 @@
   "taskEditPage.taskActions.editorButton.short.josmLayer": {
     "string": "JOSM Layer"
   },
+  "taskEditPage.taskActions.lockButton.archivedMessage": {
+    "string": "This challenge is archived, so its tasks can't be locked."
+  },
   "taskEditPage.taskActions.lockButton.lock": {
     "string": "Lock"
   },
@@ -2984,9 +2993,6 @@
   },
   "taskEditPage.taskActions.main.markNotAnIssueTitle": {
     "string": "Mark as Not an Issue"
-  },
-  "taskEditPage.taskActions.main.pausedMessage": {
-    "string": "This challenge is currently paused. Tasks cannot be completed until it is resumed."
   },
   "taskEditPage.taskActions.main.submitTask": {
     "string": "Submit Task"

@@ -3,13 +3,13 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { fetchFirstTasks, fetchPrioritizedTasks } from '@/api/challenge'
 import { useBrowsedChallengeContext } from '@/components/Pages/BrowsedChallengePage/contexts/BrowsedChallengeContext'
-import { ChallengePausedNotice } from '@/components/shared/ChallengePausedNotice'
+import { ChallengeNotWorkableNotice } from '@/components/shared/ChallengeNotWorkableNotice'
 import { Button } from '@/components/ui/Button'
 import { usePluginContext } from '@/contexts/PluginContext'
 import { useChallengeProgress } from '@/hooks/useChallengeProgress'
 import { useNavigateToTask } from '@/hooks/useNavigateToTask'
 import { useIntl } from '@/i18n'
-import { completionMetricsOf } from '@/lib/challengeV3'
+import { completionMetricsOf, isWorkable } from '@/lib/challengeV3'
 import { logger } from '@/lib/logger'
 import { useChallengeModals } from './ChallengeModals/ChallengeModalsContext'
 import { ChallengeProgress } from './ChallengeProgress'
@@ -117,14 +117,8 @@ export const ChallengeFooter = () => {
           </div>
         )}
         <div className="mt-3 flex flex-col gap-4">
-          {challenge.paused && !isBrowseOnly ? (
-            <ChallengePausedNotice
-              message={t({
-                id: 'browsedChallengePage.footer.challengePausedMessage',
-                defaultMessage:
-                  'This challenge is currently paused. New tasks cannot be started until it is resumed.',
-              })}
-            />
+          {!isWorkable(challenge) && !isBrowseOnly ? (
+            <ChallengeNotWorkableNotice challenge={challenge} />
           ) : (
             <Button
               size="lg"

@@ -14,6 +14,7 @@ import {
   isLockedByAnotherUser,
   type LockConflictInfo,
 } from '@/lib/apiError'
+import { isWorkable } from '@/lib/challengeV3'
 import { logger } from '@/lib/logger'
 import type { TaskGetResponse } from '@/types/Task'
 import { LockConflictDialog } from './LockConflictDialog'
@@ -44,6 +45,7 @@ const TaskContext = createContext<TaskContextType | undefined>(undefined)
 export const TaskProvider = ({ children }: { children: ReactNode }) => {
   const { task: loaderTask } = useLoaderData({ from: '/_app/tasks/$taskId/' })
   const { data: challenge } = useQuery(challengeV3Options(loaderTask.parent))
+  const notWorkable = challenge !== undefined && !isWorkable(challenge)
   const { claimTask: shouldClaimTask } = useSearch({ from: '/_app/tasks/$taskId/' })
   const navigate = useNavigate()
   const { data: liveTask } = useQuery(taskOptions(loaderTask.id))
@@ -104,11 +106,11 @@ export const TaskProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (!shouldClaimTask || !task || !isAuthenticated || hasAttemptedLock.current) return
     if (isLocked || !isEditable) return
-    if (challenge?.paused) return
+    if (notWorkable) return
 
     hasAttemptedLock.current = true
     void attemptLock(task.id)
-  }, [shouldClaimTask, task, isAuthenticated, isLocked, isEditable, challenge?.paused, attemptLock])
+  }, [shouldClaimTask, task, isAuthenticated, isLocked, isEditable, notWorkable, attemptLock])
 
   // We deliberately do NOT release the lock on unmount (navigating away, closing the tab,
   // or reloading). A lock is given up only two ways: deliberately (the unlock button, or
@@ -146,9 +148,9 @@ export const TaskProvider = ({ children }: { children: ReactNode }) => {
   }, [isLocked, lockConflict])
 
   const lockTask = useCallback(async () => {
-    if (!task || challenge?.paused) return false
+    if (!task || notWorkable) return false
     return attemptLock(task.id)
-  }, [task, challenge?.paused, attemptLock])
+  }, [task, notWorkable, attemptLock])
 
   const unlockTask = useCallback(async () => {
     if (!task) return false
