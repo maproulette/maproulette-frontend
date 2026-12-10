@@ -137,7 +137,7 @@ for (const { label, newLayer } of [
       expect(imagery.pathname).toBe('/imagery')
       expect(Object.fromEntries(imagery.searchParams)).toMatchObject({
         id: 'Bing',
-        title: 'Bing Aerial',
+        title: 'Bing Maps Aerial',
         type: 'bing',
       })
     }).toPass({ timeout: 40_000 })
