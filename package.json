@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "postinstall": "test -f .env || cp .env.example .env",
+    "postinstall": "(test -f .env || cp .env.example .env) && npm run imagery",
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",

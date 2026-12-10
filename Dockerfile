@@ -2,9 +2,10 @@ FROM node:24-alpine AS builder
 
 WORKDIR /app
 
-# Install dependencies first for layer caching. .env.example is required because
-# the postinstall hook seeds .env from it.
+# Install dependencies first for layer caching. The postinstall hook seeds .env
+# from .env.example and runs scripts/build-imagery.ts.
 COPY package.json package-lock.json .env.example ./
+COPY scripts/build-imagery.ts scripts/
 RUN npm ci
 
 COPY . .
