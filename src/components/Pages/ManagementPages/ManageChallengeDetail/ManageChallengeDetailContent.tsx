@@ -16,6 +16,7 @@ import { type ReactNode, useMemo } from 'react'
 import { type ChallengeV3, challengeV3Options } from '@/api/challenge'
 import { ChallengeTaxonomy } from '@/components/shared/ChallengeTaxonomy'
 import { MarkdownContent } from '@/components/shared/MarkdownContent'
+import { StaleBadge } from '@/components/shared/StaleBadge'
 import { DrawerPortalTarget } from '@/components/TaskInfoPanel/DrawerPortalContext'
 import { Button } from '@/components/ui/Button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/Collapsible'
@@ -35,6 +36,7 @@ import {
   cooperativeTypeId,
   DIFFICULTY_ID,
   isGlobalBbox,
+  isStale,
   percentDone,
 } from '@/lib/challengeV3'
 import { formatDate } from '@/lib/date'
@@ -275,6 +277,16 @@ export const ManageChallengeDetailContent = () => {
                       #{challengeId}
                     </span>
                   </h1>
+                  {challengeData && isStale(challengeData) && (
+                    <StaleBadge
+                      className="ml-2 align-text-bottom"
+                      message={t({
+                        id: 'manageChallengeDetail.detail.staleDescription',
+                        defaultMessage:
+                          "Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date. Update its tasks, or archive it if it's over",
+                      })}
+                    />
+                  )}
                   {!isLoadingChallenge && challengeData && (
                     <ChallengeTaxonomy
                       challenge={{

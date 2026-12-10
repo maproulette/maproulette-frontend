@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type { ChallengeV3 } from '@/api/challenge'
-import { canDelete, isGlobalBbox, mergeMetadata, metadataFits, percentDone } from './challengeV3'
+import {
+  canDelete,
+  isGlobalBbox,
+  isStale,
+  mergeMetadata,
+  metadataFits,
+  percentDone,
+} from './challengeV3'
 
 const counts = (open: number, resolved: number, closed = 0) => ({
   open,
@@ -62,5 +69,36 @@ describe('canDelete', () => {
     expect(canDelete(challenge('admin', '2026-12-01T00:00:00Z'))).toBe(false)
     expect(canDelete(challenge('write', null))).toBe(false)
     expect(canDelete({ viewer: null, last_activity_at: null } as ChallengeV3)).toBe(false)
+  })
+})
+
+describe('isStale', () => {
+  const now = new Date('2026-12-09T00:00:00Z')
+  const challenge = (props: Partial<ChallengeV3>) =>
+    ({
+      archived: false,
+      complete: false,
+      created_at: '2025-01-01T00:00:00Z',
+      tasks_refreshed_at: '2025-01-01T00:00:00Z',
+      last_activity_at: null,
+      ...props,
+    }) as ChallengeV3
+
+  it('is stale after 6 months without an upload or mapper activity', () => {
+    expect(isStale(challenge({}), now)).toBe(true)
+    expect(isStale(challenge({ last_activity_at: '2026-05-01T00:00:00Z' }), now)).toBe(true)
+  })
+
+  it('is fresh after a recent upload or recent activity', () => {
+    expect(isStale(challenge({ tasks_refreshed_at: '2026-11-01T00:00:00Z' }), now)).toBe(false)
+    expect(isStale(challenge({ last_activity_at: '2026-07-01T00:00:00Z' }), now)).toBe(false)
+  })
+
+  it("isn't stale while young, archived or complete", () => {
+    expect(
+      isStale(challenge({ created_at: '2026-10-01T00:00:00Z', tasks_refreshed_at: null }), now)
+    ).toBe(false)
+    expect(isStale(challenge({ archived: true }), now)).toBe(false)
+    expect(isStale(challenge({ complete: true }), now)).toBe(false)
   })
 })

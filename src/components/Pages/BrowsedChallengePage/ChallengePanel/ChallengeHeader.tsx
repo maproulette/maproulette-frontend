@@ -18,6 +18,7 @@ import {
 } from '@/api/challenge'
 import { useBrowsedChallengeContext } from '@/components/Pages/BrowsedChallengePage/contexts/BrowsedChallengeContext'
 import { OsmUserLink } from '@/components/shared/OsmUserLink'
+import { StaleBadge } from '@/components/shared/StaleBadge'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { DisabledTooltip } from '@/components/ui/DisabledTooltip'
@@ -26,7 +27,7 @@ import { useIsDesktopLayoutContext } from '@/contexts/LayoutContext'
 import { useMapToggle } from '@/contexts/MapToggleContext'
 import { useIntl } from '@/i18n'
 import { getChallengeTaxonomy } from '@/lib/challengeTaxonomy'
-import { cooperativeTypeId, isGlobalBbox } from '@/lib/challengeV3'
+import { cooperativeTypeId, isGlobalBbox, isStale } from '@/lib/challengeV3'
 import { cn } from '@/lib/utils'
 import { ChallengeActionButtons } from './ChallengeActionButtons'
 import { useChallengeModals } from './ChallengeModals/ChallengeModalsContext'
@@ -188,12 +189,14 @@ export const ChallengeHeader = ({ isScrolled = false }: ChallengeHeaderProps) =>
   if (challenge.visibility === 'unlisted') {
     badges.push({
       label: t({
-        id: 'browsedChallengePage.header.taxonomy.undiscoverable',
-        defaultMessage: 'Undiscoverable',
+        id: 'managementPages.challengeState.unlisted',
+        defaultMessage: 'Unlisted',
+        description: 'A challenge that is not discoverable but still reachable by its URL',
       }),
       variant: 'warning',
     })
   }
+  const stale = isStale(challenge)
   const taxonomy = {
     cooperativeType: cooperativeTypeId(challenge.cooperative),
     isGlobal: isGlobalBbox(challenge.bbox),
@@ -263,6 +266,16 @@ export const ChallengeHeader = ({ isScrolled = false }: ChallengeHeaderProps) =>
             // The badges sit inline after the name so they wrap along with it
             <div className="break-words text-xl leading-snug">
               <h1 className="inline font-semibold text-fg tracking-tight">{name}</h1>
+              {stale && (
+                <StaleBadge
+                  className="ml-2 align-middle"
+                  message={t({
+                    id: 'browsedChallengePage.header.staleDescription',
+                    defaultMessage:
+                      'Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date.',
+                  })}
+                />
+              )}
               {badges.map((badge) => (
                 <Badge
                   key={badge.label}
