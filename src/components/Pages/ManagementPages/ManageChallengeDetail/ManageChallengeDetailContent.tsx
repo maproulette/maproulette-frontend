@@ -9,7 +9,6 @@ import {
   Hammer,
   History,
   Pencil,
-  Target,
   Users,
 } from 'lucide-react'
 import { type ReactNode, useMemo } from 'react'
@@ -333,23 +332,6 @@ export const ManageChallengeDetailContent = () => {
                     <Link to="/manage/challenge/$challengeId/edit" params={{ challengeId }}>
                       <Pencil className="h-4 w-4" />
                       {t({ id: 'common.editChallenge', defaultMessage: 'Edit challenge' })}
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="sm"
-                    className="w-full justify-start gap-2 rounded-full"
-                  >
-                    <Link
-                      to="/manage/challenge/$challengeId/prioritization"
-                      params={{ challengeId }}
-                    >
-                      <Target className="h-4 w-4" />
-                      {t({
-                        id: 'manageChallengeDetail.detail.configurePrioritization',
-                        defaultMessage: 'Configure prioritization',
-                      })}
                     </Link>
                   </Button>
 

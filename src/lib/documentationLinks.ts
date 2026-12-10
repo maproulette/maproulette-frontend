@@ -43,10 +43,8 @@ export const DOCS_PAGES = {
   reportingAChallenge: 'documentation/reporting-a-challenge',
   challengeFlagging: 'documentation/challenge-flagging',
   exportingChallengeData: 'documentation/exporting-challenge-data',
-  filteringTasksByProperties: 'documentation/filtering-the-task-list-by-properties',
   challengeInstructionsTemplating: 'documentation/challenge-instructions-templating',
   // Tasks
-  taskPriorityRules: 'documentation/task-priority-rules',
   externalTaskIdentifiers: 'documentation/setting-external-task-identifiers',
   taskSourcedDate: 'documentation/defining-task-sourced-date',
   mustacheTagReplacement: 'documentation/mustache-tag-replacement',

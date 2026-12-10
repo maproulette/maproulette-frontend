@@ -37,12 +37,6 @@ export type Task = Omit<RawTask, 'geometries' | 'location'> & {
   location: GeoJSON.Point
 }
 
-/** PUT /tasks/box/... with includeTotal=true (same task payload as other task list APIs) */
-export type TasksBoundingBoxResponse = {
-  total: number
-  tasks: Task[]
-}
-
 /* Custom Types */
 type TaskHistoryUserRef = {
   id: number

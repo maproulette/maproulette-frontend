@@ -9,7 +9,6 @@ import {
   challengeTagsBatchOptions,
   invalidateChallengeAggregates,
   patchChallengeTaskMarker,
-  previewPrioritiesOptions,
 } from './single'
 
 afterEach(() => {
@@ -169,27 +168,5 @@ describe('getChallengeTagsBatch', () => {
 
     expect(result.current.data).toEqual(new Map([[3, []]]))
     expect(queryClient.getQueryData(['challenge', 'tags', 3])).toEqual([])
-  })
-})
-
-describe('usePreviewPriorities', () => {
-  it('falls back to an empty body when manually refetched with a null draft', async () => {
-    const fetchMock = stubFetch(
-      new Response(JSON.stringify({ priorities: {}, counts: { high: 0, medium: 0, low: 0 } }), {
-        status: 200,
-      })
-    )
-
-    const { result } = renderHook(() => useQuery(previewPrioritiesOptions(7, null)), {
-      wrapper: queryClientWrapper(),
-    })
-    expect(result.current.fetchStatus).toBe('idle')
-
-    result.current.refetch()
-
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1))
-    const [request] = fetchMock.mock.calls[0]
-    const body = await request.clone().json()
-    expect(body).toEqual({})
   })
 })

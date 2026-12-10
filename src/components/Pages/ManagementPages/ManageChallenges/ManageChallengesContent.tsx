@@ -180,13 +180,6 @@ export const ManageChallengesContent = () => {
                   defaultMessage: 'Challenge Creation Guide',
                 }),
               },
-              {
-                page: 'taskPriorityRules',
-                text: t({
-                  id: 'manageChallenges.content.taskPriorityRulesLink',
-                  defaultMessage: 'Task Priority Rules',
-                }),
-              },
             ]}
             onClose={() => setShowPanel(false)}
           />

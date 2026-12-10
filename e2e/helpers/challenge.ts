@@ -12,9 +12,6 @@ import {
   uniqueName,
 } from '../fixtures'
 
-export const PRIORITY_HIGH = 0
-export const PRIORITY_LOW = 2
-
 export async function readChallenge(request: APIRequestContext, id: number): Promise<Challenge> {
   const response = await request.get(`${BACKEND_URL}/api/v2/challenge/${id}`)
   expect(response.ok(), `GET challenge ${id} returned ${response.status()}`).toBe(true)
@@ -54,11 +51,6 @@ export async function updateChallenge(
 export async function pickOption(page: Page, label: string | RegExp, option: string | RegExp) {
   await page.getByLabel(label).click()
   await page.getByRole('option', { name: option, exact: typeof option === 'string' }).click()
-}
-
-export async function openPrioritization(page: Page, challengeId: number) {
-  await page.goto(`/manage/challenge/${challengeId}/prioritization`)
-  await expect(page.getByText('Default priority')).toBeVisible({ timeout: 20_000 })
 }
 
 export const test = base.extend<{ otherProject: TestProject }>({

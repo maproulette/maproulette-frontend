@@ -525,9 +525,6 @@
   "common.answered": {
     "string": "Answered"
   },
-  "common.apply": {
-    "string": "Apply"
-  },
   "common.archiveChallenge": {
     "string": "Archive challenge"
   },
@@ -581,9 +578,6 @@
   },
   "common.challengePausedTitle": {
     "string": "Challenge Paused"
-  },
-  "common.challengeWithChallengeId": {
-    "string": "Challenge #{challengeId}"
   },
   "common.challenges": {
     "string": "Challenges"
@@ -900,9 +894,6 @@
   },
   "common.save": {
     "string": "Save"
-  },
-  "common.saving": {
-    "string": "Saving..."
   },
   "common.saving2": {
     "string": "Saving..."
@@ -1283,9 +1274,6 @@
   "manageChallengeDetail.detail.challengeId": {
     "string": "Challenge ID"
   },
-  "manageChallengeDetail.detail.configurePrioritization": {
-    "string": "Configure prioritization"
-  },
   "manageChallengeDetail.detail.managersLabel": {
     "string": "Managers"
   },
@@ -1437,18 +1425,6 @@
   },
   "manageChallengeDetail.tasksExplorer.priorityMedium": {
     "string": "Medium"
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterDocsLink": {
-    "string": "Learn more"
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterHelp": {
-    "string": "Combine property comparisons with AND/OR. Tasks matching the rule are shown in the table and on the map."
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterLabel": {
-    "string": "Filter by property"
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterTitle": {
-    "string": "Filter tasks by feature property"
   },
   "manageChallengeDetail.tasksExplorer.selectAllVisibleLabel": {
     "string": "Select all visible tasks"
@@ -1651,9 +1627,6 @@
   },
   "manageChallenges.content.noActivity": {
     "string": "No activity yet"
-  },
-  "manageChallenges.content.taskPriorityRulesLink": {
-    "string": "Task Priority Rules"
   },
   "manageChallenges.filters.active": {
     "developer_comment": "Filter choice: challenges that are not archived",
@@ -3334,138 +3307,6 @@
   },
   "taskMap.shortcuts.toggleMarkers": {
     "string": "Toggle all markers visibility"
-  },
-  "taskPrioritizationPage.boundsDrawControl.clearAll": {
-    "string": "Clear all"
-  },
-  "taskPrioritizationPage.boundsDrawControl.clearAllTitle": {
-    "string": "Remove every shape in this tier"
-  },
-  "taskPrioritizationPage.boundsDrawControl.deleteSelected": {
-    "string": "Delete selected"
-  },
-  "taskPrioritizationPage.boundsDrawControl.deleteSelectedTitle": {
-    "string": "Delete the currently selected shape"
-  },
-  "taskPrioritizationPage.boundsDrawControl.drawPolygonAriaLabel": {
-    "string": "Draw polygon for {tier} priority"
-  },
-  "taskPrioritizationPage.boundsDrawControl.drawRectangleAriaLabel": {
-    "string": "Draw rectangle for {tier} priority"
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpIdle": {
-    "string": "Pan and zoom the map. Pick a tool to draw or edit this tier’s bounds."
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpPolygon": {
-    "string": "Click to drop each vertex; double-click or press Enter to finish. Use this for any non-rectangular area."
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpRectangle": {
-    "string": "Click and drag to draw an axis-aligned rectangle."
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpSelect": {
-    "string": "Click a shape to select it, then drag a vertex to reshape, a midpoint to insert a new vertex, or the whole shape to move it. Right-click a vertex to delete it."
-  },
-  "taskPrioritizationPage.boundsDrawControl.pan": {
-    "string": "Pan"
-  },
-  "taskPrioritizationPage.boundsDrawControl.panAriaLabel": {
-    "string": "Pan mode (no tool active)"
-  },
-  "taskPrioritizationPage.boundsDrawControl.panTitle": {
-    "string": "Pan the map with no drawing tool active"
-  },
-  "taskPrioritizationPage.boundsDrawControl.polygon": {
-    "string": "Polygon"
-  },
-  "taskPrioritizationPage.boundsDrawControl.rectangle": {
-    "string": "Rectangle"
-  },
-  "taskPrioritizationPage.boundsDrawControl.select": {
-    "string": "Select"
-  },
-  "taskPrioritizationPage.boundsDrawControl.selectAriaLabel": {
-    "string": "Select and edit an existing shape"
-  },
-  "taskPrioritizationPage.content.discard": {
-    "string": "Discard"
-  },
-  "taskPrioritizationPage.content.docsLink": {
-    "string": "How priority rules work"
-  },
-  "taskPrioritizationPage.content.rulesHint": {
-    "string": "{name} — rules run top-down; the first tier to match wins."
-  },
-  "taskPrioritizationPage.content.saveError": {
-    "string": "Could not save priorities"
-  },
-  "taskPrioritizationPage.content.saveSuccess": {
-    "string": "Priorities saved"
-  },
-  "taskPrioritizationPage.defaultPrioritySelect.label": {
-    "string": "Default priority"
-  },
-  "taskPrioritizationPage.index.loadError": {
-    "string": "Could not load challenge."
-  },
-  "taskPrioritizationPage.previewMap.updatingPreview": {
-    "string": "Updating preview..."
-  },
-  "taskPrioritizationPage.tierWarningBadges.matchesAll": {
-    "string": "Matches all"
-  },
-  "taskPrioritizationPage.tierWarningBadges.noMatches": {
-    "string": "No matches"
-  },
-  "taskPrioritizationPage.warnings.allMatch": {
-    "string": "Every task matches — lower tiers become unreachable."
-  },
-  "taskPrioritizationPage.warnings.deadRule": {
-    "string": "No tasks match these rules — the tier is unreachable."
-  },
-  "taskPrioritizationPage.warnings.noRules": {
-    "string": "No rules configured — every task will use the default priority."
-  },
-  "taskPropertyQueryBuilder.ruleGroup.addGroup": {
-    "string": "Group"
-  },
-  "taskPropertyQueryBuilder.ruleGroup.addRule": {
-    "string": "Rule"
-  },
-  "taskPropertyQueryBuilder.ruleGroup.and": {
-    "string": "AND"
-  },
-  "taskPropertyQueryBuilder.ruleGroup.or": {
-    "string": "OR"
-  },
-  "taskPropertyQueryBuilder.ruleGroup.removeGroup": {
-    "string": "Remove group"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.commaSeparate": {
-    "string": "Comma-separated values"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.propertyPlaceholder": {
-    "string": "property"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.removeRule": {
-    "string": "Remove rule"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeDouble": {
-    "string": "double"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeInteger": {
-    "string": "integer"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeLong": {
-    "string": "long"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeNumber": {
-    "string": "number"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeString": {
-    "string": "string"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.valuePlaceholder": {
-    "string": "value"
   },
   "teamImages.currentHeading": {
     "string": "In use"
