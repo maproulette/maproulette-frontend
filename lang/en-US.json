@@ -1635,6 +1635,9 @@
   "manageChallengeNew.overpass.title": {
     "string": "Create tasks from an Overpass query"
   },
+  "manageChallengeNew.previewMap.undrawable": {
+    "string": "Can't preview this imagery"
+  },
   "manageChallengeNew.source.description": {
     "string": "Where will the tasks come from?"
   },

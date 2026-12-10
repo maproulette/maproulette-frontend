@@ -28,6 +28,7 @@ import { Spinner } from '@/components/ui/Spinner'
 import type { NewChallengeTasks } from '@/contexts/ChallengeFormContext'
 import { useIntl } from '@/i18n'
 import type { Bbox2D } from '@/types/Map'
+import { ChallengePreviewMap } from './ChallengePreviewMap'
 import type { ChallengeFormValues } from './challengeFormSchema'
 
 /** The box around the challenge's tasks, which decides what imagery is offered. */
@@ -270,6 +271,7 @@ export const ImageryFields = ({
           </FormItem>
         )}
       />
+      <ChallengePreviewMap challenge={challenge} newTasks={newTasks} area={area} />
     </FormSection>
   )
 }
