@@ -1,7 +1,8 @@
-// Builds src/data/imagery.json from the editor layer index (ELI). Run after
-// updating @openstreetmap/editor-layer-index. Output is CC BY-SA 3.0.
+// Builds src/data/imagery.json from the editor layer index (ELI). Runs on
+// postinstall. The output isn't committed because GitHub push protection flags
+// the Mapbox tokens in some ELI URLs. Output is CC BY-SA 3.0.
 
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import type { ImageryLayer } from '../src/components/Map/imagery.ts'
 
@@ -116,8 +117,7 @@ const source = require.resolve('@openstreetmap/editor-layer-index/imagery.geojso
 const { features } = JSON.parse(readFileSync(source, 'utf8')) as { features: EliFeature[] }
 const layers = features.map(toLayer).filter((layer) => layer !== null)
 
-writeFileSync(
-  new URL('../src/data/imagery.json', import.meta.url),
-  `[\n${layers.map((layer) => JSON.stringify(layer)).join(',\n')}\n]\n`
-)
+const out = new URL('../src/data/imagery.json', import.meta.url)
+mkdirSync(new URL('.', out), { recursive: true }) // src/ isn't there yet during the Docker install step
+writeFileSync(out, `[\n${layers.map((layer) => JSON.stringify(layer)).join(',\n')}\n]\n`)
 console.log(`wrote ${layers.length} of ${features.length} layers`)
