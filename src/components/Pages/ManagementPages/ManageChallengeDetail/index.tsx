@@ -19,6 +19,7 @@ export const ManageChallengeDetail = () => {
       <ChallengeTasksExplorerProvider
         challengeId={Number(challengeId)}
         challengeName={challengeData?.name}
+        prioritized={challengeData?.prioritized ?? false}
         enabled={!isLoadingChallenge && !!challengeData?.id}
       >
         <DrawerPortalProvider>

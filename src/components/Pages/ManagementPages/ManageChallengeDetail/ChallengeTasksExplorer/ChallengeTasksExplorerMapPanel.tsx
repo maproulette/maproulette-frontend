@@ -3,7 +3,7 @@ import { useExplorerContext } from './ChallengeTasksExplorerContext'
 
 /** Mini map showing the current (status/priority filtered) task markers. */
 export const ChallengeTasksExplorerMapPanel = () => {
-  const { mapMarkers, isLoading, setViewportBounds, selectedTask, setSelectedTask } =
+  const { prioritized, mapMarkers, isLoading, setViewportBounds, selectedTask, setSelectedTask } =
     useExplorerContext()
 
   return (
@@ -11,6 +11,7 @@ export const ChallengeTasksExplorerMapPanel = () => {
       <ChallengeTasksMap
         markers={mapMarkers}
         isLoading={isLoading}
+        prioritized={prioritized}
         showLegend={false}
         className="rounded-lg border border-line"
         onBoundsChange={setViewportBounds}

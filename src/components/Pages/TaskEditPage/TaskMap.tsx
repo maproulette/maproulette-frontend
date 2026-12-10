@@ -215,7 +215,7 @@ export const TaskMap = () => {
       </div>
 
       <div className="absolute bottom-2 left-2 z-10 flex items-end gap-2">
-        <StatusLegend />
+        <StatusLegend showPriority={challenge.prioritized} />
         <ScaleBar mapRef={mapRef} mapLoaded={mapLoaded} />
       </div>
 

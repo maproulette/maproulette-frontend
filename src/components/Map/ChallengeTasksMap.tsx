@@ -32,6 +32,7 @@ const BOUNDS_DEBOUNCE_MS = 400
 interface ChallengeTasksMapProps {
   markers: TaskMarker[]
   isLoading: boolean
+  prioritized: boolean
   mapStyle?: StyleSpecification
   hash?: boolean
   fitDuration?: number
@@ -49,6 +50,7 @@ interface ChallengeTasksMapProps {
 export const ChallengeTasksMap = ({
   markers,
   isLoading,
+  prioritized,
   mapStyle,
   hash = false,
   fitDuration = 0,
@@ -133,7 +135,7 @@ export const ChallengeTasksMap = ({
 
       {showLegend && (
         <div className="absolute bottom-2 left-2 z-10 flex items-end gap-2">
-          <StatusLegend />
+          <StatusLegend showPriority={prioritized} />
           <ScaleBar mapRef={mapRef} mapLoaded={mapLoaded} />
         </div>
       )}

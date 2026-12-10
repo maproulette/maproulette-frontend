@@ -34,7 +34,8 @@ export const ChallengeTasksExplorerTaskTable = ({
   rowSelection: UseRowSelectionReturn<number>
 }) => {
   const { t } = useIntl()
-  const { selectedTask, setSelectedTask, sortField, sortDesc, cycleSort } = useExplorerContext()
+  const { prioritized, selectedTask, setSelectedTask, sortField, sortDesc, cycleSort } =
+    useExplorerContext()
   const [editing, setEditing] = useState<TaskMarker | null>(null)
   const sortFor = (field: SortField) =>
     sortField === field ? (sortDesc ? 'desc' : 'asc') : (false as const)
@@ -94,13 +95,15 @@ export const ChallengeTasksExplorerTaskTable = ({
             >
               {t({ id: 'common.status', defaultMessage: 'Status' })}
             </SortableTableHead>
-            <SortableTableHead
-              className="w-[100px]"
-              sort={sortFor('priority')}
-              onSort={() => cycleSort('priority')}
-            >
-              {t({ id: 'common.priority', defaultMessage: 'Priority' })}
-            </SortableTableHead>
+            {prioritized && (
+              <SortableTableHead
+                className="w-[100px]"
+                sort={sortFor('priority')}
+                onSort={() => cycleSort('priority')}
+              >
+                {t({ id: 'common.priority', defaultMessage: 'Priority' })}
+              </SortableTableHead>
+            )}
             <TableHead className="w-[88px]">
               {t({
                 id: 'manageChallengeDetail.tasksExplorer.columnBundle',
@@ -115,7 +118,7 @@ export const ChallengeTasksExplorerTaskTable = ({
         <TableBody>
           {visibleMarkers.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={6} className="h-24 text-center text-fg-muted">
+              <TableCell colSpan={prioritized ? 6 : 5} className="h-24 text-center text-fg-muted">
                 {t({
                   id: 'manageChallengeDetail.tasksExplorer.noTasksMatch',
                   defaultMessage: 'No tasks match the current filters.',
@@ -177,7 +180,9 @@ export const ChallengeTasksExplorerTaskTable = ({
                     </button>
                   </TableCell>
                   <TableCell className="text-sm">{statusLabel(marker.status)}</TableCell>
-                  <TableCell className="text-sm">{priorityLabel(marker.priority)}</TableCell>
+                  {prioritized && (
+                    <TableCell className="text-sm">{priorityLabel(marker.priority ?? 0)}</TableCell>
+                  )}
                   <TableCell className="font-mono text-xs">
                     {marker.bundleId != null ? marker.bundleId : '—'}
                   </TableCell>

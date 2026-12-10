@@ -27,7 +27,7 @@ export const sortTaskMarkers = (
     let cmp = 0
     if (sortField === 'id') cmp = a.id - b.id
     else if (sortField === 'status') cmp = a.status - b.status
-    else if (sortField === 'priority') cmp = a.priority - b.priority
+    else if (sortField === 'priority') cmp = (a.priority ?? 0) - (b.priority ?? 0)
     return sortDesc ? -cmp : cmp
   })
 }
@@ -67,6 +67,7 @@ type ExplorerContextValue = {
   enabled: boolean
   challengeId: number
   challengeName?: string | null
+  prioritized: boolean
   statusEnabled: Record<number, boolean>
   setStatusChecked: (s: number, checked: boolean) => void
   priorityEnabled: Record<number, boolean>
@@ -99,11 +100,13 @@ export const useExplorerContext = () => {
 export const ChallengeTasksExplorerProvider = ({
   challengeId,
   challengeName,
+  prioritized,
   enabled,
   children,
 }: {
   challengeId: number
   challengeName?: string | null
+  prioritized: boolean
   enabled: boolean
   children: ReactNode
 }) => {
@@ -124,13 +127,19 @@ export const ChallengeTasksExplorerProvider = ({
 
   const { data: taskMarkersData, isLoading } = useQuery(challengeTaskMarkersOptions(challengeId))
 
-  const markers = useMemo(() => flattenTaskMarkers(taskMarkersData), [taskMarkersData])
+  const markers = useMemo(
+    () => flattenTaskMarkers(taskMarkersData, prioritized),
+    [taskMarkersData, prioritized]
+  )
 
   // Markers passed to the map: filtered by status/priority only (not viewport,
   // to avoid a feedback loop where panning the map hides tasks that would then
   // no longer be in bounds on the next pan).
   const mapMarkers = useMemo(
-    () => markers.filter((m) => statusEnabled[m.status]).filter((m) => priorityEnabled[m.priority]),
+    () =>
+      markers
+        .filter((m) => statusEnabled[m.status])
+        .filter((m) => m.priority === null || priorityEnabled[m.priority]),
     [markers, statusEnabled, priorityEnabled]
   )
 
@@ -167,13 +176,14 @@ export const ChallengeTasksExplorerProvider = ({
 
   const filtersDirty =
     DEFAULT_TASK_STATUS_FILTER.some((s) => !statusEnabled[s]) ||
-    DEFAULT_PRIORITY_FILTER.some((p) => !priorityEnabled[p])
+    (prioritized && DEFAULT_PRIORITY_FILTER.some((p) => !priorityEnabled[p]))
 
   const value = useMemo(
     (): ExplorerContextValue => ({
       enabled,
       challengeId,
       challengeName,
+      prioritized,
       statusEnabled,
       setStatusChecked,
       priorityEnabled,
@@ -195,6 +205,7 @@ export const ChallengeTasksExplorerProvider = ({
       enabled,
       challengeId,
       challengeName,
+      prioritized,
       statusEnabled,
       priorityEnabled,
       sortField,

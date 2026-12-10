@@ -27,7 +27,10 @@ export const BrowseChallengeMap = () => {
   const { tasks } = useSearch({ from: '/_app/challenge/$challengeId/' })
   const filter = tasks ?? storedTaskFilter.get()
   const navigate = useNavigate({ from: '/challenge/$challengeId' })
-  const markers = useMemo(() => filterMarkers(flattenTaskMarkers(data), filter), [data, filter])
+  const markers = useMemo(
+    () => filterMarkers(flattenTaskMarkers(data, challenge.prioritized), filter),
+    [data, filter, challenge.prioritized]
+  )
 
   const setFilter = (value: TaskFilter) => {
     storedTaskFilter.set(value)
@@ -45,6 +48,7 @@ export const BrowseChallengeMap = () => {
     <ChallengeTasksMap
       markers={markers}
       isLoading={isLoading}
+      prioritized={challenge.prioritized}
       mapStyle={mapStyle}
       hash
       fitDuration={1000}

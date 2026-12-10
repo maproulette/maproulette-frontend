@@ -26,7 +26,7 @@ export const statusPinIcon = (
   marker: Pick<TaskMarker, 'status' | 'priority'>,
   emphasis?: MarkerEmphasis
 ): string =>
-  `marker-pin-${marker.status ?? 0}-${marker.priority ?? 1}${emphasis ? `-${emphasis}` : ''}`
+  `marker-pin-${marker.status}-${marker.priority ?? 'none'}${emphasis ? `-${emphasis}` : ''}`
 
 export const statusPinStyle = (marker: TaskMarker): MarkerStyle => ({
   icon: statusPinIcon(marker),

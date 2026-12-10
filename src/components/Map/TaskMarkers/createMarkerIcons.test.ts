@@ -10,7 +10,7 @@ const SUFFIXES = ['', ...[...BORDERS, ...DUAL_BORDERS].map((s) => `-${s}`)]
 describe('markerIcon', () => {
   it('builds every pin the map layers ask for', () => {
     for (const status of Object.keys(STATUS_CONFIG)) {
-      for (const priority of [0, 1, 2]) {
+      for (const priority of [0, 1, 2, 'none']) {
         for (const suffix of SUFFIXES) {
           expect(markerIcon(`marker-pin-${status}-${priority}${suffix}`)?.size).toEqual(
             TASK_MARKER_SIZE
@@ -22,10 +22,8 @@ describe('markerIcon', () => {
 
   it('builds every task type pin, plain and selected', () => {
     for (const typeKey of TASK_TYPE_KEYS) {
-      for (const priority of [0, 1, 2]) {
-        expect(markerIcon(`marker-type-${typeKey}-${priority}`)).not.toBeNull()
-        expect(markerIcon(`marker-type-${typeKey}-${priority}-selected`)).not.toBeNull()
-      }
+      expect(markerIcon(`marker-type-${typeKey}`)).not.toBeNull()
+      expect(markerIcon(`marker-type-${typeKey}-selected`)).not.toBeNull()
     }
   })
 
@@ -42,6 +40,11 @@ describe('markerIcon', () => {
     expect(markerIcon('marker-overlap-12')?.svg).toContain('font-size="9"')
   })
 
+  it('draws the priority corner only for a priority', () => {
+    expect(markerIcon('marker-pin-0-0')?.svg).toContain('clip-path')
+    expect(markerIcon('marker-pin-0-none')?.svg).not.toContain('clip-path')
+  })
+
   it('gives the selected and bundled borders their own colours', () => {
     expect(markerIcon('marker-pin-1-1-selected')?.svg).toContain('#8b5cf6')
     const dual = markerIcon('marker-pin-1-1-bundled-selected')?.svg
@@ -53,9 +56,11 @@ describe('markerIcon', () => {
     'marker-pin-999-1',
     'marker-pin-1-3',
     'marker-pin-1-1-sparkly',
-    'marker-type--0',
-    'marker-type-spaceship-1',
-    'marker-type-road-1-hovered',
+    'marker-pin-1-null',
+    'marker-type-',
+    'marker-type-spaceship',
+    'marker-type-road-1',
+    'marker-type-road-hovered',
     'marker-overlap-5-sparkly',
     'direction-arrow',
   ])('ignores %s', (name) => {

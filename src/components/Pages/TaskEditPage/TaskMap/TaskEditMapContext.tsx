@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { challengeTaskMarkersOptions } from '@/api/challenge'
 import { useClustering } from '@/components/Map/TaskMarkers/ClusterToggle'
 import { flattenTaskMarkers } from '@/components/Map/TaskMarkers/utils'
+import { useChallengeContext } from '@/components/Pages/TaskEditPage/contexts/ChallengeContext'
 import { useTaskBundleContext } from '@/components/Pages/TaskEditPage/contexts/TaskBundleContext'
 import { useTaskContext } from '@/components/Pages/TaskEditPage/contexts/TaskContext'
 import { useTaskMapContext } from '@/components/Pages/TaskEditPage/contexts/TaskMapContext'
@@ -18,6 +19,7 @@ const showOtherChallenges = localStored('taskMap.showOtherChallenges', z.boolean
 
 export const TaskEditMapProvider = ({ children }: { children: ReactNode }) => {
   const { task } = useTaskContext()
+  const { challenge } = useChallengeContext()
   const { map: mapRef } = useTaskMapContext()
   const { showBundleOnly, activeBundle } = useTaskBundleContext()
 
@@ -28,7 +30,10 @@ export const TaskEditMapProvider = ({ children }: { children: ReactNode }) => {
     challengeTaskMarkersOptions(task.parent)
   )
 
-  const allMarkers = useMemo(() => flattenTaskMarkers(taskMarkersData), [taskMarkersData])
+  const allMarkers = useMemo(
+    () => flattenTaskMarkers(taskMarkersData, challenge.prioritized),
+    [taskMarkersData, challenge.prioritized]
+  )
   const [isClustered, setIsClustered] = useClustering(allMarkers.length)
 
   const markers = useMemo(() => {
@@ -78,8 +83,8 @@ export const TaskEditMapProvider = ({ children }: { children: ReactNode }) => {
 
 /**
  * The task map's state where there is one, or null. The task info panel is also
- * rendered in places with no task map (challenge browsing, the prioritization
- * preview), so it reads the viewport through this rather than the throwing
+ * rendered in places with no task map (the challenge and tasks explorer
+ * maps), so it reads the viewport through this rather than the throwing
  * accessor below.
  */
 export const useOptionalTaskEditMapContext = () => useContext(TaskEditMapContext)
