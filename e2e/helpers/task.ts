@@ -1,6 +1,5 @@
 import type { APIRequestContext, Page } from '@playwright/test'
-import type { Comment } from '@/types/Comment'
-import type { paths } from '@/types/openApiTypes'
+import type { components, paths } from '@/types/openApiTypes'
 import type { TaskGetResponse } from '@/types/Task'
 import type { UserMetricsResponse } from '@/types/User'
 import {
@@ -30,6 +29,10 @@ export async function getTask(
   )
   return (await response.json()) as TaskGetResponse
 }
+
+// HACK: use v2's comment type, since these tests check `actionId` which v3 doesn't have
+// and I'm to lazy to rewrite them all.
+type Comment = components['schemas']['org.maproulette.framework.model.Comment']
 
 export async function getTaskComments(
   request: APIRequestContext,

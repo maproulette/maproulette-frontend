@@ -1,13 +1,17 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
-import type { Comment } from '@/types/Comment'
+import type { components } from '@/types/openApiV3Types'
 import type { TaskGetResponse, TaskHistoryAction } from '@/types/Task'
-import { apiRequest } from '../client'
+import { apiRequest, apiV3Request } from '../client'
 import { taskKeys } from './keys'
 
+/** Fetches a task's comments (returned oldest first, first 100) */
 export const taskCommentsOptions = (taskId: number) =>
   queryOptions({
     queryKey: ['task', 'comments', taskId],
-    queryFn: () => apiRequest.get(`api/v2/task/${taskId}/comments`).json<Comment[]>(),
+    queryFn: () =>
+      apiV3Request
+        .get(`tasks/${taskId}/comments`, { searchParams: { limit: 100 } })
+        .json<components['schemas']['Page_CommentDto']>(),
     enabled: !!taskId,
   })
 
@@ -26,11 +30,9 @@ export const useAddTaskComment = () => {
         .post(`api/v2/task/${taskId}/comment`, {
           json: { comment: commentText },
         })
-        .json<Comment>(),
-    onSuccess: (newComment, variables) => {
-      queryClient.setQueryData<Comment[]>(['task', 'comments', variables.taskId], (oldComments) =>
-        oldComments ? [...oldComments, newComment] : [newComment]
-      )
+        .json(),
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['task', 'comments', variables.taskId] })
       queryClient.invalidateQueries({ queryKey: taskKeys.history(variables.taskId) })
       // Comments don't change task status or markers — only the activity feed
       // shows them, so invalidate just that one cache for the parent challenge.

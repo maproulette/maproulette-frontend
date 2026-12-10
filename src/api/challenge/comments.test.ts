@@ -1,26 +1,36 @@
 // @vitest-environment happy-dom
-import { useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { queryClientWrapper } from '@/test/queryClient'
 import { renderHook } from '@/test/renderHook'
 import { stubFetch } from '@/test/stubFetch'
 import { waitFor } from '@/test/waitFor'
-import { challengeTaskCommentsOptions } from './comments'
+import { challengeCommentsOptions } from './comments'
 
 afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-describe('challengeTaskCommentsOptions', () => {
-  it('asks for every comment rather than the default first page', async () => {
-    const fetchMock = stubFetch(new Response('[]', { status: 200 }))
+const page = (nextCursor: string | null) =>
+  new Response(JSON.stringify({ items: [], next_cursor: nextCursor }), { status: 200 })
 
-    const { result } = renderHook(() => useQuery(challengeTaskCommentsOptions(3)), {
+describe('challengeCommentsOptions', () => {
+  it('fetches task comments, and pages through them with the cursor', async () => {
+    const fetchMock = stubFetch(page('abc'))
+
+    const { result } = renderHook(() => useInfiniteQuery(challengeCommentsOptions(3, true)), {
       wrapper: queryClientWrapper(),
     })
+    await waitFor(() => expect(result.current.hasNextPage).toBe(true))
 
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    const [request] = fetchMock.mock.calls[0]
-    expect(new URL(request.url).searchParams.get('limit')).toBe('-1')
+    fetchMock.mockResolvedValueOnce(page(null))
+    await result.current.fetchNextPage()
+    await waitFor(() => expect(result.current.hasNextPage).toBe(false))
+
+    const urls = fetchMock.mock.calls.map(([request]) => new URL((request as Request).url))
+    expect(urls[0].pathname).toBe('/api/v3/challenges/3/comments')
+    expect(urls[0].searchParams.get('tasks')).toBe('true')
+    expect(urls[0].searchParams.has('cursor')).toBe(false)
+    expect(urls[1].searchParams.get('cursor')).toBe('abc')
   })
 })
