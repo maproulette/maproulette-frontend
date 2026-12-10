@@ -328,14 +328,16 @@ export const ManageChallengeDetailContent = () => {
                       })}
                     </Link>
                   </Button>
-                  <Button asChild size="sm" className="w-full justify-start gap-2 rounded-full">
-                    <Link to="/manage/challenge/$challengeId/edit" params={{ challengeId }}>
-                      <Pencil className="h-4 w-4" />
-                      {t({ id: 'common.editChallenge', defaultMessage: 'Edit challenge' })}
-                    </Link>
-                  </Button>
+                  {!challengeData?.archived && (
+                    <Button asChild size="sm" className="w-full justify-start gap-2 rounded-full">
+                      <Link to="/manage/challenge/$challengeId/edit" params={{ challengeId }}>
+                        <Pencil className="h-4 w-4" />
+                        {t({ id: 'common.editChallenge', defaultMessage: 'Edit challenge' })}
+                      </Link>
+                    </Button>
+                  )}
 
-                  {!isLoadingChallenge && challengeData?.id != null && (
+                  {!isLoadingChallenge && challengeData?.id != null && !challengeData.archived && (
                     <Button
                       variant="outline"
                       size="sm"

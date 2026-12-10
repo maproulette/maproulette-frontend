@@ -95,26 +95,30 @@ export const ManageChallengesContent = () => {
                 </Link>
               </DropdownMenuItem>
             )}
-            <DropdownMenuItem asChild>
-              <Link
-                to="/manage/challenge/$challengeId/edit"
-                params={{ challengeId: String(challenge.id) }}
-                className="flex cursor-pointer items-center gap-2"
-              >
-                <Pencil className="h-4 w-4" />
-                {t({ id: 'common.editChallenge', defaultMessage: 'Edit challenge' })}
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem asChild>
-              <Link
-                to="/manage/challenge/$challengeId/tasks"
-                params={{ challengeId: String(challenge.id) }}
-                className="flex cursor-pointer items-center gap-2"
-              >
-                <Hammer className="h-4 w-4" />
-                {t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
-              </Link>
-            </DropdownMenuItem>
+            {!challenge.archived && (
+              <>
+                <DropdownMenuItem asChild>
+                  <Link
+                    to="/manage/challenge/$challengeId/edit"
+                    params={{ challengeId: String(challenge.id) }}
+                    className="flex cursor-pointer items-center gap-2"
+                  >
+                    <Pencil className="h-4 w-4" />
+                    {t({ id: 'common.editChallenge', defaultMessage: 'Edit challenge' })}
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link
+                    to="/manage/challenge/$challengeId/tasks"
+                    params={{ challengeId: String(challenge.id) }}
+                    className="flex cursor-pointer items-center gap-2"
+                  >
+                    <Hammer className="h-4 w-4" />
+                    {t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
+                  </Link>
+                </DropdownMenuItem>
+              </>
+            )}
             <DropdownMenuItem
               onClick={() => {
                 const url = `${window.location.origin}/challenge/${challenge.id}`

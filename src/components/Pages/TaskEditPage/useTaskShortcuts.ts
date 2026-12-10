@@ -37,22 +37,27 @@ export const useMappingAvailability = () => {
 
   const disabledReason = !isAuthenticated
     ? t({ id: 'common.signInToMapTask', defaultMessage: 'Sign in to map this task' })
-    : challenge.paused
+    : challenge.archived
       ? t({
-          id: 'keyboardShortcuts.unavailable.paused',
-          defaultMessage: 'This challenge is paused',
+          id: 'keyboardShortcuts.unavailable.archived',
+          defaultMessage: 'This challenge is archived',
         })
-      : !isEditable
+      : challenge.paused
         ? t({
-            id: 'keyboardShortcuts.unavailable.notEditable',
-            defaultMessage: 'This task is not editable',
+            id: 'keyboardShortcuts.unavailable.paused',
+            defaultMessage: 'This challenge is paused',
           })
-        : !isLocked
+        : !isEditable
           ? t({
-              id: 'keyboardShortcuts.unavailable.notMapping',
-              defaultMessage: 'Start mapping this task first',
+              id: 'keyboardShortcuts.unavailable.notEditable',
+              defaultMessage: 'This task is not editable',
             })
-          : undefined
+          : !isLocked
+            ? t({
+                id: 'keyboardShortcuts.unavailable.notMapping',
+                defaultMessage: 'Start mapping this task first',
+              })
+            : undefined
 
   return { canEdit: disabledReason === undefined, disabledReason }
 }
