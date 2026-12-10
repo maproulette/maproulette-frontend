@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/Button'
 import { DisabledTooltip } from '@/components/ui/DisabledTooltip'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/RadioGroup'
 import { useIntl } from '@/i18n'
-import { canDelete } from '@/lib/challengeV3'
+import { canArchive, canDelete } from '@/lib/challengeV3'
 
 const VisibilityOption = ({
   value,
@@ -131,15 +131,17 @@ export const ChallengeStatusSection = ({ challenge }: { challenge: ChallengeV3 }
                 ? t({ id: 'manageChallengeDetail.status.resume', defaultMessage: 'Resume' })
                 : t({ id: 'manageChallengeDetail.status.pause', defaultMessage: 'Pause' })}
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-1.5 rounded-full"
-              onClick={() => setPending({ challenge, action: 'archive' })}
-            >
-              <Archive className="h-4 w-4" />
-              {t({ id: 'managementPages.challengeState.archive', defaultMessage: 'Archive' })}
-            </Button>
+            {canArchive(challenge) && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1.5 rounded-full"
+                onClick={() => setPending({ challenge, action: 'archive' })}
+              >
+                <Archive className="h-4 w-4" />
+                {t({ id: 'managementPages.challengeState.archive', defaultMessage: 'Archive' })}
+              </Button>
+            )}
             {deleteButton}
           </div>
         </>

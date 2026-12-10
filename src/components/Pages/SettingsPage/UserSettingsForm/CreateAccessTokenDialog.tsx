@@ -205,12 +205,11 @@ const ScopesField = ({ form }: { form: ReturnType<typeof useForm<FormValues>> })
   const scopeDescriptions: Record<TokenScope, string> = {
     'challenges:read': t({
       id: 'settings.tokens.scope.challengesReadDescription',
-      defaultMessage:
-        'List the challenges you have a role on and read their activity feed, including who did what.',
+      defaultMessage: 'List and read your challenges, and their activity feeds.',
     }),
     'challenges:write': t({
       id: 'settings.tokens.scope.challengesWriteDescription',
-      defaultMessage: 'Replace tasks or update metadata of challenges you can edit.',
+      defaultMessage: 'Create, edit, rebuild, archive, and delete challenges.',
     }),
   }
 

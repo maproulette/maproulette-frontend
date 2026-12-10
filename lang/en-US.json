@@ -2520,10 +2520,10 @@
     "string": "Token revoked"
   },
   "settings.tokens.scope.challengesReadDescription": {
-    "string": "List the challenges you have a role on and read their activity feed, including who did what."
+    "string": "List and read your challenges, and their activity feeds."
   },
   "settings.tokens.scope.challengesWriteDescription": {
-    "string": "Replace tasks or update metadata of challenges you can edit."
+    "string": "Create, edit, rebuild, archive, and delete challenges."
   },
   "settings.tokens.scopesColumn": {
     "string": "Scopes"

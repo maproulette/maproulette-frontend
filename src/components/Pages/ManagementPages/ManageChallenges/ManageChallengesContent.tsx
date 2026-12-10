@@ -33,7 +33,7 @@ import {
 } from '@/components/ui/DropdownMenu'
 import { useSetHeaderActions } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
-import { canDelete, canManage } from '@/lib/challengeV3'
+import { canArchive, canDelete, canManage } from '@/lib/challengeV3'
 import { formatDate } from '@/lib/date'
 import { cn } from '@/lib/utils'
 import { ManageInfoPanel } from '../shared/ManageInfoPanel'
@@ -137,7 +137,7 @@ export const ManageChallengesContent = () => {
                   : t({ id: 'common.pauseChallenge', defaultMessage: 'Pause challenge' })}
               </DropdownMenuItem>
             )}
-            {canChange && (
+            {canArchive(challenge) && (
               <DropdownMenuItem
                 onClick={() => setPendingAction({ challenge, action: 'archive' })}
                 className="flex cursor-pointer items-center gap-2"
