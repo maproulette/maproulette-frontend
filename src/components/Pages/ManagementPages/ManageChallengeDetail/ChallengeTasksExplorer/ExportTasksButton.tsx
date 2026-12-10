@@ -34,7 +34,8 @@ import { useExplorerContext } from './ChallengeTasksExplorerContext'
  */
 export const ExportTasksButton = () => {
   const { t } = useIntl()
-  const { challengeId, challengeName, statusEnabled, priorityEnabled } = useExplorerContext()
+  const { challengeId, challengeName, prioritized, statusEnabled, priorityEnabled } =
+    useExplorerContext()
   const exportMutation = useExportChallenge()
   const [open, setOpen] = useState(false)
   const [format, setFormat] = useState<ExportFormat>('csv')
@@ -51,9 +52,11 @@ export const ExportTasksButton = () => {
         taskStatuses: Object.keys(statusEnabled)
           .filter((key) => statusEnabled[Number(key)])
           .map(Number),
-        priorities: Object.keys(priorityEnabled)
-          .filter((key) => priorityEnabled[Number(key)])
-          .map(Number),
+        priorities: prioritized
+          ? Object.keys(priorityEnabled)
+              .filter((key) => priorityEnabled[Number(key)])
+              .map(Number)
+          : [],
       })
       setOpen(false)
     } catch (error) {

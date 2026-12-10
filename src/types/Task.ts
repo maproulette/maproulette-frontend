@@ -24,7 +24,9 @@ export type TaskGetResponse = Task & {
 }
 
 /* Types From API */
-export type TaskMarker = components['schemas']['org.maproulette.framework.model.TaskMarker']
+type RawTaskMarker = components['schemas']['org.maproulette.framework.model.TaskMarker']
+/** `priority` is null for a challenge that isn't prioritized (see `flattenTaskMarkers`). */
+export type TaskMarker = Omit<RawTaskMarker, 'priority'> & { priority: number | null }
 /**
  * The OpenAPI spec types `geometries` and `location` as opaque records. In
  * practice the backend guarantees `geometries` is a non-empty GeoJSON

@@ -7,9 +7,10 @@ import { getPriorityLegendEntries, getStatusLegendEntries } from './taskStatusCa
 
 interface Props {
   defaultOpen?: boolean
+  showPriority: boolean
 }
 
-export const StatusLegend = ({ defaultOpen = false }: Props) => {
+export const StatusLegend = ({ defaultOpen = false, showPriority }: Props) => {
   const [open, setOpen] = useState(defaultOpen)
   const { t } = useIntl()
   const statusLegendEntries = getStatusLegendEntries(t)
@@ -55,21 +56,23 @@ export const StatusLegend = ({ defaultOpen = false }: Props) => {
               ))}
             </ul>
           </div>
-          <div>
-            <div className="mb-1 text-[10px] text-fg-muted uppercase tracking-wide">
-              {t({ id: 'common.priority', defaultMessage: 'Priority' })}
+          {showPriority && (
+            <div>
+              <div className="mb-1 text-[10px] text-fg-muted uppercase tracking-wide">
+                {t({ id: 'common.priority', defaultMessage: 'Priority' })}
+              </div>
+              <ul className="space-y-1">
+                {getPriorityLegendEntries(t).map((entry) => (
+                  <LegendRow
+                    key={entry.priority}
+                    variant="priority"
+                    color={entry.color}
+                    label={entry.label}
+                  />
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-1">
-              {getPriorityLegendEntries(t).map((entry) => (
-                <LegendRow
-                  key={entry.priority}
-                  variant="priority"
-                  color={entry.color}
-                  label={entry.label}
-                />
-              ))}
-            </ul>
-          </div>
+          )}
         </div>
       </div>
     </div>
