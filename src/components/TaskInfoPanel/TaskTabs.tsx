@@ -35,7 +35,7 @@ export const TaskTabs = ({ task, taskTabContent }: TaskTabsProps) => {
   }, [search.tab])
 
   const commentsQueryResult = useQuery(taskCommentsOptions(task.id))
-  const commentsCount = commentsQueryResult.data?.length ?? 0
+  const commentsCount = commentsQueryResult.data?.items.length ?? 0
   // How many tasks the Features tab covers: this one, plus its bundle.
   const taskCount = useBundleTaskIds(task).length
 

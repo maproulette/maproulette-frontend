@@ -1,43 +1,27 @@
-import { useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { MessageSquare, Send } from 'lucide-react'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import {
-  challengeCommentsOptions,
-  challengeTaskCommentsOptions,
-  useAddChallengeComment,
-} from '@/api/challenge'
+import { challengeCommentsOptions, useAddChallengeComment } from '@/api/challenge'
 import { useBrowsedChallengeContext } from '@/components/Pages/BrowsedChallengePage/contexts/BrowsedChallengeContext'
 import { MarkdownContent } from '@/components/shared/MarkdownContent'
 import { OsmUserLink } from '@/components/shared/OsmUserLink'
 import { Button } from '@/components/ui/Button'
 import { Checkbox } from '@/components/ui/Checkbox'
 import { ScrollArea } from '@/components/ui/ScrollArea'
+import { Spinner } from '@/components/ui/Spinner'
 import { Textarea } from '@/components/ui/Textarea'
 import { useAuthContext } from '@/contexts/AuthContext'
-import { useAvatarContext } from '@/contexts/AvatarContext'
 import { useIntl } from '@/i18n'
 import { formatDateTime } from '@/lib/date'
 import { logger } from '@/lib/logger'
 import { cn } from '@/lib/utils'
 
-interface ChallengeComment {
-  id: number
-  osm_id: number
-  osm_username: string
-  avatarUrl: string
-  challengeId: number
-  projectId: number
-  created: number
-  comment: string
-  taskId?: number
-}
-
 export const ChallengeComments = () => {
   const { t, locale } = useIntl()
   const { challenge } = useBrowsedChallengeContext()
-  const challengeId = challenge.id ?? 0
+  const challengeId = challenge.id
   const ownerId = challenge.owner.osm_id
   const { user } = useAuthContext()
   const [commentText, setCommentText] = useState('')
@@ -45,23 +29,10 @@ export const ChallengeComments = () => {
   const showTaskCommentsId = useId()
   const commentsEndRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
-  const { handleImageError, getImageSrc } = useAvatarContext()
 
-  const { data: challengeComments = [] } = useQuery(challengeCommentsOptions(challengeId))
-
-  const { data: taskComments = [] } = useQuery(challengeTaskCommentsOptions(challengeId))
-
-  const allComments: ChallengeComment[] = []
-
-  if (challengeComments && Array.isArray(challengeComments)) {
-    allComments.push(...challengeComments.map((c) => ({ ...c, taskId: undefined })))
-  }
-
-  if (showTaskComments) {
-    allComments.push(...taskComments)
-  }
-
-  const sortedComments = [...allComments].sort((a, b) => a.created - b.created)
+  const { data, isPending, isError, hasNextPage, fetchNextPage, isFetchingNextPage } =
+    useInfiniteQuery(challengeCommentsOptions(challengeId, showTaskComments))
+  const comments = data?.pages.flatMap((page) => page.items) ?? []
 
   const addCommentMutation = useAddChallengeComment()
 
@@ -105,37 +76,38 @@ export const ChallengeComments = () => {
     )
   }
 
-  useEffect(() => {
-    if (sortedComments.length > 0) {
-      setTimeout(() => {
-        commentsEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-      }, 100)
-    }
-  }, [sortedComments.length, showTaskComments])
-
   const userOsmId = user?.osmProfile?.id
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {taskComments.length > 0 && (
-        <div className="mb-4 flex items-center justify-end gap-2">
-          <Checkbox
-            id={showTaskCommentsId}
-            checked={showTaskComments}
-            onCheckedChange={(checked) => setShowTaskComments(checked === true)}
-          />
-          <label htmlFor={showTaskCommentsId} className="cursor-pointer text-fg-muted text-sm">
-            {t({
-              id: 'browsedChallengePage.challengeModals.comments.showTaskComments',
-              defaultMessage: 'Show task comments',
-            })}
-          </label>
-        </div>
-      )}
+      <div className="mb-4 flex items-center justify-end gap-2">
+        <Checkbox
+          id={showTaskCommentsId}
+          checked={showTaskComments}
+          onCheckedChange={(checked) => setShowTaskComments(checked === true)}
+        />
+        <label htmlFor={showTaskCommentsId} className="cursor-pointer text-fg-muted text-sm">
+          {t({
+            id: 'browsedChallengePage.challengeModals.comments.showTaskComments',
+            defaultMessage: 'Show task comments',
+          })}
+        </label>
+      </div>
 
       <ScrollArea className="min-h-0 flex-1">
         <div className="space-y-4 pr-4">
-          {sortedComments.length === 0 ? (
+          {isPending ? (
+            <div className="flex justify-center py-6">
+              <Spinner />
+            </div>
+          ) : isError ? (
+            <p className="py-6 text-center text-danger text-sm">
+              {t({
+                id: 'browsedChallengePage.challengeModals.comments.loadFailed',
+                defaultMessage: "Couldn't load the comments.",
+              })}
+            </p>
+          ) : comments.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-6 text-center">
               <MessageSquare className="mb-2 size-8 text-fg-subtle" />
               <p className="text-fg-muted text-sm">
@@ -146,70 +118,91 @@ export const ChallengeComments = () => {
               </p>
             </div>
           ) : (
-            sortedComments.map((comment) => {
-              const isUser = comment.osm_id === userOsmId
-              const isOwner = comment.osm_id === ownerId
+            comments.map((comment) => {
+              const isUser = comment.user !== null && comment.user.osm_id === userOsmId
+              const isOwner = comment.user !== null && comment.user.osm_id === ownerId
 
               return (
                 <div
-                  key={`${comment.id}-${comment.taskId || 'challenge'}`}
-                  className={cn('flex min-w-0 gap-3', isUser && 'flex-row-reverse')}
+                  // challenge and task comments are numbered separately
+                  key={`${comment.task_id ?? 'challenge'}-${comment.id}`}
+                  className={cn(
+                    'flex min-w-0 flex-col gap-2 rounded-lg p-3',
+                    isUser ? 'ml-12 bg-accent/10' : 'mr-12 bg-muted'
+                  )}
                 >
-                  <div className="flex-shrink-0">
-                    <img
-                      src={getImageSrc(comment.avatarUrl)}
-                      alt={comment.osm_username}
-                      className="size-10 rounded-full border-2 border-line"
-                      onError={() => handleImageError(comment.avatarUrl)}
-                      loading="lazy"
-                    />
-                  </div>
-
-                  <div
-                    className={cn(
-                      'flex min-w-0 flex-1 flex-col gap-2 rounded-lg p-3',
-                      isUser ? 'bg-accent/10' : 'bg-muted'
-                    )}
-                  >
-                    <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2">
+                    {comment.user ? (
                       <OsmUserLink
-                        username={comment.osm_username}
+                        username={comment.user.name}
                         className="font-semibold text-link text-sm hover:underline"
                       />
-                      {isOwner && (
-                        <span className="rounded bg-highlight/10 px-2 py-0.5 font-medium text-highlight text-xs">
-                          {t({
-                            id: 'browsedChallengePage.challengeModals.comments.owner',
-                            defaultMessage: 'Owner',
-                          })}
-                        </span>
-                      )}
-                      {comment.taskId && (
-                        <Link
-                          to="/tasks/$taskId"
-                          params={{ taskId: String(comment.taskId) }}
-                          className="text-fg-muted text-xs hover:underline"
-                        >
-                          {t(
-                            {
-                              id: 'browsedChallengePage.challengeModals.comments.reTask',
-                              defaultMessage: 'Re: Task {taskId}',
-                            },
-                            { taskId: comment.taskId }
-                          )}
-                        </Link>
-                      )}
-                    </div>
+                    ) : (
+                      <span className="font-semibold text-fg-muted text-sm">
+                        {t({
+                          id: 'browsedChallengePage.challengeModals.comments.unknownUser',
+                          defaultMessage: 'Unknown mapper',
+                        })}
+                      </span>
+                    )}
+                    {isOwner && (
+                      <span className="rounded bg-highlight/10 px-2 py-0.5 font-medium text-highlight text-xs">
+                        {t({
+                          id: 'browsedChallengePage.challengeModals.comments.owner',
+                          defaultMessage: 'Owner',
+                        })}
+                      </span>
+                    )}
+                    {comment.task_id && (
+                      <Link
+                        to="/tasks/$taskId"
+                        params={{ taskId: String(comment.task_id) }}
+                        className="text-fg-muted text-xs hover:underline"
+                      >
+                        {t(
+                          {
+                            id: 'browsedChallengePage.challengeModals.comments.reTask',
+                            defaultMessage: 'Re: Task {taskId}',
+                          },
+                          { taskId: comment.task_id }
+                        )}
+                      </Link>
+                    )}
+                  </div>
 
+                  {comment.comment === null ? (
+                    <p className="text-fg-muted text-sm italic">
+                      {t({
+                        id: 'browsedChallengePage.challengeModals.comments.deleted',
+                        defaultMessage: 'Comment deleted',
+                      })}
+                    </p>
+                  ) : (
                     <MarkdownContent autoLink={false}>{comment.comment}</MarkdownContent>
+                  )}
 
-                    <div className="text-fg-muted text-xs">
-                      {formatDateTime(new Date(comment.created), locale)}
-                    </div>
+                  <div className="text-fg-muted text-xs">
+                    {formatDateTime(new Date(comment.created_at), locale)}
                   </div>
                 </div>
               )
             })
+          )}
+          {hasNextPage && (
+            <div className="flex justify-center">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => fetchNextPage()}
+                disabled={isFetchingNextPage}
+              >
+                {t({
+                  id: 'browsedChallengePage.challengeModals.comments.showMore',
+                  defaultMessage: 'Show more',
+                  description: 'Loads the next, newer page of comments',
+                })}
+              </Button>
+            </div>
           )}
           <div ref={commentsEndRef} />
         </div>

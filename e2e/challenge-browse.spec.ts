@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures'
+import { BACKEND_URL, expect, expectOk, test } from './fixtures'
 
 test('a user can start mapping a challenge from its challenge page', async ({
   page,
@@ -59,6 +59,29 @@ test('a user can comment on a challenge and see it in the comments modal', async
   // the server rather than from the mutation's own cache update.
   await page.goto(`/challenge/${challenge.id}?comments=1`)
   await expect(page.getByRole('dialog').getByText(commentText)).toBeVisible({ timeout: 20_000 })
+})
+
+test("the comments modal can show the challenge's task comments too", async ({
+  page,
+  request,
+  challenge,
+  task,
+}) => {
+  const commentText = `E2E task comment ${Date.now()}`
+  await expectOk(
+    await request.post(`${BACKEND_URL}/api/v2/task/${task.id}/comment`, {
+      data: { comment: commentText },
+    }),
+    'Commenting on the task'
+  )
+
+  await page.goto(`/challenge/${challenge.id}?comments=1`)
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByText('No comments', { exact: true })).toBeVisible({ timeout: 20_000 })
+
+  await dialog.getByLabel('Show task comments').check()
+  await expect(dialog.getByText(commentText)).toBeVisible({ timeout: 15_000 })
+  await expect(dialog.getByRole('link', { name: `Re: Task ${task.id}` })).toBeVisible()
 })
 
 test('a challenge is credited to its owner', async ({ page, challenge }) => {

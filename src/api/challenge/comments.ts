@@ -1,35 +1,24 @@
-import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
-import type { Comment } from '@/types/Comment'
-import { apiRequest } from '../client'
+import { infiniteQueryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
+import type { components } from '@/types/openApiV3Types'
+import { apiV3Request } from '../client'
 
-interface ChallengeCommentResponse {
-  id: number
-  osm_id: number
-  osm_username: string
-  avatarUrl: string
-  challengeId: number
-  projectId: number
-  created: number
-  comment: string
-}
+export type CommentV3 = components['schemas']['CommentDto']
+type CommentPage = components['schemas']['Page_CommentDto']
 
-export const challengeCommentsOptions = (challengeId: number) =>
-  queryOptions({
-    queryKey: ['challenge', 'comments', challengeId],
-    queryFn: () =>
-      apiRequest
-        .get(`api/v2/challenge/${challengeId}/challengeComments`)
-        .json<ChallengeCommentResponse[]>(),
-    enabled: !!challengeId,
-  })
-
-export const challengeTaskCommentsOptions = (challengeId: number) =>
-  queryOptions({
-    queryKey: ['challenge', 'taskComments', challengeId],
-    queryFn: () =>
-      apiRequest
-        .get(`api/v2/challenge/${challengeId}/comments`, { searchParams: { limit: -1 } })
-        .json<Comment[]>(),
+/** Fetch a challenge's comments. If tasks == true then it also fetches task
+ * comments on the challenges' tasks.
+ */
+export const challengeCommentsOptions = (challengeId: number, tasks: boolean) =>
+  infiniteQueryOptions({
+    queryKey: ['challenge', 'comments', challengeId, { tasks }],
+    queryFn: ({ pageParam }) =>
+      apiV3Request
+        .get(`challenges/${challengeId}/comments`, {
+          searchParams: pageParam ? { tasks, cursor: pageParam } : { tasks },
+        })
+        .json<CommentPage>(),
+    initialPageParam: null as string | null,
+    getNextPageParam: (lastPage) => lastPage.next_cursor,
     enabled: !!challengeId,
   })
 
@@ -37,18 +26,10 @@ export const useAddChallengeComment = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({ challengeId, comment }: { challengeId: number; comment: string }) =>
-      apiRequest
-        .post(`api/v2/challenge/${challengeId}/comment`, {
-          json: { comment },
-        })
-        .json<{ id: number; comment: string; created: number }>(),
-    onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: ['challenge', 'comments', variables.challengeId],
-      })
-      queryClient.invalidateQueries({
-        queryKey: ['challenge', 'taskComments', variables.challengeId],
-      })
-    },
+      apiV3Request
+        .post(`challenges/${challengeId}/comments`, { json: { comment } })
+        .json<CommentV3>(),
+    onSuccess: (_data, { challengeId }) =>
+      queryClient.invalidateQueries({ queryKey: ['challenge', 'comments', challengeId] }),
   })
 }
