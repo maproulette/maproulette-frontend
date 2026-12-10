@@ -25,10 +25,9 @@ const CustomBaseLayersContext = createContext<CustomBaseLayersContextValue | nul
  * The base layers a mapper has added themselves.
  *
  * Signed in, these live on the account (`settings.customBasemaps`) so they
- * follow the mapper between devices. Browser storage is kept as a mirror,
- * because the map style helpers are plain functions called outside React and
- * need to resolve a layer synchronously. Signed out, the mirror is all there
- * is and the layers last only as long as that browser keeps them.
+ * follow the mapper between devices, with browser storage kept as a mirror.
+ * Signed out, the mirror is all there is and the layers last only as long as
+ * that browser keeps them.
  */
 export const CustomBaseLayersProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuthContext()

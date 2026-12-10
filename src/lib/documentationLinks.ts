@@ -27,7 +27,6 @@ export const DOCS_PAGES = {
   tagFixChallenges: 'documentation/tag-fix-challenges',
   // User settings
   defaultOsmEditor: 'documentation/setting-your-default-osm-editor',
-  mapBaseLayer: 'documentation/setting-your-map-base-layer',
   settingBasemapForChallenge: 'documentation/setting-basemap-for-challenge',
   notificationsAndEmail: 'documentation/notifications-and-email',
   // Projects

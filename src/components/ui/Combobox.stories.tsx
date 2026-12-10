@@ -9,6 +9,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  ComboboxPanel,
   ComboboxTrigger,
 } from './Combobox'
 
@@ -79,3 +80,28 @@ const Example = ({ defaultOpen }: { defaultOpen?: boolean }) => {
 export const Default: Story = { render: () => <Example /> }
 
 export const Open: Story = { render: () => <Example defaultOpen /> }
+
+const PanelExample = () => {
+  const [value, setValue] = useState('Esri World Imagery')
+  const [query, setQuery] = useState('')
+  const matches = LAYERS.filter((l) => l.toLowerCase().includes(query.toLowerCase()))
+  return (
+    <ComboboxPanel className="w-80 rounded-lg border border-line">
+      <ComboboxInput
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search imagery"
+      />
+      <ComboboxList aria-label="Imagery">
+        {matches.map((layer) => (
+          <ComboboxItem key={layer} selected={layer === value} onSelect={() => setValue(layer)}>
+            {layer}
+          </ComboboxItem>
+        ))}
+      </ComboboxList>
+      {matches.length === 0 && <ComboboxEmpty>No matches</ComboboxEmpty>}
+    </ComboboxPanel>
+  )
+}
+
+export const Panel: Story = { render: () => <PanelExample /> }

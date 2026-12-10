@@ -6,9 +6,7 @@ import { challengeTaskMarkersOptions } from '@/api/challenge'
 import { ChallengeTasksMap } from '@/components/Map/ChallengeTasksMap'
 import { MapSettingRadioGroup, MapSettingsSection } from '@/components/Map/MapSettings'
 import { flattenTaskMarkers } from '@/components/Map/TaskMarkers/utils'
-import { useInitialMapStyle } from '@/components/Map/useInitialMapStyle'
 import { Button } from '@/components/ui/Button'
-import { useAuthContext } from '@/contexts/AuthContext'
 import { useIsDesktopLayoutContext } from '@/contexts/LayoutContext'
 import { useMapToggle } from '@/contexts/MapToggleContext'
 import { useIntl } from '@/i18n'
@@ -17,12 +15,9 @@ import { DEFAULT_TASK_FILTER, filterMarkers, storedTaskFilter, type TaskFilter }
 
 export const BrowseChallengeMap = () => {
   const { challenge } = useBrowsedChallengeContext()
-  const { user } = useAuthContext()
   const { t } = useIntl()
   const isDesktop = useIsDesktopLayoutContext()
   const { setShowMap } = useMapToggle()
-  // challenge pages always open on the mapper's own basemap
-  const mapStyle = useInitialMapStyle(undefined, user)
   const { data, isLoading } = useQuery(challengeTaskMarkersOptions(challenge.id))
   const { tasks } = useSearch({ from: '/_app/challenge/$challengeId/' })
   const filter = tasks ?? storedTaskFilter.get()
@@ -49,7 +44,7 @@ export const BrowseChallengeMap = () => {
       markers={markers}
       isLoading={isLoading}
       prioritized={challenge.prioritized}
-      mapStyle={mapStyle}
+      imagery={challenge.imagery}
       hash
       fitDuration={1000}
       settings={

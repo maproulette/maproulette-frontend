@@ -78,7 +78,7 @@ export const TaskMap = () => {
   const { challenge } = useChallengeContext()
   const { user } = useAuthContext()
   const { data: imageryStyle } = useSuspenseQuery(imageryStyleOptions(challenge.imagery))
-  const mapStyle = useInitialMapStyle({ id: challenge.id, style: imageryStyle }, user)
+  const mapStyle = useInitialMapStyle({ id: challenge.id, style: imageryStyle })
 
   const { openIdEditor, idEditorMounted, idUnsavedCount, activeView, idViewportRef } =
     useEditorContext()
@@ -320,6 +320,7 @@ export const TaskMap = () => {
         zoomBindings={{ zoomIn: MAP_BINDINGS.zoomIn, zoomOut: MAP_BINDINGS.zoomOut }}
         showZoom={true}
         showLayers={true}
+        recommendedStyle={imageryStyle}
         customButtons={mapControlButtons}
         settings={<TaskMapSettings />}
         settingsModified={settingsModified}
