@@ -6,6 +6,7 @@ import {
   ROLE_WRITE_ACCESS,
 } from '@/lib/grantRoles'
 import type { Challenge } from '@/types/Challenge'
+import type { Project } from '@/types/Project'
 import type { User } from '@/types/User'
 
 /**
@@ -36,4 +37,12 @@ export const canManageChallenge = (
   const onProject = effectiveProjectRole(user, parentId)
 
   return onProject != null && onProject <= ROLE_WRITE_ACCESS
+}
+
+export const canManageProject = (
+  user: User | null | undefined,
+  project: Pick<Project, 'id' | 'ownerTeamId'> | null | undefined
+): boolean => {
+  const role = effectiveProjectRole(user, project?.id, project?.ownerTeamId)
+  return role != null && role <= ROLE_WRITE_ACCESS
 }
