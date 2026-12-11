@@ -1,7 +1,4 @@
 import type { APIRequestContext, Page } from '@playwright/test'
-import type { components, paths } from '@/types/openApiTypes'
-import type { TaskGetResponse } from '@/types/Task'
-import type { UserMetricsResponse } from '@/types/User'
 import {
   BACKEND_URL,
   test as base,
@@ -18,67 +15,6 @@ import {
 } from '../fixtures'
 
 export { TASK_STATUS } from '@/lib/taskStatusProgressions'
-
-export async function getTask(
-  request: APIRequestContext,
-  taskId: number
-): Promise<TaskGetResponse> {
-  const response = await ok(
-    await request.get(`${BACKEND_URL}/api/v2/task/${taskId}?mapillary=false`),
-    `Reading task ${taskId}`
-  )
-  return (await response.json()) as TaskGetResponse
-}
-
-// HACK: use v2's comment type, since these tests check `actionId` which v3 doesn't have
-// and I'm to lazy to rewrite them all.
-type Comment = components['schemas']['org.maproulette.framework.model.Comment']
-
-export async function getTaskComments(
-  request: APIRequestContext,
-  taskId: number
-): Promise<Comment[]> {
-  const response = await ok(
-    await request.get(`${BACKEND_URL}/api/v2/task/${taskId}/comments`),
-    `Reading comments on task ${taskId}`
-  )
-  return (await response.json()) as Comment[]
-}
-
-type ChallengeStatsResponse =
-  paths['/data/challenge/{challengeId}']['get']['responses']['200']['content']['application/json']
-
-export async function getChallengeActions(
-  request: APIRequestContext,
-  challengeId: number
-): Promise<ChallengeStatsResponse[number]['actions']> {
-  const response = await ok(
-    await request.get(`${BACKEND_URL}/api/v2/data/challenge/${challengeId}`),
-    `Reading stats for challenge ${challengeId}`
-  )
-  const [stats] = (await response.json()) as ChallengeStatsResponse
-  return stats.actions
-}
-
-export async function getUserTaskMetrics(
-  request: APIRequestContext,
-  userId: number
-): Promise<UserMetricsResponse['tasks']> {
-  const range = { start: '2000-01-01', end: '2100-01-01' }
-  const response = await ok(
-    await request.get(`${BACKEND_URL}/api/v2/data/user/${userId}/metrics`, {
-      params: {
-        ...range,
-        reviewStart: range.start,
-        reviewEnd: range.end,
-        reviewerStart: range.start,
-        reviewerEnd: range.end,
-      },
-    }),
-    `Reading metrics for user ${userId}`
-  )
-  return ((await response.json()) as UserMetricsResponse).tasks
-}
 
 export async function completeViaApi(request: APIRequestContext, taskId: number, status: number) {
   await ok(
@@ -124,40 +60,6 @@ export async function completeTask(
   if (comment) await dialog.getByLabel('Comment (Optional)').fill(comment)
   await dialog.getByRole('button', { name: 'Complete & Continue' }).click()
   await expect(page.getByText(`Task marked as ${toast}`)).toBeVisible({ timeout: 15_000 })
-}
-
-interface StoredTaskRow {
-  completedBy: number | null
-  mappedOn: string | null
-  skipCount: number
-}
-
-export function storedTaskRows(taskIds: number[]): Map<number, StoredTaskRow> {
-  const output = runSql(
-    `SELECT id, completed_by, mapped_on, skip_count FROM tasks WHERE id IN (${taskIds.join(',')});`
-  )
-  return new Map(
-    output
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => {
-        const [id, completedBy, mappedOn, skipCount] = line.split('|')
-        return [
-          Number(id),
-          {
-            completedBy: completedBy ? Number(completedBy) : null,
-            mappedOn: mappedOn || null,
-            skipCount: Number(skipCount),
-          },
-        ]
-      })
-  )
-}
-
-export function storedTaskRow(taskId: number): StoredTaskRow {
-  const row = storedTaskRows([taskId]).get(taskId)
-  if (!row) throw new Error(`Task ${taskId} has no row`)
-  return row
 }
 
 export interface Mapper {

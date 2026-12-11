@@ -85,7 +85,7 @@ function storageStateFor(user: SessionUser) {
   }
 }
 
-export function superUser(): SessionUser {
+function superUser(): SessionUser {
   const id = Number(process.env.E2E_SUPER_USER_ID)
   if (!Number.isInteger(id)) {
     throw new Error('E2E_SUPER_USER_ID is not set; e2e/global-setup.ts should have set it')
@@ -246,17 +246,6 @@ export async function createChallenge(
   return { id: body.id, name: body.name, projectId }
 }
 
-export async function challengeTasks(
-  request: APIRequestContext,
-  challengeId: number
-): Promise<Task[]> {
-  const response = await expectOk(
-    await request.get(`${BACKEND_URL}/api/v2/challenge/${challengeId}/tasks?limit=-1`),
-    `Listing challenge ${challengeId} tasks`
-  )
-  return ((await response.json()) as Task[]).sort((a, b) => a.id - b.id)
-}
-
 export const TASK_POINT: [number, number] = [-95.454772, 37.6866588]
 
 export interface TaskFields {
@@ -297,7 +286,7 @@ export async function createTask(
 // Teams are their own top-level resource (not owned by a project), so unlike
 // challenges and tasks they don't get cleaned up by a cascading project
 // delete and need their own teardown below.
-export async function createTeam(
+async function createTeam(
   request: APIRequestContext,
   name = uniqueName('e2e-team')
 ): Promise<TestTeam> {
@@ -315,7 +304,7 @@ export async function createTeam(
   return { id: body.id, name }
 }
 
-export async function deleteTeam(request: APIRequestContext, id: number): Promise<void> {
+async function deleteTeam(request: APIRequestContext, id: number): Promise<void> {
   try {
     const response = await request.delete(`${BACKEND_URL}/api/v2/team/${id}`)
     if (!response.ok()) {
@@ -496,24 +485,15 @@ export async function pageAs(browser: Browser, user: SessionUser): Promise<Page>
   return context.newPage()
 }
 
-export interface TestActor {
-  request: APIRequestContext
-  user: TestUser
-}
-
 export const test = base.extend<{
-  mapperRequest: TestActor
   project: TestProject
   challenge: TestChallenge
   task: TestTask
-  secondTask: TestTask
   team: TestTeam
   seededUser: TestUser
-  cooperativeChallenge: TestChallenge
   tagFixTask: TestTask
-  reviewer: TestUser
-  reviewerRequest: APIRequestContext
-  reviewerPage: Page
+  otherMapper: TestUser
+  otherMapperPage: Page
 }>({
   context: async ({ context }, use) => {
     await blockMapResources(context)
@@ -555,19 +535,6 @@ export const test = base.extend<{
     await use(task)
   },
 
-  // A second task in the same challenge, close enough to `task` that the map's
-  // initial bounds-fit keeps both on screen at once (for tests that need more
-  // than one task, e.g. bundling).
-  secondTask: async ({ request, challenge }, use) => {
-    const secondTask = await createTask(request, challenge.id, {
-      name: uniqueName('e2e-task-2'),
-      coordinates: [-95.452772, 37.6886588],
-      instruction: 'Fix this point.',
-      priority: 0,
-    })
-    await use(secondTask)
-  },
-
   team: async ({ request }, use) => {
     const team = await createTeam(request)
     await use(team)
@@ -582,21 +549,6 @@ export const test = base.extend<{
       900_000_000 + Math.floor(Math.random() * 90_000_000)
     )
     await use(user)
-    deleteSeededUser(user)
-  },
-
-  // A real person who is not a superuser, logged in as themselves, so a test
-  // can act as someone with ordinary rights and see what they are refused.
-  mapperRequest: async ({ playwright }, use) => {
-    const user = seedUser(
-      uniqueName('e2e-actor').replace(/[^a-zA-Z0-9-]/g, ''),
-      910_000_000 + Math.floor(Math.random() * 80_000_000)
-    )
-    const context = await newSessionRequest(playwright.request, user)
-
-    await use({ request: context, user })
-
-    await context.dispose()
     deleteSeededUser(user)
   },
 
@@ -617,31 +569,19 @@ export const test = base.extend<{
     await use(task)
   },
 
-  cooperativeChallenge: async ({ request, tagFixTask }, use) => {
-    const response = await request.get(`${BACKEND_URL}/api/v2/challenge/${tagFixTask.challengeId}`)
-    const body = (await response.json()) as Challenge
-    await use({ id: body.id, name: body.name, projectId: body.parent })
-  },
-
   // A second person, for tests that need two separate users at once (e.g. a
   // mapper who locks a task and another who finds it locked).
-  reviewer: async ({ request: _request }, use) => {
+  otherMapper: async ({ request: _request }, use) => {
     const user = seedUser(
-      uniqueName('e2e-reviewer').replace(/[^a-zA-Z0-9-]/g, ''),
+      uniqueName('e2e-other-mapper').replace(/[^a-zA-Z0-9-]/g, ''),
       990_000_000 + Math.floor(Math.random() * 9_000_000)
     )
     await use(user)
     deleteSeededUser(user)
   },
 
-  reviewerRequest: async ({ playwright, reviewer }, use) => {
-    const context = await newSessionRequest(playwright.request, reviewer)
-    await use(context)
-    await context.dispose()
-  },
-
-  reviewerPage: async ({ browser, reviewer }, use) => {
-    const page = await pageAs(browser, reviewer)
+  otherMapperPage: async ({ browser, otherMapper }, use) => {
+    const page = await pageAs(browser, otherMapper)
     await use(page)
     await page.context().close()
   },

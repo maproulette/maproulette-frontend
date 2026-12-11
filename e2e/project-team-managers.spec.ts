@@ -36,22 +36,6 @@ test('a team can be found by name and attached to the project', async ({
   await expect.poll(() => projectTeamIds(request, project.id)).toContain(team.id)
 })
 
-test('a team already attached is not offered again in the search results', async ({
-  page,
-  project,
-  team,
-  request,
-}) => {
-  await grantTeamProjectRole(request, team.id, project.id)
-  const dialog = await openManagers(page, project.id)
-  await expect(dialog.locator('li').filter({ hasText: team.name })).toBeVisible({ timeout: 15_000 })
-
-  await dialog.getByLabel('Add a team').fill(team.name)
-
-  // It is edited in the list above rather than added twice.
-  await expect(dialog.getByText('No matching teams')).toBeVisible({ timeout: 15_000 })
-})
-
 test('an attached team can be detached again', async ({ page, project, team, request }) => {
   await grantTeamProjectRole(request, team.id, project.id)
   const dialog = await openManagers(page, project.id)

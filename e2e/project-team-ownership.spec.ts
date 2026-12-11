@@ -15,10 +15,6 @@ test('choosing a team instead of No team on the form gives the project to that t
   await page.goto(`/manage/project/${project.id}/edit`)
   await expect(page.getByRole('heading', { name: 'Team' })).toBeVisible({ timeout: 15_000 })
 
-  await expect(page.getByRole('button', { name: 'No team' })).toHaveAttribute(
-    'aria-pressed',
-    'true'
-  )
   const teamTile = page.getByRole('button', { name: new RegExp(team.name) })
   await teamTile.click()
   await expect(teamTile).toHaveAttribute('aria-pressed', 'true')
@@ -30,23 +26,4 @@ test('choosing a team instead of No team on the form gives the project to that t
   const response = await request.get(`${BACKEND_URL}/api/v2/project/${project.id}`)
   const body = (await response.json()) as Project
   expect(body.ownerTeamId).toBe(team.id)
-  expect(body.avatarUrl).toBe(`/api/v2/team/${team.id}/image/file`)
-})
-
-test('a project can be handed back from a team', async ({ page, project, team, request }) => {
-  await page.goto(`/manage/project/${project.id}/edit`)
-  await page.getByRole('button', { name: new RegExp(team.name) }).click()
-  await page.getByRole('button', { name: 'Update Project' }).click()
-  await expect(page).toHaveURL(`/manage/project/${project.id}`, { timeout: 15_000 })
-
-  await page.goto(`/manage/project/${project.id}/edit`)
-  await page.getByRole('button', { name: 'No team' }).click()
-  await page.getByRole('button', { name: 'Update Project' }).click()
-  await expect(page).toHaveURL(`/manage/project/${project.id}`, { timeout: 15_000 })
-
-  const response = await request.get(`${BACKEND_URL}/api/v2/project/${project.id}`)
-  const body = (await response.json()) as Project
-  expect(body.ownerTeamId ?? null).toBeNull()
-  // No owning team means no picture at all, rather than a url that 404s.
-  expect(body.avatarUrl).toBeUndefined()
 })

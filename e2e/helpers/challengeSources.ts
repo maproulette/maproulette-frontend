@@ -17,9 +17,6 @@ const toFeature = ({ id, name, coordinates }: Spring) => ({
 export const featureCollection = (springs: Spring[]) =>
   JSON.stringify({ type: 'FeatureCollection', features: springs.map(toFeature) })
 
-export const ndjson = (springs: Spring[]) =>
-  springs.map((spring) => JSON.stringify(toFeature(spring))).join('\n')
-
 export async function stubOverpass(page: Page, springs: Spring[]) {
   await page.route('**/api/interpreter', (route) =>
     route.fulfill({

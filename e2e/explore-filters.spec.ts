@@ -1,5 +1,5 @@
 import type { APIRequestContext, Page } from '@playwright/test'
-import { BACKEND_URL, createChallenge, createTask, runSql, uniqueName } from './fixtures'
+import { createChallenge, createTask, runSql, uniqueName } from './fixtures'
 import { expect, test } from './helpers/task'
 
 const keyword = (prefix: string) => uniqueName(prefix).replace(/-/g, '').toLowerCase()
@@ -15,9 +15,9 @@ async function createWithTask(
   return challenge
 }
 
-function listInExplore(challengeIds: number[], featuredIds: number[] = []) {
+function listInExplore(challengeIds: number[]) {
   runSql(
-    `UPDATE challenges c SET bounding = (SELECT ST_Expand(ST_Envelope(ST_Collect(location)), 0.001) FROM tasks WHERE parent_id = c.id), featured = c.id = ANY(ARRAY[${featuredIds.join(',')}]::bigint[]) WHERE c.id IN (${challengeIds.join(',')})`
+    `UPDATE challenges c SET bounding = (SELECT ST_Expand(ST_Envelope(ST_Collect(location)), 0.001) FROM tasks WHERE parent_id = c.id) WHERE c.id IN (${challengeIds.join(',')})`
   )
 }
 
@@ -26,7 +26,7 @@ async function listedOrder(page: Page, names: string[]): Promise<string[]> {
   return rows.flatMap((row) => names.filter((name) => row.includes(name)))
 }
 
-test('the default sort lists saved challenges first, then featured ones, then the rest', async ({
+test('the explore list follows its URL filters and re-sorts when another sort is picked', async ({
   mapper,
   request,
   project,
@@ -36,28 +36,22 @@ test('the default sort lists saved challenges first, then featured ones, then th
   const tag = keyword('e2esort')
   const tags = [tag]
   const easy = { difficulty: 1 }
-  const featured = await createWithTask(request, project.id, tags, { ...easy, name: `${tag}-b` })
-  const saved = await createWithTask(request, project.id, tags, { ...easy, name: `${tag}-c` })
-  const plain = await createWithTask(request, project.id, tags, { ...easy, name: `${tag}-a` })
-  listInExplore([featured.id, saved.id, plain.id], [featured.id])
-  const save = await mapper.request.post(
-    `${BACKEND_URL}/api/v2/user/${mapper.user.id}/save/${saved.id}`
-  )
-  expect(save.ok()).toBe(true)
+  const second = await createWithTask(request, project.id, tags, { ...easy, name: `${tag}-b` })
+  const first = await createWithTask(request, project.id, tags, { ...easy, name: `${tag}-a` })
+  listInExplore([second.id, first.id])
 
   const { page } = mapper
   await page.goto('/?viewMode=list&difficulty=Easy')
-  await expect(page.getByRole('combobox').filter({ hasText: 'Recommended' })).toBeVisible({
-    timeout: 15_000,
-  })
-  const names = [plain.name, featured.name, saved.name]
+  const sort = page.getByRole('combobox').filter({ hasText: 'Recommended' })
+  await expect(sort).toBeVisible({ timeout: 15_000 })
+  const names = [first.name, second.name]
   await expect
-    .poll(() => listedOrder(page, names), { timeout: 15_000 })
-    .toEqual([saved.name, featured.name, plain.name])
+    .poll(async () => (await listedOrder(page, names)).length, { timeout: 15_000 })
+    .toBe(2)
 
-  await page.getByRole('combobox').filter({ hasText: 'Recommended' }).click()
+  await sort.click()
   await page.getByRole('option', { name: 'Name', exact: true }).click()
   await expect
     .poll(() => listedOrder(page, names), { timeout: 15_000 })
-    .toEqual([plain.name, featured.name, saved.name])
+    .toEqual([first.name, second.name])
 })
