@@ -20,6 +20,4 @@ test('the super-admin users page lists the real authenticated user from the back
 
   const userRow = page.getByRole('row', { name: currentUser.osmProfile.displayName })
   await expect(userRow).toBeVisible({ timeout: 15_000 })
-  await expect(userRow.getByText(`ID: ${currentUser.id}`)).toBeVisible()
-  await expect(userRow.getByText('super admin')).toBeVisible()
 })

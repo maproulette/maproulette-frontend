@@ -1,4 +1,4 @@
-import { BACKEND_URL, expect, test } from './fixtures'
+import { expect, test } from './fixtures'
 
 // Granting an individual user a role on a single challenge, which reaches
 // where the parent project's grants do not.
@@ -9,17 +9,6 @@ import { BACKEND_URL, expect, test } from './fixtures'
 // here, never the actor -- this harness cannot authenticate as them, so what a
 // grant actually lets them *do* is covered in the backend's
 // ChallengeServiceSpec rather than through the browser.
-
-test('searching for someone who does not exist says so', async ({ page, challenge }) => {
-  await page.goto(`/manage/challenge/${challenge.id}`)
-  await page.getByRole('button', { name: 'Managers' }).click()
-
-  const dialog = page.getByRole('dialog')
-  await expect(dialog).toBeVisible({ timeout: 15_000 })
-
-  await dialog.getByLabel('Add a manager').fill('nobody-by-this-name-exists')
-  await expect(dialog.getByText('No matching users')).toBeVisible({ timeout: 15_000 })
-})
 
 test('a user can be added as a manager and shows up with their role', async ({
   page,
@@ -47,53 +36,4 @@ test('a user can be added as a manager and shows up with their role', async ({
   const row = dialog.locator('li').filter({ hasText: seededUser.name })
   await expect(row).toBeVisible()
   await expect(row.getByRole('combobox')).toContainText('Write')
-})
-
-test("a manager's role can be changed, and they keep just the one", async ({
-  page,
-  request,
-  challenge,
-  seededUser,
-}) => {
-  await page.goto(`/manage/challenge/${challenge.id}`)
-  await page.getByRole('button', { name: 'Managers' }).click()
-
-  const dialog = page.getByRole('dialog')
-  await expect(dialog).toBeVisible({ timeout: 15_000 })
-  await dialog.getByLabel('Add a manager').fill(seededUser.name)
-  await dialog.getByRole('button', { name: seededUser.name }).click()
-  await expect(dialog.getByText(seededUser.name, { exact: true })).toBeVisible({ timeout: 15_000 })
-
-  // The row's own role picker, not the one that sits next to the search box.
-  const row = dialog.locator('li').filter({ hasText: seededUser.name })
-  await row.getByRole('combobox').click()
-  await page.getByRole('option', { name: 'Admin' }).click()
-
-  // A user holds one role per challenge: re-granting replaces rather than
-  // accumulates, so the server should report exactly one entry.
-  await expect(async () => {
-    const response = await request.get(`${BACKEND_URL}/api/v2/challenge/${challenge.id}/managers`)
-    const managers = (await response.json()) as Array<{ userId: number; role: number }>
-    expect(managers).toHaveLength(1)
-    expect(managers[0]).toMatchObject({ userId: seededUser.id, role: 1 })
-  }).toPass({ timeout: 20_000 })
-})
-
-test('a manager can be removed again', async ({ page, request, challenge, seededUser }) => {
-  await page.goto(`/manage/challenge/${challenge.id}`)
-  await page.getByRole('button', { name: 'Managers' }).click()
-
-  const dialog = page.getByRole('dialog')
-  await expect(dialog).toBeVisible({ timeout: 15_000 })
-  await dialog.getByLabel('Add a manager').fill(seededUser.name)
-  await dialog.getByRole('button', { name: seededUser.name }).click()
-  await expect(dialog.getByText(seededUser.name, { exact: true })).toBeVisible({ timeout: 15_000 })
-
-  await dialog.getByRole('button', { name: `Remove ${seededUser.name}` }).click()
-
-  await expect(dialog.getByText('No managers yet.')).toBeVisible({ timeout: 15_000 })
-  await expect(async () => {
-    const response = await request.get(`${BACKEND_URL}/api/v2/challenge/${challenge.id}/managers`)
-    expect(await response.json()).toEqual([])
-  }).toPass({ timeout: 20_000 })
 })

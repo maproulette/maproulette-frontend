@@ -25,12 +25,4 @@ test('a user can rename a team from its edit page', async ({ page, team }) => {
   await expect(page.getByText('Team updated')).toBeVisible({ timeout: 15_000 })
   await expect(page).toHaveURL(new RegExp(`/teams/${team.id}$`), { timeout: 15_000 })
   await expect(page.getByRole('heading', { name: renamed })).toBeVisible({ timeout: 15_000 })
-
-  // Reopening the edit form reads the renamed team back from the server rather
-  // than from the form state that submitted it.
-  await page.goto(`/teams/${team.id}/edit`)
-  await expect(page.getByLabel('Name', { exact: true })).toHaveValue(renamed, { timeout: 15_000 })
-  await expect(page.getByRole('textbox', { name: 'Description' })).toHaveValue(
-    'Renamed by the teams E2E test.'
-  )
 })

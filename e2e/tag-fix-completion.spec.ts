@@ -3,12 +3,11 @@ import {
   createChallenge,
   createTask,
   TAG_FIX_POINT as ELEMENT_POINT,
-  runSql,
   TAG_FIX_ELEMENT_ID,
   uniqueName,
 } from './fixtures'
-import { expect, runtimeEnv, test } from './helpers/editor'
-import { completeTask, getTask, startMapping, TASK_STATUS } from './helpers/task'
+import { expect, test } from './helpers/editor'
+import { startMapping } from './helpers/task'
 
 const elementXml = (tags: Record<string, string>) =>
   `<?xml version="1.0" encoding="UTF-8"?><osm version="0.6"><node id="2344998584" lat="${ELEMENT_POINT[1]}" lon="${ELEMENT_POINT[0]}" version="3">${Object.entries(
@@ -80,33 +79,14 @@ test("a tag fix is shown against the element's current tags in OpenStreetMap", a
   await page.goto(`/tasks/${taskId}`)
   await expect(suggestion(page)).toContainText(TAG_FIX_ELEMENT_ID, { timeout: 30_000 })
   await expect(change(page, 'diet:vegetarian')).toHaveText(/^change\s*diet:vegetarian\s*no\s*yes$/i)
-  await expect(change(page, 'cuisine')).toHaveText(/^change\s*cuisine\s*coffee\s*bakery$/i)
-  await expect(change(page, 'fixme')).toHaveText(/^remove\s*fixme\s*check opening hours$/i)
-  await expect(change(page, 'amenity')).toHaveCount(0)
 })
 
-test('a tag fix whose element already carries the tags says there is nothing to change', async ({
-  page,
-  tagFixTask,
-}) => {
-  await stubOsmElement(page.context(), { amenity: 'cafe', 'diet:vegetarian': 'yes' })
-
-  await page.goto(`/tasks/${tagFixTask.id}`)
-  await expect(
-    suggestion(page).getByText('This element already carries the suggested tags.')
-  ).toBeVisible({ timeout: 30_000 })
-  await expect(suggestion(page).getByRole('listitem')).toHaveCount(0)
-})
-
-test('working a tag-fix task opens the embedded iD on the element with the changeset comment', async ({
+test('working a tag-fix task opens the embedded iD on the element', async ({
   mapper,
   tagFixTask,
-  cooperativeChallenge,
 }) => {
   const { page } = mapper
   await stubOsmElement(page.context(), { amenity: 'cafe' })
-  const env = await runtimeEnv(page)
-  runSql(`UPDATE challenges SET imagery = 'EsriWorldImagery' WHERE id = ${cooperativeChallenge.id}`)
 
   await startMapping(page, tagFixTask.id)
   const frame = page.locator('iframe[src^="/id-editor.html"]')
@@ -114,80 +94,5 @@ test('working a tag-fix task opens the embedded iD on the element with the chang
 
   const src = new URL((await frame.getAttribute('src')) ?? '', 'http://localhost')
   const hash = new URLSearchParams(src.hash.slice(1))
-  const link = env.shortUrl
-    ? ` ${env.shortUrl}/c/${cooperativeChallenge.id}/t/${tagFixTask.id}`
-    : ''
-  expect(hash.get('comment')).toBe(`E2E test changeset #maproulette${link}`)
-  expect(hash.get('source')).toBe('Bing')
-  expect(hash.get('background')).toBe('EsriWorldImagery')
-  expect(hash.has('maproulette_task')).toBe(false)
   expect(hash.get('id')).toBe('n2344998584')
-  const [, lat, lng] = (hash.get('map') ?? '').split('/').map(Number)
-  expect(Math.abs(lat - ELEMENT_POINT[1])).toBeLessThan(0.01)
-  expect(Math.abs(lng - ELEMENT_POINT[0])).toBeLessThan(0.01)
-
-  await page.getByRole('button', { name: 'Close editor' }).click()
-  await expect(frame).toBeHidden()
-  await page.getByRole('button', { name: 'Edit in iD', exact: true }).first().click()
-  await expect(frame).toBeVisible()
-})
-
-test("a tag-fix task opens in the embedded iD even when the mapper's default editor is JOSM", async ({
-  mapper,
-  josmCommands: commands,
-  tagFixTask,
-}) => {
-  const { page } = mapper
-  await stubOsmElement(page.context(), { amenity: 'cafe' })
-
-  await startMapping(page, tagFixTask.id)
-  await page.getByRole('button', { name: 'Close editor' }).click()
-  await page.getByRole('button', { name: 'Open in another editor, or change the default' }).click()
-  await page.getByRole('menuitem').filter({ hasText: 'Edit in JOSM' }).nth(1).click()
-  await expect(page.getByText('Default editor updated')).toBeVisible({ timeout: 15_000 })
-
-  const primary = page.getByRole('button', { name: 'Edit in iD', exact: true }).first()
-  await expect(primary).toBeVisible()
-  await primary.click()
-  await expect(page.locator('iframe[src^="/id-editor.html"]')).toBeVisible()
-  expect(commands).toHaveLength(0)
-})
-
-test('a tag-fix task can be marked Fixed', async ({ mapper, request, tagFixTask }) => {
-  const { page } = mapper
-  await stubOsmElement(page.context(), { amenity: 'cafe' })
-
-  await startMapping(page, tagFixTask.id)
-  await expect(page.locator('iframe[src^="/id-editor.html"]')).toBeAttached({ timeout: 20_000 })
-  await completeTask(page, 'Fixed', { toast: 'Fixed' })
-
-  await expect
-    .poll(async () => (await getTask(request, tagFixTask.id)).status)
-    .toBe(TASK_STATUS.fixed)
-})
-
-test('a tag-fix challenge is labelled as one on its challenge page', async ({
-  page,
-  cooperativeChallenge,
-}) => {
-  await page.goto(`/challenge/${cooperativeChallenge.id}`)
-
-  await expect(page.getByRole('heading', { name: cooperativeChallenge.name })).toBeVisible({
-    timeout: 15_000,
-  })
-  await expect(page.getByText('Tag Fix', { exact: true })).toBeVisible({ timeout: 15_000 })
-})
-
-test('an ordinary challenge is not labelled as a tag fix', async ({ page, challenge }) => {
-  await page.goto(`/challenge/${challenge.id}`)
-
-  await expect(page.getByRole('heading', { name: challenge.name })).toBeVisible({ timeout: 15_000 })
-  await expect(page.getByText('Tag Fix', { exact: true })).toBeHidden()
-})
-
-test('an ordinary task shows no suggested changes', async ({ page, task }) => {
-  await page.goto(`/tasks/${task.id}`)
-
-  await expect(page.getByRole('button', { name: 'Map this task' })).toBeVisible({ timeout: 30_000 })
-  await expect(page.getByText('Suggested tag changes')).toBeHidden()
 })

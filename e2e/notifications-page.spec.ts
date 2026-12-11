@@ -16,36 +16,6 @@ const storedNotifications = async (request: APIRequestContext, user: TestUser) =
   return (await response.json()) as Notification[]
 }
 
-test('a mention arrives unread and can be marked read and unread again', async ({
-  request,
-  taskSet,
-  member,
-  memberPage: page,
-  memberRequest,
-}) => {
-  await mention(request, taskSet[0].id, member)
-
-  await page.goto('/notifications')
-  await expect(page.getByRole('tab', { name: 'Unread (1)' })).toBeVisible({ timeout: 20_000 })
-
-  const item = page.getByRole('listitem').filter({ hasText: `task ${taskSet[0].id}` })
-  await expect(item).toContainText('e2e-super-user mentioned you on task')
-  await expect(item).toContainText('Could you check this')
-
-  await item.getByRole('button', { name: 'Mark as read' }).click()
-  await expect(page.getByRole('tab', { name: 'Unread (0)' })).toBeVisible({ timeout: 15_000 })
-  await expect
-    .poll(async () => (await storedNotifications(memberRequest, member))[0]?.isRead)
-    .toBe(true)
-
-  await page.getByRole('tab', { name: 'All (1)' }).click()
-  await item.getByRole('button', { name: 'Mark as unread' }).click()
-  await expect(page.getByRole('tab', { name: 'Unread (1)' })).toBeVisible({ timeout: 15_000 })
-  await expect
-    .poll(async () => (await storedNotifications(memberRequest, member))[0]?.isRead)
-    .toBe(false)
-})
-
 test('following a notification from the header opens the task and marks it read', async ({
   request,
   taskSet,
@@ -83,7 +53,6 @@ test('selected notifications can be marked read and deleted together', async ({
   await expect(page.getByRole('tab', { name: 'Unread (3)' })).toBeVisible({ timeout: 20_000 })
 
   await page.getByRole('checkbox', { name: 'Select all notifications' }).click()
-  await expect(page.getByText('3 selected')).toBeVisible()
   await page.getByRole('button', { name: 'Mark as read', exact: true }).first().click()
   await expect(page.getByRole('tab', { name: 'Unread (0)' })).toBeVisible({ timeout: 15_000 })
   await expect

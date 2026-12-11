@@ -24,7 +24,6 @@ export const CHECKIN_SOURCE = 'Bing; survey'
 const EXTERNAL_HOSTS = [
   'https://www.openstreetmap.org/**',
   'https://rapideditor.org/**',
-  'https://level0.osmz.ru/**',
   'https://cdn.jsdelivr.net/**',
 ]
 
@@ -54,7 +53,6 @@ export interface RuntimeEnv {
   shortUrl: string | undefined
   idEditorUrl: string
   rapidEditorUrl: string
-  level0EditorUrl: string
 }
 
 export async function runtimeEnv(page: Page): Promise<RuntimeEnv> {
@@ -63,7 +61,6 @@ export async function runtimeEnv(page: Page): Promise<RuntimeEnv> {
     shortUrl: env.VITE_SHORT_URL || undefined,
     idEditorUrl: env.VITE_ID_EDITOR_SERVER_URL || 'https://www.openstreetmap.org/edit',
     rapidEditorUrl: env.VITE_RAPID_EDITOR_SERVER_URL || 'https://rapideditor.org/edit',
-    level0EditorUrl: env.VITE_LEVEL0_EDITOR_SERVER_URL || 'https://level0.osmz.ru/index.php',
   }
 }
 
