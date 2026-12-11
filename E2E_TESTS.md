@@ -1,6 +1,6 @@
 # Playwright E2E Tests
 
-What `npm run test:e2e` covers, grouped by feature. **157 tests across 42 spec
+What `npm run test:e2e` covers, grouped by feature. **147 tests across 42 spec
 files**.
 
 Specs live in [`e2e/`](e2e/); shared setup and API helpers are in
@@ -226,6 +226,11 @@ picks them up from `MR_SUPER_ACCOUNTS`, which it reads only at boot.
 - A user can be added as a manager and shows up with their role
 - A manager's role can be changed, and they keep just the one
 - A manager can be removed again
+
+## Who can manage
+
+**Access** — [`manage-access.spec.ts`](e2e/manage-access.spec.ts)
+- Someone with no role on a project or challenge is refused its management pages
 
 ## Settings
 
