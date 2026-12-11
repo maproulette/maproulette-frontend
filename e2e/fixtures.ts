@@ -492,8 +492,8 @@ export const test = base.extend<{
   team: TestTeam
   seededUser: TestUser
   tagFixTask: TestTask
-  reviewer: TestUser
-  reviewerPage: Page
+  otherMapper: TestUser
+  otherMapperPage: Page
 }>({
   context: async ({ context }, use) => {
     await blockMapResources(context)
@@ -571,17 +571,17 @@ export const test = base.extend<{
 
   // A second person, for tests that need two separate users at once (e.g. a
   // mapper who locks a task and another who finds it locked).
-  reviewer: async ({ request: _request }, use) => {
+  otherMapper: async ({ request: _request }, use) => {
     const user = seedUser(
-      uniqueName('e2e-reviewer').replace(/[^a-zA-Z0-9-]/g, ''),
+      uniqueName('e2e-other-mapper').replace(/[^a-zA-Z0-9-]/g, ''),
       990_000_000 + Math.floor(Math.random() * 9_000_000)
     )
     await use(user)
     deleteSeededUser(user)
   },
 
-  reviewerPage: async ({ browser, reviewer }, use) => {
-    const page = await pageAs(browser, reviewer)
+  otherMapperPage: async ({ browser, otherMapper }, use) => {
+    const page = await pageAs(browser, otherMapper)
     await use(page)
     await page.context().close()
   },

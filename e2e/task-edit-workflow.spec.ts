@@ -31,14 +31,14 @@ test('leaving a task and coming back keeps the lock, and Unlock releases it', as
 
 test('another mapper is told who holds the lock and can only preview the task', async ({
   mapper,
-  reviewerPage,
+  otherMapperPage,
   task,
 }) => {
   await startMapping(mapper.page, task.id)
 
-  await reviewerPage.goto(`/tasks/${task.id}`)
-  await reviewerPage.getByRole('button', { name: 'Map this task' }).click()
-  const dialog = reviewerPage.getByRole('dialog', { name: 'Unable to Lock Task' })
+  await otherMapperPage.goto(`/tasks/${task.id}`)
+  await otherMapperPage.getByRole('button', { name: 'Map this task' }).click()
+  const dialog = otherMapperPage.getByRole('dialog', { name: 'Unable to Lock Task' })
   await expect(dialog).toContainText(`locked by user ${mapper.user.name}`, { timeout: 20_000 })
 
   await dialog.getByRole('button', { name: 'Request Unlock' }).click()
@@ -46,5 +46,5 @@ test('another mapper is told who holds the lock and can only preview the task', 
 
   await dialog.getByRole('button', { name: 'Preview Task' }).click()
   await expect(dialog).toBeHidden()
-  await expect(reviewerPage.getByText('Completion: Set Task Status')).toHaveCount(0)
+  await expect(otherMapperPage.getByText('Completion: Set Task Status')).toHaveCount(0)
 })

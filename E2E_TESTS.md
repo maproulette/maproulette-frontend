@@ -12,7 +12,7 @@ Every request runs as a seeded super user unless a test asks for someone else.
 The backend no longer takes API keys, and a real login needs OpenStreetMap, so
 the harness logs in by signing the backend's session cookie itself with the
 test stack's `APPLICATION_SECRET` (`sessionCookie` in `e2e/fixtures.ts`). Any
-seeded user can be acted as this way (`reviewerPage`, `memberPage`, `pageAs`).
+seeded user can be acted as this way (`otherMapperPage`, `memberPage`, `pageAs`).
 `e2e/global-setup.ts` seeds the super user and restarts the backend once so it
 picks them up from `MR_SUPER_ACCOUNTS`, which it reads only at boot.
 
