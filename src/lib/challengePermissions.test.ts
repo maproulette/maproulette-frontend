@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Challenge } from '@/types/Challenge'
 import type { User } from '@/types/User'
-import { canManageChallenge } from './challengePermissions.ts'
+import { canManageChallenge, canManageProject } from './challengePermissions.ts'
 
 const ROLE_SUPER_USER = -1
 const ROLE_ADMIN = 1
@@ -191,5 +191,56 @@ describe('canManageChallenge through a team', () => {
     const user = makeUser({ osmId: 1, grants: [roleInTeam(ROLE_READ_ONLY)] })
     const challenge = makeChallenge({ owner: 999, parent: 10, id: 500, ownerTeamId: 77 })
     expect(canManageChallenge(user, challenge)).toBe(false)
+  })
+})
+
+describe('canManageProject', () => {
+  const project = { id: 10, owner: 999, ownerTeamId: undefined as number | undefined }
+  const teamOwned = { ...project, ownerTeamId: 77 }
+  const roleInTeam = (role: number) => ({ role, targetId: 77, targetType: TYPE_GROUP })
+
+  it.each([
+    ['the owner, with no grant', makeUser({ osmId: 999 }), project, false],
+    ['a super user', makeUser({ osmId: 1, grants: [{ role: ROLE_SUPER_USER }] }), project, true],
+    [
+      'an admin',
+      makeUser({ osmId: 1, grants: [{ role: ROLE_ADMIN, targetId: 10 }] }),
+      project,
+      true,
+    ],
+    [
+      'a writer',
+      makeUser({ osmId: 1, grants: [{ role: ROLE_WRITE_ACCESS, targetId: 10 }] }),
+      project,
+      true,
+    ],
+    [
+      'a manager of the owning team',
+      makeUser({ osmId: 1, grants: [roleInTeam(ROLE_WRITE_ACCESS)] }),
+      teamOwned,
+      true,
+    ],
+    [
+      'a read-only user',
+      makeUser({ osmId: 1, grants: [{ role: ROLE_READ_ONLY, targetId: 10 }] }),
+      project,
+      false,
+    ],
+    [
+      'an admin of another project',
+      makeUser({ osmId: 1, grants: [{ role: ROLE_ADMIN, targetId: 11 }] }),
+      project,
+      false,
+    ],
+    [
+      'a plain member of the owning team',
+      makeUser({ osmId: 1, grants: [roleInTeam(ROLE_READ_ONLY)] }),
+      teamOwned,
+      false,
+    ],
+    ['an unrelated user', makeUser({ osmId: 1 }), project, false],
+    ['nobody', null, project, false],
+  ])('%s', (_label, user, target, expected) => {
+    expect(canManageProject(user, target)).toBe(expected)
   })
 })

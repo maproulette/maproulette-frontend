@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/Empty'
 import { useIntl } from '@/i18n'
 import { logger } from '@/lib/logger'
+import { ForbiddenError } from '@/lib/routeParams'
 
 interface ErrorPageProps {
   title: string
@@ -74,7 +75,12 @@ export const RouteErrorBoundary = ({ error }: { error: Error }) => {
     logger.error('Route error caught', { error })
   }, [error])
 
-  const status = error instanceof HTTPError ? error.response.status : undefined
+  const status =
+    error instanceof HTTPError
+      ? error.response.status
+      : error instanceof ForbiddenError
+        ? 403
+        : undefined
   if (status === 404) return <NotFound />
 
   const details = import.meta.env.DEV ? (
