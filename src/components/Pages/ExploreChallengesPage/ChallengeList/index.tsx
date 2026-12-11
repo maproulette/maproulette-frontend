@@ -7,12 +7,14 @@ import { useIntl } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { useChallengeResultsContext } from '../contexts/ChallengeResultsContext'
 import { useExploreChallengesSearchContext } from '../contexts/ExploreChallengesSearchContext'
+import { useExploreViewHash } from '../exploreMapHash'
 import { ChallengeActionMenu } from './ChallengeActionMenu'
 import { ChallengesTableView } from './ChallengesTableView'
 import { ListFooter } from './ListFooter'
 
 export const ChallengeList = () => {
   const { t } = useIntl()
+  const exploreViewHash = useExploreViewHash()
   const { viewMode } = useExploreChallengesSearchContext()
   const { challenges, error, isLoadingState, showEmptyState, showErrorState } =
     useChallengeResultsContext()
@@ -90,6 +92,7 @@ export const ChallengeList = () => {
               <ChallengeCard
                 key={c.id}
                 challenge={c}
+                linkHash={exploreViewHash}
                 actions={<ChallengeActionMenu challenge={c} />}
               />
             ))}

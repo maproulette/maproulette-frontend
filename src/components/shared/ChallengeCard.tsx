@@ -46,6 +46,7 @@ interface ChallengeCardProps {
   linkTo?: string
   linkParams?: Record<string, string>
   linkSearch?: Record<string, unknown>
+  linkHash?: string
   onLinkClick?: () => void
 }
 
@@ -59,6 +60,7 @@ export const ChallengeCard = ({
   linkTo,
   linkParams,
   linkSearch,
+  linkHash,
   onLinkClick,
 }: ChallengeCardProps) => {
   const { t, locale } = useIntl()
@@ -121,6 +123,7 @@ export const ChallengeCard = ({
               to={linkTo ?? '/challenge/$challengeId'}
               params={linkParams ?? { challengeId: challenge.id.toString() }}
               search={linkSearch}
+              hash={linkHash}
               preload={false}
               onClick={onLinkClick}
               className="stretched-link"
