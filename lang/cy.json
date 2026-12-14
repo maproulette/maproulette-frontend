@@ -315,7 +315,7 @@
     "string": "Rhowch eich e-bost"
   },
   "browsedChallengePage.challengeModals.reportModal.invalidEmailError": {
-    "string": "Please enter a valid email address"
+    "string": "Rhowch gyfeiriad e-bost dilys"
   },
   "browsedChallengePage.challengeModals.reportModal.minLengthError": {
     "string": "{min, plural, one {Report must be at least # character} other {Report must be at least # characters}}"
@@ -1548,7 +1548,7 @@
     "string": "Cyfarwyddiadau ar gyfer cwblhau tasgau..."
   },
   "manageChallengeNew.challengeForm.localGeoJSONOptionDescription": {
-    "string": "Upload a GeoJSON file from your computer"
+    "string": "Lanlwytho ffeil GeoJSON o'ch cyfrifiadur"
   },
   "manageChallengeNew.challengeForm.localGeoJSONOptionTitle": {
     "string": "Hoffwn i lanlwytho ffeil GeoJSON"
@@ -1563,7 +1563,7 @@
     "string": "Her {user}"
   },
   "manageChallengeNew.challengeForm.nameTaken": {
-    "string": "A challenge with this name already exists in this project"
+    "string": "Mae her gyda'r enw hwn eisoes yn bodoli yn y prosiect hwn"
   },
   "manageChallengeNew.challengeForm.osmIdPropertyDescription": {
     "string": "The feature property holding each task's identifier. Leave blank to let MapRoulette detect it."
@@ -1671,7 +1671,7 @@
     "string": "Lanlwythwch ffeil GeoJSON"
   },
   "manageChallengeNew.challengeForm.validation.nameMinLength": {
-    "string": "Challenge name must be at least 3 characters"
+    "string": "Rhaid i enw'r her fod o leiaf 3 nod"
   },
   "manageChallengeNew.challengeForm.validation.overpassRequired": {
     "string": "Mae angen ymholiad Overpass"
@@ -1692,7 +1692,7 @@
     "string": "Canslo golygiad"
   },
   "manageChallengesBulkEdit.confirm.description": {
-    "string": "{count, plural, one {These values will overwrite the current ones on # challenge.} other {These values will overwrite the current ones on # challenges.}}"
+    "string": "{count, plural, one {Bydd y gwerthoedd hyn yn trosysgrifo'r rhai cyfredol ar # her.} two {Bydd y gwerthoedd hyn yn trosysgrifo'r rhai cyfredol ar # her.} many {Bydd y gwerthoedd hyn yn trosysgrifo'r rhai cyfredol ar # her.} other {Bydd y gwerthoedd hyn yn trosysgrifo'r rhai cyfredol ar # her.}}"
   },
   "manageChallengesBulkEdit.confirm.noRule": {
     "string": "Dim rheol"
@@ -1734,7 +1734,7 @@
     "string": "Nôl i {project}"
   },
   "manageChallengesBulkEdit.form.basemapUnchanged": {
-    "string": "Leave each challenge's basemap as it is"
+    "string": "Gadael map sylfaenol pob her fel y mae"
   },
   "manageChallengesBulkEdit.form.basemapUrlRequired": {
     "string": "Enter a tile URL for the custom basemap"
@@ -1842,7 +1842,7 @@
     "string": "Ynglŷn â rolau prosiect"
   },
   "manageProjectDetail.managers.modalDescription": {
-    "string": "Who can manage this project, and at what level."
+    "string": "Pwy sy'n gallu rheoli'r prosiect hwn, ac ar ba lefel."
   },
   "manageProjectDetail.managers.modalTitle": {
     "string": "Rheolwyr a thimau"
@@ -1890,13 +1890,13 @@
     "string": "fy-mhrosiect"
   },
   "manageProjectNew.projectForm.saveErrorToast": {
-    "string": "Failed to save project. Please try again."
+    "string": "Methwyd â chadw prosiect. Ceisiwch eto."
   },
   "manageProjectNew.projectForm.teamDescription": {
     "string": "An optional team to own this project. Everyone who manages that team can run it, and the team's image becomes the picture on its card."
   },
   "manageProjectNew.projectForm.teamNoneAvailable": {
-    "string": "You don't manage any teams yet. Only a team's owners, admins and managers can give it a project."
+    "string": "Nid ydych yn rheoli unrhyw dimau eto. Dim ond perchnogion, gweinyddwyr a rheolwyr tîm all roi prosiect iddo."
   },
   "manageProjectNew.projectForm.updateButton": {
     "string": "Diweddaru Prosiect"
@@ -1938,22 +1938,22 @@
     "string": "Enw'r dasg"
   },
   "manageTaskEdit.form.nameTooShort": {
-    "string": "{min, plural, one {Name must be at least # character} other {Name must be at least # characters}}"
+    "string": "{min, plural, one {Rhaid i'r enw fod o leiaf # nod} two {Rhaid i'r enw fod o leiaf # nod} many {Rhaid i'r enw fod o leiaf # nod} other {Rhaid i'r enw fod o leiaf # nod}}"
   },
   "manageTaskEdit.form.statusPlaceholder": {
     "string": "Dewis statws"
   },
   "manageTaskEdit.form.updateError": {
-    "string": "Failed to save task. Please try again."
+    "string": "Methwyd â chadw tasg. Ceisiwch eto."
   },
   "manageTaskEdit.form.updateSuccess": {
     "string": "Diweddarwyd tasg yn llwyddiannus"
   },
   "manageTaskEdit.index.accessDeniedDescription": {
-    "string": "Only this challenge's managers can edit its tasks."
+    "string": "Dim ond rheolwyr yr her hon sy'n gallu rheoli ei thasgau."
   },
   "manageTaskEdit.index.loadErrorDescription": {
-    "string": "This task could not be loaded. It may have been deleted."
+    "string": "Ni ellid llwytho'r dasg hon. Mae'n bosibl ei bod wedi'i dileu."
   },
   "manageTaskEdit.index.loadErrorTitle": {
     "string": "Heb ganfod tasg"
@@ -2616,7 +2616,7 @@
     "string": "Marciwyd yr adroddiad fel gweithredwyd"
   },
   "superAdminChallengeReports.activeOnlyLabel": {
-    "string": "Only challenges that are still active"
+    "string": "Dim ond heriau sy'n weithredol o hyd"
   },
   "superAdminChallengeReports.archivedBadge": {
     "string": "Archifwyd"
@@ -3198,7 +3198,7 @@
     "string": "Agor Tasg #{id}"
   },
   "taskInfoPanel.instructions.copy": {
-    "string": "Copy \"{text}\" to the clipboard"
+    "string": "Copïo \"{text}\" i'r clipffwrdd"
   },
   "taskInfoPanel.properties.childCount": {
     "string": "{count, plural, one {# geometreg} two {# geometreg} many {# geometreg} other {# geometreg}}"
@@ -3516,7 +3516,7 @@
     "string": "This team has no challenge image yet."
   },
   "teamImages.fileHint": {
-    "string": "PNG, JPEG, WebP or GIF, up to {max}MB. Square images look best."
+    "string": "PNG, JPEG, WebP neu GIF, hyd at {max}MB. Mae lluniau sgwâr yn gweddu orau."
   },
   "teamImages.fileLabel": {
     "string": "Ffeil llun"
@@ -3525,7 +3525,7 @@
     "string": "Llun her"
   },
   "teamImages.loadError": {
-    "string": "Could not load this team's image."
+    "string": "Ni ellid llwytho llun y tîm hwn."
   },
   "teamImages.nameLabel": {
     "string": "Enw (dewisol)"
@@ -3555,7 +3555,7 @@
     "string": "This team already has an image awaiting review. Withdraw it before requesting a different one."
   },
   "teamImages.requestError": {
-    "string": "Could not submit the image"
+    "string": "Ni ellid cyflwyno'r llun"
   },
   "teamImages.requestSuccess": {
     "string": "Image submitted — a super admin will review it before it can be used"
@@ -3579,7 +3579,7 @@
     "string": "Image must be smaller than {max}MB"
   },
   "teamImages.validation.fileType": {
-    "string": "Image must be a PNG, JPEG, WebP or GIF file"
+    "string": "Rhaid i'r llun fod yn ffeil PNG, JPEG, WebP neu GIF"
   },
   "teams.detail.deleteConfirmAction": {
     "string": "Dileu tîm"
@@ -3591,7 +3591,7 @@
     "string": "Dileu'r tîm hwn?"
   },
   "teams.detail.deleteDisabledReason": {
-    "string": "Only an owner of the team can delete it"
+    "string": "Dim ond perchennog tîm all ei ddileu"
   },
   "teams.detail.deleteError": {
     "string": "Ni ellid dileu tîm"
@@ -3618,7 +3618,7 @@
     "string": "Tynnwyd aelod"
   },
   "teams.detail.noChallengesDescription": {
-    "string": "No challenge has been given to this team yet."
+    "string": "Ni roddwyd unrhyw heriau i'r tîm hwn eto."
   },
   "teams.detail.noChallengesTitle": {
     "string": "Dim heriau"
@@ -3693,13 +3693,13 @@
     "string": "Ni ellid cadw tîm"
   },
   "teams.form.tooLong": {
-    "string": "{max, plural, one {Keep it under # character} other {Keep it under # characters}}"
+    "string": "{max, plural, one {Cadwch o dan # nod} two {Cadwch o dan # nod} many {Cadwch o dan # nod} other {Cadwch o dan # nod}}"
   },
   "teams.form.updateSuccess": {
     "string": "Diweddarwyd tîm"
   },
   "teams.inviteMember.description": {
-    "string": "Search for an OSM user and pick a role for them."
+    "string": "Chwilio am ddefnyddiwr OSM a rhowch rôl."
   },
   "teams.inviteMember.sendButton": {
     "string": "Anfon gwahoddiad"
