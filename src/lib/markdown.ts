@@ -1,5 +1,6 @@
 import type { Options } from 'react-markdown'
 import remarkBreaks from 'remark-breaks'
+import remarkGfm from 'remark-gfm'
 
 /**
  * Shared remark plugins for all Markdown rendering.
@@ -11,4 +12,4 @@ import remarkBreaks from 'remark-breaks'
  * who want the collapsing behavior can simply remove the line break in the
  * source text.
  */
-export const markdownRemarkPlugins: Options['remarkPlugins'] = [remarkBreaks]
+export const markdownRemarkPlugins: Options['remarkPlugins'] = [remarkGfm, remarkBreaks]
