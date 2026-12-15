@@ -11,7 +11,7 @@ import {
   getOsmServerUrl,
   parseOsmFeatureFromTask,
 } from '@/components/TaskInfoPanel/taskUtils/osmUtils'
-import { substituteMarkdownTaskProperties } from '@/components/TaskInfoPanel/taskUtils/propertyUtils'
+import { taskSubstitutionProperties } from '@/components/TaskInfoPanel/taskUtils/propertyUtils'
 import { Button } from '@/components/ui/Button'
 import { Drawer } from '@/components/ui/Drawer'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/Popover'
@@ -247,11 +247,8 @@ export const TaskInfoDrawer = ({ selectedTask, onClose, mapRef }: TaskInfoDrawer
                   <h3 className="mb-2 font-semibold text-fg-muted text-xs uppercase tracking-wide">
                     {t({ id: 'common.instructions', defaultMessage: 'Instructions' })}
                   </h3>
-                  <MarkdownContent autoLink={false}>
-                    {substituteMarkdownTaskProperties(
-                      task.instruction || challenge?.instruction || '',
-                      task
-                    )}
+                  <MarkdownContent properties={taskSubstitutionProperties(task)}>
+                    {task.instruction || challenge?.instruction || ''}
                   </MarkdownContent>
                 </div>
               )}

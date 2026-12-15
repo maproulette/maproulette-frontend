@@ -42,11 +42,3 @@ export const parseOsmShortCodeLink = (href: string): OsmElementsToken | Viewport
 
   return null
 }
-
-const BARE_MENTION = /(^|\s)@([A-Za-z0-9_-]+)/g
-
-const mentionLink = (name: string): string =>
-  `[@${name}](${getOsmServerUrl()}/user/${encodeURIComponent(name)})`
-
-export const linkifyShortCodes = (text: string): string =>
-  text.replace(BARE_MENTION, (_, before: string, name: string) => before + mentionLink(name))

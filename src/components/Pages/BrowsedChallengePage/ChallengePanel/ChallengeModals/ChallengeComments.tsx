@@ -178,7 +178,7 @@ export const ChallengeComments = () => {
                       })}
                     </p>
                   ) : (
-                    <MarkdownContent autoLink={false}>{comment.comment}</MarkdownContent>
+                    <MarkdownContent>{comment.comment}</MarkdownContent>
                   )}
 
                   <div className="text-fg-muted text-xs">

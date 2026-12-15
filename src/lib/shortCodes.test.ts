@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { linkifyShortCodes, parseOsmShortCodeLink } from './shortCodes.ts'
+import { parseOsmShortCodeLink } from './shortCodes.ts'
 
 describe('parseOsmShortCodeLink', () => {
   it('reads an element link back into the element it points at', () => {
@@ -26,20 +26,5 @@ describe('parseOsmShortCodeLink', () => {
     ]) {
       expect(parseOsmShortCodeLink(href)).toBeNull()
     }
-  })
-})
-
-describe('linkifyShortCodes', () => {
-  it('links bare mentions to the OSM user page', () => {
-    expect(linkifyShortCodes('hi @abc')).toBe('hi [@abc](https://www.openstreetmap.org/user/abc)')
-  })
-
-  it('leaves email addresses alone', () => {
-    expect(linkifyShortCodes('write to someone@example.org')).toBe('write to someone@example.org')
-  })
-
-  it('leaves the retired short codes as written', () => {
-    const text = '[@example user] [w1] [v17/1/2] [copyable "x"] {{{copyable "y"}}}'
-    expect(linkifyShortCodes(text)).toBe(text)
   })
 })
