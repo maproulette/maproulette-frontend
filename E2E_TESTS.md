@@ -1,6 +1,6 @@
 # Playwright E2E Tests
 
-What `npm run test:e2e` covers, grouped by feature. **52 tests across 36 spec
+What `npm run test:e2e` covers, grouped by feature. **53 tests across 37 spec
 files**.
 
 Specs live in [`e2e/`](e2e/); shared setup and API helpers are in
@@ -124,6 +124,11 @@ picks them up from `MR_SUPER_ACCOUNTS`, which it reads only at boot.
 **Detail page** — [`team-detail.spec.ts`](e2e/team-detail.spec.ts)
 - A challenge given to a team shows up in its Challenges section
 - A project the team manages shows up in its Projects section
+
+## Who can manage
+
+**Access** — [`manage-access.spec.ts`](e2e/manage-access.spec.ts)
+- Someone with no role on a project or challenge is refused its management pages
 
 ## Settings and dashboard
 
