@@ -1,9 +1,8 @@
 import { useMemo } from 'react'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { type KeyboardShortcut, useRegisterShortcuts } from '@/contexts/KeyboardShortcutsContext'
-import { editorOptions } from '@/data/account.json'
 import { useIntl } from '@/i18n'
-import { EDITOR } from '@/lib/editors'
+import { EDITOR, EDITOR_LABELS, EDITORS } from '@/lib/editors'
 import type { ShortcutBinding } from '@/lib/keyboardShortcuts'
 import { useChallengeContext } from './contexts/ChallengeContext'
 import { EDITABLE_STATUSES, useTaskContext } from './contexts/TaskContext'
@@ -38,22 +37,27 @@ export const useMappingAvailability = () => {
 
   const disabledReason = !isAuthenticated
     ? t({ id: 'common.signInToMapTask', defaultMessage: 'Sign in to map this task' })
-    : challenge.paused
+    : challenge.archived
       ? t({
-          id: 'keyboardShortcuts.unavailable.paused',
-          defaultMessage: 'This challenge is paused',
+          id: 'keyboardShortcuts.unavailable.archived',
+          defaultMessage: 'This challenge is archived',
         })
-      : !isEditable
+      : challenge.paused
         ? t({
-            id: 'keyboardShortcuts.unavailable.notEditable',
-            defaultMessage: 'This task is not editable',
+            id: 'keyboardShortcuts.unavailable.paused',
+            defaultMessage: 'This challenge is paused',
           })
-        : !isLocked
+        : !isEditable
           ? t({
-              id: 'keyboardShortcuts.unavailable.notMapping',
-              defaultMessage: 'Start mapping this task first',
+              id: 'keyboardShortcuts.unavailable.notEditable',
+              defaultMessage: 'This task is not editable',
             })
-          : undefined
+          : !isLocked
+            ? t({
+                id: 'keyboardShortcuts.unavailable.notMapping',
+                defaultMessage: 'Start mapping this task first',
+              })
+            : undefined
 
   return { canEdit: disabledReason === undefined, disabledReason }
 }
@@ -79,16 +83,14 @@ export const useTaskShortcuts = () => {
   // Reason: stable shortcut definitions for keyboard handler registration
   const shortcuts: KeyboardShortcut[] = useMemo(
     () => [
-      ...editorOptions
-        .filter((option) => EDITOR_BINDINGS[option.value])
-        .map((option) => ({
-          ...EDITOR_BINDINGS[option.value],
-          description: option.label,
-          category: 'editors' as const,
-          handler: () => openEditor(option.value),
-          enabled: canEdit && !unavailableReason(option.value),
-          disabledReason: disabledReason ?? unavailableReason(option.value),
-        })),
+      ...EDITORS.map((editor) => ({
+        ...EDITOR_BINDINGS[editor],
+        description: t(EDITOR_LABELS[editor]),
+        category: 'editors' as const,
+        handler: () => openEditor(editor),
+        enabled: canEdit && !unavailableReason(editor),
+        disabledReason: disabledReason ?? unavailableReason(editor),
+      })),
       {
         ...SKIP_TASK_BINDING,
         description: t({

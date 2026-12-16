@@ -1,7 +1,4 @@
 import { Link } from '@tanstack/react-router'
-import { Pin } from 'lucide-react'
-import { PinButton } from '@/components/Pages/ManagementPages/shared/QuickActionButtons'
-import { StatusBadge } from '@/components/shared/StatusBadge'
 import {
   Table,
   TableBody,
@@ -18,8 +15,6 @@ import type { ChallengeCounts } from './useProjectChallengeCounts'
 interface ProjectsTableViewProps {
   projects: Project[]
   challengeCountsByProjectId?: Record<number, ChallengeCounts>
-  pinnedProjectIds?: number[]
-  onTogglePin?: (projectId: number) => void
   onSelectProject?: (project: Project) => void
   selectedProjectId?: number
 }
@@ -27,8 +22,6 @@ interface ProjectsTableViewProps {
 export const ProjectsTableView = ({
   projects,
   challengeCountsByProjectId = {},
-  pinnedProjectIds = [],
-  onTogglePin,
   onSelectProject,
   selectedProjectId,
 }: ProjectsTableViewProps) => {
@@ -39,17 +32,6 @@ export const ProjectsTableView = ({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[80px]">
-              {t({ id: 'common.status', defaultMessage: 'Status' })}
-            </TableHead>
-            <TableHead className="w-12">
-              <span
-                title={t({ id: 'common.pinned', defaultMessage: 'Pinned' })}
-                className="flex justify-center"
-              >
-                <Pin className="h-4 w-4 text-warning" />
-              </span>
-            </TableHead>
             <TableHead>{t({ id: 'common.name', defaultMessage: 'Name' })}</TableHead>
             <TableHead className="hidden w-20 md:table-cell">
               {t({ id: 'common.id', defaultMessage: 'ID' })}
@@ -69,7 +51,6 @@ export const ProjectsTableView = ({
         </TableHeader>
         <TableBody>
           {projects.map((project) => {
-            const pinned = project.id != null && pinnedProjectIds.includes(project.id)
             return (
               <TableRow
                 key={project.id}
@@ -77,28 +58,6 @@ export const ProjectsTableView = ({
                   project.id != null && project.id === selectedProjectId ? 'selected' : undefined
                 }
               >
-                <TableCell>
-                  <StatusBadge enabled={project.enabled ?? false} />
-                </TableCell>
-                <TableCell className="text-center">
-                  {onTogglePin && project.id != null ? (
-                    <PinButton
-                      pinned={pinned}
-                      entity="project"
-                      onClick={() => onTogglePin(project.id as number)}
-                      className="mx-auto"
-                    />
-                  ) : pinned ? (
-                    <span
-                      title={t({ id: 'common.pinned', defaultMessage: 'Pinned' })}
-                      className="flex justify-center"
-                    >
-                      <Pin className="h-4 w-4 text-warning" />
-                    </span>
-                  ) : (
-                    <span className="text-line-strong">—</span>
-                  )}
-                </TableCell>
                 <TableCell>
                   {onSelectProject ? (
                     <button

@@ -19,6 +19,12 @@ describe('statusPinStyle', () => {
     expect(markerIcon(icon)).not.toBeNull()
   })
 
+  it('names a pin with no priority corner when the challenge is not prioritized', () => {
+    const { icon } = statusPinStyle(marker({ status: 1, priority: null }))
+    expect(icon).toBe('marker-pin-1-none')
+    expect(markerIcon(icon)).not.toBeNull()
+  })
+
   it('dims tasks that are no longer workable', () => {
     expect(statusPinStyle(marker({ status: 0 })).opacity).toBe(1)
     expect(statusPinStyle(marker({ status: 6 })).opacity).toBe(1)

@@ -1,5 +1,5 @@
+import type { ChallengeV3 } from '@/api/challenge'
 import { substituteTaskProperties } from '@/components/TaskInfoPanel/taskUtils/propertyUtils'
-import type { Challenge } from '@/types/Challenge'
 import type { Task } from '@/types/Task'
 
 const SHORT_URL = window.env.VITE_SHORT_URL
@@ -17,11 +17,14 @@ export const taskShortLink = (challengeId: number, taskId: number): string | nul
  * link back to the task on MapRoulette. Used by both the embedded and external
  * editor paths so they check in identically.
  *
- * The short link is omitted for disabled/draft challenges (it wouldn't resolve)
- * and when VITE_SHORT_URL is unset.
+ * The short link is omitted for unlisted challenges and when VITE_SHORT_URL is
+ * unset.
  */
-export const buildChangesetComment = (challenge: Challenge, task: Task): string => {
-  const link = challenge.enabled ? taskShortLink(challenge.id, task.id) : null
-  const checkinComment = substituteTaskProperties(challenge.checkinComment, task)
+export const buildChangesetComment = (
+  challenge: Pick<ChallengeV3, 'id' | 'visibility' | 'changeset_comment'>,
+  task: Task
+): string => {
+  const link = challenge.visibility === 'public' ? taskShortLink(challenge.id, task.id) : null
+  const checkinComment = substituteTaskProperties(challenge.changeset_comment, task)
   return (link ? `${checkinComment} ${link}` : checkinComment).trim()
 }

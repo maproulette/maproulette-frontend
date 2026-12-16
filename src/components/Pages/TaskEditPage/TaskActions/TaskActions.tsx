@@ -2,12 +2,13 @@ import { CheckCircle2, Flag, LogIn, X } from 'lucide-react'
 import { type ReactNode, useMemo, useState } from 'react'
 import { useChallengeContext } from '@/components/Pages/TaskEditPage/contexts/ChallengeContext'
 import { useTaskContext } from '@/components/Pages/TaskEditPage/contexts/TaskContext'
-import { ChallengePausedNotice } from '@/components/shared/ChallengePausedNotice'
+import { ChallengeNotWorkableNotice } from '@/components/shared/ChallengeNotWorkableNotice'
 import { Button } from '@/components/ui/Button'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { type KeyboardShortcut, useRegisterShortcuts } from '@/contexts/KeyboardShortcutsContext'
 import { useIsDesktopLayoutContext } from '@/contexts/LayoutContext'
 import { useIntl } from '@/i18n'
+import { isWorkable } from '@/lib/challengeV3'
 import { type ShortcutBinding, withBindingHint } from '@/lib/keyboardShortcuts'
 import { STATUS_BUTTON_COLORS } from '@/lib/taskConstants'
 import { allowedStatusProgressions, TASK_STATUS } from '@/lib/taskStatusProgressions'
@@ -33,15 +34,9 @@ const STATUS_BINDINGS: Record<number, ShortcutBinding> = {
 
 export const TaskActions = () => {
   const { t } = useIntl()
-  const pausedMessage = t({
-    id: 'taskEditPage.taskActions.main.pausedMessage',
-    defaultMessage:
-      'This challenge is currently paused. Tasks cannot be completed until it is resumed.',
-  })
   const { task, isLocked, isEditable } = useTaskContext()
   const { challenge } = useChallengeContext()
   const { isAuthenticated, login } = useAuthContext()
-  const isPaused = challenge.paused
   const isDesktop = useIsDesktopLayoutContext()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -189,9 +184,8 @@ export const TaskActions = () => {
       return <NavigationActions challengeId={task.parent} taskId={task.id} />
     }
 
-    // Replace all task actions with a notice while the challenge is paused
-    if (isPaused) {
-      return <ChallengePausedNotice message={pausedMessage} />
+    if (!isWorkable(challenge)) {
+      return <ChallengeNotWorkableNotice challenge={challenge} />
     }
 
     // Show start mapping button if not locked

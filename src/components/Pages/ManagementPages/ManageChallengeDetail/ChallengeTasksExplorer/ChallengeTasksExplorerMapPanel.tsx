@@ -1,16 +1,28 @@
+import { useQuery } from '@tanstack/react-query'
+import { challengeV3Options } from '@/api/challenge'
 import { ChallengeTasksMap } from '@/components/Map/ChallengeTasksMap'
 import { useExplorerContext } from './ChallengeTasksExplorerContext'
 
 /** Mini map showing the current (status/priority filtered) task markers. */
 export const ChallengeTasksExplorerMapPanel = () => {
-  const { mapMarkers, isLoading, setViewportBounds, selectedTask, setSelectedTask } =
-    useExplorerContext()
+  const {
+    challengeId,
+    prioritized,
+    mapMarkers,
+    isLoading,
+    setViewportBounds,
+    selectedTask,
+    setSelectedTask,
+  } = useExplorerContext()
+  const { data: challenge } = useQuery(challengeV3Options(challengeId))
 
   return (
     <div className="relative h-full">
       <ChallengeTasksMap
         markers={mapMarkers}
         isLoading={isLoading}
+        prioritized={prioritized}
+        imagery={challenge?.imagery}
         showLegend={false}
         className="rounded-lg border border-line"
         onBoundsChange={setViewportBounds}

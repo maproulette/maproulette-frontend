@@ -2,8 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { ExternalLink, Package, Play, Share2, X, ZoomIn } from 'lucide-react'
 import type { MapRef } from 'react-map-gl/maplibre'
-import { challengeOptions } from '@/api/challenge'
-import { projectOptions } from '@/api/project'
+import { challengeV3Options } from '@/api/challenge'
 import { taskOptions } from '@/api/task'
 import { taskBundleOptions } from '@/api/taskBundle'
 import { MarkdownContent } from '@/components/shared/MarkdownContent'
@@ -37,8 +36,7 @@ export const TaskInfoDrawer = ({ selectedTask, onClose, mapRef }: TaskInfoDrawer
   const { data: fullTask } = useQuery(taskOptions(selectedTask?.id ?? 0))
   const task = fullTask as Task | undefined
 
-  const { data: challenge } = useQuery(challengeOptions(task?.parent ?? 0))
-  const { data: project } = useQuery(projectOptions(challenge?.parent))
+  const { data: challenge } = useQuery(challengeV3Options(task?.parent ?? 0))
   const { data: bundleData } = useQuery(taskBundleOptions(task?.bundleId ?? 0))
 
   const shouldBeOpen = selectedTask !== null
@@ -179,28 +177,15 @@ export const TaskInfoDrawer = ({ selectedTask, onClose, mapRef }: TaskInfoDrawer
             )}
           </div>
 
-          {/* Challenge › Project breadcrumb */}
-          {(challenge || project) && (
+          {challenge && (
             <div className="text-fg-muted text-xs leading-tight">
-              {challenge && (
-                <Link
-                  to="/challenge/$challengeId"
-                  params={{ challengeId: String(challenge.id) }}
-                  className="text-fg-muted underline-offset-2 transition-colors hover:text-fg hover:underline"
-                >
-                  {challenge.name}
-                </Link>
-              )}
-              {challenge && project && <span className="mx-1.5 text-fg-subtle">›</span>}
-              {project && (
-                <Link
-                  to="/project/$projectId"
-                  params={{ projectId: String(project.id) }}
-                  className="text-fg-muted underline-offset-2 transition-colors hover:text-fg hover:underline"
-                >
-                  {project.displayName ?? project.name}
-                </Link>
-              )}
+              <Link
+                to="/challenge/$challengeId"
+                params={{ challengeId: String(challenge.id) }}
+                className="text-fg-muted underline-offset-2 transition-colors hover:text-fg hover:underline"
+              >
+                {challenge.name}
+              </Link>
             </div>
           )}
         </div>

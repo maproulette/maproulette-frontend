@@ -109,7 +109,7 @@ export const TaskNearbyMap = ({ selectedTaskId, onTaskSelect }: TaskNearbyMapPro
         <Marker longitude={currentLng} latitude={currentLat} anchor="bottom">
           <div className="flex flex-col items-center">
             <MapPin className="h-8 w-8 fill-mango-500 text-mango-600 drop-shadow-md" />
-            <span className="mt-0.5 rounded bg-mango-500 px-1.5 py-0.5 font-medium text-steel-950 text-xs shadow-md">
+            <span className="mt-0.5 rounded bg-mango-500 px-1.5 py-0.5 font-medium text-black text-xs shadow-md">
               {t({ id: 'common.current', defaultMessage: 'Current' })}
             </span>
           </div>

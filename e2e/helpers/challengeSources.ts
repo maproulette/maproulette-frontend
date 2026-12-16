@@ -17,9 +17,6 @@ const toFeature = ({ id, name, coordinates }: Spring) => ({
 export const featureCollection = (springs: Spring[]) =>
   JSON.stringify({ type: 'FeatureCollection', features: springs.map(toFeature) })
 
-export const ndjson = (springs: Spring[]) =>
-  springs.map((spring) => JSON.stringify(toFeature(spring))).join('\n')
-
 export async function stubOverpass(page: Page, springs: Spring[]) {
   await page.route('**/api/interpreter', (route) =>
     route.fulfill({
@@ -63,17 +60,6 @@ export async function runQuery(page: Page, query: string, taskCount: number) {
   await expect(page.getByText(new RegExp(`${taskCount} tasks? from`))).toBeVisible({
     timeout: 15_000,
   })
-}
-
-export async function openDetailsStep(page: Page, projectId: number) {
-  await startCreate(page, projectId, 'GeoJSON')
-  await chooseFile(
-    page,
-    'spring.geojson',
-    featureCollection([{ id: 'node/1', name: 'Spring', coordinates: [-95.4541, 37.6861] }])
-  )
-  await page.getByRole('button', { name: 'Next' }).click()
-  await expect(page.getByText('Step 3 of 3')).toBeVisible()
 }
 
 export async function fillBasics(page: Page, name: string) {

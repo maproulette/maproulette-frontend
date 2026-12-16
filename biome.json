@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!**/*.gen.ts", "!**/*.d.ts", "!src/styles/palette.css", "!lang"]
+    "includes": [
+      "**",
+      "!**/*.gen.ts",
+      "!**/*.d.ts",
+      "!src/styles/palette.css",
+      "!lang",
+      "!src/data/imagery.json"
+    ]
   },
   "formatter": {
     "enabled": true,

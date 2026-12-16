@@ -50,7 +50,10 @@ export const isTaskEligibleForBundle = (
   return true
 }
 
-export const flattenTaskMarkers = (taskMarkersData: unknown): TaskMarker[] => {
+export const flattenTaskMarkers = (
+  taskMarkersData: unknown,
+  prioritized: boolean
+): TaskMarker[] => {
   if (typeof taskMarkersData !== 'object' || taskMarkersData === null) return []
 
   const data = taskMarkersData as { markers?: unknown; overlaps?: unknown }
@@ -59,7 +62,8 @@ export const flattenTaskMarkers = (taskMarkersData: unknown): TaskMarker[] => {
     ? (data.overlaps as Array<{ tasks?: TaskMarker[] }>)
     : []
 
-  return [...markers, ...overlaps.flatMap((overlap) => overlap.tasks ?? [])]
+  const all = [...markers, ...overlaps.flatMap((overlap) => overlap.tasks ?? [])]
+  return prioritized ? all : all.map((m) => ({ ...m, priority: null }))
 }
 
 export const isValidLocation = (

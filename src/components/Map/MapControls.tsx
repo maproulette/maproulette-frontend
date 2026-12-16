@@ -1,4 +1,5 @@
 import { Layers, Settings2, ZoomIn, ZoomOut } from 'lucide-react'
+import type { StyleSpecification } from 'maplibre-gl'
 import type { ReactNode } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
 import { MapStyleSwitcher } from '@/components/Map/MapStyleSwitcher'
@@ -26,6 +27,8 @@ export interface MapControlsProps {
   customButtons?: MapControlButton[]
   showZoom?: boolean
   showLayers?: boolean
+  /** The challenge's recommended imagery */
+  recommendedStyle?: StyleSpecification | null
   /** Content of the Map settings panel, built from the parts in MapSettings. */
   settings?: ReactNode
   /** Marks the settings button when a setting is away from its default. */
@@ -51,6 +54,7 @@ export const MapControls = ({
   customButtons = [],
   showZoom = true,
   showLayers = true,
+  recommendedStyle,
   settings,
   settingsModified = false,
   className,
@@ -101,9 +105,9 @@ export const MapControls = ({
                 align="start"
                 sideOffset={8}
                 aria-label={t({ id: 'map.controls.mapStyle', defaultMessage: 'Map style' })}
-                className="w-72"
+                className="w-80 p-0"
               >
-                <MapStyleSwitcher map={map} mapLoaded={mapLoaded} />
+                <MapStyleSwitcher map={map} mapLoaded={mapLoaded} recommended={recommendedStyle} />
               </PopoverContent>
             </Popover>
           )}

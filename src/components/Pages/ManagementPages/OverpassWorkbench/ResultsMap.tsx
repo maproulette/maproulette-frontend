@@ -76,7 +76,9 @@ export const ResultsMap = ({
       area.kind === 'box'
         ? bboxPolygon(area.bbox)
         : area.kind === 'place'
-          ? (area.geometry ?? bboxPolygon(area.bbox))
+          ? area.geometry === undefined
+            ? null
+            : (area.geometry ?? bboxPolygon(area.bbox))
           : searchedView && bboxPolygon(searchedView)
     if (!geometry) return null
     return {

@@ -5,14 +5,6 @@ import { Route } from './index.tsx'
 type ChallengesSearch = {
   viewMode?: 'grid' | 'list' | 'grid-map'
   difficulty?: 'Any' | 'Easy' | 'Normal' | 'Expert'
-  workOn?:
-    | 'Anything'
-    | 'Roads / Pedestrian / Cycleways'
-    | 'Water'
-    | 'Points / Areas of Interest'
-    | 'Buildings'
-    | 'Land Use / Administrative Boundaries'
-    | 'Transit'
   sortBy?: 'default' | 'popularity' | 'created' | 'oldest' | 'name' | 'difficulty'
   global?: boolean
   osm_type?: 'N' | 'W' | 'R'
@@ -33,7 +25,6 @@ describe('explore challenges route search schema', () => {
     const result = schema.safeParse({
       viewMode: 'list',
       difficulty: 'Easy',
-      workOn: 'Water',
       sortBy: 'popularity',
       global: true,
       osm_type: 'W',
@@ -55,14 +46,6 @@ describe('explore challenges route search schema', () => {
     expect(result.success).toBe(true)
     if (result.success) {
       expect(result.data.difficulty).toBe('Any')
-    }
-  })
-
-  it('falls back to the catch default for an invalid workOn', () => {
-    const result = schema.safeParse({ workOn: 'Something else' })
-    expect(result.success).toBe(true)
-    if (result.success) {
-      expect(result.data.workOn).toBe('Anything')
     }
   })
 

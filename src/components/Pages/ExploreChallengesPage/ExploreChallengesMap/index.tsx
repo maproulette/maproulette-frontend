@@ -38,7 +38,7 @@ const STACK_ICON_LIMIT = 20
 // where it has one rather than the (always "Created") status.
 const pinIcon = (marker: ExploreMarker, selected: boolean): string =>
   marker.typeKey
-    ? `marker-type-${marker.typeKey}-${marker.priority}${selected ? '-selected' : ''}`
+    ? `marker-type-${marker.typeKey}${selected ? '-selected' : ''}`
     : statusPinIcon(marker, selected ? 'selected' : undefined)
 
 const stackIcon = ({ stackSize }: ExploreMarker, selected: boolean): string =>
@@ -135,7 +135,7 @@ export const ExploreChallengesMap = () => {
         <MapLoadingIndicator isLoading={isLoadingMarkers} centered />
 
         <div className="absolute bottom-2 left-2 z-10 flex items-end gap-2">
-          <StatusLegend />
+          <StatusLegend showPriority={false} />
           <ScaleBar mapRef={mapRef} mapLoaded={mapLoaded} />
         </div>
       </div>

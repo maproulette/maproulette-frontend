@@ -1,10 +1,5 @@
 import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query'
-import type {
-  ChallengeGetResponse,
-  ChallengeListingFilters,
-  ChallengeListingResponse,
-  ExploreChallengesRequest,
-} from '@/types/Challenge'
+import type { ChallengeGetResponse, ExploreChallengesRequest } from '@/types/Challenge'
 import { apiRequest, convertParamsToSearchParams } from '../client'
 
 const EXPLORE_CHALLENGES_URL = 'api/v2/challenges/exploreChallenges'
@@ -39,31 +34,6 @@ export const exploreChallengesInfiniteOptions = (params: ExploreChallengesReques
     placeholderData: keepPreviousData,
   })
 }
-
-export const challengeListingInfiniteOptions = (
-  projectIds: number[],
-  filters: ChallengeListingFilters,
-  limit = 20
-) =>
-  infiniteQueryOptions({
-    queryKey: ['challenge', 'listing', 'infinite', projectIds, { limit, ...filters }],
-    queryFn: ({ pageParam }) =>
-      apiRequest
-        .get('api/v2/challenges/listing', {
-          searchParams: {
-            projectIds: projectIds.join(','),
-            limit,
-            page: pageParam,
-            onlyEnabled: false,
-            ...filters,
-          },
-        })
-        .json<ChallengeListingResponse>(),
-    initialPageParam: 0,
-    getNextPageParam: (lastPage, allPages) =>
-      lastPage.length < limit ? undefined : allPages.length * limit,
-    placeholderData: keepPreviousData,
-  })
 
 export const searchChallengesOptions = ({
   search = '',

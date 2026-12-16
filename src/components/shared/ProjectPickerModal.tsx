@@ -1,9 +1,8 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { Archive, Eye, Pin, User } from 'lucide-react'
+import { Archive, User } from 'lucide-react'
 import { type ReactNode, useMemo, useState } from 'react'
 import { managedProjectsInfiniteOptions } from '@/api/project'
 import { ProjectsTableView } from '@/components/Pages/ManagementPages/ManageProjects/ProjectsTableView'
-import { getPinnedProjectIds } from '@/components/Pages/ManagementPages/ManageProjects/pinnedProjects'
 import { useProjectChallengeCounts } from '@/components/Pages/ManagementPages/ManageProjects/useProjectChallengeCounts'
 import { ClearManageFiltersButton } from '@/components/shared/ClearManageFiltersButton'
 import { FilterToggle } from '@/components/shared/FilterToggle'
@@ -19,7 +18,6 @@ import {
   DialogTitle,
 } from '@/components/ui/Dialog'
 import { Spinner } from '@/components/ui/Spinner'
-import { useAuthContext } from '@/contexts/AuthContext'
 import { getVisibleTotal } from '@/hooks/useChallengeProgress'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { useIntl } from '@/i18n'
@@ -62,52 +60,39 @@ export const ProjectPickerModal = ({
       defaultMessage: 'Choose the project this challenge belongs to.',
     })
   const [searchQuery, setSearchQuery] = useState('')
-  const [onlyEnabled, setOnlyEnabled] = useState(false)
   const [onlyOwned, setOnlyOwned] = useState(false)
   const [onlyShowArchived, setOnlyShowArchived] = useState(false)
-  const [onlyShowPinned, setOnlyShowPinned] = useState(false)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
 
   const debouncedSearchQuery = useDebouncedValue(searchQuery)
 
-  const { user } = useAuthContext()
-  const pinnedProjectIds = useMemo(() => getPinnedProjectIds(user), [user])
   const excluded = useMemo(() => new Set(excludeProjectIds ?? []), [excludeProjectIds])
-  const canList = open && (!onlyShowPinned || pinnedProjectIds.length > 0)
 
   const { data, isLoading, isFetching, hasNextPage, fetchNextPage } = useInfiniteQuery({
     ...managedProjectsInfiniteOptions(
       {
         searchString: debouncedSearchQuery,
-        onlyEnabled,
         onlyOwned,
         isArchived: onlyShowArchived,
-        projectIds: onlyShowPinned ? pinnedProjectIds.join(',') : '',
       },
       PAGE_SIZE
     ),
-    enabled: canList,
+    enabled: open,
   })
-  const projects = useMemo(() => (canList ? (data?.pages.flat() ?? []) : []), [canList, data])
+  const projects = useMemo(() => (open ? (data?.pages.flat() ?? []) : []), [open, data])
   const challengeCountsByProjectId = useProjectChallengeCounts(projects)
 
-  const projectsToShow = useMemo(() => {
-    const set = new Set(pinnedProjectIds)
-    return projects
-      .filter((p) => !(p.id != null && excluded.has(p.id)))
-      .sort((a, b) => {
-        const aPinned = a.id != null && set.has(a.id) ? 1 : 0
-        const bPinned = b.id != null && set.has(b.id) ? 1 : 0
-        return bPinned - aPinned
-      })
-  }, [projects, pinnedProjectIds, excluded])
+  const projectsToShow = useMemo(
+    () => projects.filter((p) => !(p.id != null && excluded.has(p.id))),
+    [projects, excluded]
+  )
 
   const handleSelect = (project: Project) => {
     onSelectProject(project)
     if (closeOnSelect) onOpenChange(false)
   }
 
-  const hasActiveFilters = onlyEnabled || onlyOwned || onlyShowPinned || onlyShowArchived
+  const hasActiveFilters = onlyOwned || onlyShowArchived
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -124,22 +109,10 @@ export const ProjectPickerModal = ({
             placeholder={t({ id: 'common.searchProjects', defaultMessage: 'Search projects...' })}
           />
           <FilterToggle
-            label={t({ id: 'common.discoverable', defaultMessage: 'Discoverable' })}
-            icon={Eye}
-            checked={onlyEnabled}
-            onCheckedChange={setOnlyEnabled}
-          />
-          <FilterToggle
             label={t({ id: 'common.owned', defaultMessage: 'Owned' })}
             icon={User}
             checked={onlyOwned}
             onCheckedChange={setOnlyOwned}
-          />
-          <FilterToggle
-            label={t({ id: 'common.pinned', defaultMessage: 'Pinned' })}
-            icon={Pin}
-            checked={onlyShowPinned}
-            onCheckedChange={setOnlyShowPinned}
           />
           <FilterToggle
             label={t({ id: 'common.archived', defaultMessage: 'Archived' })}
@@ -150,9 +123,7 @@ export const ProjectPickerModal = ({
           <ClearManageFiltersButton
             hasActiveFilters={hasActiveFilters}
             onClear={() => {
-              setOnlyEnabled(false)
               setOnlyOwned(false)
-              setOnlyShowPinned(false)
               setOnlyShowArchived(false)
             }}
           />
@@ -180,7 +151,6 @@ export const ProjectPickerModal = ({
             <ProjectsTableView
               projects={projectsToShow}
               challengeCountsByProjectId={challengeCountsByProjectId}
-              pinnedProjectIds={pinnedProjectIds}
               onSelectProject={handleSelect}
               selectedProjectId={selectedProjectId}
             />

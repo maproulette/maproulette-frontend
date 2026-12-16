@@ -42,7 +42,7 @@ export const TaskPanel = () => {
 
   // A description takes over the whole panel - there's only room for one thing at a time.
   if (view !== 'task') {
-    return <DescriptionPanel view={view} />
+    return <DescriptionPanel />
   }
 
   return (

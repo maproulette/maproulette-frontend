@@ -12,12 +12,7 @@ import { overpassUrl, withOverpassUrl } from '@/lib/overpassServer'
 import type { User, UserSettings } from '@/types/User'
 import type { SettingsTab } from '../tabs'
 import { AccessTokenSettings } from './AccessTokenSettings'
-import {
-  basemapSettings,
-  getDefaultValues,
-  makeFormSchema,
-  type SettingsFormValues,
-} from './formSchema'
+import { getDefaultValues, makeFormSchema, type SettingsFormValues } from './formSchema'
 import { GeneralSettings } from './GeneralSettings'
 import { useNotificationSubscriptionsDraft } from './NotificationSubscriptionFields'
 import { NotificationsSettings } from './NotificationsSettings'
@@ -46,7 +41,6 @@ export const UserSettingsForm = ({ user, tab }: { user: User; tab: SettingsTab }
           settings: {
             ...user.settings,
             ...values,
-            ...basemapSettings(values, user.settings),
           } as unknown as UserSettings,
           ...(server !== overpassUrl(user.properties) && {
             properties: withOverpassUrl(user.properties, server),

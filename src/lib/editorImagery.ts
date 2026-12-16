@@ -1,48 +1,41 @@
 import type { StyleSpecification } from 'maplibre-gl'
+import { type ImageryLayer, OSM_BRIGHT, styleImagery } from '@/components/Map/imagery'
 
-export interface EditorImagery {
-  id?: string
-  name: string
-  url: string
-  type: 'tms' | 'bing'
+/**
+ * The imagery editors open on; either an ELI id or a tile URL template.
+ * Null if the task map was showing a vector basemap that can't be shown
+ * in most editors.
+ */
+export const editorImagery = (
+  mapStyle: StyleSpecification,
+  challenge: { imagery: string | null; drawable: boolean }
+): string | null => {
+  if (challenge.imagery && !challenge.drawable) return challenge.imagery
+  const imagery = styleImagery(mapStyle)
+  return imagery === OSM_BRIGHT ? null : imagery
 }
 
-const KNOWN_IMAGERY: Record<string, Omit<EditorImagery, 'name' | 'url'> & { url?: string }> = {
-  'OSM Carto': { id: 'MAPNIK', type: 'tms' },
-  'Bing Aerial': { id: 'Bing', type: 'bing', url: 'https://www.bing.com/maps' },
-  'Esri World Imagery': { id: 'EsriWorldImagery', type: 'tms' },
-  'Esri World Imagery (Clarity)': { id: 'EsriWorldImageryClarity', type: 'tms' },
+const isUrl = (imagery: string) => imagery.startsWith('https://')
+
+/** The value of iD's and Rapid's `background` hash parameter. */
+export const editorBackground = (imagery: string): string =>
+  isUrl(imagery) ? `custom:${imagery}` : imagery
+
+export const josmNeedsCatalog = (imagery: string) => !isUrl(imagery)
+
+/** JOSM's remote control command for adding the imagery as a layer */
+export const josmImageryCommand = (
+  josmHost: string,
+  imagery: string,
+  catalog: readonly ImageryLayer[]
+): string | null => {
+  const layer = isUrl(imagery) ? null : catalog.find((l) => l.id === imagery)
+  if (!isUrl(imagery) && !layer) return null
+  const params = layer
+    ? { id: layer.id, title: layer.name, type: layer.type, url: layer.url }
+    : { title: 'Custom', type: imagery.includes('{bbox}') ? 'wms' : 'tms', url: imagery }
+  const query = Object.entries(params)
+    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+    .join('&')
+  return `${josmHost}imagery?${query}`
 }
-
-const rasterTileUrl = (style: StyleSpecification): string | undefined => {
-  for (const source of Object.values(style.sources ?? {})) {
-    if (source.type === 'raster' && source.tiles?.[0]) return source.tiles[0]
-  }
-  return undefined
-}
-
-export const editorImageryForStyle = (
-  style: StyleSpecification | null | undefined
-): EditorImagery | null => {
-  if (!style?.name) return null
-  const tileUrl = rasterTileUrl(style)
-  const known = KNOWN_IMAGERY[style.name]
-  if (known) {
-    const url = known.url ?? tileUrl
-    return url ? { ...known, name: style.name, url } : null
-  }
-  return tileUrl ? { name: style.name, url: tileUrl, type: 'tms' } : null
-}
-
-export const editorBackgroundParam = (imagery: EditorImagery): string =>
-  `background=${imagery.id ?? `custom:${encodeURIComponent(imagery.url)}`}`
-
-export const josmImageryCommand = (josmHost: string, imagery: EditorImagery): string =>
-  `${josmHost}imagery?${[
-    imagery.id ? `id=${imagery.id}` : null,
-    `title=${encodeURIComponent(imagery.name)}`,
-    `type=${imagery.type}`,
-    `url=${encodeURIComponent(imagery.url)}`,
-  ]
-    .filter(Boolean)
-    .join('&')}`

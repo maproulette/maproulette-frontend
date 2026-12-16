@@ -1,7 +1,8 @@
+import type { Feature } from 'geojson'
 import { describe, expect, it } from 'vitest'
 import { taskUploadBody } from './taskFile.ts'
 
-const feature = (id: string) => ({
+const feature = (id: string): Feature => ({
   type: 'Feature',
   id,
   geometry: { type: 'Point', coordinates: [1, 2] },

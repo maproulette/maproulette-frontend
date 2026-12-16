@@ -3,7 +3,6 @@ import {
   hasShortCodes,
   linkifyShortCodes,
   parseOsmShortCodeLink,
-  responseFieldNames,
   tokenizeInstructions,
 } from './shortCodes.ts'
 
@@ -17,18 +16,6 @@ describe('tokenizeInstructions', () => {
   it('leaves plain instructions as a single text token', () => {
     expect(tokenizeInstructions('Check the gate is mapped.')).toEqual([
       { kind: 'text', text: 'Check the gate is mapped.' },
-    ])
-  })
-
-  it('parses a checkbox short code', () => {
-    const tokens = tokenizeInstructions('[checkbox "Is it locked?" name="locked"]')
-    expect(tokens).toEqual([{ kind: 'checkbox', label: 'Is it locked?', name: 'locked' }])
-  })
-
-  it('parses a select short code and splits its values', () => {
-    const tokens = tokenizeInstructions('[select "Surface" name="surface" values="paved, gravel"]')
-    expect(tokens).toEqual([
-      { kind: 'select', label: 'Surface', name: 'surface', values: ['paved', 'gravel'] },
     ])
   })
 
@@ -48,8 +35,9 @@ describe('tokenizeInstructions', () => {
   })
 
   it('accepts the legacy triple-brace form', () => {
-    const tokens = tokenizeInstructions('{{{checkbox "Locked?" name="locked"}}}')
-    expect(tokens).toEqual([{ kind: 'checkbox', label: 'Locked?', name: 'locked' }])
+    expect(tokenizeInstructions('{{{copyable "abc"}}}')).toEqual([
+      { kind: 'copyable', text: 'abc' },
+    ])
   })
 
   it('leaves markdown links alone', () => {
@@ -72,24 +60,9 @@ describe('tokenizeInstructions', () => {
     expect(tokens).toEqual([{ kind: 'text', text: 'a [unknown thing] b' }])
   })
 
-  it('handles several fields in one set of instructions', () => {
-    const tokens = tokenizeInstructions(
-      'Q1 [checkbox "One" name="one"] Q2 [select "Two" name="two" values="a,b"]'
-    )
-    expect(tokens.map((token) => token.kind)).toEqual(['text', 'checkbox', 'text', 'select'])
-  })
-})
-
-describe('responseFieldNames', () => {
-  it('lists the fields a mapper is asked to fill in', () => {
-    const tokens = tokenizeInstructions(
-      '[checkbox "One" name="one"][copyable "x"][select "Two" name="two" values="a"]'
-    )
-    expect(responseFieldNames(tokens)).toEqual(['one', 'two'])
-  })
-
-  it('is empty when the instructions only copy text', () => {
-    expect(responseFieldNames(tokenizeInstructions('[copyable "x"]'))).toEqual([])
+  it('leaves the retired form-field short codes as literal text', () => {
+    const text = 'Q1 [checkbox "One" name="one"] Q2 {{{select "Two" name="two" values="a,b"}}}'
+    expect(tokenizeInstructions(text)).toEqual([{ kind: 'text', text }])
   })
 })
 
@@ -181,11 +154,6 @@ describe('linkifyShortCodes with OSM short codes', () => {
     expect(linkifyShortCodes('[v17/37.11/126.99]')).toBe(
       '[37.11, 126.99](https://www.openstreetmap.org/#map=17/37.11/126.99)'
     )
-  })
-
-  it('leaves form-field short codes alone — a comment is not a form', () => {
-    const text = '[checkbox "Locked?" name="locked"]'
-    expect(linkifyShortCodes(text)).toBe(text)
   })
 
   it('leaves markdown links and ordinary prose alone', () => {

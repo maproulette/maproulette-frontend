@@ -15,13 +15,13 @@ import { cn } from '@/lib/utils'
 import { PRIORITY_MESSAGES } from '@/types/Priority'
 import { useExplorerContext } from './ChallengeTasksExplorerContext'
 import { ExportTasksButton } from './ExportTasksButton'
-import { PropertyFilterButton } from './PropertyFilterButton'
 
 /** Filter controls for both the map and the task table, with the matching task count. */
 export const ChallengeTasksExplorerControls = () => {
   const { t } = useIntl()
   const {
     enabled,
+    prioritized,
     statusEnabled,
     setStatusChecked,
     priorityEnabled,
@@ -89,41 +89,41 @@ export const ChallengeTasksExplorerControls = () => {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="outline"
-              className={cn(
-                'w-32 justify-between gap-1 font-normal',
-                priorityDirty && 'border-accent text-link'
-              )}
-            >
-              <span>
-                {t({ id: 'common.priority', defaultMessage: 'Priority' })}
-                {priorityDirty ? ' •' : ''}
-              </span>
-              <ChevronDown className="h-4 w-4 shrink-0 opacity-60" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start">
-            <DropdownMenuLabel>
-              {t({ id: 'common.priority', defaultMessage: 'Priority' })}
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            {DEFAULT_PRIORITY_FILTER.map((p) => (
-              <DropdownMenuCheckboxItem
-                key={p}
-                checked={priorityEnabled[p]}
-                onCheckedChange={(c) => setPriorityChecked(p, c === true)}
-                onSelect={(e) => e.preventDefault()}
+        {prioritized && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                className={cn(
+                  'w-32 justify-between gap-1 font-normal',
+                  priorityDirty && 'border-accent text-link'
+                )}
               >
-                {t(PRIORITY_MESSAGES[p])}
-              </DropdownMenuCheckboxItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-
-        <PropertyFilterButton />
+                <span>
+                  {t({ id: 'common.priority', defaultMessage: 'Priority' })}
+                  {priorityDirty ? ' •' : ''}
+                </span>
+                <ChevronDown className="h-4 w-4 shrink-0 opacity-60" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuLabel>
+                {t({ id: 'common.priority', defaultMessage: 'Priority' })}
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {DEFAULT_PRIORITY_FILTER.map((p) => (
+                <DropdownMenuCheckboxItem
+                  key={p}
+                  checked={priorityEnabled[p]}
+                  onCheckedChange={(c) => setPriorityChecked(p, c === true)}
+                  onSelect={(e) => e.preventDefault()}
+                >
+                  {t(PRIORITY_MESSAGES[p])}
+                </DropdownMenuCheckboxItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
 
         <Button
           type="button"

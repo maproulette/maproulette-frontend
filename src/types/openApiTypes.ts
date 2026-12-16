@@ -335,8 +335,8 @@ export interface paths {
       cookie?: never
     }
     /**
-     * Fuzzy search for challenges by ID or name
-     * @description Searches for a single challenge by ID (if search string is numeric) or by name using fuzzy matching. Returns the first match if found. Supports typos and partial matches (e.g., "afri" or "afreca tourny" will find "african tourney").
+     * Search for challenges by name
+     * @description Returns challenges whose name contains every word of the search string (in any order), plus close fuzzy matches that catch typos. Exact name matches come first.
      */
     get: operations['challenge_search_fuzzy']
     put?: never
@@ -1995,8 +1995,8 @@ export interface paths {
       cookie?: never
     }
     /**
-     * Fuzzy search for projects by ID or name
-     * @description Searches for a single project by ID (if search string is numeric) or by name using fuzzy matching. Returns the first match if found. Supports typos and partial matches (e.g., "afri" or "afreca tourny" will find "african tourney").
+     * Search for projects by name
+     * @description Returns projects whose name contains every word of the search string (in any order), plus close fuzzy matches that catch typos. Exact name matches come first.
      */
     get: operations['project_search_fuzzy']
     put?: never
@@ -3141,6 +3141,26 @@ export interface paths {
      * @description Will update a Tasks review status to one of the following. 0 - Requested, 1 - Approved, 2 - Rejected, 3 - Assisted
      */
     put: operations['task_update_task_review_status']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/task/{id}/completionStatus/{status}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /**
+     * Update Task Completion Status as a Reviewer
+     * @description Will update the completion status of a task being reviewed without altering its review status. Credit for the task stays with the original mapper. If the task belongs to a bundle, every task in the bundle is updated.
+     */
+    put: operations['task_update_task_completion_status_as_reviewer']
     post?: never
     delete?: never
     options?: never
@@ -4619,7 +4639,7 @@ export interface paths {
     }
     /**
      * Get the challenges a team owns
-     * @description Get the challenges that have been given to the team. A challenge is listed when both it and its parent project are enabled, or when the user is granted a role on that parent project
+     * @description Get the challenges that have been given to the team. A challenge is listed when it is enabled and its parent project is not deleted, or when the user is granted a role on that parent project
      */
     get: operations['team_get_team_challenges']
     put?: never
@@ -7050,7 +7070,7 @@ export interface operations {
   challenge_search_fuzzy: {
     parameters: {
       query: {
-        /** @description The search string (can be challenge ID or name). Supports fuzzy matching for names. */
+        /** @description The search string */
         search: string
         /** @description Only include enabled (discoverable) challenges */
         onlyEnabled?: boolean
@@ -7063,7 +7083,7 @@ export interface operations {
     }
     requestBody?: never
     responses: {
-      /** @description A list containing at most one challenge matching the search criteria */
+      /** @description The matching challenges, best match first */
       200: {
         headers: {
           [name: string]: unknown
@@ -7089,7 +7109,7 @@ export interface operations {
         pid?: number
         /** @description The search string used to match the project names. Default value is empty string, ie. will match all projects. */
         ps?: string
-        /** @description Boolean variable true|false that limits the search by enabled projects only if set to true. Default will is true. */
+        /** @description Ignored. A project being disabled no longer hides its challenges. */
         pe?: boolean
         /** @description Comma separated list of tags to limit the returned challenges by */
         ct?: number[]
@@ -10524,7 +10544,7 @@ export interface operations {
   project_search_fuzzy: {
     parameters: {
       query: {
-        /** @description The search string (can be project ID or name). Supports fuzzy matching for names. */
+        /** @description The search string */
         search: string
         /** @description Only include enabled (discoverable) projects */
         onlyEnabled?: boolean
@@ -10537,7 +10557,7 @@ export interface operations {
     }
     requestBody?: never
     responses: {
-      /** @description A list containing at most one project matching the search criteria */
+      /** @description The matching projects, best match first */
       200: {
         headers: {
           [name: string]: unknown
@@ -12678,6 +12698,43 @@ export interface operations {
     }
     responses: {
       /** @description No Content, update successful */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The user is not authorized to make this request */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The task with the supplied ID was not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  task_update_task_completion_status_as_reviewer: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description The ID of the task */
+        id: number
+        /** @description The status to update the task to. 1 - Fixed, 2 - False Positive, 3 - Skipped, 5 - Already Fixed, 6 - Too Hard */
+        status: number
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The updated task */
       200: {
         headers: {
           [name: string]: unknown

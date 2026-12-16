@@ -1,8 +1,10 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { Map as MapIcon } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Layer, Source } from 'react-map-gl/maplibre'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { taskTilesUrl } from '@/api/urls'
+import { imageryStyleOptions } from '@/components/Map/imagery'
 import { MapControls } from '@/components/Map/MapControls'
 import { MapGL } from '@/components/Map/MapGL'
 import { ScaleBar } from '@/components/Map/ScaleBar'
@@ -75,7 +77,8 @@ export const TaskMap = () => {
   const isChangeFile = isChangeFileTask(task)
   const { challenge } = useChallengeContext()
   const { user } = useAuthContext()
-  const mapStyle = useInitialMapStyle(challenge, user)
+  const { data: imageryStyle } = useSuspenseQuery(imageryStyleOptions(challenge.imagery))
+  const mapStyle = useInitialMapStyle({ id: challenge.id, style: imageryStyle })
 
   const { openIdEditor, idEditorMounted, idUnsavedCount, activeView, idViewportRef } =
     useEditorContext()
@@ -211,7 +214,7 @@ export const TaskMap = () => {
       </div>
 
       <div className="absolute bottom-2 left-2 z-10 flex items-end gap-2">
-        <StatusLegend />
+        <StatusLegend showPriority={challenge.prioritized} />
         <ScaleBar mapRef={mapRef} mapLoaded={mapLoaded} />
       </div>
 
@@ -262,7 +265,7 @@ export const TaskMap = () => {
                 <span className="flex items-center gap-1">
                   <span className="h-2 w-2 rounded-full bg-accent" />
                   {idUnsavedCount > 0 && (
-                    <span className="rounded-full bg-mango-500 px-1.5 py-0.5 font-bold text-[10px] text-steel-950 leading-none">
+                    <span className="rounded-full bg-mango-500 px-1.5 py-0.5 font-bold text-[10px] text-black leading-none">
                       {idUnsavedCount}
                     </span>
                   )}
@@ -317,6 +320,7 @@ export const TaskMap = () => {
         zoomBindings={{ zoomIn: MAP_BINDINGS.zoomIn, zoomOut: MAP_BINDINGS.zoomOut }}
         showZoom={true}
         showLayers={true}
+        recommendedStyle={imageryStyle}
         customButtons={mapControlButtons}
         settings={<TaskMapSettings />}
         settingsModified={settingsModified}

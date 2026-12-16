@@ -14,8 +14,8 @@ import {
 } from '@/components/ui/DropdownMenu'
 import { KbdBinding } from '@/components/ui/Kbd'
 import { useAuthContext } from '@/contexts/AuthContext'
-import { editorOptions } from '@/data/account.json'
 import { useIntl } from '@/i18n'
+import { EDITOR, EDITOR_LABELS, EDITOR_NAMES, EDITORS } from '@/lib/editors'
 import { logger } from '@/lib/logger'
 import type { Task } from '@/types/Task'
 import { EDITOR_BINDINGS } from '../useTaskShortcuts'
@@ -24,9 +24,6 @@ import { useEditorLaunch } from './useEditorLaunch'
 interface EditorButtonProps {
   task: Task
 }
-
-/** Every editor except the "None" placeholder, which is a settings-only choice. */
-const selectableEditors = editorOptions.filter((option) => option.value !== -1)
 
 export const EditorButton = ({ task }: EditorButtonProps) => {
   const { t } = useIntl()
@@ -42,14 +39,9 @@ export const EditorButton = ({ task }: EditorButtonProps) => {
     unavailableReason,
   } = useEditorLaunch(task)
 
-  const currentEditorOption =
-    selectableEditors.find((opt) => opt.value === primaryEditor) || selectableEditors[0] // Default to iD
-
   // The primary button opens embedded iD for a tag fix, so it must say so
   // rather than advertising the mapper's usual editor.
-  const primaryEditorLabel = isTagFix
-    ? t({ id: 'taskEditPage.taskMap.editInIdShort', defaultMessage: 'Edit in iD' })
-    : currentEditorOption.label
+  const shownEditor = isTagFix ? EDITOR.id : primaryEditor
 
   const handleSetDefaultEditor = async (editorValue: number) => {
     if (editorValue === defaultEditor || !user?.id) {
@@ -90,31 +82,18 @@ export const EditorButton = ({ task }: EditorButtonProps) => {
     }
   }
 
-  // Get short label for mobile
-  const getShortLabel = (label: string) => {
-    if (label.includes('iD'))
-      return t({ id: 'taskEditPage.taskActions.editorButton.short.id', defaultMessage: 'iD' })
-    if (label.includes('JOSM')) {
-      if (label.includes('new layer'))
-        return t({
-          id: 'taskEditPage.taskActions.editorButton.short.josmLayer',
-          defaultMessage: 'JOSM Layer',
-        })
-      if (label.includes('features'))
-        return t({
-          id: 'taskEditPage.taskActions.editorButton.short.josmFeatures',
-          defaultMessage: 'JOSM Features',
-        })
-      return t({ id: 'taskEditPage.taskActions.editorButton.short.josm', defaultMessage: 'JOSM' })
-    }
-    if (label.includes('level0'))
+  const shortLabel = (editor: number) => {
+    if (editor === EDITOR.josmLayer)
       return t({
-        id: 'taskEditPage.taskActions.editorButton.short.level0',
-        defaultMessage: 'Level0',
+        id: 'taskEditPage.taskActions.editorButton.short.josmLayer',
+        defaultMessage: 'JOSM Layer',
       })
-    if (label.includes('Rapid'))
-      return t({ id: 'taskEditPage.taskActions.editorButton.short.rapid', defaultMessage: 'Rapid' })
-    return label
+    if (editor === EDITOR.josmFeatures)
+      return t({
+        id: 'taskEditPage.taskActions.editorButton.short.josmFeatures',
+        defaultMessage: 'JOSM Features',
+      })
+    return EDITOR_NAMES[editor]
   }
 
   const busy = isSaving || updateEditorMutation.isPending
@@ -132,12 +111,12 @@ export const EditorButton = ({ task }: EditorButtonProps) => {
               id: 'taskEditPage.taskActions.editorButton.openTaskIn',
               defaultMessage: 'Open task in {editor}',
             },
-            { editor: primaryEditorLabel }
+            { editor: EDITOR_NAMES[shownEditor] }
           )}
           disabled={busy}
         >
-          <span className="hidden sm:inline">{primaryEditorLabel}</span>
-          <span className="sm:hidden">{getShortLabel(primaryEditorLabel)}</span>
+          <span className="hidden sm:inline">{t(EDITOR_LABELS[shownEditor])}</span>
+          <span className="sm:hidden">{shortLabel(shownEditor)}</span>
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -164,11 +143,11 @@ export const EditorButton = ({ task }: EditorButtonProps) => {
                 defaultMessage: 'Open this task in:',
               })}
             </DropdownMenuLabel>
-            {selectableEditors.map((option) => {
-              const reason = unavailableReason(option.value)
+            {EDITORS.map((editor) => {
+              const reason = unavailableReason(editor)
               return (
                 <DisabledTooltip
-                  key={`open-${option.value}`}
+                  key={`open-${editor}`}
                   show={!!reason}
                   message={reason ?? ''}
                   className="flex w-full"
@@ -176,13 +155,11 @@ export const EditorButton = ({ task }: EditorButtonProps) => {
                 >
                   <DropdownMenuItem
                     className="w-full"
-                    onClick={() => openEditor(option.value)}
+                    onClick={() => openEditor(editor)}
                     disabled={busy || !!reason}
                   >
-                    <span className="flex-1">{option.label}</span>
-                    {EDITOR_BINDINGS[option.value] && (
-                      <KbdBinding binding={EDITOR_BINDINGS[option.value]} />
-                    )}
+                    <span className="flex-1">{t(EDITOR_LABELS[editor])}</span>
+                    {EDITOR_BINDINGS[editor] && <KbdBinding binding={EDITOR_BINDINGS[editor]} />}
                   </DropdownMenuItem>
                 </DisabledTooltip>
               )
@@ -194,15 +171,15 @@ export const EditorButton = ({ task }: EditorButtonProps) => {
                 defaultMessage: 'Set Default Editor:',
               })}
             </DropdownMenuLabel>
-            {selectableEditors.map((option) => (
+            {EDITORS.map((editor) => (
               <DropdownMenuItem
-                key={`default-${option.value}`}
-                onClick={() => handleSetDefaultEditor(option.value)}
-                className={option.value === defaultEditor ? 'bg-muted font-medium' : ''}
+                key={`default-${editor}`}
+                onClick={() => handleSetDefaultEditor(editor)}
+                className={editor === defaultEditor ? 'bg-muted font-medium' : ''}
                 disabled={busy}
               >
-                <span className="mr-2">{option.value === defaultEditor ? '✓' : ' '}</span>
-                {option.label}
+                <span className="mr-2">{editor === defaultEditor ? '✓' : ' '}</span>
+                {t(EDITOR_LABELS[editor])}
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>

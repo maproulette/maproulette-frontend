@@ -1,13 +1,14 @@
 import { Link } from '@tanstack/react-router'
+import type { ChallengeV3 } from '@/api/challenge'
 import { Button } from '@/components/ui/Button'
 import { FormSection } from '@/components/ui/FormSection'
 import { Textarea } from '@/components/ui/Textarea'
 import type { NewChallengeTasks } from '@/contexts/ChallengeFormContext'
 import { useIntl } from '@/i18n'
-import type { Challenge } from '@/types/Challenge'
+import { OVERPASS_QUERY_KEY } from '@/lib/challengeV3'
 
 interface TaskDataSectionProps {
-  challenge?: Challenge
+  challenge?: ChallengeV3
   newTasks?: NewChallengeTasks | null
 }
 
@@ -39,17 +40,17 @@ export const TaskDataSection = ({ challenge, newTasks }: TaskDataSectionProps) =
                   defaultMessage:
                     '{count, plural, one {# feature} other {# features}} from {name}.',
                 },
-                { count: newTasks.featureCount, name: newTasks.file.name }
+                { count: newTasks.features.length, name: newTasks.file.name }
               )}
         </p>
       )}
 
       {challenge && (
         <div className="space-y-3">
-          {challenge.overpassQL ? (
+          {challenge.metadata[OVERPASS_QUERY_KEY] ? (
             <Textarea
               readOnly
-              value={challenge.overpassQL}
+              value={challenge.metadata[OVERPASS_QUERY_KEY]}
               aria-label={t({
                 id: 'manageChallengeNew.challengeForm.overpassQueryReadOnlyLabel',
                 defaultMessage: 'Overpass query',

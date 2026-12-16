@@ -1,15 +1,18 @@
-import { useLoaderData } from '@tanstack/react-router'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { createContext, type ReactNode, useContext, useMemo } from 'react'
-import type { Challenge } from '@/types/Challenge'
+import { type ChallengeV3, challengeV3Options } from '@/api/challenge'
+import { useTaskContext } from './TaskContext'
 
 type ChallengeContextType = {
-  challenge: Challenge
+  challenge: ChallengeV3
 }
 
 const ChallengeContext = createContext<ChallengeContextType | undefined>(undefined)
 
 export const ChallengeProvider = ({ children }: { children: ReactNode }) => {
-  const { challenge } = useLoaderData({ from: '/_app/tasks/$taskId/' })
+  const { task } = useTaskContext()
+  // the route loader has already fetched it, so this doesn't suspend
+  const { data: challenge } = useSuspenseQuery(challengeV3Options(task.parent))
 
   // Reason: context value must be stable to prevent all consumers from re-rendering
   const value = useMemo(() => ({ challenge }), [challenge])

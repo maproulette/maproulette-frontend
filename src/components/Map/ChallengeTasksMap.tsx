@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query'
 import { Maximize2 } from 'lucide-react'
 import type { StyleSpecification } from 'maplibre-gl'
 import { type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
@@ -5,6 +6,7 @@ import { createPortal } from 'react-dom'
 import type { MapRef } from 'react-map-gl/maplibre'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { DirectionsSetting, useDirectionsToggle } from '@/components/Map/directions'
+import { imageryStyleOptions } from '@/components/Map/imagery'
 import { MapControls } from '@/components/Map/MapControls'
 import { MapGL } from '@/components/Map/MapGL'
 import { MapSettingsSection } from '@/components/Map/MapSettings'
@@ -32,6 +34,9 @@ const BOUNDS_DEBOUNCE_MS = 400
 interface ChallengeTasksMapProps {
   markers: TaskMarker[]
   isLoading: boolean
+  prioritized: boolean
+  /** The challenge's imagery, offered as recommended in the Map style control. */
+  imagery?: string | null
   mapStyle?: StyleSpecification
   hash?: boolean
   fitDuration?: number
@@ -49,6 +54,8 @@ interface ChallengeTasksMapProps {
 export const ChallengeTasksMap = ({
   markers,
   isLoading,
+  prioritized,
+  imagery = null,
   mapStyle,
   hash = false,
   fitDuration = 0,
@@ -67,6 +74,10 @@ export const ChallengeTasksMap = ({
   const [mapLoaded, setMapLoaded] = useState(false)
   const [cluster, setCluster] = useClustering(markers.length)
   const [fallbackStyle] = useState(getCurrentMapStyle)
+  const { data: recommendedStyle } = useQuery({
+    ...imageryStyleOptions(imagery),
+    enabled: imagery !== null,
+  })
   const { showDirections, setShowDirections } = useDirectionsToggle(mapLoaded)
   const { portalTarget } = useDrawerPortal()
 
@@ -133,7 +144,7 @@ export const ChallengeTasksMap = ({
 
       {showLegend && (
         <div className="absolute bottom-2 left-2 z-10 flex items-end gap-2">
-          <StatusLegend />
+          <StatusLegend showPriority={prioritized} />
           <ScaleBar mapRef={mapRef} mapLoaded={mapLoaded} />
         </div>
       )}
@@ -145,6 +156,7 @@ export const ChallengeTasksMap = ({
         mapLoaded={mapLoaded}
         showZoom
         showLayers
+        recommendedStyle={recommendedStyle}
         settings={
           <>
             {settings}

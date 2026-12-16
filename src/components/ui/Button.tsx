@@ -10,13 +10,13 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-primary text-primary-fg hover:bg-primary-hover',
-        destructive: 'bg-danger text-white hover:bg-danger/90 dark:text-steel-950',
+        destructive: 'bg-danger text-white hover:bg-danger/90 dark:text-black',
         outline: 'border border-line-strong bg-transparent hover:bg-muted',
         secondary: 'bg-muted text-fg hover:bg-muted/80',
         ghost: 'hover:bg-muted hover:text-fg',
         link: 'link',
         success: 'bg-accent text-accent-fg hover:bg-accent/90',
-        warning: 'bg-mango-400 text-steel-950 hover:bg-mango-300',
+        warning: 'bg-mango-400 text-black hover:bg-mango-300',
       },
       size: {
         default: 'h-9 px-4 py-2 has-[>svg]:px-3',
