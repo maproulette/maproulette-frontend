@@ -37,9 +37,9 @@ export interface PlaceDetail {
   geojson?: Geometry
 }
 
-export interface ReverseGeocodeResult {
+export interface ReverseGeocodeResult extends Partial<PlaceSuggestion> {
   address?: Record<string, string>
-  display_name?: string
+  error?: string
 }
 
 const fetchJSON = async <T>(path: string, params: Record<string, string>, signal?: AbortSignal) => {
@@ -66,8 +66,8 @@ const searchWithGeometry = (query: string, signal?: AbortSignal) =>
 
 /**
  * Places matching the query that are areas, since only an area can bound an
- * Overpass search. Nominatim can't filter by geometry type, so
- * this asks for (heavily simplified) geometries and filters them here.
+ * Overpass search. Nominatim can't filter by geometry type, so this asks for
+ * (heavily simplified) geometries and filters them here.
  */
 export const searchAreas = async (
   query: string,
@@ -99,19 +99,15 @@ export const searchPlaces = async (
 ): Promise<PlaceSuggestion[]> => {
   const coordinates = parseCoordinates(query)
   if (coordinates) {
-    const place = await fetchJSON<Partial<PlaceSuggestion> & { error?: string }>(
-      '/reverse',
-      {
-        format: 'json',
-        zoom: String(SETTLEMENT_ZOOM),
-        lat: String(coordinates.latitude),
-        lon: String(coordinates.longitude),
-      },
+    const { error, place_id, display_name, ...place } = await reverseGeocode(
+      coordinates.latitude,
+      coordinates.longitude,
+      SETTLEMENT_ZOOM,
       signal
     )
-    return place.error || place.place_id === undefined || place.display_name === undefined
+    return error || place_id === undefined || display_name === undefined
       ? []
-      : [{ ...place, place_id: place.place_id, display_name: place.display_name }]
+      : [{ ...place, place_id, display_name }]
   }
 
   const places = await searchWithGeometry(query, signal)
