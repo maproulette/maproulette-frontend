@@ -1,6 +1,11 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it } from 'vitest'
-import { chosenExploreView, restoredExploreView, saveExploreView } from './exploreMapHash'
+import {
+  chosenExploreView,
+  linkedExploreView,
+  restoredExploreView,
+  saveExploreView,
+} from './exploreMapHash'
 
 describe('chosenExploreView', () => {
   it('carries a view the user moved the map to', () => {
@@ -16,6 +21,19 @@ describe('chosenExploreView', () => {
     expect(chosenExploreView('')).toBeUndefined()
     expect(chosenExploreView('comments')).toBeUndefined()
   })
+})
+
+describe('linkedExploreView', () => {
+  it('carries the view when the list is limited to the map', () => {
+    expect(linkedExploreView('#11.5/6.4889/124.2166', 'grid-map')).toBe('11.5/6.4889/124.2166')
+  })
+
+  it.each(['grid', 'list'] as const)(
+    'leaves out the view in the %s layout, where the list is not limited to the map',
+    (viewMode) => {
+      expect(linkedExploreView('#11.5/6.4889/124.2166', viewMode)).toBeUndefined()
+    }
+  )
 })
 
 describe('restoredExploreView', () => {
