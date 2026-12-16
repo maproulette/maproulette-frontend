@@ -1,10 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
-import turfBbox from '@turf/bbox'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { challengeOptions, useLastUploadError, useUpdateChallenge } from '@/api/challenge'
+import {
+  type ChallengeV3,
+  challengeV3Options,
+  useLastUploadError,
+  usePatchChallenge,
+} from '@/api/challenge'
 import { OverpassWorkbench } from '@/components/Pages/ManagementPages/OverpassWorkbench'
 import type { LngLatBounds } from '@/components/Pages/ManagementPages/OverpassWorkbench/ResultsMap'
+import { fromSavedArea } from '@/components/Pages/ManagementPages/OverpassWorkbench/searchArea'
 import { DocsLink } from '@/components/shared/DocsLink'
 import { FormCard, FormHeader, ManageFormLayout } from '@/components/shared/ManageFormLayout'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/Alert'
@@ -13,9 +18,16 @@ import { Spinner } from '@/components/ui/Spinner'
 import { useSetPageTitle } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
 import { getErrorMessage } from '@/lib/apiError'
+import {
+  mergeMetadata,
+  metadataFits,
+  OVERPASS_AREA_KEY,
+  OVERPASS_QUERY_KEY,
+  REMOTE_GEOJSON_URL_KEY,
+} from '@/lib/challengeV3'
+import { overpassMetadata, parseSavedArea, queryTooLong, type SavedArea } from '@/lib/overpassArea'
 import type { TaskFeature } from '@/lib/overpassTasks'
-import { encodeTasks, taskUploadBody } from '@/lib/taskFile'
-import type { Challenge } from '@/types/Challenge'
+import { encodeTasks, setsPriorities, taskUploadBody } from '@/lib/taskFile'
 import { TaskFilePicker, useFilePicker, useFilePreview } from './TaskFilePicker'
 import { UploadError } from './UploadError'
 import { useTaskUpload } from './useTaskUpload'
@@ -23,7 +35,7 @@ import { useTaskUpload } from './useTaskUpload'
 /** Replaces a challenge's tasks, from its Overpass query or a new GeoJSON file. */
 export const ManageChallengeTasks = ({ challengeId }: { challengeId: number }) => {
   const { t } = useIntl()
-  const { data: challenge, isLoading, isError } = useQuery(challengeOptions(challengeId))
+  const { data: challenge, isLoading, isError } = useQuery(challengeV3Options(challengeId))
   useSetPageTitle(challenge?.name ?? null)
 
   if (isLoading) {
@@ -43,7 +55,7 @@ export const ManageChallengeTasks = ({ challengeId }: { challengeId: number }) =
 
   return (
     <ManageFormLayout>
-      {challenge.overpassQL ? (
+      {challenge.metadata[OVERPASS_QUERY_KEY] ? (
         <OverpassTasks challenge={challenge} />
       ) : (
         <FileTasks challenge={challenge} />
@@ -52,7 +64,7 @@ export const ManageChallengeTasks = ({ challengeId }: { challengeId: number }) =
   )
 }
 
-const useHeading = (challenge: Challenge) => {
+const useHeading = (challenge: ChallengeV3) => {
   const { t } = useIntl()
   return {
     title: t({
@@ -65,27 +77,34 @@ const useHeading = (challenge: Challenge) => {
         id: 'challengeTasks.openCount',
         defaultMessage: '{count, plural, one {# open task} other {# open tasks}}',
       },
-      { count: challenge.completionMetrics.tasksRemaining }
+      { count: challenge.counts.open }
     ),
   }
 }
 
-const OverpassTasks = ({ challenge }: { challenge: Challenge }) => {
+const OverpassTasks = ({ challenge }: { challenge: ChallengeV3 }) => {
   const { t } = useIntl()
   const heading = useHeading(challenge)
   const { uploadTasks, openChallenge, isUploading } = useTaskUpload()
   const lastError = useLastUploadError(challenge.id)
-  const updateChallenge = useUpdateChallenge()
+  const patchChallenge = usePatchChallenge()
+  const savedQuery = challenge.metadata[OVERPASS_QUERY_KEY]
+  const savedArea = parseSavedArea(challenge.metadata[OVERPASS_AREA_KEY])
 
   // The query is saved after the upload, so a failed upload leaves it as it was.
-  const submit = async (query: string, tasks: TaskFeature[]) => {
+  const submit = async (query: string, area: SavedArea | null, tasks: TaskFeature[]) => {
+    const metadata = overpassMetadata(query, area)
+    const changed =
+      query !== savedQuery ||
+      metadata[OVERPASS_AREA_KEY] !== (challenge.metadata[OVERPASS_AREA_KEY] ?? null)
+    if (changed && !metadataFits(mergeMetadata(challenge.metadata, metadata))) {
+      toast.error(queryTooLong(t))
+      return
+    }
     if (!(await uploadTasks(challenge.id, await encodeTasks(tasks)))) return
-    if (query !== challenge.overpassQL) {
+    if (changed) {
       try {
-        await updateChallenge.mutateAsync({
-          challengeId: challenge.id,
-          updates: { overpassQL: query },
-        })
+        await patchChallenge.mutateAsync({ challengeId: challenge.id, patch: { metadata } })
       } catch (error) {
         toast.error(
           await getErrorMessage(
@@ -114,24 +133,29 @@ const OverpassTasks = ({ challenge }: { challenge: Challenge }) => {
           })}
         />
       }
-      initialQuery={challenge.overpassQL ?? ''}
-      initialBounds={
-        // The API spec types `bounding` as an opaque record, but it's GeoJSON
-        challenge.bounding
-          ? (turfBbox(challenge.bounding as unknown as GeoJSON.Geometry) as LngLatBounds)
-          : undefined
-      }
+      initialQuery={savedQuery}
+      initialArea={savedArea ? fromSavedArea(savedArea) : undefined}
+      // the spec types bbox as any length of array, but it's always four numbers
+      initialBounds={(challenge.bbox as LngLatBounds | null) ?? undefined}
       submitLabel={t({ id: 'common.updateTasks', defaultMessage: 'Update tasks' })}
-      isSubmitting={isUploading || updateChallenge.isPending}
+      isSubmitting={isUploading || patchChallenge.isPending}
       onSubmit={submit}
       cancelLabel={t({ id: 'common.cancel', defaultMessage: 'Cancel' })}
       onCancel={() => openChallenge(challenge.id)}
-      notice={lastError && <UploadError error={lastError} />}
+      notice={
+        (lastError || challenge.prioritized) && (
+          <>
+            {lastError && <UploadError error={lastError} />}
+            {challenge.prioritized && <PrioritiesNotice fromOverpass />}
+          </>
+        )
+      }
     />
   )
 }
 
-const FileTasks = ({ challenge }: { challenge: Challenge }) => {
+const FileTasks = ({ challenge }: { challenge: ChallengeV3 }) => {
+  const remoteUrl = challenge.metadata[REMOTE_GEOJSON_URL_KEY]
   const { t } = useIntl()
   const heading = useHeading(challenge)
   const { uploadTasks, openChallenge, isUploading } = useTaskUpload()
@@ -167,8 +191,9 @@ const FileTasks = ({ challenge }: { challenge: Challenge }) => {
     >
       <div className="absolute inset-0 flex min-h-0 flex-col gap-4">
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 py-1">
-          {challenge.remoteGeoJson && <RemoteSourceNotice url={challenge.remoteGeoJson} />}
+          {remoteUrl && <RemoteSourceNotice url={remoteUrl} />}
           {lastError && <UploadError error={lastError} />}
+          {challenge.prioritized && features && !setsPriorities(features) && <PrioritiesNotice />}
           {picker.input}
           <TaskFilePicker
             file={file}
@@ -194,6 +219,40 @@ const FileTasks = ({ challenge }: { challenge: Challenge }) => {
         </div>
       </div>
     </FormCard>
+  )
+}
+
+// An upload without mr:priority removes the challenge's priorities, which
+// authors who set them with v2's priority rules may not expect.
+const PrioritiesNotice = ({ fromOverpass = false }: { fromOverpass?: boolean }) => {
+  const { t } = useIntl()
+  return (
+    <Alert variant="warning">
+      <AlertTitle>
+        {t({
+          id: 'challengeTasks.priorities.title',
+          defaultMessage: 'This update will remove task priorities',
+        })}
+      </AlertTitle>
+      <AlertDescription>
+        <p>
+          {fromOverpass
+            ? t({
+                id: 'challengeTasks.priorities.overpass',
+                defaultMessage:
+                  "This challenge's tasks have priorities, but tasks built from an Overpass query don't. Updating will remove all priorities from existing tasks.",
+              })
+            : t(
+                {
+                  id: 'challengeTasks.priorities.file',
+                  defaultMessage:
+                    "This challenge's tasks have priorities, but this file doesn't set any. To keep them, give every feature an <code>mr:priority</code> property of <code>high</code>, <code>medium</code> or <code>low</code>.",
+                },
+                { code: (chunks) => <code className="font-mono">{chunks}</code> }
+              )}
+        </p>
+      </AlertDescription>
+    </Alert>
   )
 }
 

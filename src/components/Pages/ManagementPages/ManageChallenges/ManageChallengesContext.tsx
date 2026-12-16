@@ -1,195 +1,63 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { type ChallengeV3, challengeListInfiniteOptions } from '@/api/challenge'
 import {
-  challengeListingInfiniteOptions,
-  useArchiveChallenge,
-  useDeleteChallenge,
-  usePauseChallenge,
-  useUpdateChallenge,
-} from '@/api/challenge'
-import { managedProjectsOptions } from '@/api/project'
-import { useUpdateUserSettings } from '@/api/user'
-import {
-  buildPropertiesWithPinnedChallenges,
-  getPinnedChallengeIds,
-} from '@/components/Pages/ManagementPages/ManageProjects/pinnedProjects'
-import { useManageActionErrors } from '@/components/Pages/ManagementPages/shared/useManageActionErrors'
+  type PendingLifecycleAction,
+  usePatchChallengeState,
+} from '@/components/Pages/ManagementPages/shared/ChallengeLifecycle'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
-import { isSuperUser } from '@/lib/SuperAdminGuard'
-import type { ChallengeListing } from '@/types/Challenge'
+import { type ManageChallengesSearch, toListParams } from './filters'
 
 export interface ManageChallengesContextType {
-  // Data
-  challenges: ChallengeListing[]
+  challenges: ChallengeV3[]
   isLoading: boolean
-  pinnedChallengeIds: number[]
-
-  // Pagination
   isFetching: boolean
   hasNextPage: boolean
   loadMore: () => void
 
-  // Filters
-  searchQuery: string
-  setSearchQuery: (query: string) => void
-  onlyDiscoverable: boolean
-  setOnlyDiscoverable: (value: boolean) => void
-  onlyArchived: boolean
-  setOnlyArchived: (value: boolean) => void
-  onlyOwned: boolean
-  setOnlyOwned: (value: boolean) => void
-  onlyPinned: boolean
-  setOnlyPinned: (value: boolean) => void
+  filters: ManageChallengesSearch
+  setFilters: (filters: Partial<ManageChallengesSearch>) => void
 
-  // Delete dialog
-  deleteChallengeId: number | null
-  setDeleteChallengeId: (id: number | null) => void
-  confirmDeleteChallenge: () => void
-
-  // Actions
-  toggleChallengePin: (challengeId: number) => void
-  toggleChallengeEnabled: (challenge: ChallengeListing) => void
-  togglePaused: (challenge: ChallengeListing) => void
-  archiveChallenge: (challenge: ChallengeListing) => void
+  pendingAction: PendingLifecycleAction | null
+  setPendingAction: (pending: PendingLifecycleAction | null) => void
+  togglePaused: (challenge: ChallengeV3) => void
 }
-
-const PAGE_SIZE = 20
 
 const ManageChallengesContext = createContext<ManageChallengesContextType | undefined>(undefined)
 
 export const ManageChallengesProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useAuthContext()
+  const filters = useSearch({ from: '/_app/manage/challenges' })
+  const navigate = useNavigate({ from: '/manage/challenges' })
+  const [pendingAction, setPendingAction] = useState<PendingLifecycleAction | null>(null)
 
-  // Filter state
-  const [searchQuery, setSearchQuery] = useState('')
-  const [onlyDiscoverable, setOnlyDiscoverable] = useState(false)
-  const [onlyArchived, setOnlyArchived] = useState(false)
-  const [onlyOwned, setOnlyOwned] = useState(false)
-  const [onlyPinned, setOnlyPinned] = useState(false)
-  const [deleteChallengeId, setDeleteChallengeId] = useState<number | null>(null)
-
-  // API queries
-  const debouncedSearchQuery = useDebouncedValue(searchQuery)
-  const superUser = isSuperUser(user)
-  const { data: managedProjects, isLoading: isLoadingProjects } = useQuery({
-    ...managedProjectsOptions({ limit: -1 }),
-    enabled: !!user && !superUser,
-  })
-  const managedProjectIds = useMemo(
-    () => managedProjects?.map((p) => p.id).filter((id): id is number => id != null) ?? [],
-    [managedProjects]
+  const setFilters = useCallback(
+    (next: Partial<ManageChallengesSearch>) =>
+      void navigate({ search: (prev) => ({ ...prev, ...next }), replace: true }),
+    [navigate]
   )
-  const pinnedChallengeIds = useMemo(() => getPinnedChallengeIds(user), [user])
-  const canList =
-    !!user &&
-    (superUser || managedProjectIds.length > 0) &&
-    (!onlyPinned || pinnedChallengeIds.length > 0)
-  const {
-    data,
-    isLoading: isLoadingChallenges,
-    isFetching,
-    hasNextPage,
-    fetchNextPage,
-  } = useInfiniteQuery({
-    ...challengeListingInfiniteOptions(
-      superUser ? [] : managedProjectIds,
-      {
-        searchString: debouncedSearchQuery,
-        onlyEnabled: onlyDiscoverable,
-        onlyArchived,
-        onlyOwned,
-        challengeIds: onlyPinned ? pinnedChallengeIds.join(',') : '',
-      },
-      PAGE_SIZE
-    ),
-    enabled: canList,
+
+  const debouncedQuery = useDebouncedValue(filters.q)
+  const { data, isLoading, isFetching, hasNextPage, fetchNextPage } = useInfiniteQuery({
+    ...challengeListInfiniteOptions(toListParams({ ...filters, q: debouncedQuery })),
+    enabled: !!user,
+    throwOnError: true,
   })
-  const challenges = useMemo(() => (canList ? (data?.pages.flat() ?? []) : []), [canList, data])
-  const isLoading = (!superUser && isLoadingProjects) || isLoadingChallenges
+  const challenges = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data])
 
   const loadMore = useCallback(() => {
     void fetchNextPage()
   }, [fetchNextPage])
 
-  // Mutations
-  const updateSettingsMutation = useUpdateUserSettings()
-  const deleteChallengeMutation = useDeleteChallenge()
-  const archiveChallengeMutation = useArchiveChallenge()
-  const pauseChallengeMutation = usePauseChallenge()
-  const updateChallengeMutation = useUpdateChallenge()
-  const actionErrors = useManageActionErrors()
-
-  // All useCallback hooks below are stored in the context value — stable references
-  // prevent all context consumers from re-rendering on every provider render.
-  const toggleChallengePin = useCallback(
-    (challengeId: number) => {
-      if (!user?.id) return
-      const next = pinnedChallengeIds.includes(challengeId)
-        ? pinnedChallengeIds.filter((id) => id !== challengeId)
-        : [...pinnedChallengeIds, challengeId]
-      const properties = buildPropertiesWithPinnedChallenges(user, next)
-      updateSettingsMutation.mutate({
-        userId: user.id,
-        settings: user.settings ?? {},
-        properties,
-      })
-    },
-    [user, pinnedChallengeIds, updateSettingsMutation]
-  )
-
-  const confirmDeleteChallenge = useCallback(() => {
-    if (deleteChallengeId == null) return
-    deleteChallengeMutation.mutate(deleteChallengeId, {
-      onSettled: () => setDeleteChallengeId(null),
-      onError: actionErrors.challengeDelete,
-    })
-  }, [deleteChallengeId, deleteChallengeMutation, actionErrors])
-
-  const toggleChallengeEnabled = useCallback(
-    (challenge: ChallengeListing) => {
-      if (challenge.id == null) return
-      updateChallengeMutation.mutate(
-        {
-          challengeId: challenge.id,
-          updates: { enabled: !(challenge.enabled ?? false) },
-        },
-        { onError: actionErrors.challengeSave }
-      )
-    },
-    [updateChallengeMutation, actionErrors]
-  )
-
-  const archiveChallenge = useCallback(
-    (challenge: ChallengeListing) => {
-      if (challenge.id == null) return
-      archiveChallengeMutation.mutate(
-        {
-          challengeId: challenge.id,
-          isArchived: !(challenge.isArchived ?? false),
-        },
-        { onError: actionErrors.challengeArchive }
-      )
-    },
-    [archiveChallengeMutation, actionErrors]
-  )
-
+  const patchState = usePatchChallengeState()
   const togglePaused = useCallback(
-    (challenge: ChallengeListing) => {
-      if (challenge.id == null) return
-      pauseChallengeMutation.mutate(
-        {
-          challengeId: challenge.id,
-          paused: !(challenge.paused ?? false),
-        },
-        { onError: actionErrors.challengeSave }
-      )
-    },
-    [pauseChallengeMutation, actionErrors]
+    (challenge: ChallengeV3) => patchState(challenge, { paused: !challenge.paused }),
+    [patchState]
   )
 
-  // Reason: context value must be stable to prevent all consumers from re-rendering
   const value = useMemo<ManageChallengesContextType>(
     () => ({
       challenges,
@@ -197,24 +65,11 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
       isFetching,
       hasNextPage,
       loadMore,
-      pinnedChallengeIds,
-      searchQuery,
-      setSearchQuery,
-      onlyDiscoverable,
-      setOnlyDiscoverable,
-      onlyArchived,
-      setOnlyArchived,
-      onlyOwned,
-      setOnlyOwned,
-      onlyPinned,
-      setOnlyPinned,
-      deleteChallengeId,
-      setDeleteChallengeId,
-      confirmDeleteChallenge,
-      toggleChallengePin,
-      toggleChallengeEnabled,
+      filters,
+      setFilters,
+      pendingAction,
+      setPendingAction,
       togglePaused,
-      archiveChallenge,
     }),
     [
       challenges,
@@ -222,18 +77,10 @@ export const ManageChallengesProvider = ({ children }: { children: ReactNode }) 
       isFetching,
       hasNextPage,
       loadMore,
-      pinnedChallengeIds,
-      searchQuery,
-      onlyDiscoverable,
-      onlyArchived,
-      onlyOwned,
-      onlyPinned,
-      deleteChallengeId,
-      confirmDeleteChallenge,
-      toggleChallengePin,
-      toggleChallengeEnabled,
+      filters,
+      setFilters,
+      pendingAction,
       togglePaused,
-      archiveChallenge,
     ]
   )
 

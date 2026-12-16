@@ -1,3 +1,5 @@
+import { queryOptions } from '@tanstack/react-query'
+
 const NOMINATIM_BASE_URL =
   window.env.VITE_NOMINATIM_BASE_URL || 'https://nominatim.openstreetmap.org'
 
@@ -85,6 +87,19 @@ export const lookupPlace = async (
   )
   return places[0] ?? null
 }
+
+/** A way's or relation's outline, or null if Nominatim's geometry for it isn't an area. */
+export const placeOutlineOptions = (place: { type: 'way' | 'relation'; id: number } | undefined) =>
+  queryOptions({
+    queryKey: ['nominatim', 'outline', place?.type, place?.id],
+    queryFn: async ({ signal }) => {
+      if (!place) throw new Error('No place to look up')
+      const detail = await lookupPlace(`${place.type === 'way' ? 'W' : 'R'}${place.id}`, signal)
+      return isAreaGeometry(detail?.geojson) ? detail.geojson : null
+    },
+    enabled: !!place,
+    staleTime: Number.POSITIVE_INFINITY,
+  })
 
 export const reverseGeocode = (
   latitude: number,

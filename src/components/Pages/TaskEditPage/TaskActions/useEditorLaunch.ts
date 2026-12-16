@@ -1,9 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import bbox from '@turf/bbox'
 import { useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 import { tasksOptions } from '@/api/task'
 import { attachmentDataUrl, changeFileUrl } from '@/api/urls'
+import { imageryCatalogOptions } from '@/components/Map/imagery'
 import { useEditorContext } from '@/components/Pages/TaskEditPage/contexts/EditorContext'
 import { useOptionalTaskEditMapContext } from '@/components/Pages/TaskEditPage/TaskMap/TaskEditMapContext'
 import {
@@ -11,7 +12,6 @@ import {
   parseOsmFeaturesFromTask,
 } from '@/components/TaskInfoPanel/taskUtils/osmUtils'
 import { useAuthContext } from '@/contexts/AuthContext'
-import { editorOptions } from '@/data/account.json'
 import { josmNoResponseMessage } from '@/hooks/useJosmShortCodes'
 import { useIntl } from '@/i18n'
 import { buildChangesetComment } from '@/lib/changesetComment'
@@ -21,12 +21,8 @@ import {
   isTagFixTask,
   josmChangeFileImportUrl,
 } from '@/lib/cooperativeWork'
-import {
-  editorBackgroundParam,
-  editorImageryForStyle,
-  josmImageryCommand,
-} from '@/lib/editorImagery'
-import { EDITOR } from '@/lib/editors'
+import { editorBackground, josmImageryCommand, josmNeedsCatalog } from '@/lib/editorImagery'
+import { EDITOR, EDITOR_NAMES, preferredEditor } from '@/lib/editors'
 import { openEditorWindow } from '@/lib/editorWindow'
 import { JOSM_HOST, sendJosmCommands } from '@/lib/josmRemoteControl'
 import { logger } from '@/lib/logger'
@@ -35,6 +31,7 @@ import type { Bbox2D } from '@/types/Map'
 import type { Task } from '@/types/Task'
 import { useChallengeContext } from '../contexts/ChallengeContext'
 import { useTaskBundleContext } from '../contexts/TaskBundleContext'
+import { useEditorImagery } from '../useEditorImagery'
 
 const idEditorUrl = window.env.VITE_ID_EDITOR_SERVER_URL || 'https://www.openstreetmap.org/edit'
 const rapidEditorUrl = window.env.VITE_RAPID_EDITOR_SERVER_URL || 'https://rapideditor.org/edit'
@@ -68,14 +65,15 @@ export const useEditorLaunch = (task: Task) => {
   const bundledTaskIds = (activeBundle?.taskIds ?? []).filter((id) => id !== task.id)
   const { data: bundledTasks } = useQuery(tasksOptions(bundledTaskIds))
   const { openIdEditor } = useEditorContext()
+  const queryClient = useQueryClient()
+  const currentEditorImagery = useEditorImagery()
   const taskMap = useOptionalTaskEditMapContext()
   const taskMapRef = useRef(taskMap)
   taskMapRef.current = taskMap
   const isTagFix = isTagFixTask(task)
   const isChangeFile = isChangeFileTask(task)
 
-  // Get current default editor (default to iD if not set)
-  const defaultEditor = user?.settings?.defaultEditor ?? EDITOR.id
+  const defaultEditor = preferredEditor(user?.settings?.defaultEditor)
 
   const openEditor = useCallback(
     (editorValue: number) => {
@@ -88,13 +86,10 @@ export const useEditorLaunch = (task: Task) => {
           mapView || tasks.length > 1 ? bboxCenter(taskBounds) : task.location.coordinates
         const zoom = mapView ? mapView.mapZoom + 1 : DEFAULT_EDITOR_ZOOM
         const mapHash = `map=${zoom.toFixed(2)}/${lat.toFixed(5)}/${lng.toFixed(5)}`
-        const presets = challenge?.presets?.length
-          ? `presets=${encodeURIComponent(challenge.presets.join(','))}`
-          : null
-        const imagery = editorImageryForStyle(mapView?.mapRef.current?.getMap().getStyle())
+        const imagery = currentEditorImagery()
 
         const checkinComment = buildChangesetComment(challenge, task)
-        const checkinSource = challenge?.checkinSource ?? ''
+        const checkinSource = challenge.changeset_source ?? ''
         const layerName = activeBundle
           ? `MR Bundle ${task.id} (${tasks.length} tasks)`
           : `MR Task ${task.id}`
@@ -117,8 +112,8 @@ export const useEditorLaunch = (task: Task) => {
             const hashParts = [mapHash]
             if (checkinComment) hashParts.push(`comment=${encodeURIComponent(checkinComment)}`)
             if (checkinSource) hashParts.push(`source=${encodeURIComponent(checkinSource)}`)
-            if (imagery) hashParts.push(editorBackgroundParam(imagery))
-            if (presets) hashParts.push(presets)
+            if (imagery)
+              hashParts.push(`background=${encodeURIComponent(editorBackground(imagery))}`)
             const query = selectionParts.length ? `&${selectionParts.join('&')}` : ''
             editorUrl = `${idEditorUrl}?editor=id${query}#${hashParts.join('&')}`
             break
@@ -218,11 +213,8 @@ export const useEditorLaunch = (task: Task) => {
             if (selection) parts.push(`id=${selection}`)
             if (checkinComment) parts.push(`comment=${encodeURIComponent(checkinComment)}`)
             if (checkinSource) parts.push(`source=${encodeURIComponent(checkinSource)}`)
-            if (imagery) parts.push(editorBackgroundParam(imagery))
-            if (presets) parts.push(presets)
+            if (imagery) parts.push(`background=${encodeURIComponent(editorBackground(imagery))}`)
             parts.push(mapHash)
-            if (challenge?.datasetUrl)
-              parts.push(`data=${encodeURIComponent(challenge.datasetUrl)}`)
             editorUrl = `${rapidEditorUrl}#${parts.join('&')}`
             break
           }
@@ -234,12 +226,7 @@ export const useEditorLaunch = (task: Task) => {
           }
         }
 
-        const editorLabel =
-          editorOptions.find((opt) => opt.value === editorValue)?.label ||
-          t({
-            id: 'taskEditPage.taskActions.editorButton.editorFallback',
-            defaultMessage: 'editor',
-          })
+        const editorName = EDITOR_NAMES[editorValue] ?? EDITOR_NAMES[EDITOR.id]
         const notifyOpened = () =>
           toast.success(
             t(
@@ -247,34 +234,53 @@ export const useEditorLaunch = (task: Task) => {
                 id: 'taskEditPage.taskActions.editorButton.openingTaskIn',
                 defaultMessage: 'Opening task in {editor}',
               },
-              { editor: editorLabel }
+              { editor: editorName }
             )
           )
 
         if (josmCommands.length > 0) {
-          if (imagery) josmCommands.push(josmImageryCommand(JOSM_HOST, imagery))
           const toastId = toast.loading(
             t(
               {
                 id: 'taskEditPage.taskActions.editorButton.sendingTaskTo',
                 defaultMessage: 'Sending task to {editor}...',
               },
-              { editor: editorLabel }
+              { editor: editorName }
             )
           )
-          void sendJosmCommands(josmCommands).then((opened) => {
-            if (opened) {
-              toast.success(
+          const withImagery = async () => {
+            if (!imagery) return josmCommands
+            const catalog = josmNeedsCatalog(imagery)
+              ? await queryClient.fetchQuery(imageryCatalogOptions())
+              : []
+            const command = josmImageryCommand(JOSM_HOST, imagery, catalog)
+            return command ? [...josmCommands, command] : josmCommands
+          }
+          void withImagery()
+            .then(sendJosmCommands)
+            .then((opened) => {
+              if (opened) {
+                toast.success(
+                  t({
+                    id: 'taskEditPage.taskActions.editorButton.checkJosm',
+                    defaultMessage: 'Task sent to JOSM. Check your JOSM editor.',
+                  }),
+                  { id: toastId }
+                )
+              } else {
+                toast.error(t(josmNoResponseMessage), { id: toastId })
+              }
+            })
+            .catch((error) => {
+              logger.error('Error sending the task to JOSM', { error })
+              toast.error(
                 t({
-                  id: 'taskEditPage.taskActions.editorButton.checkJosm',
-                  defaultMessage: 'Task sent to JOSM. Check your JOSM editor.',
+                  id: 'taskEditPage.taskActions.editorButton.openFailed',
+                  defaultMessage: 'Failed to open editor',
                 }),
                 { id: toastId }
               )
-            } else {
-              toast.error(t(josmNoResponseMessage), { id: toastId })
-            }
-          })
+            })
         } else if (editorUrl) {
           openEditorWindow(editorUrl)
           notifyOpened()
@@ -289,7 +295,16 @@ export const useEditorLaunch = (task: Task) => {
         )
       }
     },
-    [task, bundledTasks, challenge, activeBundle, isChangeFile, t]
+    [
+      task,
+      bundledTasks,
+      challenge,
+      activeBundle,
+      isChangeFile,
+      t,
+      queryClient,
+      currentEditorImagery,
+    ]
   )
 
   const unavailableReason = useCallback(
@@ -303,8 +318,7 @@ export const useEditorLaunch = (task: Task) => {
     [isChangeFile, t]
   )
 
-  const usualEditor = defaultEditor === -1 ? EDITOR.id : defaultEditor
-  const primaryEditor = unavailableReason(usualEditor) ? CHANGE_FILE_EDITORS[0] : usualEditor
+  const primaryEditor = unavailableReason(defaultEditor) ? CHANGE_FILE_EDITORS[0] : defaultEditor
 
   const openDefaultEditor = useCallback(() => {
     // A tag-fix challenge proposes tag changes that MapRoulette can only apply

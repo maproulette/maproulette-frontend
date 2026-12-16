@@ -26,7 +26,6 @@ export type GetAllUsersParams = operations['superadmin_get_all_users']['paramete
 
 /* Types From API */
 export type User = components['schemas']['org.maproulette.framework.model.User']
-export type PublicUser = components['schemas']['PublicUser']
 export type UserContribution =
   paths['/user/contributions']['get']['responses']['200']['content']['application/json'][number]
 

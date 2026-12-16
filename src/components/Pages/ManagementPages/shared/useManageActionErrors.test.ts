@@ -14,9 +14,6 @@ vi.mock('sonner', () => ({ toast: { error: vi.fn() } }))
 
 describe('useManageActionErrors', () => {
   it.each([
-    ['challengeDelete', 'Unable to delete challenge.'],
-    ['challengeArchive', 'Unable to update archive status'],
-    ['challengeSave', 'Unable to save your changes.'],
     ['projectSave', 'Unable to save your changes'],
     ['projectDelete', 'Unable to delete project.'],
   ] as const)('%s logs the error and shows "%s"', (action, message) => {

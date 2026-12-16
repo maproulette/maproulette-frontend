@@ -3,7 +3,6 @@ import { CircleAlert } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
-import { OwnerTeamSection } from '@/components/Pages/ManagementPages/shared/OwnerTeamSection'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { Form, FormField, formSubmitDisabled } from '@/components/ui/Form'
@@ -12,11 +11,10 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/Popover
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useChallengeFormContext } from '@/contexts/ChallengeFormContext'
 import { useIntl } from '@/i18n'
-import { getErrorMessage, isConflictError } from '@/lib/apiError'
+import { getErrorMessage } from '@/lib/apiError'
 import { flattenFieldErrors } from '@/lib/formErrors'
 import { logger } from '@/lib/logger'
 import { AgreementSection } from './AgreementSection'
-import { BasemapFields } from './BasemapFields'
 import { BasicInfoFields } from './BasicInfoFields'
 import { ChangesetFieldsSection } from './ChangesetFieldsSection'
 import {
@@ -24,6 +22,7 @@ import {
   type ChallengeFormValues,
   makeChallengeFormSchema,
 } from './challengeFormSchema'
+import { ImageryFields } from './ImageryFields'
 import { ProjectPickerField } from './ProjectPickerField'
 import { TaskDataSection } from './TaskDataSection'
 
@@ -92,19 +91,6 @@ export const ChallengeForm = () => {
           defaultMessage: 'Failed to save challenge. Please try again.',
         })
       )
-      if (isConflictError(error)) {
-        form.setError(
-          'name',
-          {
-            type: 'server',
-            message: t({
-              id: 'manageChallengeNew.challengeForm.nameTaken',
-              defaultMessage: 'A challenge with this name already exists in this project',
-            }),
-          },
-          { shouldFocus: true }
-        )
-      }
       form.setError('root.serverError', { type: 'server', message: errorMessage })
       toast.error(errorMessage)
       logger.error('Failed to save challenge', { error })
@@ -150,20 +136,7 @@ export const ChallengeForm = () => {
 
           <TaskDataSection challenge={challenge} newTasks={newTasks} />
 
-          <OwnerTeamSection
-            description={t({
-              id: 'manageChallengeNew.challengeForm.teamDescription',
-              defaultMessage:
-                "An optional team to own this challenge. Everyone who manages that team can edit it, and the team's image becomes the picture on its card.",
-            })}
-            noneAvailable={t({
-              id: 'manageChallengeNew.challengeForm.teamNoneAvailable',
-              defaultMessage:
-                "You don't manage any teams yet. Only a team's owners, admins and managers can give it a challenge.",
-            })}
-          />
-
-          <BasemapFields />
+          <ImageryFields challenge={challenge} newTasks={newTasks} />
 
           {!isEdit && <AgreementSection />}
         </FormSectionGroup>

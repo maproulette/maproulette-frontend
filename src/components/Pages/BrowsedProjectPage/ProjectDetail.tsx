@@ -4,7 +4,6 @@ import { Pencil, Share2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { projectChallengesOptions } from '@/api/project'
 import { useBrowsedProjectContext } from '@/components/Pages/BrowsedProjectPage/contexts/BrowsedProjectContext'
-import { StatusBadge } from '@/components/shared/StatusBadge'
 import { Button } from '@/components/ui/Button'
 import { Progress } from '@/components/ui/Progress'
 import { ScrollArea } from '@/components/ui/ScrollArea'
@@ -16,7 +15,7 @@ import { logger } from '@/lib/logger'
 
 export const ProjectDetail = () => {
   const { t, locale, formatNumber } = useIntl()
-  const { project } = useBrowsedProjectContext()
+  const { project, canManage } = useBrowsedProjectContext()
   const { data: challenges = [] } = useQuery(projectChallengesOptions(project.id))
 
   const remainingTasks = challenges.reduce(
@@ -90,8 +89,6 @@ export const ProjectDetail = () => {
           </h1>
 
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0 font-medium text-fg-muted text-xs">
-            <StatusBadge enabled={project.enabled || false} />
-            <span className="text-fg-subtle">•</span>
             <span className="whitespace-nowrap">
               {t({ id: 'common.idNumber', defaultMessage: 'ID {id}' }, { id: project.id ?? '' })}
             </span>
@@ -113,12 +110,14 @@ export const ProjectDetail = () => {
 
           {/* Action button row — mirrors browse challenge panel's pill row */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Button asChild variant="outline" size="sm" className="gap-1.5 rounded-full">
-              <Link to="/manage/project/$projectId" params={{ projectId: String(project.id) }}>
-                <Pencil className="size-4" />
-                {t({ id: 'common.manage', defaultMessage: 'Manage' })}
-              </Link>
-            </Button>
+            {canManage && (
+              <Button asChild variant="outline" size="sm" className="gap-1.5 rounded-full">
+                <Link to="/manage/project/$projectId" params={{ projectId: String(project.id) }}>
+                  <Pencil className="size-4" />
+                  {t({ id: 'common.manage', defaultMessage: 'Manage' })}
+                </Link>
+              </Button>
+            )}
             <Button
               variant="outline"
               size="sm"

@@ -1,8 +1,6 @@
-import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import {
   BookOpen,
-  FolderOpen,
   Layers,
   Map as MapIcon,
   MoreHorizontal,
@@ -13,7 +11,6 @@ import {
   X,
 } from 'lucide-react'
 import { useState } from 'react'
-import { projectOptions } from '@/api/project'
 import { TaskStatusDialog } from '@/components/Pages/ManagementPages/shared/TaskStatusDialog'
 import { useChallengeContext } from '@/components/Pages/TaskEditPage/contexts/ChallengeContext'
 import {
@@ -35,14 +32,11 @@ import { useIsDesktopLayoutContext } from '@/contexts/LayoutContext'
 import { useMapToggle } from '@/contexts/MapToggleContext'
 import { usePluginContext } from '@/contexts/PluginContext'
 import { useIntl } from '@/i18n'
-import { canManageChallenge } from '@/lib/challengePermissions'
+import { canManage } from '@/lib/challengeV3'
 import { getStatusLabel, STATUS_BAR_COLORS, STATUS_PILL_COLORS } from '@/lib/taskConstants'
 import { cn } from '@/lib/utils'
 import type { Task } from '@/types/Task'
-import {
-  challengeDescriptionText,
-  projectDescriptionText,
-} from './contexts/descriptionRecommendation'
+import { challengeDescriptionText } from './contexts/descriptionRecommendation'
 import { usePanelViewContext } from './contexts/PanelViewContext'
 import { DescriptionBreadcrumbButton } from './DescriptionBreadcrumbButton'
 import { EditorButton } from './TaskActions/EditorButton'
@@ -84,9 +78,8 @@ export const TaskInfoHeader = ({
   const isDesktop = useIsDesktopLayoutContext()
   const { setShowMap } = useMapToggle()
   const { challenge } = useChallengeContext()
-  const { isAuthenticated, user } = useAuthContext()
+  const { isAuthenticated } = useAuthContext()
   const { isTaskEditableByPlugins } = usePluginContext()
-  const { data: project } = useQuery(projectOptions(challenge?.parent))
   const { task: contextTask } = useTaskContext()
   const { showView } = usePanelViewContext()
   const { recommended, markDescriptionRead } = useDescriptionRecommendation()
@@ -94,7 +87,6 @@ export const TaskInfoHeader = ({
   const [statusOpen, setStatusOpen] = useState(false)
 
   const challengeDescription = challengeDescriptionText(challenge)
-  const projectDescription = projectDescriptionText(project)
 
   const status = task.status ?? 0
   const statusLabel =
@@ -105,7 +97,7 @@ export const TaskInfoHeader = ({
   // (including plugin-unlocked revision flows)
   const canEdit = isAuthenticated && isLocked && isEditable
   const canSkip = EDITABLE_STATUSES.includes(status)
-  const canManageTask = canManageChallenge(user, challenge)
+  const canManageTask = canManage(challenge)
 
   const showActionRow = showActions && canEdit
 
@@ -193,69 +185,38 @@ export const TaskInfoHeader = ({
           </div>
         </div>
 
-        {/* Project › Challenge breadcrumb, each with a button opening its description */}
-        {(challenge || project) && (
-          <div className="flex flex-wrap items-center gap-1.5 text-fg-muted text-xs leading-tight">
-            {project && (
-              <>
-                <DescriptionBreadcrumbButton
-                  icon={FolderOpen}
-                  label={t({
-                    id: 'taskEditPage.taskInfoHeader.viewProjectDescription',
-                    defaultMessage: 'View project description',
-                  })}
-                  disabled={!projectDescription}
-                  disabledReason={t({
-                    id: 'taskEditPage.taskInfoHeader.noProjectDescription',
-                    defaultMessage: 'This project has no description',
-                  })}
-                  onClick={() => showView('projectDescription')}
-                />
-                <Link
-                  to="/project/$projectId"
-                  params={{ projectId: String(project.id) }}
-                  className="text-fg-muted underline-offset-2 transition-colors hover:text-fg hover:underline"
-                >
-                  {project.displayName ?? project.name}
-                </Link>
-              </>
-            )}
-            {challenge && project && <span className="text-fg-subtle">›</span>}
-            {challenge && (
-              <>
-                <DescriptionBreadcrumbButton
-                  icon={BookOpen}
-                  label={t({
-                    id: 'taskEditPage.taskInfoHeader.viewChallengeDescription',
-                    defaultMessage: 'View challenge description',
-                  })}
-                  recommendationLabel={t({
-                    id: 'taskEditPage.taskInfoHeader.readChallengeDescription',
-                    defaultMessage:
-                      'Make sure that you have read the challenge description as it could have important information not mentioned in the task instructions',
-                  })}
-                  recommended={relation === 'primary' && recommended}
-                  disabled={!challengeDescription}
-                  disabledReason={t({
-                    id: 'taskEditPage.taskInfoHeader.noChallengeDescription',
-                    defaultMessage: 'This challenge has no description',
-                  })}
-                  onClick={() => {
-                    markDescriptionRead()
-                    showView('challengeDescription')
-                  }}
-                />
-                <Link
-                  to="/challenge/$challengeId"
-                  params={{ challengeId: String(challenge.id) }}
-                  className="text-fg-muted underline-offset-2 transition-colors hover:text-fg hover:underline"
-                >
-                  {challenge.name}
-                </Link>
-              </>
-            )}
-          </div>
-        )}
+        {/* Challenge breadcrumb, with a button opening its description */}
+        <div className="flex flex-wrap items-center gap-1.5 text-fg-muted text-xs leading-tight">
+          <DescriptionBreadcrumbButton
+            icon={BookOpen}
+            label={t({
+              id: 'taskEditPage.taskInfoHeader.viewChallengeDescription',
+              defaultMessage: 'View challenge description',
+            })}
+            recommendationLabel={t({
+              id: 'taskEditPage.taskInfoHeader.readChallengeDescription',
+              defaultMessage:
+                'Make sure that you have read the challenge description as it could have important information not mentioned in the task instructions',
+            })}
+            recommended={relation === 'primary' && recommended}
+            disabled={!challengeDescription}
+            disabledReason={t({
+              id: 'taskEditPage.taskInfoHeader.noChallengeDescription',
+              defaultMessage: 'This challenge has no description',
+            })}
+            onClick={() => {
+              markDescriptionRead()
+              showView('challengeDescription')
+            }}
+          />
+          <Link
+            to="/challenge/$challengeId"
+            params={{ challengeId: String(challenge.id) }}
+            className="text-fg-muted underline-offset-2 transition-colors hover:text-fg hover:underline"
+          >
+            {challenge.name}
+          </Link>
+        </div>
 
         {/* Task ID */}
         <div className="font-bold text-base text-fg leading-tight">
@@ -279,7 +240,7 @@ export const TaskInfoHeader = ({
                   )
                 : t({ id: 'common.taskWithId', defaultMessage: 'Task #{id}' }, { id: task.id })
             }
-            description={challenge?.name}
+            description={challenge.name}
           />
         </DialogContent>
       </Dialog>

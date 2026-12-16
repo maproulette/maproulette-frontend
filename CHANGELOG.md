@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v4.1.1] - 2026-12-10
+
+* Use API v3 endpoints for creating, editing, listing, and reading challenges
+* Remove property filtering feature from task exports and priority configuration.
+  To assign priorities, set `mr:priority` on each task's GeoJSON instead. For
+  exports, we recommend exporting data to JSON or CSV and then filtering yourself
+  using jq, duckdb, Excel, or your tool of choice.
+* Integrate the Editor Layer Index and let challenge authors and mappers pick
+  their desired basemap from any of the ELI options supported by MapLibre.
+
 ## [v4.1.0] - 2026-12-01
 
 * Overpass QL queries are now run in the browser, not by the backend. The UI is similar to Overpass Turbo. This gives challenge authors feedback about what tasks will end up in their challenge before they create it.

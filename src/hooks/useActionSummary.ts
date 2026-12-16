@@ -4,9 +4,8 @@ import { useIntl } from '@/i18n'
 import { STATUS_COLOR, STATUS_KEY_TO_ID } from '@/lib/taskConstants'
 
 /**
- * Task status counts as sent by the backend. This mirrors the shape of both
- * `ChallengeStatsResponse[number]['actions']` and `CompletionMetrics`; all
- * fields are optional so we can accept either.
+ * Task status counts in the shape of `CompletionMetrics`, with every field
+ * optional.
  */
 export type ActionCounts = {
   available?: number
@@ -42,7 +41,7 @@ interface ActionSummarySegment {
 
 export interface ActionSummary {
   total: number
-  /** Tasks that are fixed, already fixed or not an issue. */
+  /** Resolved tasks: fixed, already fixed, not an issue or can't complete. */
   completed: number
   /** Non-zero segments, ordered by STATUS_ORDER. */
   segments: ActionSummarySegment[]
@@ -76,5 +75,6 @@ export const useActionSummary = (actions: ActionCounts | undefined): ActionSumma
     percent: total > 0 ? (counts[key] / total) * 100 : 0,
   }))
 
-  return { total, completed: counts.fixed + counts.alreadyFixed + counts.falsePositive, segments }
+  const completed = counts.fixed + counts.alreadyFixed + counts.falsePositive + counts.tooHard
+  return { total, completed, segments }
 }

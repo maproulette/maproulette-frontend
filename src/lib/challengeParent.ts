@@ -35,3 +35,10 @@ export const getParentId = (parent: unknown): number | undefined => {
   }
   return undefined
 }
+
+/**
+ * Whether this is the user's home project, `Home_<osm id>`, which v2 creates
+ * at sign-in and v3 creates every challenge in.
+ */
+export const isHomeProject = (project: { name: string }, osmId: number): boolean =>
+  project.name.toLowerCase() === `home_${osmId}`

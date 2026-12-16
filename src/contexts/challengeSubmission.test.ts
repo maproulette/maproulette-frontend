@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import type { ChallengeV3 } from '@/api/challenge'
 import type { ChallengeFormValues } from '@/components/Pages/ManagementPages/ManageChallengeNew/ChallengeForm'
-import { buildChallengeSubmission } from './challengeSubmission'
+import { buildChallengePatch, buildNewChallenge } from './challengeSubmission'
 
 const baseValues: ChallengeFormValues = {
   projectId: 1,
@@ -8,153 +9,118 @@ const baseValues: ChallengeFormValues = {
   description: 'A description',
   instruction: 'Some instructions',
   difficulty: 2,
-  category: 'other',
-  additionalKeywords: '',
   checkinComment: 'Fixed roads #maproulette',
   checkinSource: 'Bing',
-  basemap: 'none',
-  basemapUrl: '',
-  ownerTeamId: null,
+  imagerySource: 'none',
+  imageryId: '',
+  imageryUrl: '',
   automatedEditsCodeAgreement: true,
 }
 
-describe('buildChallengeSubmission', () => {
-  describe('create mode (isCreate = true)', () => {
-    it('defaults description and instruction to empty strings when blank', () => {
-      const result = buildChallengeSubmission(
-        { ...baseValues, description: '', instruction: '' },
-        true
+describe('buildNewChallenge', () => {
+  it('sends the settings v3 takes', () => {
+    expect(
+      buildNewChallenge(
+        { ...baseValues, difficulty: 3, imagerySource: 'index', imageryId: 'Bing' },
+        {
+          'maproulette.org/overpass_query': 'nwr[shop];out;',
+        }
       )
-
-      expect(result.description).toBe('')
-      expect(result.instruction).toBe('')
-    })
-
-    it('appends the #maproulette hashtag to the changeset comment when it is missing', () => {
-      const result = buildChallengeSubmission(
-        { ...baseValues, checkinComment: '  Fixed roads  ' },
-        true
-      )
-
-      expect(result.checkinComment).toBe('Fixed roads #maproulette')
-    })
-
-    it('does not treat a longer hashtag like #maproulette-beta as the #maproulette hashtag', () => {
-      const result = buildChallengeSubmission(
-        { ...baseValues, checkinComment: 'Fixed roads #maproulette-beta' },
-        true
-      )
-
-      expect(result.checkinComment).toBe('Fixed roads #maproulette-beta #maproulette')
-    })
-
-    it('trims surrounding whitespace from the changeset source', () => {
-      const result = buildChallengeSubmission(
-        { ...baseValues, checkinSource: '  Bing; survey  ' },
-        true
-      )
-
-      expect(result.checkinSource).toBe('Bing; survey')
+    ).toEqual({
+      name: 'A challenge',
+      description: 'A description',
+      instruction: 'Some instructions',
+      difficulty: 'expert',
+      changeset_comment: 'Fixed roads #maproulette',
+      changeset_source: 'Bing',
+      imagery: 'Bing',
+      metadata: { 'maproulette.org/overpass_query': 'nwr[shop];out;' },
     })
   })
 
-  describe('edit mode (isCreate = false)', () => {
-    it('sends only the metadata the form edits', () => {
-      expect(buildChallengeSubmission(baseValues, false)).toEqual({
-        name: 'A challenge',
-        description: 'A description',
-        instruction: 'Some instructions',
-        difficulty: 2,
-        tags: [],
-        checkinComment: 'Fixed roads #maproulette',
-        checkinSource: 'Bing',
-        ownerTeamId: null,
-        defaultBasemap: -1,
-        defaultBasemapId: null,
-        customBasemap: null,
-      })
-    })
+  it('appends the #maproulette hashtag to the changeset comment when it is missing', () => {
+    const result = buildNewChallenge({ ...baseValues, checkinComment: '  Fixed roads  ' }, {})
+    expect(result.changeset_comment).toBe('Fixed roads #maproulette')
+  })
 
-    it('sets description and instruction to undefined (not empty string) when blank', () => {
-      const result = buildChallengeSubmission(
-        { ...baseValues, description: '', instruction: '' },
-        false
-      )
+  it('does not add a second hashtag when the comment already has one in another case', () => {
+    const result = buildNewChallenge(
+      { ...baseValues, checkinComment: 'Checked springs #MapRoulette' },
+      {}
+    )
+    expect(result.changeset_comment).toBe('Checked springs #MapRoulette')
+  })
 
-      expect(result.description).toBeUndefined()
-      expect(result.instruction).toBeUndefined()
-    })
+  it('does not treat a longer hashtag like #maproulette-beta as the #maproulette hashtag', () => {
+    const result = buildNewChallenge(
+      { ...baseValues, checkinComment: 'Fixed roads #maproulette-beta' },
+      {}
+    )
+    expect(result.changeset_comment).toBe('Fixed roads #maproulette-beta #maproulette')
+  })
 
-    it('leaves the changeset comment as entered, without appending the hashtag', () => {
-      const result = buildChallengeSubmission(
-        { ...baseValues, checkinComment: 'Fixed roads' },
-        false
-      )
+  it('trims surrounding whitespace from the changeset source', () => {
+    const result = buildNewChallenge({ ...baseValues, checkinSource: '  Bing; survey  ' }, {})
+    expect(result.changeset_source).toBe('Bing; survey')
+  })
 
-      expect(result.checkinComment).toBe('Fixed roads')
-    })
+  it('sends the field of the chosen imagery source only', () => {
+    const values = { ...baseValues, imageryId: 'Bing', imageryUrl: 'https://t/{z}/{x}/{y}' }
+    expect(buildNewChallenge({ ...values, imagerySource: 'custom' }, {}).imagery).toBe(
+      'https://t/{z}/{x}/{y}'
+    )
+    expect(buildNewChallenge({ ...values, imagerySource: 'none' }, {}).imagery).toBeNull()
   })
 })
 
-describe('buildChallengeSubmission team image handling', () => {
-  it('sends the chosen team image id', () => {
-    const result = buildChallengeSubmission({ ...baseValues, ownerTeamId: 7 }, false)
-    expect(result.ownerTeamId).toBe(7)
+describe('buildChallengePatch', () => {
+  const stored = {
+    name: 'A challenge',
+    description: 'A description',
+    instruction: 'Some instructions',
+    difficulty: 'normal',
+    changeset_comment: 'Fixed roads #maproulette',
+    changeset_source: 'Bing',
+    imagery: null,
+  } as unknown as ChallengeV3
+
+  it('sends nothing when nothing changed', () => {
+    expect(buildChallengePatch(baseValues, stored)).toEqual({})
   })
 
-  it('sends an explicit null to clear the image', () => {
-    const result = buildChallengeSubmission({ ...baseValues, ownerTeamId: null }, false)
-    // Omitting the key would mean "leave it alone" server-side, so clearing
-    // has to be an explicit null rather than an absent field.
-    expect('ownerTeamId' in result).toBe(true)
-    expect(result.ownerTeamId).toBeNull()
-  })
-
-  it('sends the image id when creating too', () => {
-    const result = buildChallengeSubmission({ ...baseValues, ownerTeamId: 3 }, true)
-    expect(result.ownerTeamId).toBe(3)
-  })
-
-  it('leaves an edited challenge basemap alone when the basemap field was not changed', () => {
-    const challengeData = buildChallengeSubmission(
-      { ...baseValues, basemap: 'Esri World Imagery' },
-      false,
-      { defaultBasemap: 4, defaultBasemapId: 'EsriWorldImagery' }
-    )
-
-    expect(challengeData).not.toHaveProperty('defaultBasemap')
-    expect(challengeData).not.toHaveProperty('defaultBasemapId')
-    expect(challengeData).not.toHaveProperty('customBasemap')
-  })
-
-  it('treats a missing custom basemap url as no custom basemap', () => {
-    const challengeData = buildChallengeSubmission(
-      { ...baseValues, basemap: 'custom', basemapUrl: undefined },
-      true
-    )
-
-    expect(challengeData).toMatchObject({
-      defaultBasemap: -1,
-      defaultBasemapId: null,
-      customBasemap: null,
-    })
-  })
-})
-
-describe('buildChallengeSubmission keywords', () => {
-  it.each([true, false])(
-    'sends the category keywords plus the additional keywords as tags (isCreate=%s)',
-    (isCreate) => {
-      const challengeData = buildChallengeSubmission(
-        { ...baseValues, category: 'water', additionalKeywords: 'lakes,,rivers' },
-        isCreate
+  it('sends only the changed fields', () => {
+    expect(
+      buildChallengePatch(
+        {
+          ...baseValues,
+          name: 'Renamed',
+          difficulty: 1,
+          imagerySource: 'index',
+          imageryId: 'Bing',
+        },
+        stored
       )
-      expect(challengeData.tags).toEqual(['natural', 'water', 'lakes', 'rivers'])
-    }
-  )
+    ).toEqual({ name: 'Renamed', difficulty: 'easy', imagery: 'Bing' })
+  })
 
-  it('sends no keywords for the Other category without additional keywords', () => {
-    const challengeData = buildChallengeSubmission(baseValues, true)
-    expect(challengeData.tags).toEqual([])
+  it('leaves the changeset comment as entered, without appending the hashtag', () => {
+    expect(buildChallengePatch({ ...baseValues, checkinComment: ' Fixed roads ' }, stored)).toEqual(
+      { changeset_comment: 'Fixed roads' }
+    )
+  })
+
+  it('leaves unchanged imagery alone, even an id the index no longer has', () => {
+    expect(
+      buildChallengePatch(
+        { ...baseValues, imagerySource: 'index', imageryId: 'Gone_2019' },
+        { ...stored, imagery: 'Gone_2019' }
+      )
+    ).toEqual({})
+  })
+
+  it('clears the imagery when it is set to none', () => {
+    expect(buildChallengePatch(baseValues, { ...stored, imagery: 'Bing' })).toEqual({
+      imagery: null,
+    })
   })
 })

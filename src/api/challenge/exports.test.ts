@@ -132,23 +132,4 @@ describe('useExportChallenge', () => {
 
     expect(new URL(fetchMock.mock.calls[0][0].url).search).toBe('')
   })
-
-  it('sends a property filter in the body, where a nested rule tree fits', async () => {
-    const fetchMock = stubFetch(new Response('', { status: 200 }))
-    stubDownload()
-    const taskPropertySearch = {
-      key: 'surface',
-      value: 'gravel',
-      operator: 'equals',
-    } as unknown as NonNullable<
-      Parameters<ReturnType<typeof useExportChallenge>['mutateAsync']>[0]['taskPropertySearch']
-    >
-
-    const { result } = renderHook(() => useExportChallenge(), {
-      wrapper: queryClientWrapper(),
-    })
-    await result.current.mutateAsync({ challengeId: 7, format: 'csv', taskPropertySearch })
-
-    expect(await fetchMock.mock.calls[0][0].clone().json()).toEqual({ taskPropertySearch })
-  })
 })

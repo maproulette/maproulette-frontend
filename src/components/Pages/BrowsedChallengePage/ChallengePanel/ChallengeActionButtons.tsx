@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
 import { useChallengeModals } from './ChallengeModals/ChallengeModalsContext'
 
 export const ChallengeActionButtons = ({ leadingItems }: { leadingItems?: ReactNode }) => {
-  const { challenge, hasOverpass, canClone, canManage, user, openReport, projectId } =
+  const { challenge, overpassQuery, canClone, canManage, user, openReport } =
     useBrowsedChallengeContext()
   const { openReport: openReportModal, openOverpass } = useChallengeModals()
   const { t } = useIntl()
@@ -59,13 +59,13 @@ export const ChallengeActionButtons = ({ leadingItems }: { leadingItems?: ReactN
             <DropdownMenuSeparator />
           </>
         )}
-        {hasOverpass && (
+        {overpassQuery && (
           <DropdownMenuItem onClick={openOverpass}>
             <Code className="size-4" />
             {t({ id: 'common.overpassQuery', defaultMessage: 'Overpass Query' })}
           </DropdownMenuItem>
         )}
-        {canManage && challenge.id != null && (
+        {canManage && (
           <DropdownMenuItem asChild>
             <Link
               to="/manage/challenge/$challengeId"
@@ -80,11 +80,11 @@ export const ChallengeActionButtons = ({ leadingItems }: { leadingItems?: ReactN
             </Link>
           </DropdownMenuItem>
         )}
-        {canClone && challenge.id != null && (
+        {canClone && (
           <DropdownMenuItem asChild>
             <Link
               to="/manage/challenge/new"
-              search={{ projectId: projectId ?? undefined, cloneFrom: challenge.id }}
+              search={{ cloneFrom: challenge.id }}
               className="flex cursor-pointer items-center gap-2"
             >
               <Copy className="size-4" />

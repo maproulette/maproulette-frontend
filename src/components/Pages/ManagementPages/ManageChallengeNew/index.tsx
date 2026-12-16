@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useNavigate, useRouter } from '@tanstack/react-router'
 import { FileUp, Search } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useState } from 'react'
-import { challengeOptions } from '@/api/challenge'
+import { type ChallengeV3, challengeV3Options } from '@/api/challenge'
 import {
   TaskFilePicker,
   useFilePicker,
@@ -13,6 +13,8 @@ import {
   EXAMPLE_QUERY,
   OverpassWorkbench,
 } from '@/components/Pages/ManagementPages/OverpassWorkbench'
+import type { LngLatBounds } from '@/components/Pages/ManagementPages/OverpassWorkbench/ResultsMap'
+import { fromSavedArea } from '@/components/Pages/ManagementPages/OverpassWorkbench/searchArea'
 import { DocsLink } from '@/components/shared/DocsLink'
 import { FormCard, FormHeader, ManageFormLayout } from '@/components/shared/ManageFormLayout'
 import { Button } from '@/components/ui/Button'
@@ -23,9 +25,10 @@ import {
   type NewChallengeTasks,
 } from '@/contexts/ChallengeFormContext'
 import { useIntl } from '@/i18n'
+import { OVERPASS_AREA_KEY, OVERPASS_QUERY_KEY } from '@/lib/challengeV3'
+import { parseSavedArea, type SavedArea } from '@/lib/overpassArea'
 import type { TaskFeature } from '@/lib/overpassTasks'
 import { cn } from '@/lib/utils'
-import type { Challenge } from '@/types/Challenge'
 
 type Step = 1 | 2 | 3
 
@@ -47,7 +50,7 @@ export const ManageChallengeNew = ({
   step,
 }: ManageChallengeNewProps) => {
   const cloneSource = useQuery({
-    ...challengeOptions(cloneFromChallengeId ?? 0),
+    ...challengeV3Options(cloneFromChallengeId ?? 0),
     enabled: !!cloneFromChallengeId,
   })
 
@@ -74,23 +77,29 @@ const Wizard = ({
   cloneFromChallengeId,
   cloneSource,
   urlStep,
-}: Omit<ManageChallengeNewProps, 'step'> & { cloneSource?: Challenge; urlStep: Step }) => {
+}: Omit<ManageChallengeNewProps, 'step'> & { cloneSource?: ChallengeV3; urlStep: Step }) => {
   const { t } = useIntl()
   const navigate = useNavigate()
   const router = useRouter()
   const [source, setSource] = useState<Source>(
-    cloneSource && !cloneSource.overpassQL ? 'geojson' : 'overpass'
+    cloneSource && !cloneSource.metadata[OVERPASS_QUERY_KEY] ? 'geojson' : 'overpass'
   )
-  const [results, setResults] = useState<{ query: string; tasks: TaskFeature[] } | null>(null)
+  const [results, setResults] = useState<{
+    query: string
+    area: SavedArea | null
+    tasks: TaskFeature[]
+  } | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const [detailsOpened, setDetailsOpened] = useState(false)
   const features = useFilePreview(file)
   const picker = useFilePicker(setFile)
 
+  const cloneArea = parseSavedArea(cloneSource?.metadata[OVERPASS_AREA_KEY])
+
   const newTasks: NewChallengeTasks | null =
     source === 'overpass'
       ? results && { kind: 'overpass', ...results }
-      : file && features && { kind: 'geojson', file, featureCount: features.length }
+      : file && features && { kind: 'geojson', file, features }
 
   // Each step gets a history entry, so the browser's back button goes back a
   // step. The steps' state lives in this component, so a page load starts over
@@ -188,11 +197,14 @@ const Wizard = ({
                 })}
               />
             }
-            initialQuery={cloneSource?.overpassQL || EXAMPLE_QUERY}
+            initialQuery={cloneSource?.metadata[OVERPASS_QUERY_KEY] || EXAMPLE_QUERY}
+            initialArea={cloneArea ? fromSavedArea(cloneArea) : undefined}
+            // the spec types bbox as any length of array, but it's always four numbers
+            initialBounds={(cloneSource?.bbox as LngLatBounds | null) ?? undefined}
             submitLabel={nextLabel}
             isSubmitting={false}
-            onSubmit={(query, tasks) => {
-              setResults({ query, tasks })
+            onSubmit={(query, area, tasks) => {
+              setResults({ query, area, tasks })
               openDetails()
             }}
             cancelLabel={backLabel}
@@ -252,7 +264,7 @@ const Wizard = ({
         <div className={cn('flex min-h-0 flex-1 flex-col', step !== 3 && 'hidden')}>
           <CreateChallengeFormProvider
             projectId={projectId}
-            cloneFromChallengeId={cloneFromChallengeId}
+            cloneSource={cloneSource}
             newTasks={newTasks}
             onBack={back}
           >

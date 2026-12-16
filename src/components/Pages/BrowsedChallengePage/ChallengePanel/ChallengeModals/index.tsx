@@ -7,7 +7,7 @@ import { ReportModal } from './ReportModal'
 
 export const ChallengeModals = () => {
   const { user } = useAuthContext()
-  const { hasOverpass } = useBrowsedChallengeContext()
+  const { overpassQuery } = useBrowsedChallengeContext()
 
   return (
     <>
@@ -15,7 +15,7 @@ export const ChallengeModals = () => {
       {/* Reports are public, so this one is not gated on being signed in. */}
       <ReportHistoryModal />
       <CommentsModal />
-      {hasOverpass && <OverpassModal />}
+      {overpassQuery && <OverpassModal query={overpassQuery} />}
     </>
   )
 }

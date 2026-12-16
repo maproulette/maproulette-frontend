@@ -57,21 +57,21 @@ const readTiles = (map: maplibregl.Map): TileContents => {
         id: props.id,
         location: { lng, lat },
         status: 0,
-        priority: props.priority ?? 0,
+        priority: null,
         challengeId: props.challenge_id ?? null,
         stackSize: 1,
         typeKey: null,
       })
     } else if (props.group_type === 1) {
       // Stacked tasks come with ids only, so they're drawn as one stack marker
-      // and never show a priority or type of their own.
+      // and never show a type of their own.
       const ids = String(props.task_ids_str).split(',').map(Number)
       for (const id of ids) {
         tasks.set(id, {
           id,
           location: { lng, lat },
           status: 0,
-          priority: 0,
+          priority: null,
           challengeId: null,
           stackSize: ids.length,
           typeKey: null,

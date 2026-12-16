@@ -1,14 +1,6 @@
 import type { Page } from '@playwright/test'
-import { uniqueName } from './fixtures'
-import {
-  BASEMAP_IDENTIFIED,
-  expect,
-  PRIORITY_LOW,
-  readChallenge,
-  readChallengeKeywords,
-  test,
-  updateChallenge,
-} from './helpers/challenge'
+import { runSql, uniqueName } from './fixtures'
+import { expect, test } from './helpers/challenge'
 import {
   chooseFile,
   featureCollection,
@@ -37,22 +29,37 @@ async function cloneFromProjectPage(page: Page, projectId: number, challengeName
   })
 }
 
-test("a clone of an Overpass challenge starts from the source's query and settings, with a blank name", async ({
+test('cloning a challenge from its project creates a new challenge prefilled from the source', async ({
   page,
-  request,
   project,
   challenge,
 }) => {
-  await updateChallenge(request, challenge.id, {
-    overpassQL: OVERPASS_QUERY,
-    difficulty: 3,
-    checkinSource: 'Esri',
-  })
-  const source = await readChallenge(request, challenge.id)
+  await cloneFromProjectPage(page, project.id, challenge.name)
+  await expect(page.getByRole('radio', { name: /^A GeoJSON file/ })).toBeChecked()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await chooseFile(page, 'benches.geojson', featureCollection(BENCHES))
+  await page.getByRole('button', { name: 'Next' }).click()
+
+  await expect(page.getByLabel('Description')).toHaveValue('E2E test challenge')
+  await page.getByLabel('Name').fill(uniqueName('e2e-clone'))
+  await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()
+  const cloneId = await submitAndReadId(page)
+
+  expect(cloneId).not.toBe(challenge.id)
+  await expect(page.getByText('Showing 2 of 2 tasks')).toBeVisible({ timeout: 20_000 })
+})
+
+test("a clone of an Overpass challenge starts from the source's query, with a blank name", async ({
+  page,
+  project,
+  challenge,
+}) => {
+  runSql(
+    `UPDATE challenges SET metadata = jsonb_build_object('maproulette.org/overpass_query', '${OVERPASS_QUERY}') WHERE id = ${challenge.id}`
+  )
   await stubOverpass(page, BENCHES)
 
   await cloneFromProjectPage(page, project.id, challenge.name)
-  await expect(page).toHaveURL(new RegExp(`cloneFrom=${challenge.id}`))
   await expect(page.getByRole('radio', { name: /^An Overpass query/ })).toBeChecked()
   await page.getByRole('button', { name: 'Next' }).click()
 
@@ -63,76 +70,4 @@ test("a clone of an Overpass challenge starts from the source's query and settin
   await page.getByRole('button', { name: 'Next' }).click()
 
   await expect(page.getByLabel('Name')).toHaveValue('')
-  await expect(page.getByLabel('Description')).toHaveValue(source.description ?? '')
-  await expect(page.getByLabel('Instructions')).toHaveValue(source.instruction)
-  await expect(page.getByLabel('Changeset comment')).toHaveValue(source.checkinComment)
-  await expect(page.getByLabel('Changeset source')).toHaveValue('Esri')
-  await expect(
-    page.getByRole('checkbox', { name: /automated edits code of conduct/i })
-  ).not.toBeChecked()
-})
-
-test('a clone copies the source settings into a new challenge and leaves the source alone', async ({
-  page,
-  request,
-  project,
-  challenge,
-  team,
-}) => {
-  await updateChallenge(request, challenge.id, {
-    difficulty: 3,
-    checkinComment: 'Benches checked #maproulette',
-    checkinSource: 'Esri',
-    ownerTeamId: team.id,
-    enabled: false,
-    paused: true,
-    featured: true,
-    defaultPriority: PRIORITY_LOW,
-    defaultZoom: 16,
-    minZoom: 12,
-    maxZoom: 18,
-    requireConfirmation: true,
-    defaultBasemap: BASEMAP_IDENTIFIED,
-    defaultBasemapId: 'Bing Aerial',
-    tags: ['amenity', 'leisure', 'e2e-clone'],
-  })
-  const source = await readChallenge(request, challenge.id)
-
-  await cloneFromProjectPage(page, project.id, challenge.name)
-  await expect(page.getByRole('radio', { name: /^A GeoJSON file/ })).toBeChecked()
-  await page.getByRole('button', { name: 'Next' }).click()
-  await chooseFile(page, 'benches.geojson', featureCollection(BENCHES))
-  await page.getByRole('button', { name: 'Next' }).click()
-
-  await expect(page.getByLabel('Description')).toHaveValue(source.description ?? '')
-  const cloneName = uniqueName('e2e-clone')
-  await page.getByLabel('Name').fill(cloneName)
-  await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()
-  const cloneId = await submitAndReadId(page)
-
-  expect(cloneId).not.toBe(challenge.id)
-  await expect(page.getByText('Showing 2 of 2 tasks')).toBeVisible({ timeout: 20_000 })
-  expect(await readChallenge(request, cloneId)).toMatchObject({
-    name: cloneName,
-    parent: project.id,
-    description: source.description,
-    instruction: source.instruction,
-    difficulty: 3,
-    checkinComment: 'Benches checked #maproulette',
-    checkinSource: 'Esri',
-    ownerTeamId: team.id,
-    enabled: false,
-    paused: true,
-    featured: true,
-    defaultPriority: PRIORITY_LOW,
-    defaultZoom: 16,
-    minZoom: 12,
-    maxZoom: 18,
-    requireConfirmation: true,
-    defaultBasemap: BASEMAP_IDENTIFIED,
-    defaultBasemapId: 'Bing Aerial',
-  })
-  expect(await readChallengeKeywords(request, cloneId)).toEqual(['amenity', 'e2e-clone', 'leisure'])
-
-  expect((await readChallenge(request, challenge.id)).name).toBe(challenge.name)
 })

@@ -1,10 +1,11 @@
+import { useQueryClient } from '@tanstack/react-query'
 import turfBbox from '@turf/bbox'
 import { MapPin, VectorSquare, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
 import { type HexColor, TerraDraw, TerraDrawRectangleMode } from 'terra-draw'
 import { TerraDrawMapLibreGLAdapter } from 'terra-draw-maplibre-gl-adapter'
-import { isAreaGeometry, lookupPlace, type PlaceSuggestion, searchAreas } from '@/api/nominatim'
+import { type PlaceSuggestion, placeOutlineOptions, searchAreas } from '@/api/nominatim'
 import { Button } from '@/components/ui/Button'
 import { ButtonGroup } from '@/components/ui/ButtonGroup'
 import { Input } from '@/components/ui/Input'
@@ -166,6 +167,7 @@ const PlaceSearch = ({
   onSelect: (choice: AreaChoice & { kind: 'place' }) => void
 }) => {
   const { t } = useIntl()
+  const queryClient = useQueryClient()
   const [text, setText] = useState(initialText)
   const [results, setResults] = useState<PlaceSuggestion[] | null>(null)
   const [busy, setBusy] = useState(false)
@@ -188,17 +190,17 @@ const PlaceSearch = ({
     setResults(null)
     setText(place.display_name)
     if (!place.osm_type || place.osm_id === undefined || !place.boundingbox) return
-    const type = place.osm_type === 'way' ? 'way' : 'relation'
+    const type: 'way' | 'relation' = place.osm_type === 'way' ? 'way' : 'relation'
     const [minLat, maxLat, minLon, maxLon] = place.boundingbox.map(Number)
     setBusy(true)
     try {
-      const detail = await lookupPlace(`${type === 'way' ? 'W' : 'R'}${place.osm_id}`)
+      const area = { type, id: place.osm_id }
       onSelect({
         kind: 'place',
         name: place.display_name,
         bbox: [minLat, minLon, maxLat, maxLon],
-        place: { type, id: place.osm_id },
-        geometry: isAreaGeometry(detail?.geojson) ? detail.geojson : null,
+        place: area,
+        geometry: await queryClient.fetchQuery(placeOutlineOptions(area)),
       })
     } catch (e) {
       setError(String(e))

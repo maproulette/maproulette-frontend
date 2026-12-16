@@ -197,12 +197,16 @@ export const ProjectForm = ({ project, onSubmit, onCancel }: ProjectFormProps) =
                 <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                   <div className="space-y-0.5">
                     <FormLabel className="text-base">
-                      {t({ id: 'common.enabled', defaultMessage: 'Enabled' })}
+                      {t({
+                        id: 'manageProjectNew.projectForm.enabledLabel',
+                        defaultMessage: 'Show in project search',
+                      })}
                     </FormLabel>
                     <FormDescription>
                       {t({
                         id: 'manageProjectNew.projectForm.enabledDescription',
-                        defaultMessage: 'Make this project visible and accessible to users',
+                        defaultMessage:
+                          'Does not affect the visibility of challenges in the project.',
                       })}
                     </FormDescription>
                   </div>

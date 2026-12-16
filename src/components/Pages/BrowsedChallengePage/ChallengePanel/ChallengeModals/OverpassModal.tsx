@@ -1,12 +1,10 @@
-import { useBrowsedChallengeContext } from '@/components/Pages/BrowsedChallengePage/contexts/BrowsedChallengeContext'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/Dialog'
 import { ScrollArea } from '@/components/ui/ScrollArea'
 import { useIntl } from '@/i18n'
 import { useChallengeModals } from './ChallengeModalsContext'
 
-export const OverpassModal = () => {
+export const OverpassModal = ({ query }: { query: string }) => {
   const { t } = useIntl()
-  const { challenge } = useBrowsedChallengeContext()
   const { isOverpassModalOpen, setOverpassOpen } = useChallengeModals()
 
   return (
@@ -22,7 +20,7 @@ export const OverpassModal = () => {
             <div className="rounded-lg border border-line bg-inset">
               <textarea
                 readOnly
-                value={challenge.overpassQL || ''}
+                value={query}
                 className="h-full w-full resize-none rounded-lg border-0 bg-transparent p-4 font-mono text-fg text-sm focus:outline-none"
                 style={{ minHeight: '400px' }}
               />

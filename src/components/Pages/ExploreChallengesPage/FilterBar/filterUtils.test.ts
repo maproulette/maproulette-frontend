@@ -1,47 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { DifficultyLevel, WorkOnCategory } from './filterTypes'
-import { difficultyMap, reverseDifficultyMap, workOnCategoryMap } from './filterUtils'
-
-describe('workOnCategoryMap', () => {
-  it('maps "Anything" to null (no keyword filtering)', () => {
-    expect(workOnCategoryMap.Anything).toBeNull()
-  })
-
-  it('maps every non-"Anything" category to a non-empty array of keywords', () => {
-    const categories = Object.keys(workOnCategoryMap) as WorkOnCategory[]
-    for (const category of categories) {
-      if (category === 'Anything') continue
-      const keywords = workOnCategoryMap[category]
-      expect(Array.isArray(keywords)).toBe(true)
-      expect(keywords?.length).toBeGreaterThan(0)
-    }
-  })
-
-  it('maps specific known categories to their expected keyword sets', () => {
-    expect(workOnCategoryMap.Water).toEqual(['water', 'waterway'])
-    expect(workOnCategoryMap.Buildings).toEqual(['buildings', 'building'])
-    expect(workOnCategoryMap['Roads / Pedestrian / Cycleways']).toEqual([
-      'roads',
-      'pedestrian',
-      'cycleways',
-      'highway',
-    ])
-    expect(workOnCategoryMap['Points / Areas of Interest']).toEqual(['poi', 'amenity', 'leisure'])
-    expect(workOnCategoryMap['Land Use / Administrative Boundaries']).toEqual([
-      'landuse',
-      'boundary',
-      'administrative',
-    ])
-    expect(workOnCategoryMap.Transit).toEqual(['transit', 'public_transport', 'railway'])
-  })
-
-  it('has no duplicate keywords within a single category', () => {
-    for (const keywords of Object.values(workOnCategoryMap)) {
-      if (!keywords) continue
-      expect(new Set(keywords).size).toBe(keywords.length)
-    }
-  })
-})
+import type { DifficultyLevel } from './filterTypes'
+import { difficultyMap, reverseDifficultyMap } from './filterUtils'
 
 describe('difficultyMap', () => {
   it('maps "Any" to undefined (no difficulty filter applied)', () => {

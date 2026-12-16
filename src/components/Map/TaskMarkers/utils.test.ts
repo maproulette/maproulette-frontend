@@ -67,26 +67,35 @@ describe('isTaskEligibleForBundle', () => {
 
 describe('flattenTaskMarkers', () => {
   it('returns no markers for input that is not a markers response', () => {
-    expect(flattenTaskMarkers(null)).toEqual([])
-    expect(flattenTaskMarkers('nope')).toEqual([])
-    expect(flattenTaskMarkers({ foo: 'bar' })).toEqual([])
-    expect(flattenTaskMarkers([marker()])).toEqual([])
+    expect(flattenTaskMarkers(null, true)).toEqual([])
+    expect(flattenTaskMarkers('nope', true)).toEqual([])
+    expect(flattenTaskMarkers({ foo: 'bar' }, true)).toEqual([])
+    expect(flattenTaskMarkers([marker()], true)).toEqual([])
   })
 
   it('includes the tasks the backend groups under overlaps, which it leaves out of markers', () => {
     const single = marker({ id: 1 })
     const stacked = [marker({ id: 2 }), marker({ id: 3 })]
-    const result = flattenTaskMarkers({
-      markers: [single],
-      overlaps: [{ tasks: stacked, location: { lng: 10, lat: 20 } }],
-    })
+    const result = flattenTaskMarkers(
+      {
+        markers: [single],
+        overlaps: [{ tasks: stacked, location: { lng: 10, lat: 20 } }],
+      },
+      true
+    )
     expect(result.map((m) => m.id)).toEqual([1, 2, 3])
   })
 
   it('reads whichever of markers and overlaps is present', () => {
-    expect(flattenTaskMarkers({ markers: [marker()] })).toHaveLength(1)
-    expect(flattenTaskMarkers({ overlaps: [{ tasks: [marker()] }] })).toHaveLength(1)
-    expect(flattenTaskMarkers({ markers: 'nope', overlaps: null })).toEqual([])
+    expect(flattenTaskMarkers({ markers: [marker()] }, true)).toHaveLength(1)
+    expect(flattenTaskMarkers({ overlaps: [{ tasks: [marker()] }] }, true)).toHaveLength(1)
+    expect(flattenTaskMarkers({ markers: 'nope', overlaps: null }, true)).toEqual([])
+  })
+
+  it("drops v2's priorities for a challenge that isn't prioritized", () => {
+    const data = { markers: [marker({ priority: 2 })] }
+    expect(flattenTaskMarkers(data, true)[0].priority).toBe(2)
+    expect(flattenTaskMarkers(data, false)[0].priority).toBeNull()
   })
 })
 

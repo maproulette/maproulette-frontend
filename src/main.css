@@ -27,7 +27,7 @@
   --muted: var(--color-steel-50);
   --muted-strong: var(--color-steel-100);
 
-  --fg: var(--color-steel-950);
+  --fg: black;
   --fg-muted: var(--color-steel-600);
   --fg-subtle: var(--color-steel-500);
 
@@ -47,7 +47,7 @@
   --primary-fg: white;
   --link: var(--color-mint-700);
   --accent: var(--color-mint-400);
-  --accent-fg: var(--color-steel-950);
+  --accent-fg: black;
   --accent-from: var(--color-mint-400);
   --accent-to: var(--color-ocean-400);
   --accent-gradient: linear-gradient(to right, var(--accent-from), var(--accent-to));
@@ -80,7 +80,7 @@
   --muted: color-mix(in oklab, var(--color-steel-600) 35%, transparent);
   --muted-strong: color-mix(in oklab, var(--color-steel-500) 40%, transparent);
 
-  --fg: var(--color-steel-50);
+  --fg: white;
   --fg-muted: var(--color-steel-300);
   --fg-subtle: var(--color-steel-400);
 
@@ -93,10 +93,10 @@
 
   --primary: var(--color-mint-300);
   --primary-hover: var(--color-mint-200);
-  --primary-fg: var(--color-steel-900);
+  --primary-fg: black;
   --link: var(--color-mint-300);
   --accent: var(--color-mint-300);
-  --accent-fg: var(--color-steel-900);
+  --accent-fg: black;
   --accent-from: var(--color-mint-300);
   --accent-to: var(--color-ocean-300);
   --highlight: var(--color-mango-300);

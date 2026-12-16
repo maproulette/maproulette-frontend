@@ -4,24 +4,12 @@ import type { components, operations, paths } from './openApiTypes'
 export type ChallengeGetResponse =
   paths['/challenge/{id}']['get']['responses']['200']['content']['application/json']
 
-export type ChallengeStatsResponse =
-  paths['/data/challenge/{challengeId}']['get']['responses']['200']['content']['application/json']
-
 export type ChallengeTaskMarkersResponse =
   paths['/challenge/{id}/taskMarkers']['get']['responses']['200']['content']['application/json']
-
-export type ChallengeListingResponse =
-  paths['/challenges/listing']['get']['responses']['200']['content']['application/json']
-export type ChallengeListing = ChallengeListingResponse[number]
 
 /*  Parameters  */
 type ExploreChallengesParams =
   operations['explore_challenge_list_challenges']['parameters']['query']
-export type ChallengeListingFilters = Pick<
-  NonNullable<operations['challenge_list_challenges_in_specified_projects']['parameters']['query']>,
-  'onlyEnabled' | 'searchString' | 'onlyOwned' | 'onlyArchived' | 'challengeIds'
->
-
 /**
  * Explore-challenges query params plus the boundary of the selected place.
  * The boundary is sent in the request body rather than the query string --
@@ -77,8 +65,6 @@ export type Challenge = Omit<
    */
   ownerTeamId?: number | null
   tags?: string[]
-  presets?: string[] | null
-  datasetUrl?: string | null
   completionMetrics?: CompletionMetrics
 }
 

@@ -1,18 +1,14 @@
 import {
   keepPreviousData,
   type QueryClient,
-  type QueryKey,
   queryOptions,
   useMutation,
   useMutationState,
   useQueryClient,
 } from '@tanstack/react-query'
 import type {
-  Challenge,
   ChallengeActivityEntry,
-  ChallengeGetResponse,
   ChallengeManager,
-  ChallengeStatsResponse,
   ChallengeTaskMarkersResponse,
 } from '@/types/Challenge'
 import type { components } from '@/types/openApiV3Types'
@@ -20,7 +16,7 @@ import type { Task } from '@/types/Task'
 import type { ManagingTeam } from '@/types/Team'
 import { apiRequest, apiV3Request } from '../client'
 import { projectKeys } from '../project'
-import { taskKeys } from '../task/keys'
+import { challengeKeys } from './keys'
 
 /**
  * Surgically update a single task's entry in the cached `taskMarkers` list for
@@ -61,82 +57,12 @@ export const patchChallengeTaskMarker = (
  * (`stats`, `activity`, `tags`, `isFavorited`, ...) are deliberately excluded:
  * they carry `id` fields of their own and must not absorb challenge patches.
  */
-const CHALLENGE_LIST_KEYS = new Set(['listing', 'exploreInfinite', 'search'])
+const CHALLENGE_LIST_KEYS = new Set(['exploreInfinite', 'search'])
 
 const holdsChallengeRecords = (queryKey: readonly unknown[]) => {
   if (queryKey[0] === 'project' && queryKey[1] === 'challenges') return true
   if (queryKey[0] !== 'challenge') return false
-  if (queryKey.length === 2 && typeof queryKey[1] === 'number') return true
   return typeof queryKey[1] === 'string' && CHALLENGE_LIST_KEYS.has(queryKey[1])
-}
-
-/**
- * Merge `patch` into the matching challenge wherever it sits in a cached
- * payload. Returns the original reference untouched when nothing matched, so
- * callers can skip writing (and snapshotting) unaffected queries.
- */
-const patchCachedChallenges = (
-  data: unknown,
-  challengeId: number,
-  patch: Record<string, unknown>
-): unknown => {
-  if (Array.isArray(data)) {
-    let changed = false
-    const next = data.map((entry) => {
-      if (!entry || typeof entry !== 'object') return entry
-      if ((entry as { id?: number }).id !== challengeId) return entry
-      changed = true
-      return { ...entry, ...patch }
-    })
-    return changed ? next : data
-  }
-
-  if (data && typeof data === 'object') {
-    const record = data as { id?: number; pages?: unknown[] }
-    if (Array.isArray(record.pages)) {
-      let changed = false
-      const pages = record.pages.map((page) => {
-        const nextPage = patchCachedChallenges(page, challengeId, patch)
-        if (nextPage !== page) changed = true
-        return nextPage
-      })
-      return changed ? { ...record, pages } : data
-    }
-    if (record.id === challengeId) return { ...record, ...patch }
-  }
-
-  return data
-}
-
-/**
- * Optimistically apply a challenge change to every cache that already holds
- * that challenge, so card toggles (pause, archive, discoverable) repaint on
- * click instead of after the round trip plus the listing refetch that follows
- * it. Returns a rollback that restores the pre-patch snapshots — call it from
- * the mutation's `onError` so a failed write doesn't leave a lie on screen.
- */
-export const patchChallengeInCaches = (
-  queryClient: QueryClient,
-  challengeId: number,
-  patch: Partial<Challenge> | Record<string, unknown>
-) => {
-  if (!challengeId) return () => {}
-
-  const snapshots: Array<[QueryKey, unknown]> = []
-  for (const query of queryClient.getQueryCache().findAll()) {
-    if (!holdsChallengeRecords(query.queryKey)) continue
-    const current = query.state.data
-    const next = patchCachedChallenges(current, challengeId, patch as Record<string, unknown>)
-    if (next === current) continue
-    snapshots.push([query.queryKey, current])
-    queryClient.setQueryData(query.queryKey, next)
-  }
-
-  return () => {
-    for (const [queryKey, data] of snapshots) {
-      queryClient.setQueryData(queryKey, data)
-    }
-  }
 }
 
 /**
@@ -151,22 +77,12 @@ export const invalidateChallengeAggregates = (queryClient: QueryClient, challeng
   void queryClient.invalidateQueries({ queryKey: ['challenge', 'stats', challengeId] })
   void queryClient.invalidateQueries({ queryKey: ['challenge', 'activity', challengeId] })
   void queryClient.invalidateQueries({
-    predicate: ({ queryKey }) => holdsChallengeRecords(queryKey) && typeof queryKey[1] !== 'number',
+    predicate: ({ queryKey }) => holdsChallengeRecords(queryKey),
     refetchType: 'none',
   })
 }
 
-export const putChallenge = (challengeId: number, updates: Partial<Challenge>) =>
-  apiRequest
-    .put(`api/v2/challenge/${challengeId}`, {
-      json: {
-        id: challengeId,
-        ...updates,
-      },
-    })
-    .json<Challenge>()
-
-export const fetchChallengeTagsBatch = (challengeIds: number[]) =>
+const fetchChallengeTagsBatch = (challengeIds: number[]) =>
   apiRequest
     .get('api/v2/challenges/tags/batch', {
       searchParams: { challengeIds: challengeIds.join(',') },
@@ -175,21 +91,21 @@ export const fetchChallengeTagsBatch = (challengeIds: number[]) =>
 
 export const invalidateChallengeListings = (queryClient: QueryClient) => {
   void queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-  void queryClient.invalidateQueries({ queryKey: ['challenge', 'listing'] })
+  void queryClient.invalidateQueries({ queryKey: challengeKeys.list })
   void queryClient.invalidateQueries({ queryKey: ['challenge', 'exploreInfinite'] })
+  void queryClient.invalidateQueries({ queryKey: ['challenge', 'search'] })
   void queryClient.invalidateQueries({ queryKey: ['challenge', 'tags'] })
+  void queryClient.invalidateQueries({ queryKey: ['search', 'byId'] })
+  void queryClient.invalidateQueries({
+    predicate: ({ queryKey }) =>
+      (queryKey[0] === 'user' && queryKey[2] === 'savedChallenges') ||
+      (queryKey[0] === 'team' && queryKey[2] === 'challenges'),
+  })
 }
 
 type ChallengeTags = Array<{ id: number; name: string }>
 
 const tagsKey = (challengeId: number) => ['challenge', 'tags', challengeId] as const
-
-export const challengeOptions = (challengeId: number) =>
-  queryOptions({
-    queryKey: ['challenge', challengeId],
-    queryFn: () => apiRequest.get(`api/v2/challenge/${challengeId}`).json<ChallengeGetResponse>(),
-    enabled: !!challengeId,
-  })
 
 /**
  * The users granted a role on this challenge itself, as opposed to those who
@@ -219,18 +135,9 @@ export const challengeTeamManagersOptions = (challengeId: number | undefined) =>
     enabled: !!challengeId,
   })
 
-export const challengeTagsOptions = (challengeId: number) =>
-  queryOptions({
-    queryKey: tagsKey(challengeId),
-    queryFn: () => apiRequest.get(`api/v2/challenge/${challengeId}/tags`).json<ChallengeTags>(),
-    enabled: !!challengeId,
-    staleTime: 5 * 60 * 1000,
-  })
-
 /**
  * Tags for many challenges in a single request instead of one request per
- * challenge id. Reuses and backfills the per-challenge `challengeTagsOptions`
- * cache entries so single-challenge lookups can hit the cache too.
+ * challenge id. Reuses and backfills the per-challenge cache entries.
  */
 export const challengeTagsBatchOptions = (queryClient: QueryClient, challengeIds: number[]) =>
   queryOptions({
@@ -267,14 +174,6 @@ export const challengeTagsBatchOptions = (queryClient: QueryClient, challengeIds
     // The id list changes whenever a challenge enters or leaves the view;
     // keep the last answer meanwhile so known challenges don't drop out.
     placeholderData: keepPreviousData,
-  })
-
-export const challengeStatsOptions = (challengeId: number) =>
-  queryOptions({
-    queryKey: ['challenge', 'stats', challengeId],
-    queryFn: () =>
-      apiRequest.get(`api/v2/data/challenge/${challengeId}`).json<ChallengeStatsResponse>(),
-    enabled: !!challengeId,
   })
 
 export const challengeActivityOptions = (challengeId: number) =>
@@ -324,43 +223,6 @@ export const tasksNearbyOptions = (challengeId: number, taskId: number, limit = 
     queryKey: ['challenge', 'tasksNearby', challengeId, { taskId, limit }],
     queryFn: () => fetchTasksNearby(challengeId, taskId, limit),
     enabled: !!challengeId && !!taskId,
-  })
-
-interface PriorityRules {
-  defaultPriority: number
-  highPriorityRule: string
-  highPriorityBounds: string
-  mediumPriorityRule: string
-  mediumPriorityBounds: string
-  lowPriorityRule: string
-  lowPriorityBounds: string
-}
-
-/**
- * Dry-run priority recompute. Takes the same body as `useUpdatePriorities`
- * and returns the priority each task would receive, without writing. The
- * editor calls this (debounced) so the preview map and match counts match
- * what a subsequent save would actually persist — client-side `evaluatePriority`
- * can't evaluate rule-based tiers since the frontend doesn't load OSM tags.
- */
-export const previewPrioritiesOptions = (challengeId: number, draft: PriorityRules | null) =>
-  queryOptions({
-    // Include the draft in the key so React Query dedupes identical drafts
-    // and fetches anew when the user actually edits — no manual debounce
-    // state plumbing needed on the caller side.
-    queryKey: ['challenge', 'priorities', 'preview', challengeId, draft],
-    queryFn: () =>
-      apiRequest
-        .post(`api/v2/challenge/${challengeId}/priorities/preview`, { json: draft ?? {} })
-        .json<{
-          priorities: Record<string, number>
-          counts: { high: number; medium: number; low: number }
-        }>(),
-    enabled: Number.isFinite(challengeId) && challengeId > 0 && draft != null,
-    // Keep the previous result rendered while a new preview is in flight,
-    // so pins don't flicker to default between keystrokes.
-    placeholderData: keepPreviousData,
-    staleTime: 0,
   })
 
 /**
@@ -421,103 +283,6 @@ export const useRemoveChallengeUser = () => {
   })
 }
 
-export const useCreateChallenge = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({
-      projectId,
-      challengeData,
-    }: {
-      projectId: number
-      challengeData: Partial<Challenge>
-    }) => {
-      const { id: _, ...challengeDataWithoutId } = challengeData
-      // Everything the form assembled is passed through as-is; only the
-      // fields the backend requires on create get a default filled in.
-      const body: Record<string, unknown> = {
-        ...challengeDataWithoutId,
-        parent: projectId,
-        name: challengeDataWithoutId.name || '',
-        description: challengeDataWithoutId.description || '',
-        instruction: challengeDataWithoutId.instruction || '',
-        difficulty: challengeDataWithoutId.difficulty ?? 2,
-        enabled: challengeDataWithoutId.enabled ?? true,
-        featured: challengeDataWithoutId.featured ?? false,
-        overpassQL: challengeDataWithoutId.overpassQL || '',
-        overpassTargetType: challengeDataWithoutId.overpassTargetType || '',
-      }
-
-      return apiRequest.post('api/v2/challenge', { json: body }).json<Challenge>()
-    },
-    onSuccess: (newChallenge, variables) => {
-      // Set the new challenge in cache
-      queryClient.setQueryData<Challenge>(['challenge', newChallenge.id], newChallenge)
-      // Invalidate project challenges list
-      queryClient.invalidateQueries({
-        queryKey: [...projectKeys.challenges, variables.projectId],
-      })
-    },
-  })
-}
-
-export const useRemoveChallengeKeywords = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ challengeId, keywords }: { challengeId: number; keywords: string[] }) =>
-      apiRequest
-        .delete(`api/v2/challenge/${challengeId}/tags`, {
-          searchParams: { tags: keywords.join(',') },
-        })
-        .text(),
-    onSuccess: (_data, { challengeId }) =>
-      queryClient.invalidateQueries({ queryKey: tagsKey(challengeId) }),
-  })
-}
-
-export const useUpdateChallenge = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ challengeId, updates }: { challengeId: number; updates: Partial<Challenge> }) =>
-      putChallenge(challengeId, updates),
-    // Repaint the edited fields everywhere the challenge is cached before the
-    // request goes out; the invalidations below reconcile with the server.
-    onMutate: ({ challengeId, updates }) => ({
-      rollback: patchChallengeInCaches(queryClient, challengeId, updates),
-    }),
-    onError: (_error, _variables, context) => context?.rollback(),
-    onSuccess: (updatedChallenge) => {
-      queryClient.setQueryData<ChallengeGetResponse>(
-        ['challenge', updatedChallenge.id],
-        updatedChallenge
-      )
-      invalidateChallengeListings(queryClient)
-    },
-  })
-}
-
-export const useUpdatePriorities = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    // The body must always include every priority key, even when a tier's
-    // rule or bounds have been cleared. Empty strings tell the backend
-    // "unset this field"; omitting them makes the DAL fall back to the
-    // cached value and persist stale config the user thought they deleted.
-    mutationFn: ({ challengeId, priorities }: { challengeId: number; priorities: PriorityRules }) =>
-      apiRequest
-        .put(`api/v2/challenge/${challengeId}/priorities`, { json: priorities })
-        .json<Challenge>(),
-    onSuccess: (updated, variables) => {
-      queryClient.setQueryData<ChallengeGetResponse>(['challenge', updated.id], updated)
-      // Backend re-evaluates every task's priority; force a refetch so the
-      // map markers and any per-task views show the new tier values.
-      void queryClient.invalidateQueries({
-        queryKey: ['challenge', 'taskMarkers', variables.challengeId],
-      })
-      void queryClient.invalidateQueries({ queryKey: taskKeys.all })
-    },
-  })
-}
-
 const refreshChallenge = async (
   challengeId: number,
   queryClient: QueryClient,
@@ -541,62 +306,6 @@ export const useMoveChallenge = () => {
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['challenge', variables.challengeId] })
       queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-    },
-  })
-}
-
-export const useDeleteChallenge = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (challengeId: number) =>
-      apiRequest.delete(`api/v2/challenge/${challengeId}`).then(() => ({ challengeId })),
-    onSuccess: (_, challengeId) => {
-      queryClient.removeQueries({ queryKey: ['challenge', challengeId] })
-      queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-      queryClient.invalidateQueries({ queryKey: ['challenge', 'listing'] })
-    },
-  })
-}
-
-export const useArchiveChallenge = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ challengeId, isArchived }: { challengeId: number; isArchived: boolean }) =>
-      apiRequest
-        .post(`api/v2/challenge/${challengeId}/archive`, {
-          json: { isArchived },
-        })
-        .json<void>(),
-    onMutate: ({ challengeId, isArchived }) => ({
-      rollback: patchChallengeInCaches(queryClient, challengeId, { isArchived }),
-    }),
-    onError: (_error, _variables, context) => context?.rollback(),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['challenge', variables.challengeId] })
-      queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-      queryClient.invalidateQueries({ queryKey: ['challenge', 'listing'] })
-    },
-  })
-}
-
-export const usePauseChallenge = () => {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ challengeId, paused }: { challengeId: number; paused: boolean }) =>
-      apiRequest
-        .put(`api/v2/challenge/${challengeId}`, {
-          json: { id: challengeId, paused },
-        })
-        .json<Challenge>(),
-    onMutate: ({ challengeId, paused }) => ({
-      rollback: patchChallengeInCaches(queryClient, challengeId, { paused }),
-    }),
-    onError: (_error, _variables, context) => context?.rollback(),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['challenge', variables.challengeId] })
-      queryClient.invalidateQueries({ queryKey: projectKeys.challenges })
-      queryClient.invalidateQueries({ queryKey: ['challenge', 'listing'] })
-      queryClient.invalidateQueries({ queryKey: ['challenge', 'exploreInfinite'] })
     },
   })
 }

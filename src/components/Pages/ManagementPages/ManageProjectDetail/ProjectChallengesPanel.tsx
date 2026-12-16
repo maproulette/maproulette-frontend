@@ -1,14 +1,11 @@
-import { Archive, Eye, ListChecks, Pin } from 'lucide-react'
+import { ListChecks } from 'lucide-react'
 import { ChallengeCard } from '@/components/shared/ChallengeCard'
-import { ClearManageFiltersButton } from '@/components/shared/ClearManageFiltersButton'
 import { EntityGrid } from '@/components/shared/EntityGrid'
-import { FilterToggle } from '@/components/shared/FilterToggle'
 import { SearchBar } from '@/components/shared/SearchBar'
 import { ViewModeToggle } from '@/components/shared/ViewModeToggle'
 import { useIntl } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { ChallengeCardActions } from './ChallengeCardActions'
-import { SelectAllChallengesCheckbox } from './ChallengeSelection'
 import { ChallengesTableView } from './ChallengesTableView'
 import { useManageProjectDetailContext } from './ManageProjectDetailContext'
 
@@ -20,29 +17,16 @@ export const ProjectChallengesPanel = () => {
     project,
     searchQuery,
     setSearchQuery,
-    onlyDiscoverable,
-    setOnlyDiscoverable,
-    onlyArchived,
-    setOnlyArchived,
-    onlyPinned,
-    setOnlyPinned,
     viewMode,
     setViewMode,
     filteredChallenges,
-    pinnedChallengeIds,
-    toggleChallengePin: onTogglePin,
-    toggleChallengeEnabled: onToggleEnabled,
-    togglePaused: onTogglePaused,
     cloneChallenge: onClone,
-    archiveChallenge: onArchive,
-    setDeleteChallengeId: onDelete,
   } = useManageProjectDetailContext()
 
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-col pl-2">
       <div className="shrink-0 pb-4">
         <div className="flex items-center gap-3 overflow-x-auto">
-          {viewMode === 'grid' && <SelectAllChallengesCheckbox />}
           <SearchBar
             value={searchQuery}
             onChange={setSearchQuery}
@@ -51,32 +35,6 @@ export const ProjectChallengesPanel = () => {
               defaultMessage: 'Search challenges...',
             })}
             className="w-full sm:max-w-xs"
-          />
-          <FilterToggle
-            label={t({ id: 'common.discoverable', defaultMessage: 'Discoverable' })}
-            icon={Eye}
-            checked={onlyDiscoverable}
-            onCheckedChange={setOnlyDiscoverable}
-          />
-          <FilterToggle
-            label={t({ id: 'common.archived', defaultMessage: 'Archived' })}
-            icon={Archive}
-            checked={onlyArchived}
-            onCheckedChange={setOnlyArchived}
-          />
-          <FilterToggle
-            label={t({ id: 'common.pinned', defaultMessage: 'Pinned' })}
-            icon={Pin}
-            checked={onlyPinned}
-            onCheckedChange={setOnlyPinned}
-          />
-          <ClearManageFiltersButton
-            hasActiveFilters={onlyDiscoverable || onlyArchived || onlyPinned}
-            onClear={() => {
-              setOnlyDiscoverable(false)
-              setOnlyArchived(false)
-              setOnlyPinned(false)
-            }}
           />
           <div className="ml-auto">
             <ViewModeToggle value={viewMode} onValueChange={setViewMode} />
@@ -87,16 +45,7 @@ export const ProjectChallengesPanel = () => {
       <div className="flex-1 overflow-y-auto">
         {viewMode === 'list' ? (
           filteredChallenges.length > 0 ? (
-            <ChallengesTableView
-              challenges={filteredChallenges}
-              pinnedChallengeIds={pinnedChallengeIds}
-              onTogglePin={onTogglePin}
-              onToggleEnabled={onToggleEnabled}
-              onTogglePaused={onTogglePaused}
-              onClone={onClone}
-              onArchive={onArchive}
-              onDelete={onDelete}
-            />
+            <ChallengesTableView challenges={filteredChallenges} onClone={onClone} />
           ) : (
             <EntityGrid
               items={[]}
@@ -125,29 +74,15 @@ export const ProjectChallengesPanel = () => {
           >
             <EntityGrid
               items={filteredChallenges || []}
-              renderItem={(challenge) => {
-                const isPinned = challenge.id != null && pinnedChallengeIds.includes(challenge.id)
-                return (
-                  <ChallengeCard
-                    challenge={challenge}
-                    parentName={project?.displayName || project?.name}
-                    linkTo="/manage/challenge/$challengeId"
-                    linkParams={{ challengeId: String(challenge.id) }}
-                    actions={
-                      <ChallengeCardActions
-                        challenge={challenge}
-                        isPinned={isPinned}
-                        onTogglePin={onTogglePin}
-                        onToggleEnabled={onToggleEnabled}
-                        onTogglePaused={onTogglePaused}
-                        onClone={onClone}
-                        onArchive={onArchive}
-                        onDelete={onDelete}
-                      />
-                    }
-                  />
-                )
-              }}
+              renderItem={(challenge) => (
+                <ChallengeCard
+                  challenge={challenge}
+                  parentName={project?.displayName || project?.name}
+                  linkTo="/manage/challenge/$challengeId"
+                  linkParams={{ challengeId: String(challenge.id) }}
+                  actions={<ChallengeCardActions challenge={challenge} onClone={onClone} />}
+                />
+              )}
               getItemKey={(challenge) => challenge.id ?? crypto.randomUUID()}
               emptyState={{
                 icon: ListChecks,

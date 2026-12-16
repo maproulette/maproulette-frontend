@@ -1,38 +1,55 @@
-import { type BasemapSettings, basemapSubmission } from '@/components/Map/basemap'
+import type { ChallengePatch, ChallengeV3, NewChallenge } from '@/api/challenge'
 import type { ChallengeFormValues } from '@/components/Pages/ManagementPages/ManageChallengeNew/ChallengeForm'
-import { buildChallengeTags } from '@/components/Pages/ManagementPages/ManageChallengeNew/challengeKeywords'
-import type { Challenge } from '@/types/Challenge'
 
 const MAPROULETTE_HASHTAG = /(^|\s)#maproulette(?![\w-])/i
 
-export const buildChallengeSubmission = (
+const withHashtag = (comment: string) =>
+  MAPROULETTE_HASHTAG.test(comment) ? comment : `${comment} #maproulette`
+
+const DIFFICULTIES = ['easy', 'normal', 'expert'] as const
+
+export const formImagery = (
+  values: Pick<ChallengeFormValues, 'imagerySource' | 'imageryId' | 'imageryUrl'>
+): string | null =>
+  values.imagerySource === 'index'
+    ? values.imageryId
+    : values.imagerySource === 'custom'
+      ? values.imageryUrl
+      : null
+
+/** The body of `POST /challenges`. */
+export const buildNewChallenge = (
   values: ChallengeFormValues,
-  isCreate: boolean,
-  storedBasemap?: BasemapSettings | null
-) => {
-  const challengeData: Partial<Challenge> & Record<string, unknown> = {
+  metadata: Record<string, string>
+): NewChallenge => ({
+  name: values.name,
+  description: values.description,
+  instruction: values.instruction,
+  difficulty: DIFFICULTIES[values.difficulty - 1],
+  changeset_comment: withHashtag(values.checkinComment.trim()),
+  changeset_source: values.checkinSource.trim(),
+  imagery: formImagery(values),
+  metadata,
+})
+
+/**
+ * The body of `PATCH /challenges/:id`: only the fields that differ from the
+ * stored challenge. Unlike create, the changeset comment is saved as entered.
+ */
+export const buildChallengePatch = (
+  values: ChallengeFormValues,
+  challenge: ChallengeV3
+): ChallengePatch => {
+  const fields = {
     name: values.name,
-    description: isCreate ? values.description || '' : values.description || undefined,
-    instruction: isCreate ? values.instruction || '' : values.instruction || undefined,
-    difficulty: values.difficulty,
-    tags: buildChallengeTags(values.category, values.additionalKeywords),
-  }
-
-  // Always sent, including as an explicit null: the backend treats a missing
-  // key as "leave ownership alone", so omitting it would make handing a
-  // challenge back from a team impossible.
-  challengeData.ownerTeamId = values.ownerTeamId ?? null
-
-  const checkinComment = values.checkinComment.trim()
-  challengeData.checkinComment =
-    isCreate && !MAPROULETTE_HASHTAG.test(checkinComment)
-      ? `${checkinComment} #maproulette`
-      : checkinComment
-  challengeData.checkinSource = values.checkinSource.trim()
-  Object.assign(
-    challengeData,
-    basemapSubmission(values.basemap, values.basemapUrl ?? '', storedBasemap)
+    description: values.description,
+    instruction: values.instruction,
+    difficulty: DIFFICULTIES[values.difficulty - 1],
+    changeset_comment: values.checkinComment.trim(),
+    changeset_source: values.checkinSource.trim(),
+    imagery: formImagery(values),
+  } satisfies ChallengePatch
+  return Object.fromEntries(
+    Object.entries(fields).filter(([key, value]) => value !== challenge[key as keyof typeof fields])
   )
-
-  return challengeData
 }

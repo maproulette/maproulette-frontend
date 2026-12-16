@@ -24,9 +24,6 @@ import { ProjectManagersPanel } from './ProjectManagersPanel'
 export const ProjectDetailDialogs = () => {
   const { t } = useIntl()
   const {
-    deleteChallengeId,
-    setDeleteChallengeId,
-    confirmDeleteChallenge,
     deleteProjectConfirm,
     setDeleteProjectConfirm,
     confirmDeleteProject,
@@ -59,34 +56,6 @@ export const ProjectDetailDialogs = () => {
           </div>
         </DialogContent>
       </Dialog>
-
-      <AlertDialog
-        open={deleteChallengeId != null}
-        onOpenChange={(open) => !open && setDeleteChallengeId(null)}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {t({ id: 'common.deleteChallenge2', defaultMessage: 'Delete challenge?' })}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {t({
-                id: 'common.deleteChallengeWarning',
-                defaultMessage:
-                  'This will delete this challenge and all its tasks. This action cannot be undone.',
-              })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>
-              {t({ id: 'common.cancel', defaultMessage: 'Cancel' })}
-            </AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDeleteChallenge} variant="destructive">
-              {t({ id: 'common.delete', defaultMessage: 'Delete' })}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
 
       <AlertDialog open={deleteProjectConfirm} onOpenChange={setDeleteProjectConfirm}>
         <AlertDialogContent>

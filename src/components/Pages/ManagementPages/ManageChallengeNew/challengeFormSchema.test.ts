@@ -5,8 +5,8 @@
 // schema is built.
 import { File as NodeFile } from 'node:buffer'
 import { describe, expect, it } from 'vitest'
+import type { ChallengeV3 } from '@/api/challenge'
 import { testT } from '@/test/translate'
-import type { Challenge } from '@/types/Challenge'
 import {
   buildFormValues,
   type ChallengeFormValues,
@@ -26,27 +26,25 @@ const validValues: ChallengeFormValues = {
   description: 'A description',
   instruction: 'Some instructions',
   difficulty: 1,
-  category: 'other',
-  additionalKeywords: '',
   checkinComment: 'Fixed roads',
   checkinSource: 'Bing',
-  basemap: 'none',
-  basemapUrl: '',
-  ownerTeamId: null,
+  imagerySource: 'none',
+  imageryId: '',
+  imageryUrl: '',
   automatedEditsCodeAgreement: true,
 }
 
-describe('buildFormValues', () => {
-  it('splits the challenge keywords into a category and additional keywords', () => {
-    const challenge = {
-      name: 'Keywords',
-      tags: ['', 'highway', 'sidewalks', 'building', 'crossings'],
-    } as unknown as Challenge
-    const values = buildFormValues(challenge, 1)
-    expect(values.category).toBe('navigation')
-    expect(values.additionalKeywords).toBe('sidewalks,crossings')
-  })
+const existing = {
+  name: 'Existing Challenge',
+  description: 'Existing description',
+  instruction: 'Existing instructions',
+  difficulty: 'expert',
+  changeset_comment: 'Existing comment #maproulette',
+  changeset_source: null,
+  imagery: 'EsriWorldImagery',
+} as unknown as ChallengeV3
 
+describe('buildFormValues', () => {
   it('builds defaults for a brand new challenge (no challenge provided)', () => {
     expect(buildFormValues(undefined, 42)).toEqual({
       projectId: 42,
@@ -54,81 +52,76 @@ describe('buildFormValues', () => {
       description: '',
       instruction: '',
       difficulty: 2,
-      category: 'other',
-      additionalKeywords: '',
       checkinComment: '',
       checkinSource: '',
-      basemap: 'none',
-      basemapUrl: '',
-      ownerTeamId: null,
+      imagerySource: 'none',
+      imageryId: '',
+      imageryUrl: '',
       automatedEditsCodeAgreement: false,
     })
   })
 
-  it('populates values from an existing challenge, preferring the challenge parent over the passed projectId', () => {
-    const challenge = {
-      parent: 99,
+  it('populates values from an existing challenge', () => {
+    expect(buildFormValues(existing, 1)).toEqual({
+      projectId: 1,
       name: 'Existing Challenge',
       description: 'Existing description',
       instruction: 'Existing instructions',
       difficulty: 3,
       checkinComment: 'Existing comment #maproulette',
-      checkinSource: 'Bing',
-      overpassQL: 'existing query',
-      remoteGeoJson: '',
-    } as unknown as Challenge
-
-    expect(buildFormValues(challenge, 1)).toEqual({
-      projectId: 99,
-      name: 'Existing Challenge',
-      description: 'Existing description',
-      instruction: 'Existing instructions',
-      difficulty: 3,
-      category: 'other',
-      additionalKeywords: '',
-      checkinComment: 'Existing comment #maproulette',
-      checkinSource: 'Bing',
-      basemap: 'none',
-      basemapUrl: '',
-      ownerTeamId: null,
+      checkinSource: '',
+      imagerySource: 'index',
+      imageryId: 'EsriWorldImagery',
+      imageryUrl: '',
       automatedEditsCodeAgreement: true,
     })
   })
 
-  it('uses challenge.parent of 0 rather than falling back to the passed projectId (0 is not nullish)', () => {
-    const challenge = { parent: 0 } as unknown as Challenge
-    expect(buildFormValues(challenge, 55).projectId).toBe(0)
-  })
-
-  it('falls back to the passed projectId when challenge.parent is null/undefined', () => {
-    const challenge = { parent: undefined } as unknown as Challenge
-    expect(buildFormValues(challenge, 55).projectId).toBe(55)
-  })
-
-  it('defaults difficulty to 2 (normal) when the challenge has no difficulty set', () => {
-    const challenge = { name: 'No difficulty' } as unknown as Challenge
-    expect(buildFormValues(challenge, 1).difficulty).toBe(2)
-  })
-
-  it('marks automatedEditsCodeAgreement true whenever a challenge is passed, false otherwise', () => {
-    expect(buildFormValues(undefined, 1).automatedEditsCodeAgreement).toBe(false)
-    expect(buildFormValues({} as unknown as Challenge, 1).automatedEditsCodeAgreement).toBe(true)
+  it('fills in a custom imagery template', () => {
+    const template = 'https://e.org/{zoom}/{x}/{y}.png'
+    expect(buildFormValues({ ...existing, imagery: template }, 1)).toMatchObject({
+      imagerySource: 'custom',
+      imageryUrl: template,
+    })
   })
 })
 
 describe('makeChallengeFormSchema', () => {
+  describe('imagery', () => {
+    const errorAt = (values: Partial<ChallengeFormValues>) => {
+      const result = makeChallengeFormSchema(true, t).safeParse({ ...validValues, ...values })
+      return result.success ? null : result.error.issues.map((i) => i.path.join('.'))
+    }
+
+    it('needs a layer picked from the index', () => {
+      expect(errorAt({ imagerySource: 'index', imageryId: '' })).toEqual(['imageryId'])
+      expect(errorAt({ imagerySource: 'index', imageryId: 'Bing' })).toBeNull()
+    })
+
+    it.each(['', 'http://t/{zoom}/{x}/{y}.png', 'https://t/tiles.png'])(
+      'refuses the custom URL %s',
+      (url) => {
+        expect(errorAt({ imagerySource: 'custom', imageryUrl: url })).toEqual(['imageryUrl'])
+      }
+    )
+
+    it('accepts a custom template, and ignores the fields of the other sources', () => {
+      expect(
+        errorAt({ imagerySource: 'custom', imageryUrl: 'https://t/{z}/{x}/{y}.png' })
+      ).toBeNull()
+      expect(errorAt({ imagerySource: 'none', imageryUrl: 'nonsense' })).toBeNull()
+    })
+  })
+
   describe('shared field validation (applies in both create and edit mode)', () => {
     it.each([true, false])('accepts a fully valid submission (isEdit=%s)', (isEdit) => {
       const result = makeChallengeFormSchema(isEdit, t).safeParse(validValues)
       expect(result.success).toBe(true)
     })
 
-    it.each([true, false])('rejects a projectId of 0 (isEdit=%s)', (isEdit) => {
-      const result = makeChallengeFormSchema(isEdit, t).safeParse({ ...validValues, projectId: 0 })
-      expect(result.success).toBe(false)
-      expect(result.success ? undefined : result.error.issues[0].message).toBe(
-        'Please select a project'
-      )
+    it('accepts no project, which leaves a new challenge in the home project', () => {
+      const result = makeChallengeFormSchema(false, t).safeParse({ ...validValues, projectId: 0 })
+      expect(result.success).toBe(true)
     })
 
     it.each([true, false])('rejects a blank changeset comment (isEdit=%s)', (isEdit) => {
@@ -236,47 +229,5 @@ describe('makeChallengeFormSchema', () => {
     expect(paths).toEqual(
       expect.arrayContaining(['name', 'description', 'instruction', 'automatedEditsCodeAgreement'])
     )
-  })
-})
-
-describe('buildFormValues team image', () => {
-  it('defaults to no image for a brand new challenge', () => {
-    expect(buildFormValues(undefined, 1).ownerTeamId).toBeNull()
-  })
-
-  it("carries over an existing challenge's image", () => {
-    const challenge = { ownerTeamId: 12 } as unknown as Challenge
-    expect(buildFormValues(challenge, 1).ownerTeamId).toBe(12)
-  })
-
-  it('normalizes a missing image to null rather than undefined', () => {
-    // react-hook-form treats undefined as "uncontrolled", which would make the
-    // picker stop reflecting the selection.
-    expect(buildFormValues({} as unknown as Challenge, 1).ownerTeamId).toBeNull()
-  })
-})
-
-describe('makeChallengeFormSchema team image', () => {
-  it('accepts no image', () => {
-    expect(
-      makeChallengeFormSchema(false, t).safeParse({ ...validValues, ownerTeamId: null }).success
-    ).toBe(true)
-  })
-
-  it('accepts an image id', () => {
-    expect(
-      makeChallengeFormSchema(false, t).safeParse({ ...validValues, ownerTeamId: 4 }).success
-    ).toBe(true)
-  })
-
-  it('rejects a non-numeric image id', () => {
-    expect(
-      makeChallengeFormSchema(false, t).safeParse({ ...validValues, ownerTeamId: 'four' }).success
-    ).toBe(false)
-  })
-
-  it('requires the field to be present, so clearing is always explicit', () => {
-    const { ownerTeamId: _omitted, ...withoutImage } = validValues
-    expect(makeChallengeFormSchema(false, t).safeParse(withoutImage).success).toBe(false)
   })
 })
