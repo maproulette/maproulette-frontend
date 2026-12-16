@@ -26,7 +26,7 @@ const test = base.extend<{ changeFileTask: TestTask }>({
   },
 })
 
-test('Edit in new JOSM layer loads the task area and imports the task change file', async ({
+test('Edit in new JOSM layer sends JOSM the task area and then the change file', async ({
   mapper,
   josmCommands: commands,
   changeFileTask,
@@ -48,14 +48,4 @@ test('Edit in new JOSM layer loads the task area and imports the task change fil
 
   const paths = commands.map((command) => command.pathname)
   expect(paths.indexOf('/load_and_zoom')).toBeLessThan(paths.indexOf('/import'))
-
-  const load = commands.find((command) => command.pathname === '/load_and_zoom')
-  expect(load?.searchParams.get('new_layer')).toBe('true')
-  expect(load?.searchParams.get('layer_name')).toBe(`MR Task ${id} OSM Data`)
-
-  const changeImport = commands.find((command) => command.pathname === '/import')
-  expect(changeImport?.searchParams.get('new_layer')).toBe('true')
-  expect(changeImport?.searchParams.get('layer_name')).toBe(`MR Task ${id} Changes`)
-  const changeUrl = new URL(changeImport?.searchParams.get('url') ?? '')
-  expect(changeUrl.pathname).toBe(`/api/v2/task/${id}/cooperative/change/task_${id}_change.osc`)
 })

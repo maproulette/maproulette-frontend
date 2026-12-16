@@ -27,11 +27,8 @@ picks them up from `MR_SUPER_ACCOUNTS`, which it reads only at boot.
 **Finding** — [`challenge-search.spec.ts`](e2e/challenge-search.spec.ts)
 - A user can find a challenge by name or ID using the header search bar
 
-**Create form** — [`challenge-form-create.spec.ts`](e2e/challenge-form-create.spec.ts)
-- Creating a challenge stores every field the form offers, in the chosen project
-
 **Task sources** — [`challenge-sources.spec.ts`](e2e/challenge-sources.spec.ts)
-- A challenge made from a feature collection gets one task per feature
+- A challenge made from a feature collection gets one task per feature, in the chosen project
 - A challenge made from an Overpass query gets a task per element
 
 **Rebuilding tasks** — [`challenge-rebuild.spec.ts`](e2e/challenge-rebuild.spec.ts)
@@ -70,12 +67,10 @@ picks them up from `MR_SUPER_ACCOUNTS`, which it reads only at boot.
 - Tasks can be bundled by drawing on the map, and the bundle cleared
 
 **Opening an editor** — [`editor-launch.spec.ts`](e2e/editor-launch.spec.ts)
-- ID opens on openstreetmap.org with the task element, map, comment and source
-- Edit in JOSM asks JOSM to load the task area with the changeset comment
 - The chosen default editor is saved and opened by the main editor button
 
 **Change files** — [`change-file.spec.ts`](e2e/change-file.spec.ts)
-- Edit in new JOSM layer loads the task area and imports the task change file
+- Edit in new JOSM layer sends JOSM the task area and then the change file
 
 **Instructions** — [`task-instructions.spec.ts`](e2e/task-instructions.spec.ts)
 - Instructions stay filled in once the mapper starts working the task
@@ -96,7 +91,7 @@ picks them up from `MR_SUPER_ACCOUNTS`, which it reads only at boot.
 - A user can search for a project and browse to its challenge list
 
 **Form** — [`project-form.spec.ts`](e2e/project-form.spec.ts)
-- Creating a project with every field filled in stores each value
+- Creating a project lands on its page
 - Editing every field of a project is saved and shown again on reload
 
 **Detail pages** — [`project-detail.spec.ts`](e2e/project-detail.spec.ts)

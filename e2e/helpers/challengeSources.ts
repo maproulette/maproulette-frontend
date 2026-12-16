@@ -62,17 +62,6 @@ export async function runQuery(page: Page, query: string, taskCount: number) {
   })
 }
 
-export async function openDetailsStep(page: Page, projectId: number) {
-  await startCreate(page, projectId, 'GeoJSON')
-  await chooseFile(
-    page,
-    'spring.geojson',
-    featureCollection([{ id: 'node/1', name: 'Spring', coordinates: [-95.4541, 37.6861] }])
-  )
-  await page.getByRole('button', { name: 'Next' }).click()
-  await expect(page.getByText('Step 3 of 3')).toBeVisible()
-}
-
 export async function fillBasics(page: Page, name: string) {
   await page.getByLabel('Name').fill(name)
   await page.getByLabel('Description').fill('Springs that need checking.')

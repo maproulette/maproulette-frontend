@@ -16,7 +16,7 @@ const SPRINGS: Spring[] = [
   { id: 'node/103', name: 'South spring', coordinates: [-95.4553, 37.6853] },
 ]
 
-test('a challenge made from a feature collection gets one task per feature', async ({
+test('a challenge made from a feature collection gets one task per feature, in the chosen project', async ({
   page,
   project,
 }) => {
@@ -26,10 +26,14 @@ test('a challenge made from a feature collection gets one task per feature', asy
   await page.getByRole('button', { name: 'Next' }).click()
 
   await expect(page.getByText('3 features from springs.geojson.')).toBeVisible()
-  await fillBasics(page, uniqueName('e2e-file'))
+  const name = uniqueName('e2e-file')
+  await fillBasics(page, name)
   await submitAndReadId(page)
 
   await expect(page.getByText('Showing 3 of 3 tasks')).toBeVisible({ timeout: 20_000 })
+
+  await page.goto(`/manage/project/${project.id}`)
+  await expect(page.getByText(name)).toBeVisible({ timeout: 20_000 })
 })
 
 test('a challenge made from an Overpass query gets a task per element', async ({

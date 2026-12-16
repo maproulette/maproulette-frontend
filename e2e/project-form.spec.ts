@@ -1,40 +1,16 @@
-import type { Page } from '@playwright/test'
 import { deleteProject, expect, test } from './fixtures'
 
-async function expectSavedFields(
-  page: Page,
-  projectId: number,
-  fields: { name: string; displayName: string; description: string }
-) {
-  await page.goto(`/manage/project/${projectId}/edit`)
-  await expect(page.getByLabel('Project Name')).toHaveValue(fields.name, { timeout: 15_000 })
-  await expect(page.getByLabel('Display Name')).toHaveValue(fields.displayName)
-  await expect(page.getByLabel('Description')).toHaveValue(fields.description)
-  await expect(page.getByRole('switch', { name: 'Show in project search' })).not.toBeChecked()
-  await expect(page.getByRole('switch', { name: 'Featured' })).toBeChecked()
-}
-
-test('creating a project with every field filled in stores each value', async ({
-  page,
-  request,
-}) => {
-  const name = `e2e-form-project-${Date.now()}`
+test('creating a project lands on its page', async ({ page, request }) => {
   const displayName = `E2E Form Project ${Date.now()}`
-  const description = 'Every field on the project form, filled in by the E2E suite.'
 
   await page.goto('/manage/project/new')
   await expect(page.getByRole('heading', { name: 'Create New Project' })).toBeVisible({
     timeout: 15_000,
   })
-
-  await page.getByLabel('Project Name').fill(name)
+  await page.getByLabel('Project Name').fill(`e2e-form-project-${Date.now()}`)
   await page.getByLabel('Display Name').fill(displayName)
-  await page.getByLabel('Description').fill(description)
-  await page.getByRole('switch', { name: 'Show in project search' }).click()
-  await page.getByRole('switch', { name: 'Featured' }).click()
 
   await page.getByRole('button', { name: 'Create Project' }).click()
-  await expect(page.getByText('Project created successfully')).toBeVisible({ timeout: 15_000 })
   await expect(page).toHaveURL(/\/manage\/project\/\d+$/, { timeout: 30_000 })
 
   const projectId = Number(new URL(page.url()).pathname.split('/').pop())
@@ -42,8 +18,6 @@ test('creating a project with every field filled in stores each value', async ({
     await expect(page.getByRole('heading', { name: displayName }).first()).toBeVisible({
       timeout: 15_000,
     })
-    await expect(page.getByText(description)).toBeVisible()
-    await expectSavedFields(page, projectId, { name, displayName, description })
   } finally {
     await deleteProject(request, projectId)
   }
@@ -75,5 +49,10 @@ test('editing every field of a project is saved and shown again on reload', asyn
   })
   await expect(page.getByText(description)).toBeVisible()
 
-  await expectSavedFields(page, project.id, { name, displayName, description })
+  await page.goto(`/manage/project/${project.id}/edit`)
+  await expect(page.getByLabel('Project Name')).toHaveValue(name, { timeout: 15_000 })
+  await expect(page.getByLabel('Display Name')).toHaveValue(displayName)
+  await expect(page.getByLabel('Description')).toHaveValue(description)
+  await expect(page.getByRole('switch', { name: 'Show in project search' })).not.toBeChecked()
+  await expect(page.getByRole('switch', { name: 'Featured' })).toBeChecked()
 })

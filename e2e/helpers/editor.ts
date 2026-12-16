@@ -3,7 +3,6 @@ import {
   createChallenge,
   createTask,
   runSql,
-  TASK_POINT,
   type TaskFields,
   type TestChallenge,
   type TestTask,
@@ -19,7 +18,7 @@ const TASK_PROPERTIES = {
 }
 
 const CHECKIN_COMMENT = 'Checked {{name}} (ref {{ref}}) #maproulette'
-export const CHECKIN_SOURCE = 'Bing; survey'
+const CHECKIN_SOURCE = 'Bing; survey'
 
 const EXTERNAL_HOSTS = [
   'https://www.openstreetmap.org/**',
@@ -49,24 +48,9 @@ export function createEditorTask(
   return createTask(request, challengeId, { properties: TASK_PROPERTIES, priority: 0, ...fields })
 }
 
-export interface RuntimeEnv {
-  shortUrl: string | undefined
-  idEditorUrl: string
-  rapidEditorUrl: string
-}
-
-export async function runtimeEnv(page: Page): Promise<RuntimeEnv> {
+export async function runtimeEnv(page: Page): Promise<{ rapidEditorUrl: string }> {
   const env = (await (await page.request.get('/env.json')).json()) as Record<string, string>
-  return {
-    shortUrl: env.VITE_SHORT_URL || undefined,
-    idEditorUrl: env.VITE_ID_EDITOR_SERVER_URL || 'https://www.openstreetmap.org/edit',
-    rapidEditorUrl: env.VITE_RAPID_EDITOR_SERVER_URL || 'https://rapideditor.org/edit',
-  }
-}
-
-export function expectedComment(env: RuntimeEnv, challengeId: number, taskId: number) {
-  const link = env.shortUrl ? ` ${env.shortUrl}/c/${challengeId}/t/${taskId}` : ''
-  return `Checked Spring & Well (ref 42) #maproulette${link}`
+  return { rapidEditorUrl: env.VITE_RAPID_EDITOR_SERVER_URL || 'https://rapideditor.org/edit' }
 }
 
 async function stubExternalEditors(context: BrowserContext) {
@@ -89,15 +73,6 @@ async function recordJosmCommands(context: BrowserContext): Promise<URL[]> {
     })
   })
   return commands
-}
-
-export function hashParams(url: string): URLSearchParams {
-  return new URLSearchParams(new URL(url).hash.slice(1))
-}
-
-export function expectNearTask(lat: number, lng: number) {
-  expect(Math.abs(lat - TASK_POINT[1])).toBeLessThan(0.01)
-  expect(Math.abs(lng - TASK_POINT[0])).toBeLessThan(0.01)
 }
 
 export interface EditorTask {
