@@ -247,7 +247,7 @@ export async function createChallenge(
   return { id: body.id, name: body.name, projectId }
 }
 
-export const TASK_POINT: [number, number] = [-95.454772, 37.6866588]
+const TASK_POINT: [number, number] = [-95.454772, 37.6866588]
 
 export interface TaskFields {
   name?: string
