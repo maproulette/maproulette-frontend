@@ -62,8 +62,7 @@ picks them up from `MR_SUPER_ACCOUNTS`, which it reads only at boot.
 - Leaving a task and coming back keeps the lock, and Unlock releases it
 - Another mapper is told who holds the lock and can only preview the task
 
-**Features and bundles** — [`task-feature-collection.spec.ts`](e2e/task-feature-collection.spec.ts)
-- Every feature of a FeatureCollection task is listed
+**Bundles** — [`task-bundling.spec.ts`](e2e/task-bundling.spec.ts)
 - Tasks can be bundled by drawing on the map, and the bundle cleared
 
 **Opening an editor** — [`editor-launch.spec.ts`](e2e/editor-launch.spec.ts)

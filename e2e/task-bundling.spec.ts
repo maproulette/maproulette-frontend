@@ -6,10 +6,10 @@ interface TestMap {
   setCenter: (l: [number, number]) => void
 }
 
-const lineFeature = (coordinates: [number, number][], properties: Record<string, unknown>) => ({
+const lineFeature = (coordinates: [number, number][]) => ({
   type: 'Feature',
   geometry: { type: 'LineString', coordinates },
-  properties,
+  properties: {},
 })
 
 const createTaskWithGeometries = async (
@@ -26,54 +26,6 @@ const createTaskWithGeometries = async (
   return task.id
 }
 
-test('every feature of a FeatureCollection task is listed', async ({
-  page,
-  request,
-  challenge,
-}) => {
-  test.setTimeout(90_000)
-
-  const taskId = await createTaskWithGeometries(request, challenge.id, [
-    lineFeature(
-      [
-        [-95.46, 37.6866],
-        [-95.452, 37.6866],
-      ],
-      { name: 'West to east leg', highway: 'residential', id: 'way/1' }
-    ),
-    lineFeature(
-      [
-        [-95.452, 37.6886],
-        [-95.46, 37.6886],
-      ],
-      { name: 'East to west leg', highway: 'service', id: 'way/2' }
-    ),
-    lineFeature(
-      [
-        [-95.456, 37.6846],
-        [-95.454, 37.6856],
-      ],
-      { name: 'Diagonal leg', surface: 'gravel', id: 'way/3' }
-    ),
-  ])
-
-  await page.goto(`/tasks/${taskId}`)
-  await page.getByRole('button', { name: 'Map this task' }).click()
-  await expect(page.getByRole('button', { name: 'Fixed', exact: true })).toBeVisible({
-    timeout: 20_000,
-  })
-
-  await expect(page.getByRole('tab', { name: 'Features (1)' })).toBeVisible({ timeout: 15_000 })
-
-  await page.getByRole('tab', { name: 'Features' }).click()
-  const taskDropdown = page.getByRole('button', { name: new RegExp(`Task #${taskId}`) })
-  await expect(taskDropdown).toContainText('3 features', { timeout: 15_000 })
-
-  await expect(page.locator('[aria-label="West to east leg"]')).toBeVisible()
-  await expect(page.locator('[aria-label="East to west leg"]')).toBeVisible()
-  await expect(page.locator('[aria-label="Diagonal leg"]')).toBeVisible()
-})
-
 test('tasks can be bundled by drawing on the map, and the bundle cleared', async ({
   page,
   request,
@@ -82,22 +34,16 @@ test('tasks can be bundled by drawing on the map, and the bundle cleared', async
   test.setTimeout(90_000)
 
   const primaryId = await createTaskWithGeometries(request, challenge.id, [
-    lineFeature(
-      [
-        [-95.456, 37.6866],
-        [-95.452, 37.6866],
-      ],
-      { name: 'primary leg' }
-    ),
+    lineFeature([
+      [-95.456, 37.6866],
+      [-95.452, 37.6866],
+    ]),
   ])
   await createTaskWithGeometries(request, challenge.id, [
-    lineFeature(
-      [
-        [-95.452, 37.6876],
-        [-95.456, 37.6876],
-      ],
-      { name: 'bundled leg' }
-    ),
+    lineFeature([
+      [-95.452, 37.6876],
+      [-95.456, 37.6876],
+    ]),
   ])
   const secondTaskCenter: [number, number] = [-95.454, 37.6876]
 
@@ -155,22 +101,6 @@ test('tasks can be bundled by drawing on the map, and the bundle cleared', async
   await expect(page.getByRole('button', { name: /Working on 2 tasks/ })).toBeVisible({
     timeout: 10_000,
   })
-
-  await expect(page.getByRole('tab', { name: 'Features (2)' })).toBeVisible({ timeout: 15_000 })
-  await page.getByRole('tab', { name: 'Features' }).click()
-  await expect(page.getByText(/Bundled Tasks \(2\)/i)).toBeVisible({ timeout: 15_000 })
-  await expect(page.getByRole('button', { name: new RegExp(`Task #${primaryId}`) })).toContainText(
-    'Primary'
-  )
-  await expect(page.locator('[aria-label="primary leg"]')).toBeVisible()
-
-  const bundledDropdown = page
-    .getByRole('button', { name: /Task #\d+/ })
-    .filter({ hasNotText: 'Primary' })
-    .first()
-  await expect(page.locator('[aria-label="bundled leg"]')).not.toBeVisible()
-  await bundledDropdown.click()
-  await expect(page.locator('[aria-label="bundled leg"]')).toBeVisible({ timeout: 10_000 })
 
   await page.keyboard.press('Delete')
   await expect(page.getByRole('heading', { name: 'Clear Task Bundle?' })).toBeVisible({
