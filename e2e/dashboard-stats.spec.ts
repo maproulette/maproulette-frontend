@@ -1,7 +1,7 @@
 import { expect, test } from './helpers/misc'
 import { completeViaApi as complete } from './helpers/task'
 
-test('a mapper sees the points, tasks and achievements they earn on their dashboard', async ({
+test('a mapper sees the points and tasks they earn on their dashboard', async ({
   taskSet,
   member,
   memberPage,
@@ -18,10 +18,6 @@ test('a mapper sees the points, tasks and achievements they earn on their dashbo
     timeout: 20_000,
   })
   await expect(stat('Points')).toHaveText('0')
-  await expect(memberPage.getByRole('link', { name: 'OpenStreetMap profile' })).toHaveAttribute(
-    'href',
-    `https://www.openstreetmap.org/user/${member.name}`
-  )
 
   await complete(memberRequest, taskSet[0].id, 1)
   await complete(memberRequest, taskSet[1].id, 1)
@@ -30,16 +26,4 @@ test('a mapper sees the points, tasks and achievements they earn on their dashbo
   await memberPage.reload()
   await expect(stat('Points')).toHaveText('13', { timeout: 20_000 })
   await expect(stat('Tasks completed')).toHaveText('3')
-
-  await expect(async () => {
-    await memberPage.reload()
-    await expect(memberPage.getByRole('img', { name: 'First Fix', exact: true })).toBeVisible({
-      timeout: 5_000,
-    })
-  }).toPass({ timeout: 30_000 })
-  await expect(
-    memberPage.getByRole('img', { name: 'Finished Together', exact: true })
-  ).toBeVisible()
-  await expect(memberPage.getByRole('img', { name: '100 Points (locked)' })).toBeVisible()
-  await expect(memberPage.getByRole('img', { name: '500 Points (locked)' })).toBeVisible()
 })

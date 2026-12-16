@@ -43,6 +43,14 @@ describe('buildNewChallenge', () => {
     expect(result.changeset_comment).toBe('Fixed roads #maproulette')
   })
 
+  it('does not add a second hashtag when the comment already has one in another case', () => {
+    const result = buildNewChallenge(
+      { ...baseValues, checkinComment: 'Checked springs #MapRoulette' },
+      {}
+    )
+    expect(result.changeset_comment).toBe('Checked springs #MapRoulette')
+  })
+
   it('does not treat a longer hashtag like #maproulette-beta as the #maproulette hashtag', () => {
     const result = buildNewChallenge(
       { ...baseValues, checkinComment: 'Fixed roads #maproulette-beta' },

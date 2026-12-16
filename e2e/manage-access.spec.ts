@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures'
 
 test('someone with no role on a project or challenge is refused its management pages', async ({
-  reviewerPage,
+  otherMapperPage,
   project,
   challenge,
 }) => {
@@ -10,7 +10,7 @@ test('someone with no role on a project or challenge is refused its management p
     `/manage/challenge/${challenge.id}`,
     `/manage/challenge/new?projectId=${project.id}`,
   ]) {
-    await reviewerPage.goto(path)
-    await expect(reviewerPage.getByText('403 - Forbidden')).toBeVisible({ timeout: 20_000 })
+    await otherMapperPage.goto(path)
+    await expect(otherMapperPage.getByText('403 - Forbidden')).toBeVisible({ timeout: 20_000 })
   }
 })
