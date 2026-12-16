@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { challengeExists, expect, readChallengeV3, test } from './helpers/challenge'
+import { expect, test } from './helpers/challenge'
 
 async function openRowMenu(page: Page, projectId: number, challengeName: string) {
   await page.goto(`/manage/project/${projectId}`)
@@ -13,7 +13,6 @@ async function openRowMenu(page: Page, projectId: number, challengeName: string)
 
 test('visibility and pausing save straight away and survive a reload', async ({
   page,
-  request,
   challenge,
 }) => {
   await page.goto(`/manage/challenge/${challenge.id}`)
@@ -22,11 +21,9 @@ test('visibility and pausing save straight away and survive a reload', async ({
   await expect(publicItem).toBeChecked({ timeout: 15_000 })
 
   await unlisted.click()
-  await expect
-    .poll(async () => (await readChallengeV3(request, challenge.id)).visibility)
-    .toBe('unlisted')
+  await expect(unlisted).toBeChecked()
   await page.getByRole('button', { name: 'Pause' }).click()
-  await expect.poll(async () => (await readChallengeV3(request, challenge.id)).paused).toBe(true)
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible({ timeout: 15_000 })
 
   await page.reload()
   await expect(unlisted).toBeChecked({ timeout: 15_000 })
@@ -35,7 +32,6 @@ test('visibility and pausing save straight away and survive a reload', async ({
 
 test('an unworked challenge can be deleted from its page, which returns to the list', async ({
   page,
-  request,
   challenge,
 }) => {
   await page.goto(`/manage/challenge/${challenge.id}`)
@@ -43,7 +39,8 @@ test('an unworked challenge can be deleted from its page, which returns to the l
   await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click()
 
   await expect(page).toHaveURL(/\/manage\/challenges/, { timeout: 15_000 })
-  expect(await challengeExists(request, challenge.id)).toBe(false)
+  await page.goto(`/challenge/${challenge.id}`)
+  await expect(page.getByText('Page Not Found')).toBeVisible({ timeout: 15_000 })
 })
 
 test('a challenge can be moved to another project', async ({

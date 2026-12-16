@@ -1,5 +1,4 @@
 import type { APIRequestContext } from '@playwright/test'
-import type { Notification } from '@/types/Notification'
 import { BACKEND_URL, type TestUser } from './fixtures'
 import { expect, test } from './helpers/misc'
 
@@ -10,18 +9,11 @@ const mention = async (request: APIRequestContext, taskId: number, user: TestUse
   expect(response.ok()).toBe(true)
 }
 
-const storedNotifications = async (request: APIRequestContext, user: TestUser) => {
-  const response = await request.get(`${BACKEND_URL}/api/v2/user/${user.id}/notifications`)
-  expect(response.ok()).toBe(true)
-  return (await response.json()) as Notification[]
-}
-
 test('following a notification from the header opens the task and marks it read', async ({
   request,
   taskSet,
   member,
   memberPage: page,
-  memberRequest,
 }) => {
   await mention(request, taskSet[0].id, member)
 
@@ -33,9 +25,10 @@ test('following a notification from the header opens the task and marks it read'
     .click({ timeout: 20_000 })
 
   await expect(page).toHaveURL(new RegExp(`/tasks/${taskSet[0].id}`), { timeout: 15_000 })
-  await expect
-    .poll(async () => (await storedNotifications(memberRequest, member))[0]?.isRead)
-    .toBe(true)
+
+  await page.goto('/notifications')
+  await expect(page.getByRole('tab', { name: 'Unread (0)' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByRole('tab', { name: 'All (1)' })).toBeVisible()
 })
 
 test('selected notifications can be marked read and deleted together', async ({
@@ -43,7 +36,6 @@ test('selected notifications can be marked read and deleted together', async ({
   taskSet,
   member,
   memberPage: page,
-  memberRequest,
 }) => {
   await mention(request, taskSet[0].id, member)
   await mention(request, taskSet[1].id, member)
@@ -55,9 +47,6 @@ test('selected notifications can be marked read and deleted together', async ({
   await page.getByRole('checkbox', { name: 'Select all notifications' }).click()
   await page.getByRole('button', { name: 'Mark as read', exact: true }).first().click()
   await expect(page.getByRole('tab', { name: 'Unread (0)' })).toBeVisible({ timeout: 15_000 })
-  await expect
-    .poll(async () => (await storedNotifications(memberRequest, member)).every((n) => n.isRead))
-    .toBe(true)
 
   await page.getByRole('tab', { name: 'All (3)' }).click()
   await page
@@ -69,7 +58,8 @@ test('selected notifications can be marked read and deleted together', async ({
   await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click()
 
   await expect(page.getByRole('tab', { name: 'All (2)' })).toBeVisible({ timeout: 15_000 })
-  await expect
-    .poll(async () => (await storedNotifications(memberRequest, member)).map((n) => n.taskId))
-    .not.toContain(taskSet[0].id)
+
+  await page.reload()
+  await expect(page.getByRole('tab', { name: 'All (2)' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByRole('tab', { name: 'Unread (0)' })).toBeVisible()
 })

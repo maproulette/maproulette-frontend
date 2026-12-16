@@ -51,7 +51,6 @@ test('working through every task of a challenge ends on the completed challenge 
     })
   })
 
-  // "can't complete" is a resolution, so the frontend counts all four as done
   await test.step('the challenge page shows all four tasks complete', async () => {
     await dismissDialogs(page)
     await page.goto(`/challenge/${challenge.id}`)

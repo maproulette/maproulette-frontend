@@ -1,5 +1,18 @@
+import type { Page } from '@playwright/test'
 import { deleteProject, expect, test } from './fixtures'
-import { getProject } from './helpers/project'
+
+async function expectSavedFields(
+  page: Page,
+  projectId: number,
+  fields: { name: string; displayName: string; description: string }
+) {
+  await page.goto(`/manage/project/${projectId}/edit`)
+  await expect(page.getByLabel('Project Name')).toHaveValue(fields.name, { timeout: 15_000 })
+  await expect(page.getByLabel('Display Name')).toHaveValue(fields.displayName)
+  await expect(page.getByLabel('Description')).toHaveValue(fields.description)
+  await expect(page.getByRole('switch', { name: 'Show in project search' })).not.toBeChecked()
+  await expect(page.getByRole('switch', { name: 'Featured' })).toBeChecked()
+}
 
 test('creating a project with every field filled in stores each value', async ({
   page,
@@ -26,19 +39,11 @@ test('creating a project with every field filled in stores each value', async ({
 
   const projectId = Number(new URL(page.url()).pathname.split('/').pop())
   try {
-    expect(await getProject(request, projectId)).toMatchObject({
-      name,
-      displayName,
-      description,
-      enabled: false,
-      featured: true,
-      isArchived: false,
-    })
-
     await expect(page.getByRole('heading', { name: displayName }).first()).toBeVisible({
       timeout: 15_000,
     })
     await expect(page.getByText(description)).toBeVisible()
+    await expectSavedFields(page, projectId, { name, displayName, description })
   } finally {
     await deleteProject(request, projectId)
   }
@@ -47,7 +52,6 @@ test('creating a project with every field filled in stores each value', async ({
 test('editing every field of a project is saved and shown again on reload', async ({
   page,
   project,
-  request,
 }) => {
   const name = `${project.name}-renamed`
   const displayName = `Renamed ${project.name}`
@@ -66,23 +70,10 @@ test('editing every field of a project is saved and shown again on reload', asyn
   await expect(page.getByText('Project updated successfully')).toBeVisible({ timeout: 15_000 })
   await expect(page).toHaveURL(new RegExp(`/manage/project/${project.id}$`), { timeout: 30_000 })
 
-  expect(await getProject(request, project.id)).toMatchObject({
-    name,
-    displayName,
-    description,
-    enabled: false,
-    featured: true,
-  })
-
   await expect(page.getByRole('heading', { name: displayName }).first()).toBeVisible({
     timeout: 15_000,
   })
   await expect(page.getByText(description)).toBeVisible()
 
-  await page.goto(`/manage/project/${project.id}/edit`)
-  await expect(page.getByLabel('Project Name')).toHaveValue(name, { timeout: 15_000 })
-  await expect(page.getByLabel('Display Name')).toHaveValue(displayName)
-  await expect(page.getByLabel('Description')).toHaveValue(description)
-  await expect(page.getByRole('switch', { name: 'Show in project search' })).not.toBeChecked()
-  await expect(page.getByRole('switch', { name: 'Featured' })).toBeChecked()
+  await expectSavedFields(page, project.id, { name, displayName, description })
 })

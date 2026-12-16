@@ -1,8 +1,5 @@
 import { expect, test } from './fixtures'
 
-// teams.spec.ts covers create-and-delete from the dashboard. This covers the
-// separate edit route, which reads an existing team back into the form and
-// saves it through a different mutation than creation.
 test('a user can rename a team from its edit page', async ({ page, team }) => {
   const renamed = `${team.name}-renamed`
 
@@ -10,7 +7,6 @@ test('a user can rename a team from its edit page', async ({ page, team }) => {
 
   await expect(page.getByRole('heading', { name: 'Edit team' })).toBeVisible({ timeout: 15_000 })
 
-  // The form is populated asynchronously once the team query resolves.
   const nameField = page.getByLabel('Name', { exact: true })
   await expect(nameField).toHaveValue(team.name, { timeout: 15_000 })
 
@@ -21,7 +17,6 @@ test('a user can rename a team from its edit page', async ({ page, team }) => {
   await expect(save).toBeEnabled()
   await save.click()
 
-  // Saving navigates to the team's detail page, which shows the new name.
   await expect(page.getByText('Team updated')).toBeVisible({ timeout: 15_000 })
   await expect(page).toHaveURL(new RegExp(`/teams/${team.id}$`), { timeout: 15_000 })
   await expect(page.getByRole('heading', { name: renamed })).toBeVisible({ timeout: 15_000 })

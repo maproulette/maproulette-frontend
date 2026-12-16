@@ -30,6 +30,7 @@ export const API_V3_URL = process.env.E2E_API_V3_URL ?? 'http://localhost:9001'
 // restarts the backend once to have them promoted to super user.
 export const SUPER_USER_OSM_ID = 800_000_000
 export const SUPER_USER_TOKEN = 'e2e-super-user-token'
+export const SUPER_USER_NAME = 'e2e-super-user'
 
 // Must match APPLICATION_SECRET in docker-compose.test.yaml.
 const APPLICATION_SECRET = 'test-application-secret-at-least-32-chars'
@@ -331,18 +332,6 @@ export async function grantTeamProjectRole(
   if (!response.ok()) {
     throw new Error(`Failed to add team to project: ${response.status()} ${await response.text()}`)
   }
-}
-
-export async function projectTeamIds(
-  request: APIRequestContext,
-  projectId: number
-): Promise<number[]> {
-  const response = await expectOk(
-    await request.get(`${BACKEND_URL}/api/v2/teams/projectManagers/${projectId}`),
-    `Listing project ${projectId} teams`
-  )
-  const body = (await response.json()) as Array<{ team: { id: number } }>
-  return body.map((entry) => entry.team.id)
 }
 
 /**

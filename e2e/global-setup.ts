@@ -3,6 +3,7 @@ import {
   BACKEND_URL,
   compose,
   runSql,
+  SUPER_USER_NAME,
   SUPER_USER_OSM_ID,
   SUPER_USER_TOKEN,
   sessionCookie,
@@ -27,7 +28,7 @@ export default async function globalSetup() {
   let output: string
   output = runSql(
     `INSERT INTO users (osm_id, osm_created, name, oauth_token, oauth_secret)
-     VALUES (${SUPER_USER_OSM_ID}, now(), 'e2e-super-user', '${SUPER_USER_TOKEN}', '')
+     VALUES (${SUPER_USER_OSM_ID}, now(), '${SUPER_USER_NAME}', '${SUPER_USER_TOKEN}', '')
      ON CONFLICT (osm_id) DO UPDATE SET oauth_token = EXCLUDED.oauth_token, modified = now()
      RETURNING id;`
   )

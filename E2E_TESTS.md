@@ -153,7 +153,7 @@ picks them up from `MR_SUPER_ACCOUNTS`, which it reads only at boot.
 ## Super admin
 
 **Users** — [`super-admin.spec.ts`](e2e/super-admin.spec.ts)
-- The super-admin users page lists the real authenticated user from the backend
+- The super-admin users page lists the signed-in super user
 
 ## Explore
 
@@ -198,8 +198,22 @@ npm run test:e2e:ui       # Playwright UI mode
 npm run test:e2e:report   # last HTML report
 ```
 
-The stack (Postgres + backend) comes up via `docker-compose.test.yaml` and
-binds port **9000**, so stop any local backend on that port first.
+The stack (Postgres, backend and API v3) comes up via `docker-compose.test.yaml`
+on ports **9000** and **9001**. To run it beside a local backend, move it with
+`E2E_BACKEND_PORT`/`E2E_BACKEND_URL` and `E2E_V3_PORT`/`E2E_API_V3_URL`, and
+point the browser at the same ports in `.env.test.local`:
+
+```sh
+# .env.test.local
+VITE_API_BASE_URL="http://localhost:9001"
+VITE_MAP_ROULETTE_SERVER_WEBSOCKET_URL="ws://localhost:9001/ws"
+VITE_API_V3_URL="http://localhost:9002"
+```
+
+```sh
+E2E_BACKEND_PORT=9001 E2E_BACKEND_URL=http://localhost:9001 \
+  E2E_V3_PORT=9002 E2E_API_V3_URL=http://localhost:9002 npm run test:e2e
+```
 
 **Backend work on an unmerged branch needs a locally built image.** The compose
 file defaults to the published `main` image, which does not contain it — the

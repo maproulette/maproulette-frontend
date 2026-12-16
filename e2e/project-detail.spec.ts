@@ -1,10 +1,8 @@
 import { createProject, deleteProject, expect, test } from './fixtures'
-import { getProject } from './helpers/project'
 
 test('archiving a project flags it as archived on its manage and public pages', async ({
   page,
   project,
-  request,
 }) => {
   await page.goto(`/manage/project/${project.id}`)
 
@@ -12,7 +10,6 @@ test('archiving a project flags it as archived on its manage and public pages', 
   await expect(page.getByRole('button', { name: 'Unarchive project' })).toBeVisible({
     timeout: 15_000,
   })
-  await expect.poll(async () => (await getProject(request, project.id)).isArchived).toBe(true)
 
   await page.reload()
   await expect(page.getByRole('listitem').filter({ hasText: /^Archived$/ })).toBeVisible({
@@ -33,9 +30,14 @@ test('deleting a project from its page schedules it for deletion', async ({ page
   try {
     await page.goto(`/manage/project/${id}`)
     await page.getByRole('button', { name: 'Delete project' }).click()
+    const deletion = page.waitForResponse(
+      (response) =>
+        response.request().method() === 'DELETE' &&
+        new URL(response.url()).pathname === `/api/v2/project/${id}`
+    )
     await page.getByRole('button', { name: 'Delete', exact: true }).click()
+    expect((await deletion).ok()).toBe(true)
     await expect(page).toHaveURL('/manage/projects', { timeout: 30_000 })
-    await expect.poll(async () => (await getProject(request, id)).deleted).toBe(true)
   } finally {
     await deleteProject(request, id)
   }

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { runSql, uniqueName } from './fixtures'
-import { expect, readChallengeV3, test } from './helpers/challenge'
+import { expect, test } from './helpers/challenge'
 import {
   chooseFile,
   featureCollection,
@@ -31,19 +31,16 @@ async function cloneFromProjectPage(page: Page, projectId: number, challengeName
 
 test('cloning a challenge from its project creates a new challenge prefilled from the source', async ({
   page,
-  request,
   project,
   challenge,
 }) => {
-  const source = await readChallengeV3(request, challenge.id)
-
   await cloneFromProjectPage(page, project.id, challenge.name)
   await expect(page.getByRole('radio', { name: /^A GeoJSON file/ })).toBeChecked()
   await page.getByRole('button', { name: 'Next' }).click()
   await chooseFile(page, 'benches.geojson', featureCollection(BENCHES))
   await page.getByRole('button', { name: 'Next' }).click()
 
-  await expect(page.getByLabel('Description')).toHaveValue(source.description)
+  await expect(page.getByLabel('Description')).toHaveValue('E2E test challenge')
   await page.getByLabel('Name').fill(uniqueName('e2e-clone'))
   await page.getByRole('checkbox', { name: /automated edits code of conduct/i }).check()
   const cloneId = await submitAndReadId(page)

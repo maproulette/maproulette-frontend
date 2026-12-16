@@ -111,8 +111,6 @@ test('tasks can be bundled by drawing on the map, and the bundle cleared', async
   await page.getByRole('button', { name: 'Draw to add tasks' }).click()
   await expect(page.getByRole('button', { name: 'Drawing...' })).toBeVisible({ timeout: 10_000 })
 
-  // Centre the second task's marker so
-  // the lasso is drawn on exposed canvas rather than under a map control.
   const canvas = page.locator('canvas.maplibregl-canvas')
   const box = await canvas.boundingBox()
   if (!box) throw new Error('Map canvas did not render')
@@ -158,8 +156,6 @@ test('tasks can be bundled by drawing on the map, and the bundle cleared', async
     timeout: 10_000,
   })
 
-  // Every task in the bundle is listed in the Features tab, the bundled one
-  // collapsed until its dropdown is opened. The tab counts them.
   await expect(page.getByRole('tab', { name: 'Features (2)' })).toBeVisible({ timeout: 15_000 })
   await page.getByRole('tab', { name: 'Features' }).click()
   await expect(page.getByText(/Bundled Tasks \(2\)/i)).toBeVisible({ timeout: 15_000 })

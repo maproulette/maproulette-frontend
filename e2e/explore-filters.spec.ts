@@ -31,8 +31,6 @@ test('the explore list follows its URL filters and re-sorts when another sort is
   request,
   project,
 }) => {
-  // Narrowed with the Easy filter, since the explore page has no filter for a
-  // unique tag, so keep other specs' explore-listed challenges off Easy.
   const tag = keyword('e2esort')
   const tags = [tag]
   const easy = { difficulty: 1 }
