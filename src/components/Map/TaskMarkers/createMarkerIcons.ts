@@ -69,7 +69,7 @@ const buildMarkerSvg = (
   status: number,
   priority: TaskPriorityValue | null
 ) => `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 36">
+  <svg xmlns="http://www.w3.org/2000/svg" width="27" height="36" viewBox="0 0 27 36">
     <path data-name="Background" fill="${color}" d="${BG_PATH}"/>
     ${buildPrioritySlice(priority)}
     <path data-name="Border" fill="${borderColor}" d="${BORDER_PATH}"/>
@@ -87,7 +87,7 @@ const buildDualBorderMarkerSvg = (
   status: number,
   priority: TaskPriorityValue | null
 ) => `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 36">
+  <svg xmlns="http://www.w3.org/2000/svg" width="27" height="36" viewBox="0 0 27 36">
     <path data-name="Background" fill="${color}" d="${BG_PATH}" stroke="${innerColor}" stroke-width="1.5"/>
     ${buildPrioritySlice(priority)}
     <path data-name="Border" fill="${outerColor}" d="${BORDER_PATH}"/>
@@ -136,7 +136,7 @@ const buildPinSvg = (
 const TYPE_PIN_COLOR = '#22d3ee'
 
 const buildTypeMarkerSvg = (typeKey: TaskTypeKey, borderColor: string) => `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 36">
+  <svg xmlns="http://www.w3.org/2000/svg" width="27" height="36" viewBox="0 0 27 36">
     <path data-name="Background" fill="${TYPE_PIN_COLOR}" d="${BG_PATH}"/>
     <path data-name="Border" fill="${borderColor}" d="${BORDER_PATH}"/>
     <circle data-name="Marker label background" fill="#FFFFFF" cx="13.5" cy="13.5" r="7.5"/>
