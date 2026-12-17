@@ -1,5 +1,4 @@
 import { Keyboard } from 'lucide-react'
-import { DocsLink } from '@/components/shared/DocsLink'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/Dialog'
 import { KbdBinding } from '@/components/ui/Kbd'
 import {
@@ -59,13 +58,6 @@ export const KeyboardShortcutsModal = () => {
             </div>
           ))}
         </div>
-
-        <DocsLink page="keyboardShortcuts" className="text-sm">
-          {t({
-            id: 'keyboardShortcuts.docsLink',
-            defaultMessage: 'See the full list of keyboard shortcuts',
-          })}
-        </DocsLink>
       </DialogContent>
     </Dialog>
   )

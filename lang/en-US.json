@@ -1245,9 +1245,6 @@
   "keyboardShortcuts.category.taskActions": {
     "string": "Task actions"
   },
-  "keyboardShortcuts.docsLink": {
-    "string": "See the full list of keyboard shortcuts"
-  },
   "keyboardShortcuts.showShortcuts": {
     "string": "Show this list of keyboard shortcuts"
   },
@@ -1323,9 +1320,6 @@
   },
   "manageChallengeDetail.export.description": {
     "string": "The export applies the table's status, priority and property filters, but covers the whole challenge rather than the current map view."
-  },
-  "manageChallengeDetail.export.docsLink": {
-    "string": "About challenge exports"
   },
   "manageChallengeDetail.export.failed": {
     "string": "Could not export this challenge"

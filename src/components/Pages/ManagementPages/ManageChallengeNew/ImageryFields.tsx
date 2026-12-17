@@ -218,7 +218,7 @@ export const ImageryFields = ({
         },
         {
           docs: (chunks) => (
-            <DocsLink page="settingBasemapForChallenge" icon={null}>
+            <DocsLink page="creatingAChallenge" icon={null}>
               {chunks}
             </DocsLink>
           ),

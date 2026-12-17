@@ -17,47 +17,19 @@ const DEFAULT_DOCS_BASE_URL = 'https://learn.maproulette.org'
  * every page of the `documentation` collection at /documentation/<slug>/.
  */
 export const DOCS_PAGES = {
-  // Getting started
-  yourDashboard: 'documentation/your-dashboard',
-  discoveringChallenges: 'documentation/discovering-challenges',
-  pointScoring: 'documentation/point-scoring',
   // Mapping
-  idEditor: 'documentation/id-editor',
+  defaultOsmEditor: 'documentation/setting-your-default-osm-editor',
   solvingMultipleTasksTogether: 'documentation/solving-multiple-tasks-together',
   tagFixChallenges: 'documentation/tag-fix-challenges',
-  // User settings
-  defaultOsmEditor: 'documentation/setting-your-default-osm-editor',
-  settingBasemapForChallenge: 'documentation/setting-basemap-for-challenge',
   notificationsAndEmail: 'documentation/notifications-and-email',
-  // Projects
-  projectsAndProjectManagers: 'documentation/projects-and-project-managers',
-  // Challenges
+  // Creating challenges
   creatingAChallenge: 'documentation/creating-a-challenge',
-  overpassChallenges: 'documentation/using-overpass-to-create-challenges',
-  gistsForRemoteGeoJSON: 'documentation/gists-for-remote-geojson',
-  lineByLineGeoJSON: 'documentation/line-by-line-geojson',
-  challengeVisibility: 'documentation/challenge-visibility-and-discovery',
-  rebuildingChallengeTasks: 'documentation/rebuilding-challenge-tasks',
-  challengeComments: 'documentation/challenge-comments',
-  reportingAChallenge: 'documentation/reporting-a-challenge',
-  challengeFlagging: 'documentation/challenge-flagging',
-  exportingChallengeData: 'documentation/exporting-challenge-data',
-  challengeInstructionsTemplating: 'documentation/challenge-instructions-templating',
-  // Tasks
-  externalTaskIdentifiers: 'documentation/setting-external-task-identifiers',
-  taskSourcedDate: 'documentation/defining-task-sourced-date',
-  mustacheTagReplacement: 'documentation/mustache-tag-replacement',
-  taskAttachments: 'documentation/task-attachments',
-  // Teams
+  overpass: 'documentation/overpass',
+  taskFiles: 'documentation/task-files',
+  writingInstructions: 'documentation/writing-instructions',
+  // Teams and projects
   teams: 'documentation/teams',
-  // Advanced
-  keyboardShortcuts: 'documentation/using-keyboard-shortcuts',
-  markdown: 'documentation/markdown',
-  commentShortCodes: 'documentation/comment-short-codes',
-  // Server administration
-  runtimeConfiguration: 'documentation/runtime-configuration',
-  mapLayerManagement: 'documentation/map-layer-management',
-  systemNoticeManagement: 'documentation/system-notice-management',
+  projectsAndProjectManagers: 'documentation/projects-and-project-managers',
 } as const
 
 export type DocsPage = keyof typeof DOCS_PAGES

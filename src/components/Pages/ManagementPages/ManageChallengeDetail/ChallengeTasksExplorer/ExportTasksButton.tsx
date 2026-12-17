@@ -3,7 +3,6 @@ import { useId, useState } from 'react'
 import { toast } from 'sonner'
 import { useExportChallenge } from '@/api/challenge'
 import type { ExportFormat } from '@/api/challenge/exports'
-import { DocsLink } from '@/components/shared/DocsLink'
 import { Button } from '@/components/ui/Button'
 import {
   Dialog,
@@ -88,13 +87,7 @@ export const ExportTasksButton = () => {
                 id: 'manageChallengeDetail.export.description',
                 defaultMessage:
                   "The export applies the table's status, priority and property filters, but covers the whole challenge rather than the current map view.",
-              })}{' '}
-              <DocsLink page="exportingChallengeData" icon={null}>
-                {t({
-                  id: 'manageChallengeDetail.export.docsLink',
-                  defaultMessage: 'About challenge exports',
-                })}
-              </DocsLink>
+              })}
             </DialogDescription>
           </DialogHeader>
 

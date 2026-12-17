@@ -40,7 +40,7 @@ describe('DocsLink', () => {
   })
 
   it('opens in a new tab without leaking the referrer', () => {
-    const link = mount(<DocsLink page="markdown">Markdown</DocsLink>)
+    const link = mount(<DocsLink page="writingInstructions">Instructions</DocsLink>)
     expect(link.target).toBe('_blank')
     expect(link.rel).toBe('noreferrer')
   })

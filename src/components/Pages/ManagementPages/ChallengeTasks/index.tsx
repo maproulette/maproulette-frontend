@@ -182,7 +182,7 @@ const FileTasks = ({ challenge }: { challenge: ChallengeV3 }) => {
         {
           code: (chunks) => <code className="font-mono">{chunks}</code>,
           docs: (chunks) => (
-            <DocsLink page="lineByLineGeoJSON" icon={null}>
+            <DocsLink page="taskFiles" icon={null}>
               {chunks}
             </DocsLink>
           ),

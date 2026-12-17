@@ -34,7 +34,7 @@ export const QueryPanel = ({ query, setQuery, onRun, isRunning, error, area }: Q
             description: 'Label for the box where you type an Overpass query',
           })}
         </Label>
-        <DocsLink page="overpassChallenges" icon={null} className="text-xs">
+        <DocsLink page="overpass" icon={null} className="text-xs">
           {t({ id: 'overpassWorkbench.query.docs', defaultMessage: 'Overpass tips' })}
         </DocsLink>
       </PanelHeading>

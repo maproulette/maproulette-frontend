@@ -94,12 +94,12 @@ export const BasicInfoFields = ({ namePlaceholder }: BasicInfoFieldsProps) => {
                 },
                 {
                   markdown: (chunks) => (
-                    <DocsLink page="markdown" icon={null}>
+                    <DocsLink page="writingInstructions" icon={null}>
                       {chunks}
                     </DocsLink>
                   ),
                   mustache: (chunks) => (
-                    <DocsLink page="mustacheTagReplacement" icon={null}>
+                    <DocsLink page="writingInstructions" icon={null}>
                       {chunks}
                     </DocsLink>
                   ),

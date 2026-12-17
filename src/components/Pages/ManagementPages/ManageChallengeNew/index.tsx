@@ -229,7 +229,7 @@ const Wizard = ({
             {
               code: (chunks) => <code className="font-mono">{chunks}</code>,
               docs: (chunks) => (
-                <DocsLink page="lineByLineGeoJSON" icon={null}>
+                <DocsLink page="taskFiles" icon={null}>
                   {chunks}
                 </DocsLink>
               ),
