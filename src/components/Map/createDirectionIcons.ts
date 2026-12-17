@@ -14,7 +14,7 @@ const ENDPOINT_SIZE = { width: 11, height: 11 }
 // the bearing of the line segment it lands on, so an east-facing arrow ends up
 // pointing the way the line runs.
 const ARROW_SVG = `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
     <path d="M4 3 L11 8 L4 13" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M4 3 L11 8 L4 13" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`
@@ -22,12 +22,12 @@ const ARROW_SVG = `
 // Start and end differ in shape as well as color, so the two are still
 // distinguishable without relying on color alone.
 const START_SVG = `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18">
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
     <circle cx="9" cy="9" r="6.5" fill="#22c55e" stroke="#ffffff" stroke-width="3"/>
   </svg>`
 
 const END_SVG = `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18">
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
     <rect x="2.5" y="2.5" width="13" height="13" rx="2" fill="#ef4444" stroke="#ffffff" stroke-width="3"/>
   </svg>`
 
