@@ -5,7 +5,7 @@ import {
   lookupPlace,
   type PlaceDetail,
   type PlaceSuggestion,
-  searchAreas,
+  searchPlaces,
 } from '@/api/nominatim'
 import { DEFAULT_WORLD_BOUNDS, isWorldBounds } from '@/components/Map/mapUtils'
 import type {
@@ -126,7 +126,7 @@ export const LocationSearchFilter = () => {
       setError('')
 
       try {
-        const data = await searchAreas(trimmed, controller.signal)
+        const data = await searchPlaces(trimmed, controller.signal)
 
         if (data.length === 0) {
           setError(
