@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v4.1.2] - 2026-12-17
+
+* Don't show management pages to users who can't manage a challenge or project (#3038)
+* Fix distorted map pins in certain browsers (#3042)
+* Update API v3 pagination to match backend changes (6045472e3)
+* Drop sidebars from manage pages (8a53495e3)
+* Fix explore location search for settlements mapped as points and coordinates (#3034)
+
 ## [v4.1.1] - 2026-12-10
 
 * Use API v3 endpoints for creating, editing, listing, and reading challenges
