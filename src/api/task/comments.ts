@@ -1,7 +1,7 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
 import type { components } from '@/types/openApiV3Types'
 import type { TaskGetResponse, TaskHistoryAction } from '@/types/Task'
-import { apiRequest, apiV3Request } from '../client'
+import { apiRequest, getListPage } from '../client'
 import { taskKeys } from './keys'
 
 /** Fetches a task's comments (returned oldest first, first 100) */
@@ -9,9 +9,9 @@ export const taskCommentsOptions = (taskId: number) =>
   queryOptions({
     queryKey: ['task', 'comments', taskId],
     queryFn: () =>
-      apiV3Request
-        .get(`tasks/${taskId}/comments`, { searchParams: { limit: 100 } })
-        .json<components['schemas']['Page_CommentDto']>(),
+      getListPage<components['schemas']['CommentDto']>(null, `tasks/${taskId}/comments`, {
+        searchParams: { limit: 100 },
+      }),
     enabled: !!taskId,
   })
 

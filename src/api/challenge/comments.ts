@@ -1,9 +1,8 @@
 import { infiniteQueryOptions, useMutation, useQueryClient } from '@tanstack/react-query'
 import type { components } from '@/types/openApiV3Types'
-import { apiV3Request } from '../client'
+import { apiV3Request, getListPage } from '../client'
 
 export type CommentV3 = components['schemas']['CommentDto']
-type CommentPage = components['schemas']['Page_CommentDto']
 
 /** Fetch a challenge's comments. If tasks == true then it also fetches task
  * comments on the challenges' tasks.
@@ -12,13 +11,11 @@ export const challengeCommentsOptions = (challengeId: number, tasks: boolean) =>
   infiniteQueryOptions({
     queryKey: ['challenge', 'comments', challengeId, { tasks }],
     queryFn: ({ pageParam }) =>
-      apiV3Request
-        .get(`challenges/${challengeId}/comments`, {
-          searchParams: pageParam ? { tasks, cursor: pageParam } : { tasks },
-        })
-        .json<CommentPage>(),
+      getListPage<CommentV3>(pageParam, `challenges/${challengeId}/comments`, {
+        searchParams: { tasks },
+      }),
     initialPageParam: null as string | null,
-    getNextPageParam: (lastPage) => lastPage.next_cursor,
+    getNextPageParam: (lastPage) => lastPage.next,
     enabled: !!challengeId,
   })
 

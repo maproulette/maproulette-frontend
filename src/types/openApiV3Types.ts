@@ -20,7 +20,7 @@ export interface paths {
     put?: never
     /**
      * Creates a challenge owned by the caller. It starts unlisted by default, and has no
-     *     tasks until the user uploads some (see `POST /api/v3/challenges/:id/tasks`).
+     *     tasks until the user uploads some (see `PUT /api/v3/challenges/:id/tasks`).
      */
     post: operations['create_challenge']
     delete?: never
@@ -50,8 +50,8 @@ export interface paths {
     head?: never
     /**
      * Changes a challenge's settings and lifecycle. Fields left out of the body are left unchanged.
-     *     An archived challenge can't be changed, but a request that sets every field to its current
-     *     value succeeds.
+     *     Archiving the challenge requires admin access (it's irreversible), after which the challenge
+     *     and its tasks are read-only.
      */
     patch: operations['update']
     trace?: never
@@ -129,12 +129,12 @@ export interface paths {
      * @description By default, this returns every event on every challenge where the caller has been granted
      *     a role. Optional filters can narrow to events matching specific criteria.
      *
-     *     Unlike other lists, a feed has no last page, so callers can poll the endpoint with
-     *     `next_cursor` to get what happened since their last request. Use `cursor=now` if you
-     *     want to start at the present (it returns no events and a cursor at the present).
-     *     A page with fewer than `limit` events means there's nothing more for now. Its cursor
-     *     may move past the last event on the page (to where the feed has been read up to), so
-     *     always continue from `next_cursor`.
+     *     Unlike other lists, a feed has no last page: every response has a `Link: <...>; rel="next"`
+     *     header, and callers poll that URL to get what happened since their last request. Use
+     *     `cursor=now` if you want to start at the present (it returns no events, and a link that
+     *     starts at the present). A page with fewer than `limit` events means there's nothing more
+     *     for now. Its link may move past the last event on the page (to where the feed has been
+     *     read up to), so always continue from the link.
      *
      *     Events are ordered by when their transaction started, and an event shows up only once no
      *     running transaction could still add one before it, so a cursor never skips an event. The
@@ -351,9 +351,9 @@ export interface components {
     /** @description Omitted fields are not changed; pass `null` or an empty string explicitly to clear a field. */
     ChallengePatch: {
       /**
-       * @description Setting `archived: true` archives the challenge, making it read-only. This cannot be undone.
-       *     Any later attempt to edit the challenge will return 409. Other fields in the request that
-       *     archives the challenge are still applied.
+       * @description Setting `archived: true` archives the challenge, making it read-only. This cannot be undone,
+       *     and requires admin permissions on the challenge. Any later attempt to edit the challenge will
+       *     return 409. Other fields in the request that archives the challenge are still applied.
        */
       archived?: boolean
       /** @description Can't be null or empty. */
@@ -527,30 +527,6 @@ export interface components {
       task_id: components['schemas']['TaskId'] | null
       user: components['schemas']['UserDto'] | null
     }
-    /**
-     * @description A page of a feed. Unlike a `Page`, a feed has no last page: `next_cursor` is
-     *     where the next poll starts, even when there's nothing more yet.
-     */
-    FeedPage_EventDto: {
-      items: (components['schemas']['EventDetailsDto'] & {
-        /** Format: date-time */
-        at: string
-        challenge_id: components['schemas']['ChallengeId']
-        /**
-         * Format: int64
-         * @description Unique ID of the event. IDs aren't guaranteed to be in chronological order; sort by `at`
-         *     instead if you need that.
-         */
-        id: number
-        task_id: components['schemas']['TaskId'] | null
-        user: components['schemas']['UserDto'] | null
-      })[]
-      /**
-       * @description Pass this as `cursor` to get what comes after this page. Fewer than `limit` items
-       *     means there's nothing more for now.
-       */
-      next_cursor: string
-    }
     FieldError: {
       /** @description For a task upload: the `id` of the feature on `line`, if it has one. */
       key?: string
@@ -624,97 +600,6 @@ export interface components {
     OwnerDto: components['schemas']['UserDto'] & {
       /** @enum {string} */
       type: 'user'
-    }
-    Page_ChallengeDto: {
-      items: {
-        /** @description Whether the challenge was ended without being completed. Archiving cannot be undone. */
-        archived: boolean
-        /** @description The bounding box of the challenge's tasks, as `[west, south, east, north]`. */
-        bbox: number[] | null
-        /**
-         * @description A suggested changeset comment for changesets that fix this challenge's tasks. Empty on a
-         *     few challenges from before API v3.
-         */
-        changeset_comment: string
-        /** @description A suggested `source` tag for those changesets. */
-        changeset_source: string | null
-        /** @description Whether the challenge has tasks, none of them is open, and it isn't archived. */
-        complete: boolean
-        cooperative: components['schemas']['CooperativeDto'] | null
-        counts: components['schemas']['CountsDto']
-        /** Format: date-time */
-        created_at: string
-        /** @description What the challenge is about, in Markdown. Empty on a few challenges from before API v3. */
-        description: string
-        difficulty: components['schemas']['Difficulty']
-        id: components['schemas']['ChallengeId']
-        /**
-         * @description The recommended imagery to use when working on this challenge. The string must either
-         *     be an [editor layer index](https://github.com/osmlab/editor-layer-index) id, or a URL
-         *     template for a raster tile server (XYZ, TMS, WMS) using ELI's placeholder syntax.
-         */
-        imagery: string | null
-        /** @description A link to more information, such as an organized editing page. */
-        info_url: string | null
-        /**
-         * @description What mappers should do on each task, in Markdown. `{{property}}` is replaced with the
-         *     task's value for that property. Empty on a few challenges from before API v3.
-         */
-        instruction: string
-        /**
-         * Format: date-time
-         * @description When someone last resolved, skipped or commented on one of its tasks, or commented on
-         *     the challenge. Null if nobody has.
-         */
-        last_activity_at: string | null
-        /**
-         * @description Metadata that authors can add to the challenge for clients to read. These fields
-         *     are not interpreted by the backend. Keys should be namespaced to avoid collisions
-         *     (e.g. `maproulette.org/overpass_query` or `example.com/internal_mr_challenge_type`).
-         */
-        metadata: {
-          [key: string]: string
-        }
-        /**
-         * Format: date-time
-         * @description When the challenge last changed: its settings, its archiving or its tasks' states.
-         *     Changes to its project and to its owner don't count.
-         */
-        modified_at: string
-        name: string
-        /** @description Who the challenge belongs to. */
-        owner: components['schemas']['OwnerDto']
-        /** @description Whether work on the challenge is paused (prevents anyone from resolving tasks). */
-        paused: boolean
-        /** @description Whether the challenge's tasks have priorities, set by the latest upload's `mr:priority`. */
-        prioritized: boolean
-        /**
-         * Format: date-time
-         * @description When tasks were last uploaded, or null if they never were.
-         */
-        tasks_refreshed_at: string | null
-        viewer: components['schemas']['ViewerDto'] | null
-        visibility: components['schemas']['Visibility']
-      }[]
-      /** @description Pass this as `cursor` to get the next page. If it's null, this is the last page. */
-      next_cursor: string | null
-    }
-    Page_CommentDto: {
-      items: {
-        /** @description The comment, in Markdown, or null if it was deleted. */
-        comment: string | null
-        /** Format: date-time */
-        created_at: string
-        /**
-         * @description The comment's id. Challenge comments and task comments are numbered separately, so
-         *     the id is unique only together with `task_id`.
-         */
-        id: components['schemas']['CommentId']
-        task_id: components['schemas']['TaskId'] | null
-        user: components['schemas']['UserDto'] | null
-      }[]
-      /** @description Pass this as `cursor` to get the next page. If it's null, this is the last page. */
-      next_cursor: string | null
     }
     /** @description This process's connection pool. Available even when the database is down. */
     PoolCheck: {
@@ -893,10 +778,12 @@ export interface operations {
       /** @description A page of challenges */
       200: {
         headers: {
+          /** @description `<url>; rel="next"`: the next page. Absent on the last page. */
+          link?: string
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['Page_ChallengeDto']
+          'application/json': components['schemas']['ChallengeDto'][]
         }
       }
       /** @description No credential with `role`, or an invalid token */
@@ -1140,7 +1027,7 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description No write access to the challenge, a token without `challenges:write`, or an untrusted origin */
+      /** @description Insufficient permissions to make the requested changes */
       403: {
         headers: {
           [name: string]: unknown
@@ -1207,10 +1094,12 @@ export interface operations {
       /** @description A page of comments */
       200: {
         headers: {
+          /** @description `<url>; rel="next"`: the next page. Absent on the last page. */
+          link?: string
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['Page_CommentDto']
+          'application/json': components['schemas']['CommentDto'][]
         }
       }
       /** @description An invalid token */
@@ -1453,8 +1342,8 @@ export interface operations {
         /** @description Only events of these types, comma-separated. */
         type?: string
         /**
-         * @description The `next_cursor` from the previous page, or `now` to skip history and start at the
-         *     present. Without it, the feed starts at the beginning.
+         * @description `now` to skip history and start at the present. Without it, the feed starts at the
+         *     beginning. Later pages set it in their `Link` header.
          */
         cursor?: string
         limit?: number
@@ -1468,10 +1357,12 @@ export interface operations {
       /** @description A page of events */
       200: {
         headers: {
+          /** @description `<url>; rel="next"`: where the next poll starts. Always present. */
+          link?: string
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['FeedPage_EventDto']
+          'application/json': components['schemas']['EventDto'][]
         }
       }
       /** @description Not authenticated */
@@ -1801,10 +1692,12 @@ export interface operations {
       /** @description A page of comments */
       200: {
         headers: {
+          /** @description `<url>; rel="next"`: the next page. Absent on the last page. */
+          link?: string
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['Page_CommentDto']
+          'application/json': components['schemas']['CommentDto'][]
         }
       }
       /** @description An invalid token */

@@ -1,4 +1,4 @@
-import ky, { type AfterResponseHook } from 'ky'
+import ky, { type AfterResponseHook, type Options } from 'ky'
 import { type Problem, ProblemError } from '@/lib/apiError'
 
 export const apiBaseUrl = (window.env.VITE_API_BASE_URL || 'http://127.0.0.1:9000').replace(
@@ -37,6 +37,29 @@ export const apiV3Request = ky.create({
     ],
   },
 })
+
+/** A page of a v3 list, and the URL of the next page, if there is one. */
+export type ListPage<T> = { items: T[]; next: string | null }
+
+// next links are paths from the root, which ky won't combine with a prefixUrl
+const apiV3Link = apiV3Request.extend({ prefixUrl: '' })
+
+/**
+ * Fetches a page of a v3 list: the first page from `path`, or the page at
+ * `next` (the previous page's `next`). Treat `next` as opaque.
+ */
+export const getListPage = async <T>(
+  next: string | null,
+  path: string,
+  options?: Options
+): Promise<ListPage<T>> => {
+  const res = await (next ? apiV3Link.get(next) : apiV3Request.get(path, options))
+  const link = res.headers.get('link')?.match(/<([^>]*)>;\s*rel="next"/)
+  return {
+    items: await res.json<T[]>(),
+    next: link ? new URL(link[1], apiBaseUrl).href : null,
+  }
+}
 
 export const apiRequest = ky.extend({
   prefixUrl: apiBaseUrl,

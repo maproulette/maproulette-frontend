@@ -6,14 +6,13 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 import type { components, paths } from '@/types/openApiV3Types'
-import { apiV3Request } from '../client'
+import { apiV3Request, getListPage } from '../client'
 import { challengeKeys } from './keys'
 import { invalidateChallengeListings } from './single'
 
 export type ChallengeV3 = components['schemas']['ChallengeDto']
 export type ChallengePatch = components['schemas']['ChallengePatch']
 export type NewChallenge = components['schemas']['NewChallenge']
-type ChallengePage = components['schemas']['Page_ChallengeDto']
 export type ChallengeListParams = Omit<
   NonNullable<paths['/challenges']['get']['parameters']['query']>,
   'cursor'
@@ -24,13 +23,13 @@ export const challengeListInfiniteOptions = (params: ChallengeListParams) =>
     queryKey: [...challengeKeys.list, params],
     queryFn: ({ pageParam }) => {
       const searchParams = new URLSearchParams()
-      for (const [key, value] of Object.entries({ ...params, cursor: pageParam })) {
+      for (const [key, value] of Object.entries(params)) {
         if (value != null) searchParams.set(key, String(value))
       }
-      return apiV3Request.get('challenges', { searchParams }).json<ChallengePage>()
+      return getListPage<ChallengeV3>(pageParam, 'challenges', { searchParams })
     },
     initialPageParam: null as string | null,
-    getNextPageParam: (lastPage) => lastPage.next_cursor,
+    getNextPageParam: (lastPage) => lastPage.next,
     placeholderData: keepPreviousData,
   })
 
