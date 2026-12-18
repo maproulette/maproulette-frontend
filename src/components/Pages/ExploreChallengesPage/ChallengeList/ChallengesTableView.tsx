@@ -16,10 +16,12 @@ import { formatDate } from '@/lib/date'
 import { getDifficultyBadgeColor, getDifficultyLabel } from '@/lib/difficultyLevelData'
 import { cn } from '@/lib/utils'
 import { useChallengeResultsContext } from '../contexts/ChallengeResultsContext'
+import { useExploreViewHash } from '../exploreMapHash'
 import { ListFooter } from './ListFooter'
 
 export const ChallengesTableView = () => {
   const { t, locale } = useIntl()
+  const exploreViewHash = useExploreViewHash()
   const { challenges } = useChallengeResultsContext()
   return (
     <div className="min-h-0 w-full flex-1 overflow-auto">
@@ -59,6 +61,7 @@ export const ChallengesTableView = () => {
                     <Link
                       to="/challenge/$challengeId"
                       params={{ challengeId: challenge.id.toString() }}
+                      hash={exploreViewHash}
                       className="font-medium text-link hover:underline"
                     >
                       {challenge.name}

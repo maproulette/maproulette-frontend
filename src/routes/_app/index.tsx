@@ -1,6 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 import { z } from 'zod'
 import { Challenges } from '@/components/Pages/ExploreChallengesPage'
+import { restoredExploreView } from '@/components/Pages/ExploreChallengesPage/exploreMapHash'
 import { SORT_BY_VALUES } from '@/components/Pages/ExploreChallengesPage/FilterBar/filterTypes'
 
 const challengesSearchSchema = z.object({
@@ -14,6 +15,11 @@ const challengesSearchSchema = z.object({
 
 export const Route = createFileRoute('/_app/')({
   validateSearch: challengesSearchSchema,
+  beforeLoad: ({ location }) => {
+    if (location.hash) return
+    const view = restoredExploreView()
+    if (view) throw redirect({ to: '/', search: true, hash: view, replace: true })
+  },
   staticData: { pageTitle: 'Explore Challenges' },
   head: () => ({
     meta: [

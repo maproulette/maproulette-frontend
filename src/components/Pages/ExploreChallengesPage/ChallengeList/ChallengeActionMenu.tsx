@@ -11,10 +11,12 @@ import {
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
 import { useIntl } from '@/i18n'
 import type { Challenge } from '@/types/Challenge'
+import { useExploreViewHash } from '../exploreMapHash'
 
 export const ChallengeActionMenu = memo(({ challenge }: { challenge: Challenge }) => {
   const { t } = useIntl()
   const { copy } = useCopyToClipboard()
+  const exploreViewHash = useExploreViewHash()
   const canStart = (challenge.completionMetrics?.tasksRemaining ?? 0) > 0
 
   return (
@@ -37,6 +39,7 @@ export const ChallengeActionMenu = memo(({ challenge }: { challenge: Challenge }
               <Link
                 to="/challenge/$challengeId"
                 params={{ challengeId: String(challenge.id) }}
+                hash={exploreViewHash}
                 className="flex cursor-pointer items-center gap-2"
               >
                 <Play className="h-4 w-4" />
@@ -48,6 +51,7 @@ export const ChallengeActionMenu = memo(({ challenge }: { challenge: Challenge }
             <Link
               to="/challenge/$challengeId"
               params={{ challengeId: String(challenge.id) }}
+              hash={exploreViewHash}
               className="flex cursor-pointer items-center gap-2"
             >
               <Eye className="h-4 w-4" />
