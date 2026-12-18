@@ -42,7 +42,7 @@ export const replacePropertyTags = (
     return firstChar + (encode ? encodeURIComponent(value) : value)
   })
 
-const taskSubstitutionProperties = (
+export const taskSubstitutionProperties = (
   task: Task,
   viewport?: WorkspaceViewport | null
 ): Record<string, unknown> => ({
@@ -61,16 +61,3 @@ export const substituteTaskProperties = (
   task: Task,
   viewport?: WorkspaceViewport | null
 ): string => replacePropertyTags(text, taskSubstitutionProperties(task, viewport))
-
-export const substituteMarkdownTaskProperties = (
-  markdown: string,
-  task: Task,
-  viewport?: WorkspaceViewport | null
-): string => {
-  const properties = taskSubstitutionProperties(task, viewport)
-  const linked = markdown.replace(
-    /\]\s*\(([^)]*\{\{[^}]*\}\}[^)]*)\)/g,
-    (_match, url: string) => `](${replacePropertyTags(url, properties, true)})`
-  )
-  return replacePropertyTags(linked, properties)
-}

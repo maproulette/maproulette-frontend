@@ -198,7 +198,7 @@ export const CommentsHistoryTab = ({ taskId }: { taskId: number }) => {
               />
             </div>
 
-            <MarkdownContent autoLink={false} shortCodes className="text-xs">
+            <MarkdownContent shortCodes className="text-xs">
               {commentText}
             </MarkdownContent>
 

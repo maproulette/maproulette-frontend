@@ -1,52 +1,16 @@
-/**
- * Short codes that challenge owners can embed in task instructions to offer a
- * value for copying, or to link OSM elements and map views. See the docs'
- * "Templating in Challenge Instructions" page.
- *
- * Codes are written in square brackets — `[copyable "text"]` — but must not be
- * immediately followed by `(`, so a Markdown link like `[label](url)` is left
- * alone. A legacy triple-curly-brace form (`{{{copyable "…"}}}`) is still
- * recognised for challenges that predate the bracket syntax. Ordinary mustache
- * tags (`{{property}}`) are untouched.
- */
-
 import { getOsmServerUrl } from '@/components/TaskInfoPanel/taskUtils/osmUtils'
 
-const SHORT_CODE_PATTERN = /(\{\{\{[^}]+\}\}\}|\[[^\]]+\](?![(]))/
-const SHORT_CODE_PATTERN_GLOBAL = new RegExp(SHORT_CODE_PATTERN.source, 'g')
-
-interface CopyableToken {
-  kind: 'copyable'
-  text: string
-}
-
-/** One or more OSM elements referenced from instructions, e.g. `[n123, w456]`. */
 export interface OsmElementsToken {
   kind: 'osmElements'
   elements: Array<{ type: 'node' | 'way' | 'relation'; id: string }>
 }
 
-/** A map viewport, e.g. `[v17/37.11777/126.99754]`. */
 interface ViewportToken {
   kind: 'viewport'
   zoom: string
   lat: string
   lon: string
 }
-
-interface TextToken {
-  kind: 'text'
-  text: string
-}
-
-export type InstructionToken = TextToken | CopyableToken | OsmElementsToken | ViewportToken
-
-const COPYABLE = /^copyable[/ ]?"([^"]*)"$/
-
-// `[n123]`, `[w/456]`, `[relation 789]`, and comma-separated combinations.
-const OSM_ELEMENT = /(n|w|r|node|way|rel|relation)[/ ]?(\d+)/gi
-const OSM_ELEMENT_ONLY =
-  /^(?:(?:n|w|r|node|way|rel|relation)[/ ]?\d+)(?:\s*,\s*(?:(?:n|w|r|node|way|rel|relation)[/ ]?\d+))*$/i
 
 const ELEMENT_TYPES: Record<string, 'node' | 'way' | 'relation'> = {
   n: 'node',
@@ -57,117 +21,6 @@ const ELEMENT_TYPES: Record<string, 'node' | 'way' | 'relation'> = {
   rel: 'relation',
   relation: 'relation',
 }
-
-// `[v17/37.11777/126.99754]` or `[viewport/…]`, plus a pasted OSM map URL.
-const VIEWPORT = /^(?:v|viewport)[/ ]?(\d+)\/(-?[\d.]+)\/(-?[\d.]+)$/i
-const OSM_MAP_URL =
-  /^https?:\/\/(?:www\.)?openstreetmap\.org\/?#map=(\d+)\/(-?[\d.]+)\/(-?[\d.]+)$/i
-
-/** Strip the surrounding brackets or triple braces from a matched short code. */
-const innerText = (token: string): string =>
-  token.startsWith('{{{') ? token.slice(3, -3).trim() : token.slice(1, -1).trim()
-
-const parseShortCode = (token: string): InstructionToken => {
-  const inner = innerText(token)
-
-  const copyable = COPYABLE.exec(inner)
-  if (copyable) return { kind: 'copyable', text: copyable[1] }
-
-  const viewport = VIEWPORT.exec(inner) ?? OSM_MAP_URL.exec(inner)
-  if (viewport) {
-    return { kind: 'viewport', zoom: viewport[1], lat: viewport[2], lon: viewport[3] }
-  }
-
-  if (OSM_ELEMENT_ONLY.test(inner)) {
-    const elements = [...inner.matchAll(OSM_ELEMENT)].map((match) => ({
-      type: ELEMENT_TYPES[match[1].toLowerCase()],
-      id: match[2],
-    }))
-    return { kind: 'osmElements', elements }
-  }
-
-  // Not a short code we know — leave it exactly as the author wrote it, so
-  // bracketed prose and unfamiliar codes still read correctly.
-  return { kind: 'text', text: token }
-}
-
-/**
- * Split instruction text into runs of ordinary Markdown and the short codes
- * embedded in it. Adjacent text runs are merged so Markdown that straddles a
- * short code still renders as one block where possible.
- */
-export const tokenizeInstructions = (content: string | null | undefined): InstructionToken[] => {
-  if (!content) return []
-
-  const tokens: InstructionToken[] = []
-  // Only ever called with a non-empty run: empty split parts are skipped below.
-  const pushText = (text: string) => {
-    const last = tokens[tokens.length - 1]
-    if (last?.kind === 'text') last.text += text
-    else tokens.push({ kind: 'text', text })
-  }
-
-  for (const [index, part] of content.split(SHORT_CODE_PATTERN).entries()) {
-    if (!part) continue
-    // split() with one capture group alternates: text, capture, text, ...
-    if (index % 2 === 1) {
-      const parsed = parseShortCode(part)
-      if (parsed.kind === 'text') pushText(parsed.text)
-      else tokens.push(parsed)
-    } else {
-      pushText(part)
-    }
-  }
-
-  return tokens
-}
-
-/** Whether instructions contain any short code we would render specially. */
-export const hasShortCodes = (content: string | null | undefined): boolean =>
-  tokenizeInstructions(content).some((token) => token.kind !== 'text')
-
-/**
- * Rewrite OSM element and viewport short codes as Markdown links, for text
- * that goes through a Markdown renderer rather than being tokenized into
- * components — comments, in practice.
- */
-const linkifyOsmShortCodes = (text: string): string => {
-  const base = getOsmServerUrl()
-  return text.replace(SHORT_CODE_PATTERN_GLOBAL, (match) => {
-    const token = parseShortCode(match)
-    if (token.kind === 'osmElements') {
-      return token.elements
-        .map((element) => `[${element.type} ${element.id}](${base}/${element.type}/${element.id})`)
-        .join(', ')
-    }
-    if (token.kind === 'viewport') {
-      return `[${token.lat}, ${token.lon}](${base}/#map=${token.zoom}/${token.lat}/${token.lon})`
-    }
-    return match
-  })
-}
-
-// A bare @mention covers the usual OSM display name. Names containing spaces
-// or punctuation can't be matched that way, so they may be wrapped in square
-// brackets — `[@example user]` — which is how MapRoulette has always written
-// them. The bracketed form is matched first so its contents aren't cut short
-// by the bare pattern.
-const BRACKETED_MENTION = /\[@([^\]]+)\](?!\()/g
-const BARE_MENTION = /(^|\s)@([A-Za-z0-9_-]+)/g
-
-const mentionLink = (name: string): string =>
-  `[@${name}](${getOsmServerUrl()}/user/${encodeURIComponent(name)})`
-
-const linkifyMentions = (text: string): string =>
-  text
-    .replace(BRACKETED_MENTION, (_, name: string) => mentionLink(name.trim()))
-    .replace(BARE_MENTION, (_, before: string, name: string) => before + mentionLink(name))
-
-// Mentions first: a bracketed mention would otherwise be offered to the OSM
-// short-code parser, which correctly declines it, but the order makes the
-// intent explicit.
-export const linkifyShortCodes = (text: string): string =>
-  linkifyOsmShortCodes(linkifyMentions(text))
 
 const OSM_ELEMENT_PATH = /^\/(node|way|relation)\/(\d+)$/
 const OSM_VIEWPORT_PATH = /^\/#map=(\d+)\/(-?[\d.]+)\/(-?[\d.]+)$/

@@ -90,7 +90,7 @@ const ReportEntry = ({ report }: { report: ChallengeReport }) => {
         <Badge variant={statusBadgeVariant(report.statusName)}>{statusLabel}</Badge>
       </div>
 
-      <MarkdownContent autoLink={false}>{report.comment}</MarkdownContent>
+      <MarkdownContent>{report.comment}</MarkdownContent>
 
       <p className="text-fg-muted text-xs">
         {report.statusName === 'open'
