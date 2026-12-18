@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import type { LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/Button'
 import {
   Empty,
@@ -11,7 +12,7 @@ import {
 
 interface EntityGridProps<T> {
   items: T[]
-  renderItem: (item: T, index: number) => React.ReactNode
+  renderItem: (item: T, index: number) => ReactNode
   emptyState: {
     icon: LucideIcon
     title: string
@@ -19,6 +20,8 @@ interface EntityGridProps<T> {
     actionLabel?: string
     actionTo?: string
     actionSearch?: Record<string, unknown>
+    /** Shown under the action button, e.g. a docs link. */
+    extra?: ReactNode
   }
   getItemKey?: (item: T, index: number) => string | number
 }
@@ -47,6 +50,7 @@ export const EntityGrid = <T,>({
               </Link>
             </Button>
           )}
+          {emptyState.extra}
         </EmptyContent>
       </Empty>
     )

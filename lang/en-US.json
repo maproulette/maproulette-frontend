@@ -731,9 +731,6 @@
   "common.gridView": {
     "string": "Grid view"
   },
-  "common.hidePanel": {
-    "string": "Hide panel"
-  },
   "common.id": {
     "string": "ID"
   },
@@ -928,9 +925,6 @@
   },
   "common.shareTask": {
     "string": "Share task"
-  },
-  "common.showPanel": {
-    "string": "Show panel"
   },
   "common.shown": {
     "string": "Shown"
@@ -1645,6 +1639,9 @@
   "manageChallengeNew.source.geojsonTitle": {
     "string": "A GeoJSON file"
   },
+  "manageChallengeNew.source.guide": {
+    "string": "Is this your first time creating a challenge? The <docs>challenge creation guide</docs> will walk you through the process, and has tips on selecting tasks and writing good instructions."
+  },
   "manageChallengeNew.source.overpassTitle": {
     "string": "An Overpass query"
   },
@@ -1652,7 +1649,7 @@
     "string": "Step {step} of 3"
   },
   "manageChallenges.content.challengeCreationGuideLink": {
-    "string": "Challenge Creation Guide"
+    "string": "Challenge creation guide"
   },
   "manageChallenges.content.lastActivity": {
     "developer_comment": "When a mapper last resolved, skipped or commented on one of its tasks",
@@ -1819,8 +1816,8 @@
   "manageProjects.content.deleteProjectDescription": {
     "string": "This will delete the project \"{projectName}\" and all its challenges and tasks. This action cannot be undone."
   },
-  "manageProjects.content.projectManagement": {
-    "string": "Project Management"
+  "manageProjects.content.guideLink": {
+    "string": "Project management guide"
   },
   "managementPages.actionErrors.projectDelete": {
     "string": "Unable to delete project."
@@ -1859,9 +1856,6 @@
   "managementPages.challengeState.unlisted": {
     "developer_comment": "A challenge that is not discoverable but still reachable by its URL",
     "string": "Unlisted"
-  },
-  "managementPages.manageInfoPanel.documentation": {
-    "string": "Documentation"
   },
   "managementPages.taskStatusDialog.error": {
     "string": "Some tasks weren't updated"

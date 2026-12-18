@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router'
-import { Archive, FolderKanban, PanelLeftOpen, Plus, User } from 'lucide-react'
-import { useState } from 'react'
+import { Archive, FolderKanban, Plus, User } from 'lucide-react'
 import { ManageListNav } from '@/components/Pages/ManagementPages/shared/ManageListNav'
 import { ClearManageFiltersButton } from '@/components/shared/ClearManageFiltersButton'
+import { DocsLink } from '@/components/shared/DocsLink'
 import { EntityGrid } from '@/components/shared/EntityGrid'
 import { FilterToggle } from '@/components/shared/FilterToggle'
 import { LoadMoreFooter } from '@/components/shared/LoadMoreFooter'
@@ -13,8 +13,6 @@ import { Button } from '@/components/ui/Button'
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/Empty'
 import { useSetHeaderActions } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
-import { cn } from '@/lib/utils'
-import { ManageInfoPanel } from '../shared/ManageInfoPanel'
 import { DeleteProjectDialog } from './DeleteProjectDialog'
 import { useManageProjectsContext } from './ManageProjectsContext'
 import { ProjectActions } from './ProjectActions'
@@ -39,167 +37,146 @@ export const ManageProjectsContent = () => {
     challengeCountsByProjectId,
   } = useManageProjectsContext()
 
-  const [showPanel, setShowPanel] = useState(true)
+  const guideLink = (className: string) => (
+    <DocsLink page="projectsAndProjectManagers" className={className}>
+      {t({
+        id: 'manageProjects.content.guideLink',
+        defaultMessage: 'Project management guide',
+      })}
+    </DocsLink>
+  )
 
   useSetHeaderActions(
-    <Button asChild size="sm" className="gap-1.5 rounded-full">
-      <Link to="/manage/project/new">
-        <Plus className="h-4 w-4" />
-        {t({ id: 'common.createProject', defaultMessage: 'Create Project' })}
-      </Link>
-    </Button>
+    <>
+      {guideLink('hidden text-fg-muted text-sm no-underline hover:text-fg md:inline-flex')}
+      <Button asChild size="sm" className="gap-1.5 rounded-full">
+        <Link to="/manage/project/new">
+          <Plus className="h-4 w-4" />
+          {t({ id: 'common.createProject', defaultMessage: 'Create Project' })}
+        </Link>
+      </Button>
+    </>
   )
 
   return (
     <div className="h-full">
-      <div
-        className={cn(
-          'grid h-full grid-cols-1 gap-6',
-          showPanel && 'lg:grid-cols-[16rem_minmax(0,1fr)]'
-        )}
-      >
-        {showPanel && (
-          <ManageInfoPanel
-            docs={[
-              {
-                page: 'projectsAndProjectManagers',
-                text: t({
-                  id: 'manageProjects.content.projectManagement',
-                  defaultMessage: 'Project Management',
-                }),
-              },
-            ]}
-            onClose={() => setShowPanel(false)}
-          />
-        )}
-
-        <div className="flex h-full min-h-0 min-w-0 flex-col">
-          <div className="shrink-0 pb-4">
-            <div className="flex flex-wrap items-center gap-3">
-              {!showPanel && (
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="h-9 w-9 shrink-0"
-                  onClick={() => setShowPanel(true)}
-                  title={t({ id: 'common.showPanel', defaultMessage: 'Show panel' })}
-                >
-                  <PanelLeftOpen className="h-4 w-4" />
-                </Button>
-              )}
-              <ManageListNav />
-              <SearchBar
-                value={searchQuery}
-                onChange={setSearchQuery}
-                placeholder={t({
-                  id: 'common.searchProjects',
-                  defaultMessage: 'Search projects...',
-                })}
-                className="w-auto min-w-48 max-w-sm flex-1 md:w-auto"
-              />
-              <FilterToggle
-                label={t({ id: 'common.owned', defaultMessage: 'Owned' })}
-                icon={User}
-                checked={onlyOwned}
-                onCheckedChange={setOnlyOwned}
-              />
-              <FilterToggle
-                label={t({ id: 'common.archived', defaultMessage: 'Archived' })}
-                icon={Archive}
-                checked={onlyShowArchived}
-                onCheckedChange={setOnlyShowArchived}
-              />
-              <ClearManageFiltersButton
-                hasActiveFilters={onlyOwned || onlyShowArchived}
-                onClear={() => {
-                  setOnlyOwned(false)
-                  setOnlyShowArchived(false)
-                }}
-              />
-              <div className="ml-auto">
-                <ViewModeToggle value={viewMode} onValueChange={setViewMode} />
-              </div>
+      <div className="flex h-full min-h-0 min-w-0 flex-col">
+        <div className="shrink-0 pb-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <ManageListNav />
+            <SearchBar
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder={t({
+                id: 'common.searchProjects',
+                defaultMessage: 'Search projects...',
+              })}
+              className="w-auto min-w-48 max-w-sm flex-1 md:w-auto"
+            />
+            <FilterToggle
+              label={t({ id: 'common.owned', defaultMessage: 'Owned' })}
+              icon={User}
+              checked={onlyOwned}
+              onCheckedChange={setOnlyOwned}
+            />
+            <FilterToggle
+              label={t({ id: 'common.archived', defaultMessage: 'Archived' })}
+              icon={Archive}
+              checked={onlyShowArchived}
+              onCheckedChange={setOnlyShowArchived}
+            />
+            <ClearManageFiltersButton
+              hasActiveFilters={onlyOwned || onlyShowArchived}
+              onClear={() => {
+                setOnlyOwned(false)
+                setOnlyShowArchived(false)
+              }}
+            />
+            <div className="ml-auto">
+              <ViewModeToggle value={viewMode} onValueChange={setViewMode} />
             </div>
           </div>
+        </div>
 
-          <div className="flex-1 overflow-y-auto">
-            {/* Projects: List or Grid */}
-            {isLoading ? null : viewMode === 'list' ? (
-              (projects?.length ?? 0) > 0 ? (
-                <ProjectsTableView
-                  projects={projects}
-                  challengeCountsByProjectId={challengeCountsByProjectId}
-                />
-              ) : (
-                <Empty>
-                  <EmptyHeader>
-                    <EmptyMedia variant="icon">
-                      <FolderKanban />
-                    </EmptyMedia>
-                    <EmptyTitle>
-                      {t({ id: 'common.noProjectsFound', defaultMessage: 'No projects found' })}
-                    </EmptyTitle>
-                  </EmptyHeader>
-                  <EmptyContent>
-                    <Button asChild>
-                      <Link to="/manage/project/new">
-                        <Plus />
-                        {t({ id: 'common.createProject', defaultMessage: 'Create Project' })}
-                      </Link>
-                    </Button>
-                  </EmptyContent>
-                </Empty>
-              )
-            ) : (
-              <div
-                className="grid gap-6"
-                style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))' }}
-              >
-                <EntityGrid
-                  items={projects}
-                  renderItem={(proj) => {
-                    const projectId = proj.id
-                    const totalTasks = proj.completionMetrics?.total ?? 0
-                    const completed = totalTasks - (proj.completionMetrics?.tasksRemaining ?? 0)
-                    const challengeStats = challengeCountsByProjectId[projectId]
-                    const challengeMeta: ChallengeMeta = {
-                      totalTasks,
-                      completed,
-                    }
-                    return (
-                      <ProjectCard
-                        project={proj}
-                        challengeMeta={challengeMeta}
-                        totalChallenges={challengeStats?.total}
-                        completedChallenges={challengeStats?.completed}
-                        linkTo="/manage/project/$projectId"
-                        linkParams={{ projectId: String(projectId) }}
-                        actions={<ProjectActions project={proj} />}
-                      />
-                    )
-                  }}
-                  getItemKey={(proj) => proj.id ?? crypto.randomUUID()}
-                  emptyState={{
-                    icon: FolderKanban,
-                    title: t({ id: 'common.noProjectsFound', defaultMessage: 'No projects found' }),
-                    actionLabel: t({
-                      id: 'common.createProject',
-                      defaultMessage: 'Create Project',
-                    }),
-                    actionTo: '/manage/project/new',
-                  }}
-                />
-              </div>
-            )}
-
-            {!isLoading && (projects?.length ?? 0) > 0 && (
-              <LoadMoreFooter
-                hasNextPage={hasNextPage}
-                isFetching={isFetching}
-                onLoadMore={loadMore}
+        <div className="flex-1 overflow-y-auto">
+          {/* Projects: List or Grid */}
+          {isLoading ? null : viewMode === 'list' ? (
+            (projects?.length ?? 0) > 0 ? (
+              <ProjectsTableView
+                projects={projects}
+                challengeCountsByProjectId={challengeCountsByProjectId}
               />
-            )}
-          </div>
+            ) : (
+              <Empty>
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <FolderKanban />
+                  </EmptyMedia>
+                  <EmptyTitle>
+                    {t({ id: 'common.noProjectsFound', defaultMessage: 'No projects found' })}
+                  </EmptyTitle>
+                </EmptyHeader>
+                <EmptyContent>
+                  <Button asChild>
+                    <Link to="/manage/project/new">
+                      <Plus />
+                      {t({ id: 'common.createProject', defaultMessage: 'Create Project' })}
+                    </Link>
+                  </Button>
+                  {guideLink('text-sm')}
+                </EmptyContent>
+              </Empty>
+            )
+          ) : (
+            <div
+              className="grid gap-6"
+              style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))' }}
+            >
+              <EntityGrid
+                items={projects}
+                renderItem={(proj) => {
+                  const projectId = proj.id
+                  const totalTasks = proj.completionMetrics?.total ?? 0
+                  const completed = totalTasks - (proj.completionMetrics?.tasksRemaining ?? 0)
+                  const challengeStats = challengeCountsByProjectId[projectId]
+                  const challengeMeta: ChallengeMeta = {
+                    totalTasks,
+                    completed,
+                  }
+                  return (
+                    <ProjectCard
+                      project={proj}
+                      challengeMeta={challengeMeta}
+                      totalChallenges={challengeStats?.total}
+                      completedChallenges={challengeStats?.completed}
+                      linkTo="/manage/project/$projectId"
+                      linkParams={{ projectId: String(projectId) }}
+                      actions={<ProjectActions project={proj} />}
+                    />
+                  )
+                }}
+                getItemKey={(proj) => proj.id ?? crypto.randomUUID()}
+                emptyState={{
+                  icon: FolderKanban,
+                  title: t({ id: 'common.noProjectsFound', defaultMessage: 'No projects found' }),
+                  actionLabel: t({
+                    id: 'common.createProject',
+                    defaultMessage: 'Create Project',
+                  }),
+                  actionTo: '/manage/project/new',
+                  extra: guideLink('text-sm'),
+                }}
+              />
+            </div>
+          )}
+
+          {!isLoading && (projects?.length ?? 0) > 0 && (
+            <LoadMoreFooter
+              hasNextPage={hasNextPage}
+              isFetching={isFetching}
+              onLoadMore={loadMore}
+            />
+          )}
         </div>
       </div>
       <DeleteProjectDialog />

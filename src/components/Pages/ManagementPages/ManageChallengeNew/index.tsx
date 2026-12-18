@@ -174,6 +174,22 @@ const Wizard = ({
             }
           >
             <SourceChoice value={source} onChange={setSource} />
+            <p className="mt-4 text-fg-muted text-sm">
+              {t(
+                {
+                  id: 'manageChallengeNew.source.guide',
+                  defaultMessage:
+                    'Is this your first time creating a challenge? The <docs>challenge creation guide</docs> will walk you through the process, and has tips on selecting tasks and writing good instructions.',
+                },
+                {
+                  docs: (chunks) => (
+                    <DocsLink page="creatingAChallenge" icon={null}>
+                      {chunks}
+                    </DocsLink>
+                  ),
+                }
+              )}
+            </p>
           </StepLayout>
         </FormCard>
       )}

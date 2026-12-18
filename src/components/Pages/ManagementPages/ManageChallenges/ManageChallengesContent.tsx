@@ -5,14 +5,12 @@ import {
   Hammer,
   ListChecks,
   MoreHorizontal,
-  PanelLeftOpen,
   Pause,
   Pencil,
   Play,
   Plus,
   Trash2,
 } from 'lucide-react'
-import { useState } from 'react'
 import type { ChallengeV3 } from '@/api/challenge'
 import {
   ChallengeStateBadges,
@@ -20,6 +18,7 @@ import {
 } from '@/components/Pages/ManagementPages/shared/ChallengeLifecycle'
 import { ManageListNav } from '@/components/Pages/ManagementPages/shared/ManageListNav'
 import { ChallengeCard } from '@/components/shared/ChallengeCard'
+import { DocsLink } from '@/components/shared/DocsLink'
 import { EntityGrid } from '@/components/shared/EntityGrid'
 import { LoadMoreFooter } from '@/components/shared/LoadMoreFooter'
 import { SearchBar } from '@/components/shared/SearchBar'
@@ -35,8 +34,6 @@ import { useSetHeaderActions } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
 import { canArchive, canDelete, canManage } from '@/lib/challengeV3'
 import { formatDate } from '@/lib/date'
-import { cn } from '@/lib/utils'
-import { ManageInfoPanel } from '../shared/ManageInfoPanel'
 import { ChallengeFiltersMenu } from './ChallengeFiltersMenu'
 import { useManageChallengesContext } from './ManageChallengesContext'
 import { toChallengeCard } from './toChallengeCard'
@@ -56,15 +53,26 @@ export const ManageChallengesContent = () => {
     togglePaused,
   } = useManageChallengesContext()
 
-  const [showPanel, setShowPanel] = useState(true)
+  const guideLabel = t({
+    id: 'manageChallenges.content.challengeCreationGuideLink',
+    defaultMessage: 'Challenge creation guide',
+  })
 
   useSetHeaderActions(
-    <Button asChild size="sm" className="gap-1.5 rounded-full">
-      <Link to="/manage/challenge/new">
-        <Plus className="h-4 w-4" />
-        {t({ id: 'common.createChallenge', defaultMessage: 'Create Challenge' })}
-      </Link>
-    </Button>
+    <>
+      <DocsLink
+        page="creatingAChallenge"
+        className="hidden text-fg-muted text-sm no-underline hover:text-fg md:inline-flex"
+      >
+        {guideLabel}
+      </DocsLink>
+      <Button asChild size="sm" className="gap-1.5 rounded-full">
+        <Link to="/manage/challenge/new">
+          <Plus className="h-4 w-4" />
+          {t({ id: 'common.createChallenge', defaultMessage: 'Create Challenge' })}
+        </Link>
+      </Button>
+    </>
   )
 
   const buildChallengeActions = (challenge: ChallengeV3) => {
@@ -168,114 +176,86 @@ export const ManageChallengesContent = () => {
 
   return (
     <div className="h-full">
-      <div
-        className={cn(
-          'grid h-full grid-cols-1 gap-6',
-          showPanel && 'lg:grid-cols-[16rem_minmax(0,1fr)]'
-        )}
-      >
-        {showPanel && (
-          <ManageInfoPanel
-            docs={[
-              {
-                page: 'creatingAChallenge',
-                text: t({
-                  id: 'manageChallenges.content.challengeCreationGuideLink',
-                  defaultMessage: 'Challenge Creation Guide',
-                }),
-              },
-            ]}
-            onClose={() => setShowPanel(false)}
-          />
-        )}
-
-        <div className="flex h-full min-h-0 min-w-0 flex-col">
-          <div className="shrink-0 pb-4">
-            <div className="flex flex-wrap items-center gap-3">
-              {!showPanel && (
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="h-9 w-9 shrink-0"
-                  onClick={() => setShowPanel(true)}
-                  title={t({ id: 'common.showPanel', defaultMessage: 'Show panel' })}
-                >
-                  <PanelLeftOpen className="h-4 w-4" />
-                </Button>
-              )}
-              <ManageListNav />
-              <SearchBar
-                value={filters.q ?? ''}
-                onChange={(q) => setFilters({ q: q || undefined })}
-                placeholder={t({
-                  id: 'common.searchChallenges2',
-                  defaultMessage: 'Search challenges...',
-                })}
-                className="w-auto min-w-48 max-w-sm flex-1 md:w-auto"
-              />
-              <ChallengeFiltersMenu filters={filters} onChange={setFilters} />
-            </div>
+      <div className="flex h-full min-h-0 min-w-0 flex-col">
+        <div className="shrink-0 pb-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <ManageListNav />
+            <SearchBar
+              value={filters.q ?? ''}
+              onChange={(q) => setFilters({ q: q || undefined })}
+              placeholder={t({
+                id: 'common.searchChallenges2',
+                defaultMessage: 'Search challenges...',
+              })}
+              className="w-auto min-w-48 max-w-sm flex-1 md:w-auto"
+            />
+            <ChallengeFiltersMenu filters={filters} onChange={setFilters} />
           </div>
+        </div>
 
-          <div className="flex-1 overflow-y-auto">
-            <div
-              className="grid gap-6"
-              style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))' }}
-            >
-              {!isLoading && (
-                <EntityGrid
-                  items={challenges}
-                  renderItem={(challenge) => (
-                    <ChallengeCard
-                      challenge={toChallengeCard(challenge)}
-                      parentName={challenge.owner.name}
-                      linkTo="/manage/challenge/$challengeId"
-                      linkParams={{ challengeId: challenge.id.toString() }}
-                      actions={buildChallengeActions(challenge)}
-                      badges={<ChallengeStateBadges challenge={challenge} />}
-                      dateLine={
-                        challenge.last_activity_at
-                          ? t(
-                              {
-                                id: 'manageChallenges.content.lastActivity',
-                                defaultMessage: 'Last activity {date}',
-                                description:
-                                  'When a mapper last resolved, skipped or commented on one of its tasks',
-                              },
-                              { date: formatDate(new Date(challenge.last_activity_at), locale) }
-                            )
-                          : t({
-                              id: 'manageChallenges.content.noActivity',
-                              defaultMessage: 'No activity yet',
-                            })
-                      }
-                    />
-                  )}
-                  getItemKey={(challenge) => challenge.id}
-                  emptyState={{
-                    icon: ListChecks,
-                    title: t({
-                      id: 'common.noChallengesFound',
-                      defaultMessage: 'No challenges found',
-                    }),
-                    actionLabel: t({
-                      id: 'common.createChallenge',
-                      defaultMessage: 'Create Challenge',
-                    }),
-                    actionTo: '/manage/challenge/new',
-                  }}
-                />
-              )}
-            </div>
-
-            {!isLoading && challenges.length > 0 && (
-              <LoadMoreFooter
-                hasNextPage={hasNextPage}
-                isFetching={isFetching}
-                onLoadMore={loadMore}
+        <div className="flex-1 overflow-y-auto">
+          <div
+            className="grid gap-6"
+            style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))' }}
+          >
+            {!isLoading && (
+              <EntityGrid
+                items={challenges}
+                renderItem={(challenge) => (
+                  <ChallengeCard
+                    challenge={toChallengeCard(challenge)}
+                    parentName={challenge.owner.name}
+                    linkTo="/manage/challenge/$challengeId"
+                    linkParams={{ challengeId: challenge.id.toString() }}
+                    actions={buildChallengeActions(challenge)}
+                    badges={<ChallengeStateBadges challenge={challenge} />}
+                    dateLine={
+                      challenge.last_activity_at
+                        ? t(
+                            {
+                              id: 'manageChallenges.content.lastActivity',
+                              defaultMessage: 'Last activity {date}',
+                              description:
+                                'When a mapper last resolved, skipped or commented on one of its tasks',
+                            },
+                            { date: formatDate(new Date(challenge.last_activity_at), locale) }
+                          )
+                        : t({
+                            id: 'manageChallenges.content.noActivity',
+                            defaultMessage: 'No activity yet',
+                          })
+                    }
+                  />
+                )}
+                getItemKey={(challenge) => challenge.id}
+                emptyState={{
+                  icon: ListChecks,
+                  title: t({
+                    id: 'common.noChallengesFound',
+                    defaultMessage: 'No challenges found',
+                  }),
+                  actionLabel: t({
+                    id: 'common.createChallenge',
+                    defaultMessage: 'Create Challenge',
+                  }),
+                  actionTo: '/manage/challenge/new',
+                  extra: (
+                    <DocsLink page="creatingAChallenge" className="text-sm">
+                      {guideLabel}
+                    </DocsLink>
+                  ),
+                }}
               />
             )}
           </div>
+
+          {!isLoading && challenges.length > 0 && (
+            <LoadMoreFooter
+              hasNextPage={hasNextPage}
+              isFetching={isFetching}
+              onLoadMore={loadMore}
+            />
+          )}
         </div>
       </div>
       <ConfirmLifecycleDialog pending={pendingAction} onClose={() => setPendingAction(null)} />
