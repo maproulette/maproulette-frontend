@@ -8,10 +8,7 @@ import {
   searchPlaces,
 } from '@/api/nominatim'
 import { DEFAULT_WORLD_BOUNDS, isWorldBounds } from '@/components/Map/mapUtils'
-import type {
-  LocationGeojson,
-  PlaceFilter,
-} from '@/components/Pages/ExploreChallengesPage/contexts/ExploreChallengesSearchContext'
+import type { LocationGeojson } from '@/components/Pages/ExploreChallengesPage/contexts/ExploreChallengesSearchContext'
 import { useExploreChallengesSearchContext } from '@/components/Pages/ExploreChallengesPage/contexts/ExploreChallengesSearchContext'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
@@ -34,11 +31,6 @@ const osmTypeToPrefix = (osmType: string): string | undefined => {
   }
 }
 
-// Boundaries are sent to the server as a request body, which is capped there.
-// Anything larger (a whole country, say) filters by its bounding box instead,
-// where the difference between the box and the boundary hardly matters.
-const MAX_PLACE_GEOMETRY_BYTES = 1_000_000
-
 const boundsToString = (bbox: string[]): string => {
   const [minLat, maxLat, minLon, maxLon] = bbox.map(Number)
   return `${minLon},${minLat},${maxLon},${maxLat}`
@@ -46,12 +38,10 @@ const boundsToString = (bbox: string[]): string => {
 
 const applyLocation = (
   place: PlaceDetail,
-  placeKey: string,
   setBounds: (bounds: string) => void,
   requestFitBounds: (bounds: string) => void,
   setLocationGeojson: (geojson: LocationGeojson) => void,
   setLocationBounds: (bounds: string | undefined) => void,
-  setResolvedPlaceFilter: (filter: PlaceFilter | null) => void,
   // The camera is left alone when it was already positioned from the URL hash,
   // but the place still has to filter the results either way.
   moveMap = true
@@ -65,18 +55,7 @@ const applyLocation = (
     }
   }
 
-  if (isAreaGeometry(place.geojson)) {
-    setLocationGeojson(place.geojson)
-    const geometryJson = JSON.stringify(place.geojson)
-    setResolvedPlaceFilter(
-      geometryJson.length <= MAX_PLACE_GEOMETRY_BYTES
-        ? { key: `${placeKey}:boundary`, geometryJson }
-        : null
-    )
-  } else {
-    setLocationGeojson(null)
-    setResolvedPlaceFilter(null)
-  }
+  setLocationGeojson(isAreaGeometry(place.geojson) ? place.geojson : null)
 }
 
 export const LocationSearchFilter = () => {
@@ -91,7 +70,6 @@ export const LocationSearchFilter = () => {
     setLocationGeojson,
     setLocationBounds,
     setLocationName,
-    setResolvedPlaceFilter,
     requestFitBounds,
     bounds,
   } = useExploreChallengesSearchContext()
@@ -186,12 +164,10 @@ export const LocationSearchFilter = () => {
 
           applyLocation(
             place,
-            placeKey,
             setBounds,
             requestFitBounds,
             setLocationGeojson,
             setLocationBounds,
-            setResolvedPlaceFilter,
             !hasInitialBoundsFromUrl
           )
         } else {
@@ -225,7 +201,6 @@ export const LocationSearchFilter = () => {
     setLocationGeojson,
     setLocationBounds,
     setLocationName,
-    setResolvedPlaceFilter,
     bounds,
     t,
   ])
@@ -285,8 +260,7 @@ export const LocationSearchFilter = () => {
         setLocationOsm(prefix, suggestion.osm_id)
         // Filter by the new place immediately -- the suggestion already
         // carries its bounding box -- rather than leaving the previous
-        // place's boundary in force until the details arrive.
-        setResolvedPlaceFilter(null)
+        // place's box in force until the details arrive.
         if (suggestion.boundingbox) {
           setLocationBounds(boundsToString(suggestion.boundingbox))
         }
@@ -306,15 +280,7 @@ export const LocationSearchFilter = () => {
 
       const place = await getLocationDetails(suggestion)
       if (place) {
-        applyLocation(
-          place,
-          `${prefix}${suggestion.osm_id}`,
-          setBounds,
-          requestFitBounds,
-          setLocationGeojson,
-          setLocationBounds,
-          setResolvedPlaceFilter
-        )
+        applyLocation(place, setBounds, requestFitBounds, setLocationGeojson, setLocationBounds)
       }
     },
     [
@@ -325,7 +291,6 @@ export const LocationSearchFilter = () => {
       setLocationGeojson,
       setLocationBounds,
       setLocationName,
-      setResolvedPlaceFilter,
       t,
     ]
   )
@@ -342,10 +307,8 @@ export const LocationSearchFilter = () => {
     setBounds(DEFAULT_WORLD_BOUNDS)
     setLocationGeojson(null)
     setLocationName(undefined)
-    // The place's bounding box and boundary both have to go, or `placeFilter`
-    // keeps narrowing the challenge list to a location that is no longer shown.
+    // or the list stays narrowed to a place that is no longer shown
     setLocationBounds(undefined)
-    setResolvedPlaceFilter(null)
     resolvedPlaceRef.current = ''
 
     if (abortControllerRef.current) {
@@ -353,14 +316,7 @@ export const LocationSearchFilter = () => {
     }
 
     inputRef.current?.focus()
-  }, [
-    setLocationOsm,
-    setBounds,
-    setLocationGeojson,
-    setLocationName,
-    setLocationBounds,
-    setResolvedPlaceFilter,
-  ])
+  }, [setLocationOsm, setBounds, setLocationGeojson, setLocationName, setLocationBounds])
 
   // Reason: stable reference for keyboard navigation handler attached to input element
   const handleKeyDown = useCallback(

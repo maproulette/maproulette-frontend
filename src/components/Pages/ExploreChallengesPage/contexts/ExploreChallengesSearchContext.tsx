@@ -4,34 +4,20 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { z } from 'zod'
 import type { AreaGeometry } from '@/api/nominatim'
 import {
-  boundsStringToPolygon,
   clampBoundsString,
   DEFAULT_WORLD_BOUNDS,
   intersectBoundsStrings,
 } from '@/components/Map/mapUtils'
 import {
-  DIFFICULTY_LEVELS,
-  type DifficultyLevel,
   SORT_BY_VALUES,
   type SortBy,
   VIEW_MODES,
   type ViewMode,
 } from '@/components/Pages/ExploreChallengesPage/FilterBar/filterTypes'
-import { difficultyMap } from '@/components/Pages/ExploreChallengesPage/FilterBar/filterUtils'
 import { localStored } from '@/lib/storage'
 import type { ExploreChallengesRequest } from '@/types/Challenge'
 
 export type LocationGeojson = AreaGeometry | null
-
-/**
- * The boundary of the selected place, ready to send. Held pre-serialized
- * because these geometries are large: `key` stands in for the geometry in
- * React Query keys so the polygon itself is never hashed on a render.
- */
-export interface PlaceFilter {
-  key: string
-  geometryJson: string
-}
 
 export interface ExploreChallengesSearchContextType {
   extendedFindParams: ExploreChallengesRequest
@@ -43,12 +29,8 @@ export interface ExploreChallengesSearchContextType {
   setLocationOsm: (osmType: string | undefined, osmId: number | undefined) => void
   locationBounds: string | undefined
   setLocationBounds: Dispatch<SetStateAction<string | undefined>>
-  setResolvedPlaceFilter: Dispatch<SetStateAction<PlaceFilter | null>>
   /** The viewport and the selected place don't overlap, so nothing can match */
   hasEmptyPlaceIntersection: boolean
-  /** Include challenges the backend marks as global (tasks spread across most of the world) */
-  global: boolean
-  setGlobal: Dispatch<SetStateAction<boolean>>
 
   locationGeojson: LocationGeojson
   setLocationGeojson: Dispatch<SetStateAction<LocationGeojson>>
@@ -58,9 +40,6 @@ export interface ExploreChallengesSearchContextType {
   pendingFitBounds: string | null
   clearPendingFitBounds: () => void
   requestFitBounds: (bounds: string) => void
-
-  difficulty: DifficultyLevel
-  setDifficulty: Dispatch<SetStateAction<DifficultyLevel>>
 
   sortBy: SortBy
   setSortBy: Dispatch<SetStateAction<SortBy>>
@@ -73,8 +52,6 @@ export interface ExploreChallengesSearchContextType {
 
   viewMode: ViewMode
   setViewMode: Dispatch<SetStateAction<ViewMode>>
-
-  handleClearFilters: () => void
 }
 
 const ExploreChallengesSearchContext = createContext<
@@ -85,10 +62,10 @@ interface ExploreChallengesSearchContextProviderProps {
   children: ReactNode
 }
 
+// Filters stored before difficulty and global were dropped still parse: zod
+// strips the keys it doesn't know.
 const PersistedFilters = z.object({
-  difficulty: z.enum(DIFFICULTY_LEVELS).optional(),
   sortBy: z.enum(SORT_BY_VALUES).optional(),
-  global: z.boolean().optional(),
   locationOsmType: z.string().optional(),
   locationOsmId: z.number().optional(),
   locationBounds: z.string().optional(),
@@ -108,9 +85,7 @@ export const ExploreChallengesSearchContextProvider = ({
   children,
 }: ExploreChallengesSearchContextProviderProps) => {
   const {
-    difficulty: initialDifficulty,
     sortBy: initialSortBy,
-    global: initialGlobal,
     osm_type: initialOsmType,
     osm_id: initialOsmId,
     viewMode: initialViewMode,
@@ -118,9 +93,6 @@ export const ExploreChallengesSearchContextProvider = ({
 
   const [persistedFilters] = useState(storedFilters.get)
 
-  const [difficulty, setDifficulty] = useState<DifficultyLevel>(
-    initialDifficulty ?? persistedFilters.difficulty ?? 'Any'
-  )
   const [sortBy, setSortBy] = useState<SortBy>(
     initialSortBy ?? persistedFilters.sortBy ?? 'default'
   )
@@ -148,31 +120,18 @@ export const ExploreChallengesSearchContextProvider = ({
         initialOsmId !== persistedFilters.locationOsmId)
     return urlPlaceDiffers ? undefined : persistedFilters.locationBounds
   })
-  // The place's real boundary, once Nominatim has returned one. Until then --
-  // and for places it has no polygon for -- the bbox above stands in.
-  const [resolvedPlaceFilter, setResolvedPlaceFilter] = useState<PlaceFilter | null>(null)
   const setLocationOsm = useCallback((osmType: string | undefined, osmId: number | undefined) => {
     setLocationOsmType(osmType)
     setLocationOsmId(osmId)
-    if (osmType === undefined || osmId === undefined) {
-      setLocationBounds(undefined)
-      setResolvedPlaceFilter(null)
-    }
+    if (osmType === undefined || osmId === undefined) setLocationBounds(undefined)
   }, [])
-  const [global, setGlobal] = useState<boolean>(initialGlobal ?? persistedFilters.global ?? true)
 
   const isInitialUrlSync = useRef(true)
   const isInitialPersist = useRef(true)
 
   useEffect(() => {
-    if (initialDifficulty === undefined && persistedFilters.difficulty) {
-      setDifficulty(persistedFilters.difficulty)
-    }
     if (initialSortBy === undefined && persistedFilters.sortBy) {
       setSortBy(persistedFilters.sortBy)
-    }
-    if (initialGlobal === undefined && persistedFilters.global !== undefined) {
-      setGlobal(persistedFilters.global)
     }
     if (
       initialOsmType === undefined &&
@@ -197,14 +156,8 @@ export const ExploreChallengesSearchContextProvider = ({
       return
     }
 
-    if (initialDifficulty !== undefined) {
-      setDifficulty(initialDifficulty)
-    }
     if (initialSortBy !== undefined) {
       setSortBy(initialSortBy)
-    }
-    if (initialGlobal !== undefined) {
-      setGlobal(initialGlobal)
     }
     if (initialOsmType !== undefined || initialOsmId !== undefined) {
       setLocationOsmType(initialOsmType)
@@ -213,14 +166,7 @@ export const ExploreChallengesSearchContextProvider = ({
     if (initialViewMode !== undefined) {
       setViewMode(initialViewMode as ViewMode)
     }
-  }, [
-    initialDifficulty,
-    initialSortBy,
-    initialGlobal,
-    initialOsmType,
-    initialOsmId,
-    initialViewMode,
-  ])
+  }, [initialSortBy, initialOsmType, initialOsmId, initialViewMode])
   const [isLocationLoading, setIsLocationLoading] = useState(false)
 
   const [locationGeojson, setLocationGeojson] = useState<LocationGeojson>(null)
@@ -241,12 +187,9 @@ export const ExploreChallengesSearchContextProvider = ({
     setPendingFitBounds(boundsToFit)
   }, [])
 
-  // A challenge has to have a task that is both in view and inside the place.
-  // The box sent is the viewport narrowed to the place's own box, and the
-  // place's exact boundary rides along as geometry below -- so results stay
-  // bounded by the place even against a server too old to accept the boundary.
-  // The map view is the one that puts the list beside the markers, so it is
-  // also the one where the two have to agree.
+  // A challenge has to have a task in the viewport narrowed to the place's
+  // bounding box. Only the map view narrows by viewport, since it puts the list
+  // beside the markers, where the two have to agree.
   const isMapView = viewMode === 'grid-map'
   const viewportBounds = isMapView ? clampBoundsString(bounds) : DEFAULT_WORLD_BOUNDS
   const placeIntersection = locationBounds
@@ -256,29 +199,10 @@ export const ExploreChallengesSearchContextProvider = ({
   const hasEmptyPlaceIntersection = placeIntersection === null
   const effectiveBounds = placeIntersection ?? viewportBounds
 
-  const bboxPlaceFilter = useMemo<PlaceFilter | null>(() => {
-    if (!locationBounds) return null
-    const polygon = boundsStringToPolygon(locationBounds)
-    return polygon ? { key: `bbox:${locationBounds}`, geometryJson: JSON.stringify(polygon) } : null
-  }, [locationBounds])
-
-  const placeFilter = resolvedPlaceFilter ?? bboxPlaceFilter
-
   const searchParams = useMemo<ExploreChallengesRequest>(
-    () => ({
-      bounds: effectiveBounds,
-      // Beside the map these are dropped rather than merely hidden: the
-      // markers are unfiltered, so a list narrowed by controls this view
-      // doesn't even show would just look like missing data. The filter state
-      // itself is kept -- leaving the map view brings it back as it was.
-      difficulty: isMapView ? undefined : difficultyMap[difficulty],
-      // Sent explicitly: the server defaults to excluding them. The map's
-      // tiles include global challenges, so the list should as well
-      global: isMapView || global,
-      placeGeometryJson: placeFilter?.geometryJson,
-      placeKey: placeFilter?.key,
-    }),
-    [effectiveBounds, isMapView, difficulty, global, placeFilter]
+    // v2 leaves out global challenges unless asked, but the map's tiles have them
+    () => ({ bounds: effectiveBounds, global: true }),
+    [effectiveBounds]
   )
 
   const navigate = useNavigate()
@@ -305,15 +229,13 @@ export const ExploreChallengesSearchContextProvider = ({
     urlSyncTimeoutRef.current = setTimeout(() => {
       navigate({
         to: '/',
-        search: (prev) => ({
-          ...prev,
+        // not spread from the previous search, so retired params drop out of old URLs
+        search: {
           sortBy: sortBy !== 'default' ? sortBy : undefined,
-          global: global ? undefined : false,
           osm_type: (locationOsmType as 'N' | 'W' | 'R' | undefined) ?? undefined,
           osm_id: locationOsmId ?? undefined,
-          difficulty: difficulty !== 'Any' ? difficulty : undefined,
           viewMode: viewMode !== 'grid-map' ? viewMode : undefined,
-        }),
+        },
         hash: true,
         replace: true,
       })
@@ -322,7 +244,7 @@ export const ExploreChallengesSearchContextProvider = ({
     return () => {
       clearTimeout(urlSyncTimeoutRef.current ?? undefined)
     }
-  }, [sortBy, global, locationOsmType, locationOsmId, difficulty, viewMode, navigate])
+  }, [sortBy, locationOsmType, locationOsmId, viewMode, navigate])
 
   useEffect(() => {
     if (isInitialPersist.current) {
@@ -331,9 +253,7 @@ export const ExploreChallengesSearchContextProvider = ({
     }
 
     storedFilters.set({
-      difficulty: difficulty !== 'Any' ? difficulty : undefined,
       sortBy: sortBy !== 'default' ? sortBy : undefined,
-      global: global ? undefined : false,
       locationOsmType: locationOsmType !== undefined ? locationOsmType : undefined,
       locationOsmId: locationOsmId !== undefined ? locationOsmId : undefined,
       locationBounds,
@@ -341,29 +261,7 @@ export const ExploreChallengesSearchContextProvider = ({
       viewMode: viewMode !== 'grid-map' ? viewMode : undefined,
       cluster: cluster !== true ? cluster : undefined,
     })
-  }, [
-    difficulty,
-    sortBy,
-    global,
-    locationOsmType,
-    locationOsmId,
-    locationBounds,
-    locationName,
-    viewMode,
-    cluster,
-  ])
-
-  const handleClearFilters = useCallback(() => {
-    setBounds(DEFAULT_WORLD_BOUNDS)
-    setLocationOsmType(undefined)
-    setLocationOsmId(undefined)
-    setLocationBounds(undefined)
-    setResolvedPlaceFilter(null)
-    setGlobal(true)
-    setDifficulty('Any')
-    setLocationGeojson(null)
-    setPendingFitBounds(null)
-  }, [])
+  }, [sortBy, locationOsmType, locationOsmId, locationBounds, locationName, viewMode, cluster])
 
   // Reason: context value must be stable to prevent all consumers from re-rendering
   const value = useMemo<ExploreChallengesSearchContextType>(
@@ -376,10 +274,7 @@ export const ExploreChallengesSearchContextProvider = ({
       setLocationOsm,
       locationBounds,
       setLocationBounds,
-      setResolvedPlaceFilter,
       hasEmptyPlaceIntersection,
-      global,
-      setGlobal,
       locationGeojson,
       locationName,
       setLocationName,
@@ -387,8 +282,6 @@ export const ExploreChallengesSearchContextProvider = ({
       pendingFitBounds,
       clearPendingFitBounds,
       requestFitBounds,
-      difficulty,
-      setDifficulty,
       sortBy,
       setSortBy,
       cluster,
@@ -397,7 +290,6 @@ export const ExploreChallengesSearchContextProvider = ({
       setIsLocationLoading,
       viewMode,
       setViewMode,
-      handleClearFilters,
     }),
     [
       extendedFindParams,
@@ -407,19 +299,16 @@ export const ExploreChallengesSearchContextProvider = ({
       setLocationOsm,
       locationBounds,
       hasEmptyPlaceIntersection,
-      global,
       locationGeojson,
       locationName,
       setLocationName,
       pendingFitBounds,
       clearPendingFitBounds,
       requestFitBounds,
-      difficulty,
       sortBy,
       cluster,
       isLocationLoading,
       viewMode,
-      handleClearFilters,
     ]
   )
 

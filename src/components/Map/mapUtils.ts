@@ -53,33 +53,6 @@ export const clampBoundsString = (boundsString: string): string => {
 }
 
 /**
- * Turn a "west,south,east,north" bounds string into a GeoJSON Polygon ring.
- * Used as the place-boundary filter for locations Nominatim has no polygon
- * for, and while a real boundary is still being fetched.
- */
-export const boundsStringToPolygon = (
-  boundsString: string
-): { type: 'Polygon'; coordinates: number[][][] } | null => {
-  // Validate before clamping: clampBoundsString turns a malformed string into
-  // world bounds, which would read as a place covering the planet.
-  const raw = boundsString.split(',').map(Number)
-  if (raw.length !== 4 || raw.some(Number.isNaN)) return null
-  const [west, south, east, north] = clampBoundsString(boundsString).split(',').map(Number)
-  return {
-    type: 'Polygon',
-    coordinates: [
-      [
-        [west, south],
-        [east, south],
-        [east, north],
-        [west, north],
-        [west, south],
-      ],
-    ],
-  }
-}
-
-/**
  * Intersect two "west,south,east,north" bounds strings. Returns null when they
  * don't overlap at all -- there is no box that means "nothing", so callers have
  * to treat that as an empty result rather than passing a box along.

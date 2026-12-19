@@ -4,9 +4,7 @@ import { Route } from './index.tsx'
 
 type ChallengesSearch = {
   viewMode?: 'grid' | 'list' | 'grid-map'
-  difficulty?: 'Any' | 'Easy' | 'Normal' | 'Expert'
   sortBy?: 'default' | 'popularity' | 'created' | 'oldest' | 'name' | 'difficulty'
-  global?: boolean
   osm_type?: 'N' | 'W' | 'R'
   osm_id?: number
 }
@@ -24,9 +22,7 @@ describe('explore challenges route search schema', () => {
   it('accepts a fully populated valid search', () => {
     const result = schema.safeParse({
       viewMode: 'list',
-      difficulty: 'Easy',
       sortBy: 'popularity',
-      global: true,
       osm_type: 'W',
       osm_id: 42,
     })
@@ -41,11 +37,11 @@ describe('explore challenges route search schema', () => {
     }
   })
 
-  it('falls back to the catch default for an invalid difficulty', () => {
-    const result = schema.safeParse({ difficulty: 'Impossible' })
+  it('drops the retired difficulty and global params', () => {
+    const result = schema.safeParse({ difficulty: 'Easy', global: false, viewMode: 'list' })
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.difficulty).toBe('Any')
+      expect(result.data).toEqual({ viewMode: 'list' })
     }
   })
 
@@ -62,14 +58,6 @@ describe('explore challenges route search schema', () => {
     expect(result.success).toBe(true)
     if (result.success) {
       expect(result.data.sortBy).toBe('default')
-    }
-  })
-
-  it('falls back to the catch default for a non-boolean global', () => {
-    const result = schema.safeParse({ global: 'yes' })
-    expect(result.success).toBe(true)
-    if (result.success) {
-      expect(result.data.global).toBeUndefined()
     }
   })
 

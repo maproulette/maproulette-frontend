@@ -1,7 +1,3 @@
-export const DIFFICULTY_LEVELS = ['Any', 'Easy', 'Normal', 'Expert'] as const
-
-export type DifficultyLevel = (typeof DIFFICULTY_LEVELS)[number]
-
 export const VIEW_MODES = ['grid', 'list', 'grid-map'] as const
 
 export type ViewMode = (typeof VIEW_MODES)[number]

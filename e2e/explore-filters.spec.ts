@@ -26,20 +26,19 @@ async function listedOrder(page: Page, names: string[]): Promise<string[]> {
   return rows.flatMap((row) => names.filter((name) => row.includes(name)))
 }
 
-test('the explore list follows its URL filters and re-sorts when another sort is picked', async ({
+test('the explore list re-sorts when another sort is picked', async ({
   mapper,
   request,
   project,
 }) => {
   const tag = keyword('e2esort')
   const tags = [tag]
-  const easy = { difficulty: 1 }
-  const second = await createWithTask(request, project.id, tags, { ...easy, name: `${tag}-b` })
-  const first = await createWithTask(request, project.id, tags, { ...easy, name: `${tag}-a` })
+  const second = await createWithTask(request, project.id, tags, { name: `${tag}-b` })
+  const first = await createWithTask(request, project.id, tags, { name: `${tag}-a` })
   listInExplore([second.id, first.id])
 
   const { page } = mapper
-  await page.goto('/?viewMode=list&difficulty=Easy')
+  await page.goto('/?viewMode=list')
   const sort = page.getByRole('combobox').filter({ hasText: 'Recommended' })
   await expect(sort).toBeVisible({ timeout: 15_000 })
   const names = [first.name, second.name]

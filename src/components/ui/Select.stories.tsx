@@ -15,9 +15,8 @@ type Story = StoryObj<typeof Select>
 export const Default: Story = {
   render: () => (
     <Select defaultValue="Normal" defaultOpen>
-      {/* Real usage (e.g. DifficultyFilter) always pairs SelectTrigger with an
-          accessible name — SelectValue's text isn't guaranteed to be available
-          to assistive tech the instant the trigger mounts. */}
+      {/* Pair SelectTrigger with an accessible name: SelectValue's text isn't
+          guaranteed to be available to assistive tech the instant the trigger mounts. */}
       <SelectTrigger className="h-9 w-32" aria-label="Difficulty">
         <SelectValue />
       </SelectTrigger>

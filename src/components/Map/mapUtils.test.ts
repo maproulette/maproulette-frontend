@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 import type { Bbox2D } from '@/types/Map'
 import {
   boundsAreEqual,
-  boundsStringToPolygon,
   clampBoundsString,
   coordInBbox,
   DEFAULT_WORLD_BOUNDS,
@@ -99,31 +98,6 @@ describe('clampBoundsString', () => {
 
   it('returns the default world bounds for a malformed string (non-numeric parts)', () => {
     expect(clampBoundsString('a,b,c,d')).toBe(DEFAULT_WORLD_BOUNDS)
-  })
-})
-
-describe('boundsStringToPolygon', () => {
-  it('builds a closed ring in west,south -> east,north order', () => {
-    expect(boundsStringToPolygon('-100,30,-90,40')).toEqual({
-      type: 'Polygon',
-      coordinates: [
-        [
-          [-100, 30],
-          [-90, 30],
-          [-90, 40],
-          [-100, 40],
-          [-100, 30],
-        ],
-      ],
-    })
-  })
-
-  it('clamps out-of-range bounds before building the ring', () => {
-    expect(boundsStringToPolygon('-200,-100,200,100')?.coordinates[0][0]).toEqual([-180, -85])
-  })
-
-  it('returns null for a malformed bounds string', () => {
-    expect(boundsStringToPolygon('a,b,c,d')).toBeNull()
   })
 })
 

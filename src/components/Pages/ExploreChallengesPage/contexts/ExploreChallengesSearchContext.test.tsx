@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { act, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderHook } from '@/test/renderHook'
 import {
@@ -25,7 +25,7 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 
 const renderContext = () => renderHook(() => useExploreChallengesSearchContext(), { wrapper })
 
-describe('ExploreChallengesSearchContext filters by view mode', () => {
+describe('ExploreChallengesSearchContext', () => {
   beforeEach(() => {
     vi.mocked(useNavigate).mockReturnValue(vi.fn() as unknown as ReturnType<typeof useNavigate>)
   })
@@ -35,44 +35,26 @@ describe('ExploreChallengesSearchContext filters by view mode', () => {
     vi.clearAllMocks()
   })
 
-  it('applies the list filters in a list-only view', () => {
-    mockSearch({ viewMode: 'grid', difficulty: 'Expert', global: false })
+  it.each(['grid', 'list', 'grid-map'])('includes global challenges in %s view', (viewMode) => {
+    mockSearch({ viewMode })
 
     const { result } = renderContext()
 
-    expect(result.current.extendedFindParams.difficulty).toBe(3)
-    expect(result.current.extendedFindParams.global).toBe(false)
-  })
-
-  it('leaves them out beside the map, where the markers are unfiltered', () => {
-    mockSearch({ viewMode: 'grid-map', difficulty: 'Expert', global: false })
-
-    const { result } = renderContext()
-
-    expect(result.current.extendedFindParams.difficulty).toBeUndefined()
     expect(result.current.extendedFindParams.global).toBe(true)
   })
 
-  it('includes global challenges by default', () => {
-    mockSearch({ viewMode: 'grid' })
+  it('loads filters stored before difficulty and global were dropped', () => {
+    localStorage.setItem(
+      'mr.explore.filters',
+      JSON.stringify({ difficulty: 'Expert', global: false, sortBy: 'name', viewMode: 'list' })
+    )
+    mockSearch({})
 
     const { result } = renderContext()
 
-    expect(result.current.global).toBe(true)
+    expect(result.current.sortBy).toBe('name')
+    expect(result.current.viewMode).toBe('list')
+    expect(result.current.extendedFindParams).not.toHaveProperty('difficulty')
     expect(result.current.extendedFindParams.global).toBe(true)
-  })
-
-  it('keeps the filter state, so leaving the map view brings it back', () => {
-    mockSearch({ viewMode: 'grid-map', difficulty: 'Expert', global: false })
-
-    const { result } = renderContext()
-    expect(result.current.difficulty).toBe('Expert')
-
-    act(() => {
-      result.current.setViewMode('grid')
-    })
-
-    expect(result.current.extendedFindParams.difficulty).toBe(3)
-    expect(result.current.extendedFindParams.global).toBe(false)
   })
 })

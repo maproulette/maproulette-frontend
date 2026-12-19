@@ -5,9 +5,7 @@ import { SORT_BY_VALUES } from '@/components/Pages/ExploreChallengesPage/FilterB
 
 const challengesSearchSchema = z.object({
   viewMode: z.enum(['grid', 'list', 'grid-map']).optional().catch('grid-map'),
-  difficulty: z.enum(['Any', 'Easy', 'Normal', 'Expert']).optional().catch('Any'),
   sortBy: z.enum(SORT_BY_VALUES).optional().catch('default'),
-  global: z.boolean().optional().catch(undefined),
   osm_type: z.enum(['N', 'W', 'R']).optional(),
   osm_id: z.number().optional(),
 })

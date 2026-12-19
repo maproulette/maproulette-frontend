@@ -67,31 +67,6 @@ describe('exploreChallengesInfiniteOptions', () => {
     expect(result.current.hasNextPage).toBe(true)
   })
 
-  it('posts the place boundary in the body and keeps the filters in the query string', async () => {
-    const fetchMock = stubFetch(new Response(JSON.stringify([challengeA]), { status: 200 }))
-
-    const { result } = renderHook(
-      () =>
-        useInfiniteQuery(
-          exploreChallengesInfiniteOptions({
-            limit: 10,
-            bounds: '-98,37,-97,38',
-            placeGeometryJson: '{"type":"Polygon","coordinates":[]}',
-            placeKey: 'R129814:boundary',
-          })
-        ),
-      { wrapper: queryClientWrapper() }
-    )
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    const [request] = fetchMock.mock.calls[0]
-    expect(request.method).toBe('POST')
-    expect(request.url).toContain('bounds=-98%2C37%2C-97%2C38')
-    expect(request.url).not.toContain('placeGeometryJson')
-    expect(request.url).not.toContain('placeKey')
-    expect(await request.clone().text()).toBe('{"polygon":{"type":"Polygon","coordinates":[]}}')
-  })
-
   it('fetches subsequent pages using the accumulated offset', async () => {
     const fetchMock = vi.fn(async (request: Request) => {
       if (request.url.includes('offset=0')) {

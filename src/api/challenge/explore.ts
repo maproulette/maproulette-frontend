@@ -2,32 +2,16 @@ import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/
 import type { ChallengeGetResponse, ExploreChallengesRequest } from '@/types/Challenge'
 import { apiRequest, convertParamsToSearchParams } from '../client'
 
-const EXPLORE_CHALLENGES_URL = 'api/v2/challenges/exploreChallenges'
-
-/**
- * Fetch one page of explore results.
- */
-const fetchExploreChallengesPage = (
-  params: Omit<ExploreChallengesRequest, 'placeGeometryJson' | 'placeKey'>,
-  placeGeometryJson: string | undefined
-): Promise<ChallengeGetResponse[]> => {
-  const searchParams = convertParamsToSearchParams(params)
-  const request = placeGeometryJson
-    ? apiRequest.post(EXPLORE_CHALLENGES_URL, {
-        searchParams,
-        body: `{"polygon":${placeGeometryJson}}`,
-      })
-    : apiRequest.get(EXPLORE_CHALLENGES_URL, { searchParams })
-  return request.json<ChallengeGetResponse[]>()
-}
-
 export const exploreChallengesInfiniteOptions = (params: ExploreChallengesRequest | undefined) => {
-  const { placeGeometryJson, placeKey, ...queryParams } = params ?? {}
   const limit = params?.limit ?? 10
   return infiniteQueryOptions({
-    queryKey: ['challenge', 'exploreInfinite', queryParams, placeKey ?? null],
+    queryKey: ['challenge', 'exploreInfinite', params ?? {}],
     queryFn: ({ pageParam }) =>
-      fetchExploreChallengesPage({ ...queryParams, offset: pageParam }, placeGeometryJson),
+      apiRequest
+        .get('api/v2/challenges/exploreChallenges', {
+          searchParams: convertParamsToSearchParams({ ...params, offset: pageParam }),
+        })
+        .json<ChallengeGetResponse[]>(),
     initialPageParam: 0,
     getNextPageParam: (lastPage, allPages) =>
       lastPage.length < limit ? undefined : allPages.length * limit,

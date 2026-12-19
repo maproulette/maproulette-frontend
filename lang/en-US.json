@@ -1164,12 +1164,6 @@
   "exploreChallenges.challengeList.table.percentMapped": {
     "string": "Percent mapped"
   },
-  "exploreChallenges.filterBar.clearFilters": {
-    "string": "Clear filters"
-  },
-  "exploreChallenges.filterBar.difficulty.any": {
-    "string": "Any"
-  },
   "exploreChallenges.filterBar.filtersToggle": {
     "string": "{count, plural, =0 {Filters} one {Filters (#)} other {Filters (#)}}"
   },
@@ -1208,9 +1202,6 @@
   },
   "exploreChallenges.filterBar.sortBy.recommended": {
     "string": "Recommended"
-  },
-  "exploreChallenges.filterBar.title": {
-    "string": "Challenge List Filters"
   },
   "exploreChallenges.filterBar.viewMode.gridMap": {
     "string": "Grid with map view"

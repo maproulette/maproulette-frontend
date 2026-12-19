@@ -6,47 +6,28 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { useIsDesktopLayoutContext } from '@/contexts/LayoutContext'
 import { useIntl } from '@/i18n'
 import { useExploreChallengesSearchContext } from '../contexts/ExploreChallengesSearchContext'
-import { ClearFiltersButton } from './ClearFiltersButton'
-import { DifficultyFilter } from './DifficultyFilter'
-import { GlobalToggle } from './GlobalMapToggles'
 import { LocationSearchFilter } from './LocationSearchFilter'
 import { SortByFilter } from './SortByFilter'
 
 const VIEW_MODES = ['grid-map', 'grid', 'list'] as const
 
 /**
- * Filter controls for the explore page, sitting above the results.
- *
- * They narrow the *list* of challenges, never the map: the map shows all
- * available work, which is what lets its tiles be a pure function of their
- * coordinates and come straight from the pre-computed pyramid. So alongside the
- * map they are hidden, and the provider leaves them out of the query too -- a
- * filtered list next to an unfiltered map reads as a bug, whether or not the
- * controls that caused it are on screen.
- *
- * Location search and sort survive into the map view: the first moves the map
- * and outlines the place rather than narrowing anything, the second only orders
- * results that are already there.
- *
- * Writing the filter state back to the URL is the provider's job, not this
- * component's.
+ * Location search, sort and view mode for the explore page, sitting above the
+ * results. Writing the filter state back to the URL is the provider's job, not
+ * this component's.
  */
 export const FilterBar = () => {
   const { t } = useIntl()
-  const { viewMode, setViewMode, difficulty, global, locationOsmType, locationOsmId } =
+  const { viewMode, setViewMode, locationOsmType, locationOsmId } =
     useExploreChallengesSearchContext()
   const viewModeToggle = (
     <ViewModeToggle value={viewMode} onValueChange={setViewMode} modes={VIEW_MODES} />
   )
   const isDesktop = useIsDesktopLayoutContext()
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const showListFilters = viewMode !== 'grid-map'
 
   if (!isDesktop) {
-    const hasLocation = locationOsmType !== undefined && locationOsmId !== undefined
-    const activeCount = showListFilters
-      ? [hasLocation, difficulty !== 'Any', !global].filter(Boolean).length
-      : Number(hasLocation)
+    const activeCount = Number(locationOsmType !== undefined && locationOsmId !== undefined)
 
     return (
       <Collapsible open={filtersOpen} onOpenChange={setFiltersOpen} className="flex flex-col gap-3">
@@ -71,15 +52,6 @@ export const FilterBar = () => {
             <LocationSearchFilter />
           </div>
           <SortByFilter />
-          {showListFilters && (
-            <>
-              <DifficultyFilter />
-              <div className="col-span-2 flex items-center justify-between gap-3">
-                <GlobalToggle />
-                <ClearFiltersButton />
-              </div>
-            </>
-          )}
         </CollapsibleContent>
       </Collapsible>
     )
@@ -87,20 +59,8 @@ export const FilterBar = () => {
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-      {showListFilters && (
-        <span className="shrink-0 font-medium text-fg-muted text-sm">
-          {t({ id: 'exploreChallenges.filterBar.title', defaultMessage: 'Challenge List Filters' })}
-        </span>
-      )}
       <LocationSearchFilter />
       <SortByFilter />
-      {showListFilters && (
-        <>
-          <DifficultyFilter />
-          <GlobalToggle />
-          <ClearFiltersButton />
-        </>
-      )}
       <div className="ml-auto">{viewModeToggle}</div>
     </div>
   )
