@@ -282,7 +282,7 @@ export const ManageChallengeDetailContent = () => {
                       message={t({
                         id: 'manageChallengeDetail.detail.staleDescription',
                         defaultMessage:
-                          "Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date. Update its tasks, or archive it if it's over",
+                          "Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date. Update its tasks, or archive it if it's over.",
                       })}
                     />
                   )}

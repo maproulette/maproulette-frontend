@@ -266,16 +266,7 @@ export const ChallengeHeader = ({ isScrolled = false }: ChallengeHeaderProps) =>
             // The badges sit inline after the name so they wrap along with it
             <div className="break-words text-xl leading-snug">
               <h1 className="inline font-semibold text-fg tracking-tight">{name}</h1>
-              {stale && (
-                <StaleBadge
-                  className="ml-2 align-middle"
-                  message={t({
-                    id: 'browsedChallengePage.header.staleDescription',
-                    defaultMessage:
-                      'Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date.',
-                  })}
-                />
-              )}
+              {stale && <StaleBadge className="ml-2 align-middle" />}
               {badges.map((badge) => (
                 <Badge
                   key={badge.label}

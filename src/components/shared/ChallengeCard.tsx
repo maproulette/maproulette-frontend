@@ -12,6 +12,7 @@ import type { Challenge } from '@/types/Challenge'
 import { ChallengeTaxonomy } from './ChallengeTaxonomy'
 import { ProgressBar } from './ProgressBar'
 import { SidebarIndicator } from './SidebarIndicator'
+import { StaleBadge } from './StaleBadge'
 
 export type ChallengeCardChallenge = Pick<Challenge, 'id' | 'name'> &
   Partial<
@@ -29,7 +30,7 @@ export type ChallengeCardChallenge = Pick<Challenge, 'id' | 'name'> &
       | 'cooperativeType'
       | 'isGlobal'
     >
-  >
+  > & { stale?: boolean }
 
 interface ChallengeCardProps {
   challenge: ChallengeCardChallenge
@@ -160,6 +161,7 @@ export const ChallengeCard = ({
                   {t({ id: 'common.completed', defaultMessage: 'Completed' })}
                 </Badge>
               )}
+              {challenge.stale && <StaleBadge className="relative z-10 text-xs" />}
               {badges}
               <ChallengeTaxonomy challenge={challenge} />
             </span>

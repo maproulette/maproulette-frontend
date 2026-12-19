@@ -34,9 +34,9 @@ import { useSetHeaderActions } from '@/contexts/ChromeContext'
 import { useIntl } from '@/i18n'
 import { canArchive, canDelete, canManage } from '@/lib/challengeV3'
 import { formatDate } from '@/lib/date'
+import { toChallengeCard } from '@/lib/toChallengeCard'
 import { ChallengeFiltersMenu } from './ChallengeFiltersMenu'
 import { useManageChallengesContext } from './ManageChallengesContext'
-import { toChallengeCard } from './toChallengeCard'
 
 export const ManageChallengesContent = () => {
   const { t, locale } = useIntl()

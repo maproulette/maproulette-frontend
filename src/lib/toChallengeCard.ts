@@ -6,6 +6,7 @@ import {
   cooperativeTypeId,
   DIFFICULTY_ID,
   isGlobalBbox,
+  isStale,
 } from '@/lib/challengeV3'
 
 // TODO: drop once ChallengeCard reads v3 challenges directly
@@ -17,4 +18,5 @@ export const toChallengeCard = (challenge: ChallengeV3): ChallengeCardChallenge 
   cooperativeType: cooperativeTypeId(challenge.cooperative),
   isGlobal: isGlobalBbox(challenge.bbox),
   completionMetrics: completionMetricsOf(challenge.counts),
+  stale: isStale(challenge),
 })
