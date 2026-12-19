@@ -1366,6 +1366,9 @@
   "manageChallengeDetail.status.cantDelete": {
     "string": "Mappers have worked on this challenge, so it can't be deleted. Archive it when it's over."
   },
+  "manageChallengeDetail.status.noTasks": {
+    "string": "This challenge has no tasks. <link>Upload its tasks</link> before making it public."
+  },
   "manageChallengeDetail.status.pause": {
     "string": "Pause"
   },

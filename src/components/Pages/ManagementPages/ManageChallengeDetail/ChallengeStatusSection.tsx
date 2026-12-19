@@ -1,4 +1,4 @@
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { Archive, Pause, Play, Trash2 } from 'lucide-react'
 import { useId, useState } from 'react'
 import type { ChallengeV3 } from '@/api/challenge'
@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/Button'
 import { DisabledTooltip } from '@/components/ui/DisabledTooltip'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/RadioGroup'
 import { useIntl } from '@/i18n'
-import { canArchive, canDelete } from '@/lib/challengeV3'
+import { canArchive, canDelete, canPublish } from '@/lib/challengeV3'
 
 const VisibilityOption = ({
   value,
@@ -24,7 +24,10 @@ const VisibilityOption = ({
 }) => {
   const id = useId()
   return (
-    <label htmlFor={id} className="flex cursor-pointer items-start gap-2.5 text-sm">
+    <label
+      htmlFor={id}
+      className="flex cursor-pointer items-start gap-2.5 text-sm has-disabled:cursor-not-allowed"
+    >
       <RadioGroupItem value={value} id={id} className="mt-0.5" />
       <span className="space-y-0.5">
         <span className="block text-fg">{label}</span>
@@ -41,6 +44,7 @@ export const ChallengeStatusSection = ({ challenge }: { challenge: ChallengeV3 }
   const patchState = usePatchChallengeState()
   const [pending, setPending] = useState<PendingLifecycleAction | null>(null)
   const deletable = canDelete(challenge)
+  const unpublishable = challenge.visibility === 'unlisted' && !canPublish(challenge)
 
   const deleteButton = challenge.viewer?.role === 'admin' && (
     <DisabledTooltip
@@ -85,6 +89,7 @@ export const ChallengeStatusSection = ({ challenge }: { challenge: ChallengeV3 }
             </legend>
             <RadioGroup
               value={challenge.visibility}
+              disabled={unpublishable}
               onValueChange={(value) =>
                 patchState(challenge, { visibility: value as ChallengeV3['visibility'] })
               }
@@ -117,6 +122,28 @@ export const ChallengeStatusSection = ({ challenge }: { challenge: ChallengeV3 }
                 })}
               />
             </RadioGroup>
+            {unpublishable && (
+              <p className="text-fg-muted text-xs">
+                {t(
+                  {
+                    id: 'manageChallengeDetail.status.noTasks',
+                    defaultMessage:
+                      'This challenge has no tasks. <link>Upload its tasks</link> before making it public.',
+                  },
+                  {
+                    link: (chunks) => (
+                      <Link
+                        to="/manage/challenge/$challengeId/tasks"
+                        params={{ challengeId: String(challenge.id) }}
+                        className="link"
+                      >
+                        {chunks}
+                      </Link>
+                    ),
+                  }
+                )}
+              </p>
+            )}
           </fieldset>
 
           <div className="flex flex-wrap items-center gap-2">

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { ChallengeV3 } from '@/api/challenge'
 import {
   canDelete,
+  canPublish,
   isGlobalBbox,
   isStale,
   mergeMetadata,
@@ -28,6 +29,14 @@ describe('percentDone', () => {
 
   it('is 0 for a challenge with no open or resolved tasks', () => {
     expect(percentDone(counts(0, 0, 4))).toBe(0)
+  })
+})
+
+describe('canPublish', () => {
+  it('needs a task, counting closed ones', () => {
+    expect(canPublish({ counts: counts(0, 0, 0) } as ChallengeV3)).toBe(false)
+    expect(canPublish({ counts: counts(0, 0, 1) } as ChallengeV3)).toBe(true)
+    expect(canPublish({ counts: counts(0, 2) } as ChallengeV3)).toBe(true)
   })
 })
 

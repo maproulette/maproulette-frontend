@@ -46,6 +46,10 @@ export const canArchive = (challenge: ChallengeV3): boolean =>
 export const canDelete = (challenge: ChallengeV3): boolean =>
   challenge.viewer?.role === 'admin' && challenge.last_activity_at === null
 
+/** Whether the challenge can be made public, which requires it to have >0 tasks. */
+export const canPublish = ({ counts }: ChallengeV3): boolean =>
+  counts.open + counts.resolved + counts.closed > 0
+
 const STALE_MONTHS = 6
 
 /**
