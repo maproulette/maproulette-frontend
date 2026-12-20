@@ -10,16 +10,17 @@ import {
   TableRow,
 } from '@/components/ui/Table'
 import { useIntl } from '@/i18n'
-import { getParentInfo } from '@/lib/challengeParent'
 import { getChallengeTaxonomy } from '@/lib/challengeTaxonomy'
+import { DIFFICULTY_ID, percentDone } from '@/lib/challengeV3'
 import { formatDate } from '@/lib/date'
 import { getDifficultyBadgeColor, getDifficultyLabel } from '@/lib/difficultyLevelData'
+import { toChallengeCard } from '@/lib/toChallengeCard'
 import { cn } from '@/lib/utils'
 import { useChallengeResultsContext } from '../contexts/ChallengeResultsContext'
 import { ListFooter } from './ListFooter'
 
 export const ChallengesTableView = () => {
-  const { t, locale } = useIntl()
+  const { t, locale, formatNumber } = useIntl()
   const { challenges } = useChallengeResultsContext()
   return (
     <div className="min-h-0 w-full flex-1 overflow-auto">
@@ -28,7 +29,13 @@ export const ChallengesTableView = () => {
           <TableHeader className="[&_th]:shadow-[inset_0_-1px_0_var(--line)] [&_tr]:border-b-0">
             <TableRow>
               <TableHead>{t({ id: 'common.name', defaultMessage: 'Name' })}</TableHead>
-              <TableHead>{t({ id: 'common.project', defaultMessage: 'Project' })}</TableHead>
+              <TableHead>
+                {t({
+                  id: 'exploreChallenges.challengeList.table.owner',
+                  defaultMessage: 'Owner',
+                  description: 'Column of the user who a challenge belongs to',
+                })}
+              </TableHead>
               <TableHead className="text-center">
                 {t({
                   id: 'exploreChallenges.challengeList.table.percentMapped',
@@ -51,8 +58,9 @@ export const ChallengesTableView = () => {
           </TableHeader>
           <TableBody>
             {challenges.map((challenge) => {
-              const { name: parentName } = getParentInfo(challenge.parent)
-              const taxonomy = getChallengeTaxonomy(challenge, t)
+              const card = toChallengeCard(challenge)
+              const taxonomy = getChallengeTaxonomy(card, t)
+              const difficulty = DIFFICULTY_ID[challenge.difficulty]
               return (
                 <TableRow key={challenge.id}>
                   <TableCell>
@@ -64,13 +72,13 @@ export const ChallengesTableView = () => {
                       {challenge.name}
                     </Link>
                   </TableCell>
-                  <TableCell>{challenge.parent ? parentName : '--'}</TableCell>
+                  <TableCell>{challenge.owner.name}</TableCell>
                   <TableCell className="text-center">
-                    {challenge.completionPercentage ?? 0}%
+                    {formatNumber(percentDone(challenge.counts) / 100, { style: 'percent' })}
                   </TableCell>
                   <TableCell className="text-center">
                     {taxonomy.length > 0 ? (
-                      <ChallengeTaxonomy challenge={challenge} className="justify-center" />
+                      <ChallengeTaxonomy challenge={card} className="justify-center" />
                     ) : (
                       <span className="text-fg-muted">--</span>
                     )}
@@ -78,14 +86,12 @@ export const ChallengesTableView = () => {
                   <TableCell className="text-center">
                     <Badge
                       variant="outline"
-                      className={cn(getDifficultyBadgeColor(challenge.difficulty), 'text-xs')}
+                      className={cn(getDifficultyBadgeColor(difficulty), 'text-xs')}
                     >
-                      {getDifficultyLabel(t, challenge.difficulty)}
+                      {getDifficultyLabel(t, difficulty)}
                     </Badge>
                   </TableCell>
-                  <TableCell>
-                    {challenge.modified ? formatDate(new Date(challenge.modified), locale) : '--'}
-                  </TableCell>
+                  <TableCell>{formatDate(new Date(challenge.modified_at), locale)}</TableCell>
                 </TableRow>
               )
             })}

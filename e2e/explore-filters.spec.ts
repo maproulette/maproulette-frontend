@@ -1,5 +1,5 @@
 import type { APIRequestContext, Page } from '@playwright/test'
-import { createChallenge, createTask, runSql, uniqueName } from './fixtures'
+import { createChallenge, createTask, uniqueName } from './fixtures'
 import { expect, test } from './helpers/task'
 
 const keyword = (prefix: string) => uniqueName(prefix).replace(/-/g, '').toLowerCase()
@@ -13,12 +13,6 @@ async function createWithTask(
   const challenge = await createChallenge(request, projectId, { tags, ...fields })
   await createTask(request, challenge.id)
   return challenge
-}
-
-function listInExplore(challengeIds: number[]) {
-  runSql(
-    `UPDATE challenges c SET bounding = (SELECT ST_Expand(ST_Envelope(ST_Collect(location)), 0.001) FROM tasks WHERE parent_id = c.id) WHERE c.id IN (${challengeIds.join(',')})`
-  )
 }
 
 async function listedOrder(page: Page, names: string[]): Promise<string[]> {
@@ -35,11 +29,10 @@ test('the explore list re-sorts when another sort is picked', async ({
   const tags = [tag]
   const second = await createWithTask(request, project.id, tags, { name: `${tag}-b` })
   const first = await createWithTask(request, project.id, tags, { name: `${tag}-a` })
-  listInExplore([second.id, first.id])
 
   const { page } = mapper
   await page.goto('/?viewMode=list')
-  const sort = page.getByRole('combobox').filter({ hasText: 'Recommended' })
+  const sort = page.getByRole('combobox').filter({ hasText: 'Popular' })
   await expect(sort).toBeVisible({ timeout: 15_000 })
   const names = [first.name, second.name]
   await expect

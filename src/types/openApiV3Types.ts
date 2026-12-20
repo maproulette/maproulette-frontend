@@ -12,9 +12,9 @@ export interface paths {
       cookie?: never
     }
     /**
-     * Lists challenges. This returns public challenges and unlisted ones that the user
-     *     has been granted a role on. They are returned newest first unless `q` is used, in
-     *     which case the best matches are returned first.
+     * Lists challenges. This returns public challenges and unlisted ones that the user has
+     *     been granted a role on. They are returned in the order `sort` asks for, newest first
+     *     by default, or with the best matches first when `q` is used.
      */
     get: operations['list_challenges']
     put?: never
@@ -51,7 +51,7 @@ export interface paths {
     /**
      * Changes a challenge's settings and lifecycle. Fields left out of the body are left unchanged.
      *     Archiving the challenge requires admin access (it's irreversible), after which the challenge
-     *     and its tasks are read-only.
+     *     and its tasks are read-only. A challenge needs tasks before it can be made public.
      */
     patch: operations['update']
     trace?: never
@@ -129,12 +129,11 @@ export interface paths {
      * @description By default, this returns every event on every challenge where the caller has been granted
      *     a role. Optional filters can narrow to events matching specific criteria.
      *
-     *     Unlike other lists, a feed has no last page: every response has a `Link: <...>; rel="next"`
-     *     header, and callers poll that URL to get what happened since their last request. Use
-     *     `cursor=now` if you want to start at the present (it returns no events, and a link that
-     *     starts at the present). A page with fewer than `limit` events means there's nothing more
-     *     for now. Its link may move past the last event on the page (to where the feed has been
-     *     read up to), so always continue from the link.
+     *     Unlike other lists, a feed has no last page. Every response has a `Link` header which
+     *     callers can follow to get events that happened since their last request. Use `cursor=now`
+     *     if you want to start at the present (it returns no events, and a link to the current
+     *     position). If `Link` returns no items (or fewer than `limit` items), it means you're
+     *     caught up; wait a while before fetching the next `Link`.
      *
      *     Events are ordered by when their transaction started, and an event shows up only once no
      *     running transaction could still add one before it, so a cursor never skips an event. The
@@ -656,6 +655,11 @@ export interface components {
      * @enum {string}
      */
     Scope: 'challenges:read' | 'challenges:write'
+    /**
+     * @description An order for the challenge list. Ties are broken by id.
+     * @enum {string}
+     */
+    SortDto: 'newest' | 'name' | 'active' | 'popular' | 'difficulty'
     /** @enum {string} */
     Status: 'pass' | 'fail'
     /**
@@ -760,12 +764,33 @@ export interface operations {
         visibility?: components['schemas']['Visibility']
         /** @description Only return archived challenges (`true`), or only unarchived ones (`false`). */
         archived?: boolean
+        /** @description Only return paused challenges (`true`), or only unpaused ones (`false`). */
+        paused?: boolean
+        /** @description Only return complete challenges (`true`), or only incomplete ones (`false`). */
+        complete?: boolean
+        /**
+         * @description Only return challenges with `easy`/`normal`/`expert` difficutly (comma-separated
+         *     lists are allowed too).
+         */
+        difficulty?: string
+        /**
+         * @description Only return challenges with an open task inside this bounding box
+         *     (`west,south,east,north` in WGS 84). A box with `west > east` crosses the antimeridian.
+         * @example -122.45,47.5,-122.2,47.75
+         */
+        bbox?: string
         /**
          * @description Search challenge names. Each word of the query has to appear in the name, or be a
          *     close match to a word that appears. Order and case don't matter. Results are sorted
          *     with the best matches first.
          */
         q?: string
+        /**
+         * @description The order of the results. Defaults to `newest`. Can't be used with `q`, which ranks
+         *     the results by relevance instead. Paging through the `active` sort is best effort
+         *     only: a challenge that mappers work on between requests can repeat or be skipped.
+         */
+        sort?: components['schemas']['SortDto']
         cursor?: string
         limit?: number
       }
@@ -1045,7 +1070,7 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The challenge is archived */
+      /** @description The challenge is archived, or the request makes it public and it has no tasks */
       409: {
         headers: {
           [name: string]: unknown
@@ -1342,8 +1367,9 @@ export interface operations {
         /** @description Only events of these types, comma-separated. */
         type?: string
         /**
-         * @description `now` to skip history and start at the present. Without it, the feed starts at the
-         *     beginning. Later pages set it in their `Link` header.
+         * @description Where to start returning events from. If omitted, starts at the beginning. Use `now`
+         *     to skip history and start at the present. Responses include a `Link` header with the
+         *     cursor value for the next page.
          */
         cursor?: string
         limit?: number

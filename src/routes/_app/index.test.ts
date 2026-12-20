@@ -4,7 +4,7 @@ import { Route } from './index.tsx'
 
 type ChallengesSearch = {
   viewMode?: 'grid' | 'list' | 'grid-map'
-  sortBy?: 'default' | 'popularity' | 'created' | 'oldest' | 'name' | 'difficulty'
+  sortBy?: 'popular' | 'active' | 'newest' | 'name' | 'difficulty'
   osm_type?: 'N' | 'W' | 'R'
   osm_id?: number
 }
@@ -22,7 +22,7 @@ describe('explore challenges route search schema', () => {
   it('accepts a fully populated valid search', () => {
     const result = schema.safeParse({
       viewMode: 'list',
-      sortBy: 'popularity',
+      sortBy: 'active',
       osm_type: 'W',
       osm_id: 42,
     })
@@ -49,15 +49,15 @@ describe('explore challenges route search schema', () => {
     const result = schema.safeParse({ sortBy: 'nonsense' })
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.sortBy).toBe('default')
+      expect(result.data.sortBy).toBe('popular')
     }
   })
 
   it('falls back to the default sort for a retired sort order', () => {
-    const result = schema.safeParse({ sortBy: 'tag_fix' })
+    const result = schema.safeParse({ sortBy: 'created' })
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.sortBy).toBe('default')
+      expect(result.data.sortBy).toBe('popular')
     }
   })
 

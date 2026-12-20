@@ -9,15 +9,15 @@ import {
   VIEW_MODES,
   type ViewMode,
 } from '@/components/Pages/ExploreChallengesPage/FilterBar/filterTypes'
-import { crossesAntimeridian, intersect } from '@/lib/bbox'
+import { intersect } from '@/lib/bbox'
 import { localStored } from '@/lib/storage'
-import type { ExploreChallengesRequest } from '@/types/Challenge'
 import type { Bbox2D } from '@/types/Map'
 
 export type LocationGeojson = AreaGeometry | null
 
 export interface ExploreChallengesSearchContextType {
-  extendedFindParams: ExploreChallengesRequest
+  listParams: { view: Bbox2D; sort: SortBy }
+
   bounds: Bbox2D | null
   setBounds: Dispatch<SetStateAction<Bbox2D | null>>
   locationOsmType: string | undefined
@@ -64,7 +64,8 @@ const WORLD: Bbox2D = [-180, -90, 180, 90]
 // strips the keys it doesn't know. Bounds saved as a string by older versions
 // are dropped and looked up again.
 const PersistedFilters = z.object({
-  sortBy: z.enum(SORT_BY_VALUES).optional(),
+  // a deprecated sort option falls back to the default rather than failing to parse
+  sortBy: z.enum(SORT_BY_VALUES).optional().catch(undefined),
   locationOsmType: z.string().optional(),
   locationOsmId: z.number().optional(),
   locationBounds: z
@@ -77,8 +78,6 @@ const PersistedFilters = z.object({
 })
 
 const storedFilters = localStored('explore.filters', PersistedFilters, {})
-
-const PAGE_SIZE = 48
 
 /** Debounce before the filter state is written back to the URL. */
 const URL_SYNC_DEBOUNCE_MS = 150
@@ -96,7 +95,7 @@ export const ExploreChallengesSearchContextProvider = ({
   const [persistedFilters] = useState(storedFilters.get)
 
   const [sortBy, setSortBy] = useState<SortBy>(
-    initialSortBy ?? persistedFilters.sortBy ?? 'default'
+    initialSortBy ?? persistedFilters.sortBy ?? 'popular'
   )
   const [cluster, setCluster] = useState<boolean>(persistedFilters.cluster ?? true)
   const [viewMode, setViewMode] = useState<ViewMode>(
@@ -197,27 +196,12 @@ export const ExploreChallengesSearchContextProvider = ({
     : viewportBounds
   // Nothing overlaps: no box expresses that, so the query is skipped instead.
   const hasEmptyPlaceIntersection = placeIntersection === null
-  const box = placeIntersection ?? viewportBounds
-  // v2 can't take a box across the antimeridian, so it gets one spanning all longitudes
-  const v2Bounds = (crossesAntimeridian(box) ? [-180, box[1], 180, box[3]] : box).join(',')
-
-  const searchParams = useMemo<ExploreChallengesRequest>(
-    // v2 leaves out global challenges unless asked, but the map's tiles have them
-    () => ({ bounds: v2Bounds, global: true }),
-    [v2Bounds]
-  )
+  const view = placeIntersection ?? viewportBounds
 
   const navigate = useNavigate()
   const urlSyncTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const extendedFindParams = useMemo<ExploreChallengesRequest>(
-    () => ({
-      ...searchParams,
-      sortBy,
-      limit: PAGE_SIZE,
-    }),
-    [searchParams, sortBy]
-  )
+  const listParams = useMemo(() => ({ view, sort: sortBy }), [view, sortBy])
 
   // Mirror the filter state into the URL. This lives with the state rather than
   // in FilterBar: the URL is a function of the filters, not of whether the
@@ -233,7 +217,7 @@ export const ExploreChallengesSearchContextProvider = ({
         to: '/',
         // not spread from the previous search, so retired params drop out of old URLs
         search: {
-          sortBy: sortBy !== 'default' ? sortBy : undefined,
+          sortBy: sortBy !== 'popular' ? sortBy : undefined,
           osm_type: (locationOsmType as 'N' | 'W' | 'R' | undefined) ?? undefined,
           osm_id: locationOsmId ?? undefined,
           viewMode: viewMode !== 'grid-map' ? viewMode : undefined,
@@ -255,7 +239,7 @@ export const ExploreChallengesSearchContextProvider = ({
     }
 
     storedFilters.set({
-      sortBy: sortBy !== 'default' ? sortBy : undefined,
+      sortBy: sortBy !== 'popular' ? sortBy : undefined,
       locationOsmType: locationOsmType !== undefined ? locationOsmType : undefined,
       locationOsmId: locationOsmId !== undefined ? locationOsmId : undefined,
       locationBounds,
@@ -268,7 +252,7 @@ export const ExploreChallengesSearchContextProvider = ({
   // Reason: context value must be stable to prevent all consumers from re-rendering
   const value = useMemo<ExploreChallengesSearchContextType>(
     () => ({
-      extendedFindParams,
+      listParams,
       bounds,
       setBounds,
       locationOsmType,
@@ -294,7 +278,7 @@ export const ExploreChallengesSearchContextProvider = ({
       setViewMode,
     }),
     [
-      extendedFindParams,
+      listParams,
       bounds,
       locationOsmType,
       locationOsmId,

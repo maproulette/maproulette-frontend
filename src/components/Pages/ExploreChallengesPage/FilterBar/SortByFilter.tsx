@@ -23,24 +23,40 @@ export const SortByFilter = () => {
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="default">
+          <SelectItem value="popular">
             {t({
-              id: 'exploreChallenges.filterBar.sortBy.recommended',
-              defaultMessage: 'Recommended',
+              id: 'exploreChallenges.filterBar.sortBy.popular',
+              defaultMessage: 'Popular',
+              description: 'Sort order: challenges the most mappers have worked on lately first',
             })}
           </SelectItem>
-          <SelectItem value="popularity">
-            {t({ id: 'common.popular', defaultMessage: 'Popular' })}
+          <SelectItem value="active">
+            {t({
+              id: 'exploreChallenges.filterBar.sortBy.active',
+              defaultMessage: 'Recently active',
+              description: 'Sort order: challenges mappers worked on most recently first',
+            })}
           </SelectItem>
-          <SelectItem value="created">
-            {t({ id: 'common.newest', defaultMessage: 'Newest' })}
+          <SelectItem value="newest">
+            {t({
+              id: 'exploreChallenges.filterBar.sortBy.newest',
+              defaultMessage: 'Newest',
+              description: 'Sort order: the most recently created challenges first',
+            })}
           </SelectItem>
-          <SelectItem value="oldest">
-            {t({ id: 'exploreChallenges.filterBar.sortBy.oldest', defaultMessage: 'Oldest' })}
+          <SelectItem value="name">
+            {t({
+              id: 'exploreChallenges.filterBar.sortBy.name',
+              defaultMessage: 'Name',
+              description: 'Sort order: alphabetical by challenge name',
+            })}
           </SelectItem>
-          <SelectItem value="name">{t({ id: 'common.name', defaultMessage: 'Name' })}</SelectItem>
           <SelectItem value="difficulty">
-            {t({ id: 'common.difficulty', defaultMessage: 'Difficulty' })}
+            {t({
+              id: 'exploreChallenges.filterBar.sortBy.difficulty',
+              defaultMessage: 'Difficulty',
+              description: 'Sort order: easiest challenges first',
+            })}
           </SelectItem>
         </SelectContent>
       </Select>

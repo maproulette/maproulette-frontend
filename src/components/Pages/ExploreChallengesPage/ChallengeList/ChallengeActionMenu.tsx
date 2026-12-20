@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { Copy, Eye, MoreHorizontal, Play } from 'lucide-react'
 import { memo } from 'react'
+import type { ChallengeV3 } from '@/api/challenge'
 import { Button } from '@/components/ui/Button'
 import {
   DropdownMenu,
@@ -10,12 +11,11 @@ import {
 } from '@/components/ui/DropdownMenu'
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
 import { useIntl } from '@/i18n'
-import type { Challenge } from '@/types/Challenge'
 
-export const ChallengeActionMenu = memo(({ challenge }: { challenge: Challenge }) => {
+export const ChallengeActionMenu = memo(({ challenge }: { challenge: ChallengeV3 }) => {
   const { t } = useIntl()
   const { copy } = useCopyToClipboard()
-  const canStart = (challenge.completionMetrics?.tasksRemaining ?? 0) > 0
+  const canStart = challenge.counts.open > 0
 
   return (
     <div className="flex items-center gap-1">

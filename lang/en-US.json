@@ -791,9 +791,6 @@
   "common.name": {
     "string": "Name"
   },
-  "common.newest": {
-    "string": "Newest"
-  },
   "common.next": {
     "string": "Next"
   },
@@ -845,9 +842,6 @@
   "common.plugins": {
     "string": "Plugins"
   },
-  "common.popular": {
-    "string": "Popular"
-  },
   "common.preview": {
     "string": "Preview"
   },
@@ -856,9 +850,6 @@
   },
   "common.priority": {
     "string": "Priority"
-  },
-  "common.project": {
-    "string": "Project"
   },
   "common.projectWithId": {
     "string": "Project #{id}"
@@ -1161,6 +1152,10 @@
   "exploreChallenges.challengeList.table.lastUpdated": {
     "string": "Last updated"
   },
+  "exploreChallenges.challengeList.table.owner": {
+    "developer_comment": "Column of the user who a challenge belongs to",
+    "string": "Owner"
+  },
   "exploreChallenges.challengeList.table.percentMapped": {
     "string": "Percent mapped"
   },
@@ -1194,14 +1189,28 @@
   "exploreChallenges.filterBar.location.suggestionsAriaLabel": {
     "string": "Location suggestions"
   },
+  "exploreChallenges.filterBar.sortBy.active": {
+    "developer_comment": "Sort order: challenges mappers worked on most recently first",
+    "string": "Recently active"
+  },
+  "exploreChallenges.filterBar.sortBy.difficulty": {
+    "developer_comment": "Sort order: easiest challenges first",
+    "string": "Difficulty"
+  },
   "exploreChallenges.filterBar.sortBy.label": {
     "string": "Sort by"
   },
-  "exploreChallenges.filterBar.sortBy.oldest": {
-    "string": "Oldest"
+  "exploreChallenges.filterBar.sortBy.name": {
+    "developer_comment": "Sort order: alphabetical by challenge name",
+    "string": "Name"
   },
-  "exploreChallenges.filterBar.sortBy.recommended": {
-    "string": "Recommended"
+  "exploreChallenges.filterBar.sortBy.newest": {
+    "developer_comment": "Sort order: the most recently created challenges first",
+    "string": "Newest"
+  },
+  "exploreChallenges.filterBar.sortBy.popular": {
+    "developer_comment": "Sort order: challenges the most mappers have worked on lately first",
+    "string": "Popular"
   },
   "exploreChallenges.filterBar.viewMode.gridMap": {
     "string": "Grid with map view"

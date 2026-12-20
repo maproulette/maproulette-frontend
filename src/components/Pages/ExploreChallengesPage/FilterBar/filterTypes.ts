@@ -2,14 +2,14 @@ export const VIEW_MODES = ['grid', 'list', 'grid-map'] as const
 
 export type ViewMode = (typeof VIEW_MODES)[number]
 
-/** Sort orders offered on the explore page; the endpoint accepts a few more. */
+import type { ChallengeSort } from '@/api/challenge'
+
 export const SORT_BY_VALUES = [
-  'default',
-  'popularity',
-  'created',
-  'oldest',
+  'popular',
+  'active',
+  'newest',
   'name',
   'difficulty',
-] as const
+] as const satisfies readonly ChallengeSort[]
 
 export type SortBy = (typeof SORT_BY_VALUES)[number]

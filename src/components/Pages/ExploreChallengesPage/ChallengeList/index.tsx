@@ -4,6 +4,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/u
 import { Loader } from '@/components/ui/Loader'
 import { ScrollArea } from '@/components/ui/ScrollArea'
 import { useIntl } from '@/i18n'
+import { toChallengeCard } from '@/lib/toChallengeCard'
 import { cn } from '@/lib/utils'
 import { useChallengeResultsContext } from '../contexts/ChallengeResultsContext'
 import { useExploreChallengesSearchContext } from '../contexts/ExploreChallengesSearchContext'
@@ -89,7 +90,8 @@ export const ChallengeList = () => {
             {challenges.map((c) => (
               <ChallengeCard
                 key={c.id}
-                challenge={c}
+                challenge={toChallengeCard(c)}
+                parentName={c.owner.name}
                 actions={<ChallengeActionMenu challenge={c} />}
               />
             ))}

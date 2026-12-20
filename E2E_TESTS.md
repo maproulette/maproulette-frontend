@@ -155,7 +155,7 @@ picks them up from `MR_SUPER_ACCOUNTS`, which it reads only at boot.
 - Picking a location moves the map to it
 
 **Filters and sort** — [`explore-filters.spec.ts`](e2e/explore-filters.spec.ts)
-- The explore list follows its URL filters and re-sorts when another sort is picked
+- The explore list re-sorts when another sort is picked
 
 ---
 

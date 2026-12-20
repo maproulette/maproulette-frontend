@@ -1,4 +1,4 @@
-import type { components, operations, paths } from './openApiTypes'
+import type { components, paths } from './openApiTypes'
 
 /* Responses */
 export type ChallengeGetResponse =
@@ -6,11 +6,6 @@ export type ChallengeGetResponse =
 
 export type ChallengeTaskMarkersResponse =
   paths['/challenge/{id}/taskMarkers']['get']['responses']['200']['content']['application/json']
-
-/*  Parameters  */
-export type ExploreChallengesRequest = NonNullable<
-  operations['explore_challenge_list_challenges']['parameters']['query']
->
 
 /**
  * Per-status task counts for a challenge or project. Mirrors the backend

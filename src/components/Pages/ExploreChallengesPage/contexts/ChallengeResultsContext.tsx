@@ -1,12 +1,11 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { createContext, useContext, useMemo } from 'react'
-import { exploreChallengesInfiniteOptions } from '@/api/challenge'
-import type { Challenge } from '@/types/Challenge'
+import { type ChallengeV3, exploreChallengesOptions } from '@/api/challenge'
 import { useExploreChallengesSearchContext } from './ExploreChallengesSearchContext'
 
 interface ChallengeResultsContextType {
-  challenges: Challenge[]
+  challenges: ChallengeV3[]
   isLoading: boolean
   isLoadingState: boolean
   showEmptyState: boolean
@@ -24,13 +23,13 @@ interface ChallengeResultsProviderProps {
 }
 
 export const ChallengeResultsContextProvider = ({ children }: ChallengeResultsProviderProps) => {
-  const { extendedFindParams, isLocationLoading, hasEmptyPlaceIntersection } =
+  const { listParams, isLocationLoading, hasEmptyPlaceIntersection } =
     useExploreChallengesSearchContext()
   // The map has been moved clear of the selected place: nothing can match, so
   // there is nothing to ask the server for.
   const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useInfiniteQuery({
-      ...exploreChallengesInfiniteOptions(extendedFindParams),
+      ...exploreChallengesOptions(listParams),
       enabled: !hasEmptyPlaceIntersection,
     })
 
@@ -38,7 +37,7 @@ export const ChallengeResultsContextProvider = ({ children }: ChallengeResultsPr
   // A skipped query still carries the previous page data as placeholder, which
   // would show challenges from before the map left the place.
   const challenges = useMemo(
-    () => (hasEmptyPlaceIntersection ? [] : (data?.pages.flat() ?? [])),
+    () => (hasEmptyPlaceIntersection ? [] : (data?.pages.flatMap((page) => page.items) ?? [])),
     [data, hasEmptyPlaceIntersection]
   )
 

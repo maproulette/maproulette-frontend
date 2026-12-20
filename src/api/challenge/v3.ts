@@ -5,6 +5,8 @@ import {
   useMutation,
   useQueryClient,
 } from '@tanstack/react-query'
+import { spansAllLongitudes } from '@/lib/bbox'
+import type { Bbox2D } from '@/types/Map'
 import type { components, paths } from '@/types/openApiV3Types'
 import { apiV3Request, getListPage } from '../client'
 import { challengeKeys } from './keys'
@@ -17,6 +19,7 @@ export type ChallengeListParams = Omit<
   NonNullable<paths['/challenges']['get']['parameters']['query']>,
   'cursor'
 >
+export type ChallengeSort = components['schemas']['SortDto']
 
 export const challengeListInfiniteOptions = (params: ChallengeListParams) =>
   infiniteQueryOptions({
@@ -31,6 +34,21 @@ export const challengeListInfiniteOptions = (params: ChallengeListParams) =>
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage.next,
     placeholderData: keepPreviousData,
+  })
+
+const round = (degrees: number) => Math.round(degrees * 1e6) / 1e6
+
+export const exploreChallengesOptions = ({ view, sort }: { view: Bbox2D; sort: ChallengeSort }) =>
+  challengeListInfiniteOptions({
+    visibility: 'public',
+    archived: false,
+    paused: false,
+    complete: false,
+    // drop the bbox parameter if the view covers the whole world
+    // (this makes the request cheaper for the backend, and cacheable)
+    bbox: spansAllLongitudes(view) ? undefined : view.map(round).join(','),
+    sort,
+    limit: 48,
   })
 
 export const challengeV3Options = (challengeId: number) =>

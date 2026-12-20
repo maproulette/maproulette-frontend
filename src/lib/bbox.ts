@@ -18,7 +18,7 @@ const wrapLng = (lng: number) => lng - 360 * Math.floor((lng + 180) / 360)
 
 const clampLat = (lat: number) => Math.max(-90, Math.min(90, lat))
 
-export const crossesAntimeridian = ([west, , east]: Bbox2D): boolean => west > east
+const crossesAntimeridian = ([west, , east]: Bbox2D): boolean => west > east
 
 export const spansAllLongitudes = ([west, , east]: Bbox2D): boolean => west === -180 && east === 180
 
