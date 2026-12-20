@@ -1,9 +1,6 @@
 import type { components, paths } from './openApiTypes'
 
 /* Responses */
-export type ChallengeGetResponse =
-  paths['/challenge/{id}']['get']['responses']['200']['content']['application/json']
-
 export type ChallengeTaskMarkersResponse =
   paths['/challenge/{id}/taskMarkers']['get']['responses']['200']['content']['application/json']
 

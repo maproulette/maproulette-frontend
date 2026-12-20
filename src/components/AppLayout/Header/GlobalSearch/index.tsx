@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { FolderOpen, ListTodo, Search, Target } from 'lucide-react'
 import { useId, useMemo, useRef, useState } from 'react'
-import { challengeV3Options, searchChallengesOptions } from '@/api/challenge'
+import { challengeV3Options, searchChallengesV3Options } from '@/api/challenge'
 import { searchProjectsOptions } from '@/api/project'
 import { searchByIdOptions } from '@/api/search'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/InputGroup'
@@ -37,7 +37,7 @@ const useResults = (query: string) => {
   const id = /^\d+$/.test(query) ? Number(query) : 0
   const name = id ? '' : query
 
-  const challenges = useQuery(searchChallengesOptions({ search: name, limit: CHALLENGE_LIMIT }))
+  const challenges = useQuery(searchChallengesV3Options({ q: name, limit: CHALLENGE_LIMIT }))
   const projects = useQuery(searchProjectsOptions({ search: name, limit: PROJECT_LIMIT }))
   const byId = useQuery(searchByIdOptions(id))
   const taskChallenge = useQuery(challengeV3Options(byId.data?.task?.parent ?? 0))

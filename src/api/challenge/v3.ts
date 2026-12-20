@@ -51,6 +51,23 @@ export const exploreChallengesOptions = ({ view, sort }: { view: Bbox2D; sort: C
     limit: 48,
   })
 
+// first page only; no sort, since v3 rejects sort with q
+export const searchChallengesV3Options = ({ q, limit }: { q: string; limit: number }) => {
+  const query = q.trim()
+  return queryOptions({
+    queryKey: [...challengeKeys.list, 'search', { q: query, limit }],
+    queryFn: async ({ signal }) => {
+      const page = await getListPage<ChallengeV3>(null, 'challenges', {
+        searchParams: { q: query, limit },
+        signal,
+      })
+      return page.items
+    },
+    enabled: query.length > 0, // a blank q is a 422
+    placeholderData: keepPreviousData,
+  })
+}
+
 export const challengeV3Options = (challengeId: number) =>
   queryOptions({
     queryKey: challengeKeys.v3(challengeId),

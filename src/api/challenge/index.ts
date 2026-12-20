@@ -1,5 +1,4 @@
 export * from './comments'
-export * from './explore'
 export * from './exports'
 export * from './favorites'
 export * from './likes'
