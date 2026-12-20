@@ -9,8 +9,8 @@ import { MapGL } from '@/components/Map/MapGL'
 import { getCurrentMapStyle } from '@/components/Map/mapStyles'
 import { ScaleBar } from '@/components/Map/ScaleBar'
 import { useIntl } from '@/i18n'
-import type { Bbox } from '@/lib/overpassQuery'
 import type { TaskFeature } from '@/lib/overpassTasks'
+import type { Bbox2D } from '@/types/Map'
 import { AREA_COLOR, SearchAreaBar } from './SearchAreaBar'
 import { type AreaChoice, bboxPolygon } from './searchArea'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -29,7 +29,7 @@ interface ResultsMapProps {
   area: AreaChoice
   setArea: (area: AreaChoice) => void
   /** The map view searched by the last run, if it searched the view. */
-  searchedView: Bbox | null
+  searchedView: Bbox2D | null
   areaTooLarge: boolean
   popup: PopupTarget | null
   setPopup: (popup: PopupTarget | null) => void

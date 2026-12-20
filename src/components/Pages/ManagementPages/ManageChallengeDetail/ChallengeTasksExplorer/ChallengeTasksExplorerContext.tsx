@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { createContext, type ReactNode, useCallback, useContext, useMemo, useState } from 'react'
 import { challengeTaskMarkersOptions } from '@/api/challenge'
-import { coordInBbox, parseBoundsString } from '@/components/Map/mapUtils'
 import { flattenTaskMarkers } from '@/components/Map/TaskMarkers/utils'
+import { contains } from '@/lib/bbox'
 import { DEFAULT_PRIORITY_FILTER, DEFAULT_TASK_STATUS_FILTER } from '@/lib/challengeTaskTableSearch'
 import type { Bbox2D } from '@/types/Map'
 import type { TaskMarker } from '@/types/Task'
@@ -14,7 +14,7 @@ const initialEnabledRecord = <T extends readonly number[]>(values: T): Record<nu
 
 const markerInBounds = (m: TaskMarker, bbox: Bbox2D): boolean => {
   if (!m.location) return false
-  return coordInBbox([m.location.lng, m.location.lat], bbox)
+  return contains(bbox, [m.location.lng, m.location.lat])
 }
 
 /** Sorts task markers by the given field, ascending or descending, without mutating the input. */
@@ -82,7 +82,7 @@ type ExplorerContextValue = {
   mapMarkers: TaskMarker[]
   filteredMarkers: TaskMarker[]
   isLoading: boolean
-  setViewportBounds: (bounds: string) => void
+  setViewportBounds: (bounds: Bbox2D) => void
   selectedTask: TaskMarker | null
   setSelectedTask: (task: TaskMarker | null) => void
 }
@@ -118,12 +118,8 @@ export const ChallengeTasksExplorerProvider = ({
   )
   const [sortField, setSortField] = useState<SortField>(DEFAULT_SORT.field)
   const [sortDesc, setSortDesc] = useState(DEFAULT_SORT.desc)
-  const [viewportBounds, setViewportBoundsRaw] = useState<Bbox2D | null>(null)
+  const [viewportBounds, setViewportBounds] = useState<Bbox2D | null>(null)
   const [selectedTask, setSelectedTask] = useState<TaskMarker | null>(null)
-
-  const setViewportBounds = useCallback((boundsStr: string) => {
-    setViewportBoundsRaw(parseBoundsString(boundsStr))
-  }, [])
 
   const { data: taskMarkersData, isLoading } = useQuery(challengeTaskMarkersOptions(challengeId))
 

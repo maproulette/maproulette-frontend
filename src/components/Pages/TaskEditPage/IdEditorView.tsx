@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import bbox from '@turf/bbox'
 import {
   ChevronDown,
   ChevronLeft,
@@ -16,6 +15,7 @@ import { tasksOptions } from '@/api/task'
 import { parseOsmFeaturesFromTask } from '@/components/TaskInfoPanel/taskUtils/osmUtils'
 import { useDraggablePanel } from '@/hooks/useDraggablePanel'
 import { useIntl } from '@/i18n'
+import { bboxOf, unwrap } from '@/lib/bbox'
 import { buildChangesetComment } from '@/lib/changesetComment'
 import { tagFixes } from '@/lib/cooperativeWork'
 import { editorBackground } from '@/lib/editorImagery'
@@ -29,7 +29,6 @@ import {
   type IdIframeWindow,
   isEntityLoaded,
 } from '@/types/iDEditor'
-import type { Bbox2D } from '@/types/Map'
 import type { Task } from '@/types/Task'
 import {
   createTagFixQueue,
@@ -171,7 +170,8 @@ export const IdEditorView = ({ onClose }: IdEditorViewProps) => {
     taskToOsmIdRef.current = mapping
 
     const features = allTasks.flatMap((t) => t.geometries.features)
-    const taskBounds = bbox({ type: 'FeatureCollection', features }) as Bbox2D
+    const taskBounds = bboxOf({ type: 'FeatureCollection', features })
+    if (!taskBounds) throw new Error(`Task ${task.id} has no geometry`)
 
     return { osmEntityIds: ids, taskBounds }
   }, [task.id, bundledTasks])
@@ -219,7 +219,7 @@ export const IdEditorView = ({ onClose }: IdEditorViewProps) => {
   const handleResetView = () => {
     const ctx = idContextRef.current
     if (!ctx?.map) return
-    const [west, south, east, north] = taskBounds
+    const [west, south, east, north] = unwrap(taskBounds)
     try {
       const lngPad = (east - west) * 0.3 || 0.002
       const latPad = (north - south) * 0.3 || 0.002

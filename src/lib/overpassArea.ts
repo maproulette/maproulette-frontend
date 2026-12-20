@@ -1,10 +1,14 @@
 import { z } from 'zod'
 import type { TranslateFn } from '@/i18n'
+import type { Bbox2D } from '@/types/Map'
 import { OVERPASS_AREA_KEY, OVERPASS_QUERY_KEY } from './challengeV3'
 import { prepareQuery, QueryError, type SearchArea } from './overpassQuery'
 
+// The box is stored in Overpass's order, [south, west, north, east]
 const savedArea = z.object({
-  bbox: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  bbox: z
+    .tuple([z.number(), z.number(), z.number(), z.number()])
+    .transform(([south, west, north, east]): Bbox2D => [west, south, east, north]),
   place: z
     .object({ type: z.enum(['way', 'relation']), id: z.number(), name: z.string() })
     .optional(),
@@ -23,9 +27,12 @@ export const parseSavedArea = (value: string | undefined): SavedArea | null => {
   }
 }
 
+const storedArea = ({ bbox: [west, south, east, north], place }: SavedArea) =>
+  JSON.stringify({ bbox: [south, west, north, east], place })
+
 export const overpassMetadata = (query: string, area: SavedArea | null) => ({
   [OVERPASS_QUERY_KEY]: query,
-  [OVERPASS_AREA_KEY]: area && JSON.stringify(area),
+  [OVERPASS_AREA_KEY]: area && storedArea(area),
 })
 
 /**

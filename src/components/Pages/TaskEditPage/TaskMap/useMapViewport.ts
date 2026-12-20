@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { mapBoundsToBbox } from '@/components/Map/mapUtils'
 import { useTaskMapContext } from '@/components/Pages/TaskEditPage/contexts/TaskMapContext'
+import { fromView } from '@/lib/bbox'
 import type { Bbox2D } from '@/types/Map'
 
 export const useMapViewport = (mapLoaded: boolean) => {
@@ -15,7 +15,7 @@ export const useMapViewport = (mapLoaded: boolean) => {
     if (!map) return
 
     const updateViewport = () => {
-      setMapBounds(mapBoundsToBbox(map.getBounds()))
+      setMapBounds(fromView(map.getBounds()))
       setMapZoom(map.getZoom())
     }
 

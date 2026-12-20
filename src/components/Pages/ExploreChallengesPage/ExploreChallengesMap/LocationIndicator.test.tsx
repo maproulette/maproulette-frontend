@@ -85,9 +85,8 @@ describe('LocationIndicator', () => {
       container.querySelector('button')?.click()
     })
 
-    // The polygon's own bounds as a west,south,east,north string -- the same
-    // request the location search makes when the place is first picked.
-    expect(requestFitBounds).toHaveBeenCalledWith('-112.1,40.7,-111.74,40.85')
+    // same box the location search fits to when the place is picked
+    expect(requestFitBounds).toHaveBeenCalledWith([-112.1, 40.7, -111.74, 40.85])
   })
 
   it('renders nothing when no area is outlined', () => {

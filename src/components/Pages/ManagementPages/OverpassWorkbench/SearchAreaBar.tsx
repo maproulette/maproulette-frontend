@@ -1,5 +1,4 @@
 import { useQueryClient } from '@tanstack/react-query'
-import turfBbox from '@turf/bbox'
 import { MapPin, VectorSquare, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
@@ -12,8 +11,9 @@ import { Input } from '@/components/ui/Input'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/Popover'
 import { Spinner } from '@/components/ui/Spinner'
 import { useIntl } from '@/i18n'
-import type { Bbox } from '@/lib/overpassQuery'
+import { bboxOf, unwrap } from '@/lib/bbox'
 import { cn } from '@/lib/utils'
+import type { Bbox2D } from '@/types/Map'
 import type { AreaChoice } from './searchArea'
 
 // The same green the Explore page uses to highlight a searched-for place.
@@ -50,14 +50,7 @@ export const SearchAreaBar = ({
         onClear={clear}
         onSelect={(choice) => {
           setArea(choice)
-          const [s, w, n, e] = choice.bbox
-          map.current?.fitBounds(
-            [
-              [w, s],
-              [e, n],
-            ],
-            { padding: 40, duration: 500 }
-          )
+          map.current?.fitBounds(unwrap(choice.bbox), { padding: 40, duration: 500 })
         }}
       />
       <ButtonGroup>
@@ -109,7 +102,7 @@ const BoxDrawer = ({
 }: {
   map: React.RefObject<MapRef | null>
   drawing: boolean
-  onDraw: (bbox: Bbox) => void
+  onDraw: (bbox: Bbox2D) => void
 }) => {
   const drawRef = useRef<TerraDraw | null>(null)
   const onDrawRef = useRef(onDraw)
@@ -137,9 +130,8 @@ const BoxDrawer = ({
       const feature = draw.getSnapshotFeature(id)
       // The box is drawn by the results map from here on, so terra-draw's copy goes.
       draw.clear()
-      if (!feature) return
-      const [w, s, e, n] = turfBbox(feature)
-      onDrawRef.current([s, w, n, e])
+      const box = feature && bboxOf(feature)
+      if (box) onDrawRef.current(box)
     })
     drawRef.current = draw
     return () => {
@@ -189,19 +181,15 @@ const PlaceSearch = ({
   const pick = async (place: PlaceSuggestion) => {
     setResults(null)
     setText(place.display_name)
-    if (!place.osm_type || place.osm_id === undefined || !place.boundingbox) return
+    if (!place.osm_type || place.osm_id === undefined) return
     const type: 'way' | 'relation' = place.osm_type === 'way' ? 'way' : 'relation'
-    const [minLat, maxLat, minLon, maxLon] = place.boundingbox.map(Number)
     setBusy(true)
     try {
       const area = { type, id: place.osm_id }
-      onSelect({
-        kind: 'place',
-        name: place.display_name,
-        bbox: [minLat, minLon, maxLat, maxLon],
-        place: area,
-        geometry: await queryClient.fetchQuery(placeOutlineOptions(area)),
-      })
+      const geometry = await queryClient.fetchQuery(placeOutlineOptions(area))
+      const bbox = geometry && bboxOf(geometry)
+      if (!bbox) throw new Error(`Nominatim has no outline for ${place.display_name}`)
+      onSelect({ kind: 'place', name: place.display_name, bbox, place: area, geometry })
     } catch (e) {
       setError(String(e))
     } finally {

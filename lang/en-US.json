@@ -2910,9 +2910,6 @@
   "taskEditPage.taskActions.editorButton.josmNoResponse": {
     "string": "JOSM didn't respond. Is it running with Remote Control enabled?"
   },
-  "taskEditPage.taskActions.editorButton.noBounds": {
-    "string": "Task bounds not available"
-  },
   "taskEditPage.taskActions.editorButton.noOsmFeatures": {
     "string": "Task has no OSM feature IDs to load"
   },

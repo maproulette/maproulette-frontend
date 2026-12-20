@@ -1,9 +1,8 @@
-import bbox from '@turf/bbox'
 import { useCallback, useEffect, useRef } from 'react'
 import { useTaskBundleContext } from '@/components/Pages/TaskEditPage/contexts/TaskBundleContext'
 import { useTaskContext } from '@/components/Pages/TaskEditPage/contexts/TaskContext'
 import { useTaskMapContext } from '@/components/Pages/TaskEditPage/contexts/TaskMapContext'
-import type { Bbox2D } from '@/types/Map'
+import { boundsOf, unwrap } from '@/lib/bbox'
 import type { TaskMarker } from '@/types/Task'
 
 export const useMapNavigation = (
@@ -47,15 +46,10 @@ export const useMapNavigation = (
         .filter((m): m is TaskMarker => m !== undefined && m.location !== undefined)
 
       if (bundleMarkers.length > 0) {
-        const fc: GeoJSON.FeatureCollection<GeoJSON.Point> = {
-          type: 'FeatureCollection',
-          features: bundleMarkers.map((m) => ({
-            type: 'Feature',
-            geometry: { type: 'Point', coordinates: [m.location.lng, m.location.lat] },
-            properties: {},
-          })),
+        const bounds = boundsOf(bundleMarkers.map((m) => [m.location.lng, m.location.lat]))
+        if (bounds) {
+          mapRef.current.fitBounds(unwrap(bounds), { padding: 80, duration: 0, maxZoom: 16 })
         }
-        mapRef.current.fitBounds(bbox(fc) as Bbox2D, { padding: 80, duration: 0, maxZoom: 16 })
         return
       }
     }

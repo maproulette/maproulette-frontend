@@ -1,7 +1,7 @@
-import turfBbox from '@turf/bbox'
 import type { Feature, FeatureCollection } from 'geojson'
 import { useEffect } from 'react'
 import { Layer, type MapRef, Source, useMap } from 'react-map-gl/maplibre'
+import { bboxOf, unwrap } from '@/lib/bbox'
 
 // The same colors task geometry uses elsewhere (TaskGeometrySource).
 const COLOR = '#6366f1'
@@ -64,15 +64,8 @@ export const FeatureLayers = ({
 
 /** Moves the map to show all of `features`. */
 export const fitTo = (map: MapRef | undefined | null, features: Feature[], maxZoom = 17) => {
-  if (!map || features.length === 0) return
-  const [w, s, e, n] = turfBbox({ type: 'FeatureCollection', features })
-  map.fitBounds(
-    [
-      [w, s],
-      [e, n],
-    ],
-    { padding: 80, maxZoom, duration: 500 }
-  )
+  const box = bboxOf({ type: 'FeatureCollection', features })
+  if (map && box) map.fitBounds(unwrap(box), { padding: 80, maxZoom, duration: 500 })
 }
 
 // A reused map fires `load` before its ref is attached, so this gets the map

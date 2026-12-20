@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/Label'
 import { Spinner } from '@/components/ui/Spinner'
 import { useCustomBaseLayers } from '@/contexts/CustomBaseLayersContext'
 import { useIntl } from '@/i18n'
+import { fromView } from '@/lib/bbox'
 import type { Bbox2D } from '@/types/Map'
 import {
   type ImageryLayer,
@@ -46,16 +47,8 @@ interface PinnedOption {
   onRemove?: () => void
 }
 
-const viewArea = (map: MaplibreMap | undefined): Bbox2D | null => {
-  if (!map) return null
-  const bounds = map.getBounds()
-  return [
-    Math.max(-180, bounds.getWest()),
-    Math.max(-90, bounds.getSouth()),
-    Math.min(180, bounds.getEast()),
-    Math.min(90, bounds.getNorth()),
-  ]
-}
+const viewArea = (map: MaplibreMap | undefined): Bbox2D | null =>
+  map ? fromView(map.getBounds()) : null
 
 export const MapStyleSwitcher = ({ map, mapLoaded, recommended }: MapStyleSwitcherProps) => {
   const { t } = useIntl()

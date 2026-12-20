@@ -1,6 +1,6 @@
-import bbox from '@turf/bbox'
 import { MapPin } from 'lucide-react'
 import { useIntl } from '@/i18n'
+import { bboxOf } from '@/lib/bbox'
 import { useExploreChallengesSearchContext } from '../contexts/ExploreChallengesSearchContext'
 
 /**
@@ -32,8 +32,8 @@ export const LocationIndicator = () => {
   const recenter = () => {
     // The polygon itself is the source of truth here: the place's own bounding
     // box may be absent, and the outline is what the user is asking to see.
-    const [west, south, east, north] = bbox(locationGeojson)
-    requestFitBounds(`${west},${south},${east},${north}`)
+    const bounds = bboxOf(locationGeojson)
+    if (bounds) requestFitBounds(bounds)
   }
 
   return (

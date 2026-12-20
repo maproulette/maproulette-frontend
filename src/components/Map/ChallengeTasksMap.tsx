@@ -11,7 +11,6 @@ import { MapControls } from '@/components/Map/MapControls'
 import { MapGL } from '@/components/Map/MapGL'
 import { MapSettingsSection } from '@/components/Map/MapSettings'
 import { getCurrentMapStyle } from '@/components/Map/mapStyles'
-import { getMapBoundsString } from '@/components/Map/mapUtils'
 import { ScaleBar } from '@/components/Map/ScaleBar'
 import { StatusLegend } from '@/components/Map/StatusLegend'
 import { ClusterToggle, useClustering } from '@/components/Map/TaskMarkers/ClusterToggle'
@@ -26,7 +25,9 @@ import { MapLoadingIndicator } from '@/components/shared/MapLoadingIndicator'
 import { useDrawerPortal } from '@/components/TaskInfoPanel/DrawerPortalContext'
 import { TaskInfoDrawer } from '@/components/TaskInfoPanel/TaskInfoDrawer'
 import { useIntl } from '@/i18n'
+import { fromView } from '@/lib/bbox'
 import { cn } from '@/lib/utils'
+import type { Bbox2D } from '@/types/Map'
 import type { TaskMarker } from '@/types/Task'
 
 const BOUNDS_DEBOUNCE_MS = 400
@@ -44,7 +45,7 @@ interface ChallengeTasksMapProps {
   className?: string
   selectedTask?: TaskMarker | null
   onSelectTask?: (task: TaskMarker | null) => void
-  onBoundsChange?: (bounds: string) => void
+  onBoundsChange?: (bounds: Bbox2D) => void
   topLeftControls?: ReactNode
   /** Sections shown above the shared ones in the Map settings panel. */
   settings?: ReactNode
@@ -106,7 +107,7 @@ export const ChallengeTasksMap = ({
     if (boundsTimerRef.current) clearTimeout(boundsTimerRef.current)
     boundsTimerRef.current = setTimeout(() => {
       const map = mapRef.current?.getMap()
-      if (map) onBoundsChange(getMapBoundsString(map))
+      if (map) onBoundsChange(fromView(map.getBounds()))
     }, BOUNDS_DEBOUNCE_MS)
   }, [onBoundsChange])
 

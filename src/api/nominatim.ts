@@ -13,7 +13,6 @@ export interface PlaceSuggestion {
   class?: string
   type?: string
   importance?: number
-  boundingbox?: string[]
 }
 
 export type AreaGeometry =
@@ -26,14 +25,13 @@ export type AreaGeometry =
       coordinates: number[][][][]
     }
 
-type Geometry = AreaGeometry | { type: 'Point' | 'LineString' | 'MultiLineString' }
+type Geometry = AreaGeometry | GeoJSON.Point | GeoJSON.LineString | GeoJSON.MultiLineString
 
 export const isAreaGeometry = (geometry: Geometry | undefined): geometry is AreaGeometry =>
   geometry?.type === 'Polygon' || geometry?.type === 'MultiPolygon'
 
 export interface PlaceDetail {
   display_name: string
-  boundingbox?: string[]
   geojson?: Geometry
 }
 

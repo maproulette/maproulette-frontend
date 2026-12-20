@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import turfBbox from '@turf/bbox'
 import { type ReactNode, useId, useMemo, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 import type { ChallengeV3 } from '@/api/challenge'
@@ -27,6 +26,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/RadioGroup'
 import { Spinner } from '@/components/ui/Spinner'
 import type { NewChallengeTasks } from '@/contexts/ChallengeFormContext'
 import { useIntl } from '@/i18n'
+import { bboxOf } from '@/lib/bbox'
 import type { Bbox2D } from '@/types/Map'
 import { ChallengePreviewMap } from './ChallengePreviewMap'
 import type { ChallengeFormValues } from './challengeFormSchema'
@@ -36,9 +36,7 @@ const tasksArea = (challenge?: ChallengeV3, newTasks?: NewChallengeTasks | null)
   if (challenge) return challenge.bbox?.length === 4 ? (challenge.bbox as Bbox2D) : null
   if (!newTasks) return null
   const features = newTasks.kind === 'overpass' ? newTasks.tasks : newTasks.features
-  if (features.length === 0) return null
-  const [west, south, east, north] = turfBbox({ type: 'FeatureCollection', features })
-  return [west, south, east, north]
+  return bboxOf({ type: 'FeatureCollection', features })
 }
 
 const IndexPicker = ({ area }: { area: Bbox2D | null }) => {

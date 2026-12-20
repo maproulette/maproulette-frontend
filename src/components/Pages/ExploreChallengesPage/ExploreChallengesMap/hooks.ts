@@ -2,13 +2,13 @@ import type maplibregl from 'maplibre-gl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
 import { taskTilesUrl } from '@/api/urls'
-import { boundsAreEqual, getMapBoundsString, parseBoundsString } from '@/components/Map/mapUtils'
 import {
   type ClusterMarkerFeature,
   declutterClusterMarkers,
 } from '@/components/Map/TaskMarkers/clusterUtils'
 import type { TaskTypeKey } from '@/components/Map/TaskMarkers/taskTypes'
 import { useChallengeTypes } from '@/components/Map/TaskMarkers/useChallengeTypes'
+import { fromView, sameBbox, unwrap } from '@/lib/bbox'
 import type { TaskMarker } from '@/types/Task'
 import { useExploreChallengesSearchContext } from '../contexts/ExploreChallengesSearchContext'
 
@@ -16,6 +16,7 @@ export const MVT_SOURCE_ID = 'mvt-data'
 export const MVT_SOURCE_LAYER = 'default'
 const VIEW_BUFFER_DEGREES = 1
 const EXTRACT_DEBOUNCE_MS = 150
+const POINT_ZOOM = 13
 
 export interface ExploreMarker extends TaskMarker {
   challengeId: number | null
@@ -187,14 +188,13 @@ export const useExploreChallengesMap = () => {
   useEffect(() => {
     if (!mapLoaded || !mapRef.current || !pendingFitBounds) return
 
-    const map = mapRef.current.getMap()
-    const target = parseBoundsString(pendingFitBounds)
-    if (target) {
-      map.fitBounds(target, { padding: 50, duration: 1000, maxZoom: 18 })
-    }
-
-    // Clear even when the bounds were unparseable, or the request sticks around
-    // and re-fires on every later render.
+    const [west, south, east, north] = pendingFitBounds
+    const isPoint = west === east && south === north
+    mapRef.current.getMap().fitBounds(unwrap(pendingFitBounds), {
+      padding: 50,
+      duration: 1000,
+      maxZoom: isPoint ? POINT_ZOOM : 18,
+    })
     clearPendingFitBounds()
   }, [pendingFitBounds, mapLoaded, clearPendingFitBounds])
 
@@ -223,11 +223,8 @@ export const useExploreChallengesMap = () => {
     if (boundsUpdateTimeoutRef.current) clearTimeout(boundsUpdateTimeoutRef.current)
 
     boundsUpdateTimeoutRef.current = setTimeout(() => {
-      const boundsString = getMapBoundsString(map)
-
-      if (!bounds || !boundsAreEqual(boundsString, bounds)) {
-        setBounds(boundsString)
-      }
+      const view = fromView(map.getBounds())
+      if (!bounds || !sameBbox(view, bounds)) setBounds(view)
     }, 300)
   }, [setBounds, bounds])
 

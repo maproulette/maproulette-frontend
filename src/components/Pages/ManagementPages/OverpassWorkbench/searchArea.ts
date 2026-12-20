@@ -1,21 +1,23 @@
 import type { AreaGeometry } from '@/api/nominatim'
+import { lngWidth, unwrap } from '@/lib/bbox'
 import type { SavedArea } from '@/lib/overpassArea'
-import type { Bbox, SearchArea } from '@/lib/overpassQuery'
+import type { SearchArea } from '@/lib/overpassQuery'
+import type { Bbox2D } from '@/types/Map'
 
 /** What the user has picked as the area to search. */
 export type AreaChoice =
   | { kind: 'view' }
-  | { kind: 'box'; bbox: Bbox }
+  | { kind: 'box'; bbox: Bbox2D }
   | {
       kind: 'place'
       name: string
-      bbox: Bbox
+      bbox: Bbox2D
       place: NonNullable<SearchArea['place']>
       /// null if Nominatim has no geometry for this place; undefined if it hasn't been fetched yet
       geometry?: AreaGeometry | null
     }
 
-export const toSearchArea = (choice: AreaChoice, view: Bbox): SearchArea => {
+export const toSearchArea = (choice: AreaChoice, view: Bbox2D): SearchArea => {
   switch (choice.kind) {
     case 'view':
       return { bbox: view }
@@ -41,17 +43,21 @@ export const fromSavedArea = ({ bbox, place }: SavedArea): AreaChoice =>
       }
     : { kind: 'box', bbox }
 
-export const bboxPolygon = ([s, w, n, e]: Bbox): GeoJSON.Polygon => ({
-  type: 'Polygon',
-  coordinates: [
-    [
-      [w, s],
-      [e, s],
-      [e, n],
-      [w, n],
-      [w, s],
+export const bboxPolygon = (box: Bbox2D): GeoJSON.Polygon => {
+  const [w, s, e, n] = unwrap(box) // so a box across the antimeridian is drawn the short way around
+  return {
+    type: 'Polygon',
+    coordinates: [
+      [
+        [w, s],
+        [e, s],
+        [e, n],
+        [w, n],
+        [w, s],
+      ],
     ],
-  ],
-})
+  }
+}
 
-export const bboxArea = ([s, w, n, e]: Bbox) => (n - s) * (e - w)
+/** In square degrees */
+export const bboxArea = (box: Bbox2D) => lngWidth(box) * (box[3] - box[1])

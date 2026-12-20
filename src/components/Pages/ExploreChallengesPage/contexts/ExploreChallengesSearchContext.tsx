@@ -4,31 +4,27 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { z } from 'zod'
 import type { AreaGeometry } from '@/api/nominatim'
 import {
-  clampBoundsString,
-  DEFAULT_WORLD_BOUNDS,
-  intersectBoundsStrings,
-} from '@/components/Map/mapUtils'
-import {
   SORT_BY_VALUES,
   type SortBy,
   VIEW_MODES,
   type ViewMode,
 } from '@/components/Pages/ExploreChallengesPage/FilterBar/filterTypes'
+import { crossesAntimeridian, intersect } from '@/lib/bbox'
 import { localStored } from '@/lib/storage'
 import type { ExploreChallengesRequest } from '@/types/Challenge'
+import type { Bbox2D } from '@/types/Map'
 
 export type LocationGeojson = AreaGeometry | null
 
 export interface ExploreChallengesSearchContextType {
   extendedFindParams: ExploreChallengesRequest
-
-  bounds: string
-  setBounds: Dispatch<SetStateAction<string>>
+  bounds: Bbox2D | null
+  setBounds: Dispatch<SetStateAction<Bbox2D | null>>
   locationOsmType: string | undefined
   locationOsmId: number | undefined
   setLocationOsm: (osmType: string | undefined, osmId: number | undefined) => void
-  locationBounds: string | undefined
-  setLocationBounds: Dispatch<SetStateAction<string | undefined>>
+  locationBounds: Bbox2D | undefined
+  setLocationBounds: Dispatch<SetStateAction<Bbox2D | undefined>>
   /** The viewport and the selected place don't overlap, so nothing can match */
   hasEmptyPlaceIntersection: boolean
 
@@ -37,9 +33,9 @@ export interface ExploreChallengesSearchContextType {
   /** Display name of the selected place, for labelling its outline on the map. */
   locationName: string | undefined
   setLocationName: Dispatch<SetStateAction<string | undefined>>
-  pendingFitBounds: string | null
+  pendingFitBounds: Bbox2D | null
   clearPendingFitBounds: () => void
-  requestFitBounds: (bounds: string) => void
+  requestFitBounds: (bounds: Bbox2D) => void
 
   sortBy: SortBy
   setSortBy: Dispatch<SetStateAction<SortBy>>
@@ -62,13 +58,19 @@ interface ExploreChallengesSearchContextProviderProps {
   children: ReactNode
 }
 
+const WORLD: Bbox2D = [-180, -90, 180, 90]
+
 // Filters stored before difficulty and global were dropped still parse: zod
-// strips the keys it doesn't know.
+// strips the keys it doesn't know. Bounds saved as a string by older versions
+// are dropped and looked up again.
 const PersistedFilters = z.object({
   sortBy: z.enum(SORT_BY_VALUES).optional(),
   locationOsmType: z.string().optional(),
   locationOsmId: z.number().optional(),
-  locationBounds: z.string().optional(),
+  locationBounds: z
+    .tuple([z.number(), z.number(), z.number(), z.number()])
+    .optional()
+    .catch(undefined),
   locationName: z.string().optional(),
   viewMode: z.enum(VIEW_MODES).optional(),
   cluster: z.boolean().optional(),
@@ -101,7 +103,7 @@ export const ExploreChallengesSearchContextProvider = ({
     (initialViewMode as ViewMode) ?? persistedFilters.viewMode ?? 'grid-map'
   )
 
-  const [bounds, setBounds] = useState(DEFAULT_WORLD_BOUNDS)
+  const [bounds, setBounds] = useState<Bbox2D | null>(null)
   const [locationOsmType, setLocationOsmType] = useState<string | undefined>(
     initialOsmType ?? persistedFilters.locationOsmType
   )
@@ -111,7 +113,7 @@ export const ExploreChallengesSearchContextProvider = ({
   // Bounding box of the place picked in the location filter. Kept separate
   // from `bounds` (the map viewport) because the viewport is overwritten on
   // every map move, which would otherwise widen the results back out.
-  const [locationBounds, setLocationBounds] = useState<string | undefined>(() => {
+  const [locationBounds, setLocationBounds] = useState<Bbox2D | undefined>(() => {
     // A place supplied in the URL wins over the stored one, and its bbox isn't
     // known until Nominatim resolves it, so don't seed a mismatched one.
     const urlPlaceDiffers =
@@ -175,15 +177,13 @@ export const ExploreChallengesSearchContextProvider = ({
   const [locationName, setLocationName] = useState<string | undefined>(
     persistedFilters.locationName
   )
-  const [pendingFitBounds, setPendingFitBounds] = useState<string | null>(null)
+  const [pendingFitBounds, setPendingFitBounds] = useState<Bbox2D | null>(null)
 
-  // All useCallback/useMemo hooks below are stored in the context value — stable references
-  // prevent all context consumers from re-rendering on every provider render.
   const clearPendingFitBounds = useCallback(() => {
     setPendingFitBounds(null)
   }, [])
 
-  const requestFitBounds = useCallback((boundsToFit: string) => {
+  const requestFitBounds = useCallback((boundsToFit: Bbox2D) => {
     setPendingFitBounds(boundsToFit)
   }, [])
 
@@ -191,18 +191,20 @@ export const ExploreChallengesSearchContextProvider = ({
   // bounding box. Only the map view narrows by viewport, since it puts the list
   // beside the markers, where the two have to agree.
   const isMapView = viewMode === 'grid-map'
-  const viewportBounds = isMapView ? clampBoundsString(bounds) : DEFAULT_WORLD_BOUNDS
+  const viewportBounds = (isMapView && bounds) || WORLD
   const placeIntersection = locationBounds
-    ? intersectBoundsStrings(viewportBounds, locationBounds)
+    ? intersect(viewportBounds, locationBounds)
     : viewportBounds
   // Nothing overlaps: no box expresses that, so the query is skipped instead.
   const hasEmptyPlaceIntersection = placeIntersection === null
-  const effectiveBounds = placeIntersection ?? viewportBounds
+  const box = placeIntersection ?? viewportBounds
+  // v2 can't take a box across the antimeridian, so it gets one spanning all longitudes
+  const v2Bounds = (crossesAntimeridian(box) ? [-180, box[1], 180, box[3]] : box).join(',')
 
   const searchParams = useMemo<ExploreChallengesRequest>(
     // v2 leaves out global challenges unless asked, but the map's tiles have them
-    () => ({ bounds: effectiveBounds, global: true }),
-    [effectiveBounds]
+    () => ({ bounds: v2Bounds, global: true }),
+    [v2Bounds]
   )
 
   const navigate = useNavigate()

@@ -1,6 +1,7 @@
 import { queryOptions } from '@tanstack/react-query'
 import type { RasterSourceSpecification, StyleSpecification } from 'maplibre-gl'
 import catalogUrl from '@/data/imagery.json?url'
+import { coverage } from '@/lib/bbox'
 import type { Bbox2D } from '@/types/Map'
 import BingAerial from './bing-aerial.json'
 import OsmBrightJson from './osm-bright.json'
@@ -141,27 +142,17 @@ export const imageryCatalogOptions = () =>
 const drawableBase = (layer: ImageryLayer) =>
   !layer.overlay && (layer.type === 'bing' || templateTiles(layer.url, layer.projection) !== null)
 
-const boxCoverage = ([west, south, east, north]: Bbox2D, area: Bbox2D): number => {
-  const width = Math.min(east, area[2]) - Math.max(west, area[0])
-  const height = Math.min(north, area[3]) - Math.max(south, area[1])
-  if (width < 0 || height < 0) return 0
-  const areaWidth = area[2] - area[0]
-  const areaHeight = area[3] - area[1]
-  // tasks at a single point (or in a line) are covered if they're inside at all
-  return (areaWidth > 0 ? width / areaWidth : 1) * (areaHeight > 0 ? height / areaHeight : 1)
-}
-
 /** Approximately how much of `area` the layer covers, from 0 to 1 */
-const coverage = (layer: ImageryLayer, area: Bbox2D | null): number =>
+const layerCoverage = (layer: ImageryLayer, area: Bbox2D | null): number =>
   !area || !layer.bboxes
     ? 1
     : Math.min(
         1,
-        layer.bboxes.reduce((sum, box) => sum + boxCoverage(box, area), 0)
+        layer.bboxes.reduce((sum, box) => sum + coverage(box, area), 0)
       )
 
 const coverageStep = (layer: ImageryLayer, area: Bbox2D | null) =>
-  Math.round(coverage(layer, area) * 10)
+  Math.round(layerCoverage(layer, area) * 10)
 
 const sharpness = (layer: ImageryLayer) => Math.min(layer.maxZoom ?? 0, 19)
 
@@ -179,7 +170,7 @@ export const pickableLayers = (
   area: Bbox2D | null
 ): ImageryLayer[] =>
   catalog
-    .filter((layer) => drawableBase(layer) && coverage(layer, area) > 0)
+    .filter((layer) => drawableBase(layer) && layerCoverage(layer, area) > 0)
     .sort(byUsefulness(area))
 
 export const searchLayers = <T extends { id: string; name: string }>(

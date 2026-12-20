@@ -64,6 +64,15 @@ describe('markersBounds', () => {
     ).toEqual([-5, -3, 12, 40])
   })
 
+  it('spans markers either side of the antimeridian the short way round', () => {
+    expect(
+      markersBounds([
+        marker({ location: { lng: 179, lat: -17 } }),
+        marker({ location: { lng: -179, lat: -16 } }),
+      ])
+    ).toEqual([179, -17, -179, -16])
+  })
+
   it('has no bounds without markers to span', () => {
     expect(markersBounds([])).toBeNull()
   })

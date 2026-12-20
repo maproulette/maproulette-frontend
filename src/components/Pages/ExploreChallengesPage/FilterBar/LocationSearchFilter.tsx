@@ -7,7 +7,6 @@ import {
   type PlaceSuggestion,
   searchPlaces,
 } from '@/api/nominatim'
-import { DEFAULT_WORLD_BOUNDS, isWorldBounds } from '@/components/Map/mapUtils'
 import type { LocationGeojson } from '@/components/Pages/ExploreChallengesPage/contexts/ExploreChallengesSearchContext'
 import { useExploreChallengesSearchContext } from '@/components/Pages/ExploreChallengesPage/contexts/ExploreChallengesSearchContext'
 import { Button } from '@/components/ui/Button'
@@ -15,8 +14,10 @@ import { Input } from '@/components/ui/Input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/Popover'
 import { Spinner } from '@/components/ui/Spinner'
 import { useIntl } from '@/i18n'
+import { bboxOf, spansAllLongitudes } from '@/lib/bbox'
 import { logger } from '@/lib/logger'
 import { cn } from '@/lib/utils'
+import type { Bbox2D } from '@/types/Map'
 
 const osmTypeToPrefix = (osmType: string): string | undefined => {
   switch (osmType) {
@@ -31,31 +32,25 @@ const osmTypeToPrefix = (osmType: string): string | undefined => {
   }
 }
 
-const boundsToString = (bbox: string[]): string => {
-  const [minLat, maxLat, minLon, maxLon] = bbox.map(Number)
-  return `${minLon},${minLat},${maxLon},${maxLat}`
-}
-
 const applyLocation = (
   place: PlaceDetail,
-  setBounds: (bounds: string) => void,
-  requestFitBounds: (bounds: string) => void,
+  setBounds: (bounds: Bbox2D) => void,
+  requestFitBounds: (bounds: Bbox2D) => void,
   setLocationGeojson: (geojson: LocationGeojson) => void,
-  setLocationBounds: (bounds: string | undefined) => void,
+  setLocationBounds: (bounds: Bbox2D | undefined) => void,
   // The camera is left alone when it was already positioned from the URL hash,
   // but the place still has to filter the results either way.
   moveMap = true
 ) => {
-  if (place.boundingbox) {
-    const boundsString = boundsToString(place.boundingbox)
-    setLocationBounds(boundsString)
-    if (moveMap) {
-      setBounds(boundsString)
-      requestFitBounds(boundsString)
-    }
+  // only an area is outlined and filters the list; a place mapped as a point just moves the map
+  const outline = isAreaGeometry(place.geojson) ? place.geojson : null
+  const box = place.geojson ? bboxOf(place.geojson) : null
+  setLocationGeojson(outline)
+  setLocationBounds((outline && box) || undefined)
+  if (box && moveMap) {
+    if (outline) setBounds(box)
+    requestFitBounds(box)
   }
-
-  setLocationGeojson(isAreaGeometry(place.geojson) ? place.geojson : null)
 }
 
 export const LocationSearchFilter = () => {
@@ -160,7 +155,7 @@ export const LocationSearchFilter = () => {
           selectedLocationRef.current = place.display_name
           setLocationName(place.display_name)
 
-          const hasInitialBoundsFromUrl = bounds && !isWorldBounds(bounds)
+          const hasInitialBoundsFromUrl = bounds !== null && !spansAllLongitudes(bounds)
 
           applyLocation(
             place,
@@ -258,12 +253,8 @@ export const LocationSearchFilter = () => {
         // look it up a second time; the details are fetched right below.
         resolvedPlaceRef.current = `${prefix}${suggestion.osm_id}`
         setLocationOsm(prefix, suggestion.osm_id)
-        // Filter by the new place immediately -- the suggestion already
-        // carries its bounding box -- rather than leaving the previous
-        // place's box in force until the details arrive.
-        if (suggestion.boundingbox) {
-          setLocationBounds(boundsToString(suggestion.boundingbox))
-        }
+        setLocationBounds(undefined)
+        setLocationGeojson(null)
       } else {
         setError(
           t({
@@ -304,7 +295,7 @@ export const LocationSearchFilter = () => {
     setSuggestions([])
     setError('')
     setLocationOsm(undefined, undefined)
-    setBounds(DEFAULT_WORLD_BOUNDS)
+    setBounds(null)
     setLocationGeojson(null)
     setLocationName(undefined)
     // or the list stays narrowed to a place that is no longer shown

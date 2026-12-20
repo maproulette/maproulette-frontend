@@ -7,9 +7,10 @@ import {
   setOutputMode,
 } from './overpassQuery'
 
-const bbox: SearchArea = { bbox: [1, 2, 3, 4] }
+const bbox: SearchArea = { bbox: [-95.5, 37.6, -95.4, 37.7] }
 const place: SearchArea = { ...bbox, place: { type: 'relation', id: 148838 } }
-const filled = '1.000000,2.000000,3.000000,4.000000'
+// in Overpass's order: south, west, north, east
+const filled = '37.600000,-95.500000,37.700000,-95.400000'
 
 describe('prepareQuery', () => {
   it('adds [out:json] to an existing settings statement', () => {

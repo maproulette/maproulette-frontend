@@ -1,10 +1,9 @@
-import bbox from '@turf/bbox'
 import type { Feature } from 'geojson'
 import type { ReactNode } from 'react'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useStoredDirections } from '@/components/Map/directions'
 import { useTaskMapContext } from '@/components/Pages/TaskEditPage/contexts/TaskMapContext'
-import type { Bbox2D } from '@/types/Map'
+import { bboxOf, unwrap } from '@/lib/bbox'
 import { useTaskContext } from './TaskContext'
 
 /**
@@ -71,10 +70,10 @@ export const TaskFeatureProvider = ({ children }: { children: ReactNode }) => {
       const map = mapRef.current?.getMap()
       if (!map) return
 
-      const bounds = bbox(feature) as Bbox2D
-      if (bounds.some((value) => !Number.isFinite(value))) return
-
-      map.fitBounds(bounds, { padding: 120, maxZoom: MAX_FEATURE_ZOOM, duration: 600 })
+      const bounds = bboxOf(feature)
+      if (bounds) {
+        map.fitBounds(unwrap(bounds), { padding: 120, maxZoom: MAX_FEATURE_ZOOM, duration: 600 })
+      }
     },
     [mapRef]
   )

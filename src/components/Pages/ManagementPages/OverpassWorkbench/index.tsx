@@ -10,10 +10,12 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/componen
 import { Spinner } from '@/components/ui/Spinner'
 import { useIsDesktopLayoutContext } from '@/contexts/LayoutContext'
 import { useIntl } from '@/i18n'
+import { fromView } from '@/lib/bbox'
 import type { SavedArea } from '@/lib/overpassArea'
-import { type Bbox, placeholders } from '@/lib/overpassQuery'
+import { placeholders } from '@/lib/overpassQuery'
 import { overpassUrl } from '@/lib/overpassServer'
 import { isBlocking, type TaskFeature } from '@/lib/overpassTasks'
+import type { Bbox2D } from '@/types/Map'
 import { isQueryProblem, RunErrorCard } from './errors'
 import { IssueList } from './IssueList'
 import { PanelHeading, QueryPanel } from './QueryPanel'
@@ -29,17 +31,6 @@ out center;
 
 // Searching a box of more than this many square degrees is asking for a timeout.
 const LARGE_AREA_SQ_DEGREES = 4
-
-const viewBbox = (map: Pick<MapRef, 'getBounds'>): Bbox => {
-  const b = map.getBounds()
-  const clamp = (n: number, max: number) => Math.max(-max, Math.min(max, n))
-  return [
-    clamp(b.getSouth(), 90),
-    clamp(b.getWest(), 180),
-    clamp(b.getNorth(), 90),
-    clamp(b.getEast(), 180),
-  ]
-}
 
 interface OverpassWorkbenchProps {
   header: ReactNode
@@ -71,7 +62,7 @@ export const OverpassWorkbench = ({
   const isDesktop = useIsDesktopLayoutContext()
   const mapRef = useRef<MapRef | null>(null)
   const [query, setQuery] = useState(initialQuery)
-  const [view, setView] = useState<Bbox | null>(null)
+  const [view, setView] = useState<Bbox2D | null>(null)
   const [area, setArea] = useState<AreaChoice>(initialArea ?? { kind: 'view' })
   const [ranArea, setRanArea] = useState<AreaChoice | null>(null)
   const [popup, setPopup] = useState<PopupTarget | null>(null)
@@ -101,7 +92,7 @@ export const OverpassWorkbench = ({
       ? { ...area, geometry: outline.isError ? null : outline.data }
       : area
 
-  const updateView = (map: Pick<MapRef, 'getBounds'>) => setView(viewBbox(map))
+  const updateView = (map: Pick<MapRef, 'getBounds'>) => setView(fromView(map.getBounds()))
 
   const handleRun = () => {
     if (!mapRef.current) return
@@ -111,7 +102,7 @@ export const OverpassWorkbench = ({
       {
         url,
         query,
-        area: toSearchArea(area, viewBbox(mapRef.current)),
+        area: toSearchArea(area, fromView(mapRef.current.getBounds())),
         isView: area.kind === 'view',
       },
       {

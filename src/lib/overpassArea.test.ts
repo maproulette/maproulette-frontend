@@ -1,17 +1,18 @@
 import { describe, expect, it } from 'vitest'
+import type { Bbox2D } from '@/types/Map'
 import { overpassMetadata, parseSavedArea, runnableQuery } from './overpassArea'
 
 describe('parseSavedArea', () => {
-  it('reads a box', () => {
+  it('reads a box stored in Overpass order', () => {
     expect(parseSavedArea('{"bbox":[37.6,-95.5,37.7,-95.4]}')).toEqual({
-      bbox: [37.6, -95.5, 37.7, -95.4],
+      bbox: [-95.5, 37.6, -95.4, 37.7],
     })
   })
 
   it('reads a place with its name', () => {
     const place = { type: 'relation', id: 161950, name: 'Alabama' }
     expect(parseSavedArea(JSON.stringify({ bbox: [30, -88, 35, -85], place }))).toEqual({
-      bbox: [30, -88, 35, -85],
+      bbox: [-88, 30, -85, 35],
       place,
     })
   })
@@ -31,10 +32,12 @@ describe('parseSavedArea', () => {
 
 describe('overpassMetadata', () => {
   it('saves the area next to the query, as JSON that reads back the same', () => {
-    const area = { bbox: [37.6, -95.5, 37.7, -95.4] as [number, number, number, number] }
+    const area = { bbox: [-95.5, 37.6, -95.4, 37.7] as Bbox2D }
     const metadata = overpassMetadata('nwr[shop]({{bbox}});out;', area)
+    const saved = metadata['maproulette.org/overpass_area'] ?? undefined
     expect(metadata['maproulette.org/overpass_query']).toBe('nwr[shop]({{bbox}});out;')
-    expect(parseSavedArea(metadata['maproulette.org/overpass_area'] ?? undefined)).toEqual(area)
+    expect(JSON.parse(saved ?? '').bbox).toEqual([37.6, -95.5, 37.7, -95.4])
+    expect(parseSavedArea(saved)).toEqual(area)
   })
 
   it('deletes the area of a query with none', () => {

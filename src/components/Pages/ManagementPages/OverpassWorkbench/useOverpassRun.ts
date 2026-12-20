@@ -1,8 +1,9 @@
 import { useMutation } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { runQuery } from '@/api/overpass'
-import { type Bbox, placeholders, prepareQuery, type SearchArea } from '@/lib/overpassQuery'
+import { placeholders, prepareQuery, type SearchArea } from '@/lib/overpassQuery'
 import { buildTasks, type OverpassResponse, type TaskBuild } from '@/lib/overpassTasks'
+import type { Bbox2D } from '@/types/Map'
 
 export interface OverpassRun {
   /** The query as the user wrote it, before placeholders were filled in. */
@@ -12,7 +13,7 @@ export interface OverpassRun {
   response: OverpassResponse
   build: TaskBuild
   /** The map view that was searched, if the query searched the view. */
-  searchedView: Bbox | null
+  searchedView: Bbox2D | null
   durationMs: number
   /** How far the server's data was behind OpenStreetMap, or null if it didn't say. */
   dataAgeMs: number | null

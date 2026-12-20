@@ -1,10 +1,9 @@
 // Helpers for reading and rewriting Overpass QL text. These aren't a parser,
 // just enough lexing (comments and strings) to make simple edits safely.
 
-export type OutputMode = 'geometry' | 'center'
+import type { Bbox2D } from '@/types/Map'
 
-/** A bounding box as [south, west, north, east], the order Overpass uses. */
-export type Bbox = [number, number, number, number]
+export type OutputMode = 'geometry' | 'center'
 
 export class QueryError extends Error {
   readonly kind: 'outputFormat' | 'placeholder'
@@ -69,7 +68,7 @@ const PLACEHOLDER = /\{\{\s*([^}]*?)\s*\}\}/g
 
 /** Where a query searches: a bounding box, plus the OSM area it came from if it's a place. */
 export interface SearchArea {
-  bbox: Bbox
+  bbox: Bbox2D
   place?: { type: 'way' | 'relation'; id: number }
 }
 
@@ -86,7 +85,9 @@ export const placeholders = (query: string): Set<string> =>
 
 export const KNOWN_PLACEHOLDERS = ['area', 'bbox']
 
-const formatBbox = (bbox: Bbox): string => bbox.map((n) => n.toFixed(6)).join(',')
+// Overpass's order. It reads west > east as a box across the antimeridian.
+const formatBbox = ([west, south, east, north]: Bbox2D): string =>
+  [south, west, north, east].map((n) => n.toFixed(6)).join(',')
 
 // The set that holds the place's area, for queries that use {{area}}.
 const AREA_SET = 'mr_area'

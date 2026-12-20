@@ -1,11 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import bbox from '@turf/bbox'
 import { useEffect, useRef, useState } from 'react'
 import { taskOptions } from '@/api/task'
 import { useTaskContext } from '@/components/Pages/TaskEditPage/contexts/TaskContext'
 import { useTaskMapContext } from '@/components/Pages/TaskEditPage/contexts/TaskMapContext'
+import { bboxOf, unwrap } from '@/lib/bbox'
 import { decorateTaskFeatures } from '@/lib/decorateTaskFeatures'
-import type { Bbox2D } from '@/types/Map'
 
 /**
  * Fits the map to the task's (or bundle's) geometry bounds once per task: when
@@ -45,7 +44,9 @@ export const useInitialMapBounds = (mapLoaded: boolean, isLoadingMarkers: boolea
 
     const taskWithGeometries = fullTaskData ?? task
     const geometries = decorateTaskFeatures(taskWithGeometries)
-    map.fitBounds(bbox(geometries) as Bbox2D, {
+    const bounds = bboxOf(geometries)
+    if (!bounds) throw new Error(`Task ${task.id} has no geometry`)
+    map.fitBounds(unwrap(bounds), {
       padding: 400,
       // Only the opening view flies in. Moving to the next task lands on it
       // immediately - an animation there is just a wait before mapping.

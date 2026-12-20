@@ -1,5 +1,4 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import bbox from '@turf/bbox'
 import { useCallback, useRef } from 'react'
 import { toast } from 'sonner'
 import { tasksOptions } from '@/api/task'
@@ -14,6 +13,7 @@ import {
 import { useAuthContext } from '@/contexts/AuthContext'
 import { josmNoResponseMessage } from '@/hooks/useJosmShortCodes'
 import { useIntl } from '@/i18n'
+import { bboxOf, center } from '@/lib/bbox'
 import { buildChangesetComment } from '@/lib/changesetComment'
 import {
   CHANGE_FILE_EDITORS,
@@ -43,13 +43,10 @@ const level0EditorUrl =
  */
 const computeBboxForTasks = (tasks: Task[]): Bbox2D => {
   const features = tasks.flatMap((t) => t.geometries.features)
-  return bbox({ type: 'FeatureCollection', features }) as Bbox2D
+  const box = bboxOf({ type: 'FeatureCollection', features })
+  if (!box) throw new Error(`Task ${tasks[0].id} has no geometry`)
+  return box
 }
-
-const bboxCenter = ([west, south, east, north]: Bbox2D): [number, number] => [
-  (west + east) / 2,
-  (south + north) / 2,
-]
 
 const DEFAULT_EDITOR_ZOOM = 18
 
@@ -80,10 +77,11 @@ export const useEditorLaunch = (task: Task) => {
       try {
         const tasks: Task[] = [task, ...(bundledTasks ?? [])]
         const mapView = taskMapRef.current?.mapLoaded ? taskMapRef.current : null
+        // TODO: JOSM gets left > right for tasks across the antimeridian; check it accepts that
         const taskBounds =
           mapView && tasks.length === 1 ? mapView.mapBounds : computeBboxForTasks(tasks)
         const [lng, lat] =
-          mapView || tasks.length > 1 ? bboxCenter(taskBounds) : task.location.coordinates
+          mapView || tasks.length > 1 ? center(taskBounds) : task.location.coordinates
         const zoom = mapView ? mapView.mapZoom + 1 : DEFAULT_EDITOR_ZOOM
         const mapHash = `map=${zoom.toFixed(2)}/${lat.toFixed(5)}/${lng.toFixed(5)}`
         const imagery = currentEditorImagery()
@@ -121,17 +119,7 @@ export const useEditorLaunch = (task: Task) => {
 
           case EDITOR.josm:
           case EDITOR.josmLayer: {
-            const bounds = taskBounds
-            if (!bounds) {
-              toast.error(
-                t({
-                  id: 'taskEditPage.taskActions.editorButton.noBounds',
-                  defaultMessage: 'Task bounds not available',
-                })
-              )
-              return
-            }
-            const [west, south, east, north] = bounds
+            const [west, south, east, north] = taskBounds
             const selection = formatOsmEntities(tasks, { abbreviated: false })
             const changesInOwnLayer = editorValue === EDITOR.josmLayer
             const dataLayerName = !isChangeFile
