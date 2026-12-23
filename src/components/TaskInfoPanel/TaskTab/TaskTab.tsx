@@ -1,6 +1,6 @@
 import { useChallengeContext } from '@/components/Pages/TaskEditPage/contexts/ChallengeContext'
 import { useOptionalTaskEditMapContext } from '@/components/Pages/TaskEditPage/TaskMap/TaskEditMapContext'
-import { substituteMarkdownTaskProperties } from '@/components/TaskInfoPanel/taskUtils/propertyUtils'
+import { taskSubstitutionProperties } from '@/components/TaskInfoPanel/taskUtils/propertyUtils'
 import type { Task } from '@/types/Task'
 import { EditorChangesPanel } from './EditorChangesPanel'
 import { InstructionPanel } from './InstructionPanel'
@@ -18,14 +18,11 @@ export const TaskTab = ({ task }: TaskTabProps) => {
       <EditorChangesPanel task={task} />
 
       <InstructionPanel
-        taskInstruction={
-          instruction
-            ? substituteMarkdownTaskProperties(instruction, task, {
-                bounds: taskMap?.mapBounds,
-                zoom: taskMap?.mapZoom,
-              })
-            : undefined
-        }
+        taskInstruction={instruction}
+        properties={taskSubstitutionProperties(task, {
+          bounds: taskMap?.mapBounds,
+          zoom: taskMap?.mapZoom,
+        })}
       />
     </div>
   )

@@ -3165,9 +3165,6 @@
   "taskInfoPanel.features.openTask": {
     "string": "Open Task #{id}"
   },
-  "taskInfoPanel.instructions.copy": {
-    "string": "Copy \"{text}\" to the clipboard"
-  },
   "taskInfoPanel.properties.childCount": {
     "string": "{count, plural, one {# geometry} other {# geometries}}"
   },

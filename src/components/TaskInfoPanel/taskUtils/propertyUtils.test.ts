@@ -3,7 +3,6 @@ import type { Task } from '@/types/Task'
 import {
   getMergedFeatureProperties,
   replacePropertyTags,
-  substituteMarkdownTaskProperties,
   substituteTaskProperties,
 } from './propertyUtils.ts'
 
@@ -161,19 +160,5 @@ describe('substituteTaskProperties with workspace properties', () => {
       },
     } as unknown as Task
     expect(substituteTaskProperties('{{a.b}} {{axb}}', weird)).toBe('matched ')
-  })
-})
-
-describe('substituteMarkdownTaskProperties', () => {
-  const task = makeTask([feature({ name: 'Main St & Co' })])
-
-  it('URI-encodes values inside link URLs but not in the link text', () => {
-    expect(
-      substituteMarkdownTaskProperties('[{{name}}](https://example.com/?q={{name}})', task)
-    ).toBe('[Main St & Co](https://example.com/?q=Main%20St%20%26%20Co)')
-  })
-
-  it('leaves values outside links unencoded', () => {
-    expect(substituteMarkdownTaskProperties('Fix {{name}}', task)).toBe('Fix Main St & Co')
   })
 })

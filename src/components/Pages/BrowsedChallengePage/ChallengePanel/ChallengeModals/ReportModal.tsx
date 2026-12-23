@@ -199,7 +199,7 @@ export const ReportModal = () => {
           {showingPreview ? (
             <div className="min-h-32 rounded border-2 border-line-strong bg-inset p-2">
               {reportText.trim() ? (
-                <MarkdownContent autoLink={false}>{reportText}</MarkdownContent>
+                <MarkdownContent>{reportText}</MarkdownContent>
               ) : (
                 <p className="text-fg-muted">
                   {t({ id: 'common.nothingToPreview', defaultMessage: 'Nothing to preview' })}
