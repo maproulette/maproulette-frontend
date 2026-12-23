@@ -122,7 +122,8 @@ export const TaskFilePicker = ({
             ? t(
                 {
                   id: 'challengeTasks.picker.count',
-                  defaultMessage: '{count, plural, one {# feature} other {# features}}, {size}',
+                  defaultMessage:
+                    '{count, plural, one {# feature, {size}} other {# features, {size}}}',
                 },
                 {
                   count: features.length,

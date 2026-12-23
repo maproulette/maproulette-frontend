@@ -475,7 +475,7 @@
     "string": "Choose a different file"
   },
   "challengeTasks.picker.count": {
-    "string": "{count, plural, one {# feature} other {# features}}, {size}"
+    "string": "{count, plural, one {# feature, {size}} other {# features, {size}}}"
   },
   "challengeTasks.picker.drop": {
     "string": "or drop it here"
