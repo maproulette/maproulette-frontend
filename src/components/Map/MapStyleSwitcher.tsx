@@ -135,7 +135,7 @@ export const MapStyleSwitcher = ({ map, mapLoaded, recommended }: MapStyleSwitch
           placeholder={t(
             {
               id: 'map.styleSwitcher.searchPlaceholder',
-              defaultMessage: 'Search {count, plural, one {# layer} other {# layers}}',
+              defaultMessage: '{count, plural, one {Search # layer} other {Search # layers}}',
             },
             { count: pinned.length + ranked.length }
           )}

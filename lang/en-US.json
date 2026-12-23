@@ -1491,7 +1491,7 @@
     "string": "{count, plural, one {# field needs attention} other {# fields need attention}}"
   },
   "manageChallengeNew.challengeForm.fileTaskCount": {
-    "string": "{count, plural, one {# feature} other {# features}} from {name}."
+    "string": "{count, plural, one {# feature from {name}.} other {# features from {name}.}}"
   },
   "manageChallengeNew.challengeForm.fileTasksReadOnly": {
     "string": "The tasks come from a GeoJSON file."
@@ -1509,7 +1509,7 @@
     "string": "Overpass query"
   },
   "manageChallengeNew.challengeForm.overpassTaskCount": {
-    "string": "{count, plural, one {# task} other {# tasks}} from your Overpass query."
+    "string": "{count, plural, one {# task from your Overpass query.} other {# tasks from your Overpass query.}}"
   },
   "manageChallengeNew.challengeForm.projectPicker.clear": {
     "string": "No project"
@@ -1603,7 +1603,7 @@
     "string": "None"
   },
   "manageChallengeNew.imagery.searchPlaceholder": {
-    "string": "Search {count, plural, one {# layer} other {# layers}}"
+    "string": "{count, plural, one {Search # layer} other {Search # layers}}"
   },
   "manageChallengeNew.imagery.sourceLabel": {
     "string": "Imagery source"
@@ -1964,7 +1964,7 @@
     "string": "Search map styles"
   },
   "map.styleSwitcher.searchPlaceholder": {
-    "string": "Search {count, plural, one {# layer} other {# layers}}"
+    "string": "{count, plural, one {Search # layer} other {Search # layers}}"
   },
   "map.styleSwitcher.unusable": {
     "developer_comment": "After the name of a mapper's own layer whose URL MapRoulette can't use",
@@ -2166,25 +2166,25 @@
     "string": "The query didn't produce any tasks."
   },
   "overpassWorkbench.issue.incomplete": {
-    "string": "{count, plural, one {# task has} other {# tasks have}} incomplete geometry. End the query with <code>out geom;</code>."
+    "string": "{count, plural, one {# task has incomplete geometry. End the query with <code>out geom;</code>.} other {# tasks have incomplete geometry. End the query with <code>out geom;</code>.}}"
   },
   "overpassWorkbench.issue.noGeometry": {
-    "string": "Skipped {count, plural, one {# element} other {# elements}} with no location. End the query with <code>out geom;</code>."
+    "string": "{count, plural, one {Skipped # element with no location. End the query with <code>out geom;</code>.} other {Skipped # elements with no location. End the query with <code>out geom;</code>.}}"
   },
   "overpassWorkbench.issue.oldData": {
     "string": "The Overpass server's data is {unit, select, days {{days, plural, one {# day} other {# days}}} other {{hours, plural, one {# hour} other {# hours}}}} behind OpenStreetMap."
   },
   "overpassWorkbench.issue.propertiesTooLarge": {
-    "string": "{count, plural, one {# element has} other {# elements have}} too many tags to make a task."
+    "string": "{count, plural, one {# element has too many tags to make a task.} other {# elements have too many tags to make a task.}}"
   },
   "overpassWorkbench.issue.tooMany": {
     "string": "The query produced {count, number} tasks, but a challenge can have at most {max, number}."
   },
   "overpassWorkbench.issue.untagged": {
-    "string": "{count, plural, one {# task has} other {# tasks have}} no tags."
+    "string": "{count, plural, one {# task has no tags.} other {# tasks have no tags.}}"
   },
   "overpassWorkbench.issue.wayVertices": {
-    "string": "{count, plural, one {# task is a node} other {# tasks are nodes}} in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>."
+    "string": "{count, plural, one {# task is a node in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.} other {# tasks are nodes in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.}}"
   },
   "overpassWorkbench.query.areaHint": {
     "string": "Add <token>{area}</token> to a filter, like <code>nwr[shop]({area})</code>, to only look in the area on the map."

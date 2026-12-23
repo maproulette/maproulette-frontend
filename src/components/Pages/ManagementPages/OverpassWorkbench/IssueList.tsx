@@ -28,7 +28,7 @@ const issueMessage = (issue: TaskIssue, t: T): ReactNode => {
         {
           id: 'overpassWorkbench.issue.propertiesTooLarge',
           defaultMessage:
-            '{count, plural, one {# element has} other {# elements have}} too many tags to make a task.',
+            '{count, plural, one {# element has too many tags to make a task.} other {# elements have too many tags to make a task.}}',
         },
         { count: issue.ids.length }
       )
@@ -37,7 +37,7 @@ const issueMessage = (issue: TaskIssue, t: T): ReactNode => {
         {
           id: 'overpassWorkbench.issue.noGeometry',
           defaultMessage:
-            'Skipped {count, plural, one {# element} other {# elements}} with no location. End the query with <code>out geom;</code>.',
+            '{count, plural, one {Skipped # element with no location. End the query with <code>out geom;</code>.} other {Skipped # elements with no location. End the query with <code>out geom;</code>.}}',
         },
         { count: issue.ids.length, code }
       )
@@ -46,7 +46,7 @@ const issueMessage = (issue: TaskIssue, t: T): ReactNode => {
         {
           id: 'overpassWorkbench.issue.wayVertices',
           defaultMessage:
-            '{count, plural, one {# task is a node} other {# tasks are nodes}} in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.',
+            '{count, plural, one {# task is a node in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.} other {# tasks are nodes in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.}}',
         },
         { count: issue.ids.length, code }
       )
@@ -54,7 +54,8 @@ const issueMessage = (issue: TaskIssue, t: T): ReactNode => {
       return t(
         {
           id: 'overpassWorkbench.issue.untagged',
-          defaultMessage: '{count, plural, one {# task has} other {# tasks have}} no tags.',
+          defaultMessage:
+            '{count, plural, one {# task has no tags.} other {# tasks have no tags.}}',
         },
         { count: issue.ids.length }
       )
@@ -63,7 +64,7 @@ const issueMessage = (issue: TaskIssue, t: T): ReactNode => {
         {
           id: 'overpassWorkbench.issue.incomplete',
           defaultMessage:
-            '{count, plural, one {# task has} other {# tasks have}} incomplete geometry. End the query with <code>out geom;</code>.',
+            '{count, plural, one {# task has incomplete geometry. End the query with <code>out geom;</code>.} other {# tasks have incomplete geometry. End the query with <code>out geom;</code>.}}',
         },
         { count: issue.ids.length, code }
       )

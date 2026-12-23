@@ -123,7 +123,8 @@ const IndexPicker = ({ area }: { area: Bbox2D | null }) => {
                   placeholder={t(
                     {
                       id: 'manageChallengeNew.imagery.searchPlaceholder',
-                      defaultMessage: 'Search {count, plural, one {# layer} other {# layers}}',
+                      defaultMessage:
+                        '{count, plural, one {Search # layer} other {Search # layers}}',
                     },
                     { count: covering.length }
                   )}

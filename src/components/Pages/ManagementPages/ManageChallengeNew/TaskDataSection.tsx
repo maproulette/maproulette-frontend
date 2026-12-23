@@ -30,7 +30,7 @@ export const TaskDataSection = ({ challenge, newTasks }: TaskDataSectionProps) =
                 {
                   id: 'manageChallengeNew.challengeForm.overpassTaskCount',
                   defaultMessage:
-                    '{count, plural, one {# task} other {# tasks}} from your Overpass query.',
+                    '{count, plural, one {# task from your Overpass query.} other {# tasks from your Overpass query.}}',
                 },
                 { count: newTasks.tasks.length }
               )
@@ -38,7 +38,7 @@ export const TaskDataSection = ({ challenge, newTasks }: TaskDataSectionProps) =
                 {
                   id: 'manageChallengeNew.challengeForm.fileTaskCount',
                   defaultMessage:
-                    '{count, plural, one {# feature} other {# features}} from {name}.',
+                    '{count, plural, one {# feature from {name}.} other {# features from {name}.}}',
                 },
                 { count: newTasks.features.length, name: newTasks.file.name }
               )}
