@@ -242,8 +242,14 @@
   "browsedChallengePage.challengeModals.comments.characterCount": {
     "string": "{max, plural, one {{count, number}/# character} other {{count, number}/# characters}}"
   },
+  "browsedChallengePage.challengeModals.comments.deleted": {
+    "string": "Comment deleted"
+  },
   "browsedChallengePage.challengeModals.comments.empty": {
     "string": "Aún no hay comentarios. ¡Sé el primero en comentar! "
+  },
+  "browsedChallengePage.challengeModals.comments.loadFailed": {
+    "string": "Couldn't load the comments."
   },
   "browsedChallengePage.challengeModals.comments.owner": {
     "string": "Propietario "
@@ -257,11 +263,18 @@
   "browsedChallengePage.challengeModals.comments.sending": {
     "string": "Enviando... "
   },
+  "browsedChallengePage.challengeModals.comments.showMore": {
+    "developer_comment": "Loads the next, newer page of comments",
+    "string": "Show more"
+  },
   "browsedChallengePage.challengeModals.comments.showTaskComments": {
     "string": "Mostrar comentarios de tareas "
   },
   "browsedChallengePage.challengeModals.comments.signInRequired": {
     "string": "Inicia sesión para agregar comentarios "
+  },
+  "browsedChallengePage.challengeModals.comments.unknownUser": {
+    "string": "Unknown mapper"
   },
   "browsedChallengePage.challengeModals.commentsModal.title": {
     "string": "Comentarios del desafío "
@@ -332,9 +345,6 @@
   "browsedChallengePage.challengeModals.reportModal.textPlaceholder": {
     "string": "Ingresa texto aquí "
   },
-  "browsedChallengePage.footer.challengePausedMessage": {
-    "string": "Este desafío está actualmente en pausa. No se pueden iniciar nuevas tareas hasta que se reanude. "
-  },
   "browsedChallengePage.footer.failedToLoadTask": {
     "string": "Error al cargar la tarea "
   },
@@ -389,9 +399,6 @@
   "browsedChallengePage.header.signInToSave": {
     "string": "Inicia sesión para guardar desafíos "
   },
-  "browsedChallengePage.header.taxonomy.undiscoverable": {
-    "string": "No visible "
-  },
   "browsedChallengePage.map.tasksAll": {
     "string": "All"
   },
@@ -403,9 +410,6 @@
   },
   "browsedChallengePage.map.tasksShown": {
     "string": "Tasks shown"
-  },
-  "browsedChallengePage.progress.avgTimeSpent": {
-    "string": "Average time spent"
   },
   "browsedChallengePage.progress.completedOf": {
     "string": "{total, plural, one {{completed, number} of # task completed} other {{completed, number} of # tasks completed}}"
@@ -443,14 +447,78 @@
   "challengeCard.progress": {
     "string": "{count, plural, one {<b>{count, number}</b> task · <b>{percent, number, percent}</b> complete} other {<b>{count, number}</b> tasks · <b>{percent, number, percent}</b> complete}}"
   },
-  "challengeForm.errors.projectIdRequired": {
-    "string": "Se requiere un ID de proyecto para crear un desafío "
+  "challengeForm.moveFailed": {
+    "string": "The challenge was created, but it couldn't be added to the project."
+  },
+  "challengeForm.publishFailed": {
+    "string": "The challenge was created, but it couldn't be made public."
+  },
+  "challengeForm.uploadFailed": {
+    "string": "The challenge was created, but its tasks couldn't be uploaded. It stays unlisted until you make it public."
   },
   "challengeProgress.segmentTitle": {
     "string": "{status}: {count, number}"
   },
-  "common.accessDenied": {
-    "string": "Acceso denegado "
+  "challengeTasks.loadError": {
+    "string": "Could not load challenge."
+  },
+  "challengeTasks.openCount": {
+    "string": "{count, plural, one {# open task} other {# open tasks}}"
+  },
+  "challengeTasks.overpassDescription": {
+    "string": "Each element is matched to its task, so tasks keep their statuses. New elements make new tasks, and tasks whose elements are no longer found are closed."
+  },
+  "challengeTasks.picker.choose": {
+    "string": "Choose a GeoJSON file"
+  },
+  "challengeTasks.picker.chooseAnother": {
+    "string": "Choose a different file"
+  },
+  "challengeTasks.picker.count": {
+    "string": "{count, plural, one {# feature, {size}} other {# features, {size}}}"
+  },
+  "challengeTasks.picker.drop": {
+    "string": "or drop it here"
+  },
+  "challengeTasks.picker.reading": {
+    "string": "Reading the file..."
+  },
+  "challengeTasks.priorities.file": {
+    "string": "This challenge's tasks have priorities, but this file doesn't set any. To keep them, give every feature an <code>mr:priority</code> property of <code>high</code>, <code>medium</code> or <code>low</code>."
+  },
+  "challengeTasks.priorities.overpass": {
+    "string": "This challenge's tasks have priorities, but tasks built from an Overpass query don't. Updating will remove all priorities from existing tasks."
+  },
+  "challengeTasks.priorities.title": {
+    "string": "This update will remove task priorities"
+  },
+  "challengeTasks.querySaveError": {
+    "string": "The tasks were uploaded, but the new query couldn't be saved."
+  },
+  "challengeTasks.remote.description": {
+    "string": "This challenge's tasks came from <link>{url}</link>. Download that file, or a newer one, and upload it here."
+  },
+  "challengeTasks.remote.title": {
+    "string": "MapRoulette no longer downloads tasks from a URL"
+  },
+  "challengeTasks.title": {
+    "developer_comment": "Heading of the page where a challenge's tasks are replaced",
+    "string": "Update tasks"
+  },
+  "challengeTasks.uploadDescription": {
+    "string": "Each feature's <code>id</code> is matched to a task. New ids create new tasks, and tasks whose ids are missing are closed. Changed features update their tasks' definitions (but statuses are preserved). The file can be a GeoJSON FeatureCollection, or be a newline-delimited (NDJSON) file with one GeoJSON Feature per line. <docs>About task files</docs>"
+  },
+  "challengeTasks.uploadError.line": {
+    "string": "Line {line}"
+  },
+  "challengeTasks.uploadError.title": {
+    "string": "The tasks couldn't be uploaded"
+  },
+  "challengeTasks.uploadSuccess": {
+    "string": "Tasks uploaded: {created, number} created, {updated, number} updated, {unchanged, number} unchanged, {reopened, number} reopened and {closed, number} closed. {open, plural, one {# task is} other {# tasks are}} open now."
+  },
+  "challengeTasks.uploading": {
+    "string": "Uploading..."
   },
   "common.actions": {
     "string": "Acciones "
@@ -461,6 +529,9 @@
   "common.addChallenge": {
     "string": "Agregar desafío "
   },
+  "common.addTasks": {
+    "string": "Add tasks"
+  },
   "common.all": {
     "string": "Todos ({count}) "
   },
@@ -469,9 +540,6 @@
   },
   "common.answered": {
     "string": "Respondido "
-  },
-  "common.apply": {
-    "string": "Aplicar "
   },
   "common.archiveChallenge": {
     "string": "Archivar desafío "
@@ -484,6 +552,9 @@
   },
   "common.available": {
     "string": "Disponible "
+  },
+  "common.back": {
+    "string": "Back"
   },
   "common.browseChallenge": {
     "string": "Examinar desafío "
@@ -500,32 +571,17 @@
   "common.cantComplete": {
     "string": "No se puede completar "
   },
-  "common.category.buildings": {
-    "string": "Edificios "
+  "common.challengeArchivedDescription": {
+    "string": "This challenge is archived, so its tasks can't be worked on."
   },
-  "common.category.landUse": {
-    "string": "Uso del suelo / Límites administrativos "
-  },
-  "common.category.navigation": {
-    "string": "Carreteras / Peatonales / Ciclovías "
-  },
-  "common.category.pointsOfInterest": {
-    "string": "Puntos / Áreas de interés "
-  },
-  "common.category.transit": {
-    "string": "Transporte público "
-  },
-  "common.category.water": {
-    "string": "Agua "
-  },
-  "common.challengePausedDescription": {
-    "string": "Este desafío está actualmente en pausa. "
+  "common.challengeArchivedTitle": {
+    "string": "Challenge archived"
   },
   "common.challengePausedTitle": {
     "string": "Desafío en pausa "
   },
-  "common.challengeWithChallengeId": {
-    "string": "Desafío #{challengeId} "
+  "common.challengePausedWorkDescription": {
+    "string": "This challenge is paused. Its tasks can't be worked on until it's resumed."
   },
   "common.challenges": {
     "string": "Desafíos "
@@ -533,8 +589,15 @@
   "common.challenges2": {
     "string": "desafíos "
   },
+  "common.changeStatus": {
+    "developer_comment": "Opens a dialog to set a task's status",
+    "string": "Change status"
+  },
   "common.clear": {
     "string": "Borrar "
+  },
+  "common.clearSelection": {
+    "string": "Clear selection"
   },
   "common.cloneChallenge": {
     "string": "Clonar desafío "
@@ -572,9 +635,6 @@
   "common.copyUrl": {
     "string": "Copiar URL "
   },
-  "common.couldNotUpdateVisibility": {
-    "string": "No se pudo actualizar la visibilidad "
-  },
   "common.createChallenge": {
     "string": "Crear desafío "
   },
@@ -605,12 +665,6 @@
   "common.deleteChallenge": {
     "string": "Eliminar desafío "
   },
-  "common.deleteChallenge2": {
-    "string": "¿Eliminar desafío? "
-  },
-  "common.deleteChallengeWarning": {
-    "string": "Esto eliminará este desafío y todas sus tareas. Esta acción no se puede deshacer. "
-  },
   "common.deleteProject": {
     "string": "Eliminar proyecto "
   },
@@ -626,14 +680,8 @@
   "common.difficulty": {
     "string": "Dificultad "
   },
-  "common.disableChallenge": {
-    "string": "Deshabilitar desafío "
-  },
   "common.disabled": {
     "string": "Deshabilitado "
-  },
-  "common.discoverable": {
-    "string": "Visible "
   },
   "common.easy": {
     "string": "Fácil "
@@ -647,17 +695,8 @@
   "common.editProject": {
     "string": "Editar proyecto "
   },
-  "common.editTask": {
-    "string": "Editar tarea "
-  },
   "common.email": {
     "string": "Correo electrónico "
-  },
-  "common.enableChallenge": {
-    "string": "Habilitar desafío "
-  },
-  "common.enabled": {
-    "string": "Habilitado "
   },
   "common.error": {
     "string": "Algo salió mal "
@@ -683,17 +722,11 @@
   "common.geojson": {
     "string": "GeoJSON "
   },
-  "common.geojsonUrl": {
-    "string": "URL de GeoJSON "
-  },
   "common.global": {
     "string": "Global "
   },
   "common.gridView": {
     "string": "Vista de cuadrícula "
-  },
-  "common.hidePanel": {
-    "string": "Ocultar panel "
   },
   "common.id": {
     "string": "ID "
@@ -703,6 +736,9 @@
   },
   "common.instructions": {
     "string": "Instrucciones "
+  },
+  "common.invalidUrl": {
+    "string": "Must be a valid URL"
   },
   "common.invited": {
     "string": "Invitado "
@@ -723,19 +759,13 @@
     "string": "Cargar más "
   },
   "common.loading": {
-    "string": "Cargando… "
+    "string": "Loading..."
   },
   "common.loading2": {
     "string": "Cargando... "
   },
   "common.loadingChallenges": {
     "string": "Cargando desafíos... "
-  },
-  "common.makeDiscoverable": {
-    "string": "Hacer visible "
-  },
-  "common.makeNotDiscoverable": {
-    "string": "Hacer no visible "
   },
   "common.manage": {
     "string": "Administrar "
@@ -761,8 +791,8 @@
   "common.name": {
     "string": "Nombre "
   },
-  "common.newest": {
-    "string": "Más reciente "
+  "common.next": {
+    "string": "Next"
   },
   "common.noChallengesFound": {
     "string": "No se encontraron desafíos "
@@ -791,9 +821,6 @@
   "common.openMenu": {
     "string": "Abrir menú "
   },
-  "common.openTaskById": {
-    "string": "Abrir tarea por ID "
-  },
   "common.overpassQuery": {
     "string": "Consulta Overpass "
   },
@@ -809,26 +836,11 @@
   "common.paused": {
     "string": "En pausa "
   },
-  "common.pinChallenge": {
-    "string": "Fijar desafío "
-  },
-  "common.pinProject": {
-    "string": "Fijar proyecto "
-  },
-  "common.pinned": {
-    "string": "Fijado "
-  },
   "common.pleaseEnterAComment": {
     "string": "Ingresa un comentario "
   },
-  "common.pleaseSelectAProject": {
-    "string": "Selecciona un proyecto "
-  },
   "common.plugins": {
     "string": "Plugins "
-  },
-  "common.popular": {
-    "string": "Popularidad "
   },
   "common.preview": {
     "string": "Vista previa "
@@ -839,9 +851,6 @@
   "common.priority": {
     "string": "Prioridad "
   },
-  "common.project": {
-    "string": "Proyecto "
-  },
   "common.projectWithId": {
     "string": "Proyecto #{id} "
   },
@@ -850,12 +859,6 @@
   },
   "common.projects2": {
     "string": "proyectos "
-  },
-  "common.rebuildTasks": {
-    "string": "Reconstruir tareas "
-  },
-  "common.rebuildTasksFailed": {
-    "string": "Could not rebuild tasks"
   },
   "common.recentActivity": {
     "string": "Actividad reciente "
@@ -884,9 +887,6 @@
   "common.save": {
     "string": "Guardar "
   },
-  "common.saving": {
-    "string": "Guardando… "
-  },
   "common.saving2": {
     "string": "Guardando... "
   },
@@ -894,7 +894,7 @@
     "string": "Desplazarse hacia arriba "
   },
   "common.searchChallenges": {
-    "string": "Buscar desafíos… "
+    "string": "Search challenges..."
   },
   "common.searchChallenges2": {
     "string": "Buscar desafíos... "
@@ -913,9 +913,6 @@
   },
   "common.shareTask": {
     "string": "Compartir tarea "
-  },
-  "common.showPanel": {
-    "string": "Mostrar panel "
   },
   "common.shown": {
     "string": "Mostrado "
@@ -956,9 +953,6 @@
   "common.tasks": {
     "string": "Tareas "
   },
-  "common.tasksRebuilt": {
-    "string": "Tasks rebuilt"
-  },
   "common.tasksRemaining": {
     "string": "Tareas restantes "
   },
@@ -980,9 +974,6 @@
   "common.type": {
     "string": "Tipo "
   },
-  "common.unarchiveChallenge": {
-    "string": "Desarchivar desafío "
-  },
   "common.unarchiveProject": {
     "string": "Desarchivar proyecto "
   },
@@ -992,14 +983,11 @@
   "common.unknown": {
     "string": "Desconocido "
   },
-  "common.unpinChallenge": {
-    "string": "Desanclar desafío "
-  },
-  "common.unpinProject": {
-    "string": "Desanclar proyecto "
-  },
   "common.unread": {
     "string": "No leídas ({count}) "
+  },
+  "common.updateTasks": {
+    "string": "Update tasks"
   },
   "common.users": {
     "string": "Users"
@@ -1016,17 +1004,11 @@
   "common.viewChallenge": {
     "string": "Ver desafío "
   },
-  "common.viewChallenges": {
-    "string": "Ver desafíos "
-  },
   "common.viewOnOsm": {
     "string": "Ver en OSM "
   },
   "common.viewProject": {
     "string": "Ver proyecto "
-  },
-  "common.viewProjects": {
-    "string": "Ver proyectos "
   },
   "common.write": {
     "string": "Escribir "
@@ -1109,6 +1091,25 @@
   "dynamicPluginRoute.loading": {
     "string": "Cargando página del plugin... "
   },
+  "editors.id.label": {
+    "string": "Edit in iD"
+  },
+  "editors.josm.label": {
+    "string": "Edit in JOSM"
+  },
+  "editors.josmFeatures.label": {
+    "developer_comment": "Load only the task features into JOSM, without the surrounding map data",
+    "string": "Edit just features in JOSM"
+  },
+  "editors.josmLayer.label": {
+    "string": "Edit in new JOSM layer"
+  },
+  "editors.level0.label": {
+    "string": "Edit in Level0"
+  },
+  "editors.rapid.label": {
+    "string": "Edit in Rapid"
+  },
   "errorBoundary.actions.goHome": {
     "string": "Ir al inicio "
   },
@@ -1151,14 +1152,12 @@
   "exploreChallenges.challengeList.table.lastUpdated": {
     "string": "Última actualización "
   },
+  "exploreChallenges.challengeList.table.owner": {
+    "developer_comment": "Column of the user who a challenge belongs to",
+    "string": "Owner"
+  },
   "exploreChallenges.challengeList.table.percentMapped": {
     "string": "Porcentaje mapeado "
-  },
-  "exploreChallenges.filterBar.clearFilters": {
-    "string": "Borrar filtros "
-  },
-  "exploreChallenges.filterBar.difficulty.any": {
-    "string": "Cualquiera "
   },
   "exploreChallenges.filterBar.filtersToggle": {
     "string": "{count, plural, =0 {Filters} one {Filters (#)} other {Filters (#)}}"
@@ -1190,26 +1189,31 @@
   "exploreChallenges.filterBar.location.suggestionsAriaLabel": {
     "string": "Location suggestions"
   },
+  "exploreChallenges.filterBar.sortBy.active": {
+    "developer_comment": "Sort order: challenges mappers worked on most recently first",
+    "string": "Recently active"
+  },
+  "exploreChallenges.filterBar.sortBy.difficulty": {
+    "developer_comment": "Sort order: easiest challenges first",
+    "string": "Difficulty"
+  },
   "exploreChallenges.filterBar.sortBy.label": {
     "string": "Ordenar por "
   },
-  "exploreChallenges.filterBar.sortBy.oldest": {
-    "string": "Más antiguo "
+  "exploreChallenges.filterBar.sortBy.name": {
+    "developer_comment": "Sort order: alphabetical by challenge name",
+    "string": "Name"
   },
-  "exploreChallenges.filterBar.sortBy.recommended": {
-    "string": "Recommended"
+  "exploreChallenges.filterBar.sortBy.newest": {
+    "developer_comment": "Sort order: the most recently created challenges first",
+    "string": "Newest"
   },
-  "exploreChallenges.filterBar.title": {
-    "string": "Challenge List Filters"
+  "exploreChallenges.filterBar.sortBy.popular": {
+    "developer_comment": "Sort order: challenges the most mappers have worked on lately first",
+    "string": "Popular"
   },
   "exploreChallenges.filterBar.viewMode.gridMap": {
     "string": "Cuadrícula con vista de mapa "
-  },
-  "exploreChallenges.filterBar.workOn.anything": {
-    "string": "Cualquiera "
-  },
-  "exploreChallenges.filterBar.workOn.label": {
-    "string": "Trabajar en "
   },
   "exploreChallenges.map.locationIndicator.recenter": {
     "string": "Recenter on the outlined area: {name}"
@@ -1232,9 +1236,6 @@
   "keyboardShortcuts.category.taskActions": {
     "string": "Task actions"
   },
-  "keyboardShortcuts.docsLink": {
-    "string": "See the full list of keyboard shortcuts"
-  },
   "keyboardShortcuts.showShortcuts": {
     "string": "Show this list of keyboard shortcuts"
   },
@@ -1243,6 +1244,9 @@
   },
   "keyboardShortcuts.unavailable.alreadyDrawing": {
     "string": "Already drawing"
+  },
+  "keyboardShortcuts.unavailable.archived": {
+    "string": "This challenge is archived"
   },
   "keyboardShortcuts.unavailable.noSelection": {
     "string": "Select more than one task first"
@@ -1259,26 +1263,42 @@
   "keyboardShortcuts.unavailable.statusNotAllowed": {
     "string": "Not available for this task"
   },
-  "manageChallengeDetail.detail.configurePrioritization": {
-    "string": "Configurar priorización "
-  },
-  "manageChallengeDetail.detail.featuredError": {
-    "string": "No se pudo actualizar el estado de destacado "
+  "manageChallengeDetail.detail.challengeId": {
+    "string": "Challenge ID"
   },
   "manageChallengeDetail.detail.managersLabel": {
     "string": "Managers"
   },
-  "manageChallengeDetail.detail.pausedError": {
-    "string": "No se pudo actualizar el estado de pausa "
+  "manageChallengeDetail.detail.staleDescription": {
+    "string": "Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date. Update its tasks, or archive it if it's over."
+  },
+  "manageChallengeDetail.detail.statistics.closed": {
+    "developer_comment": "Tasks the challenge author took out of the queue",
+    "string": "Closed"
   },
   "manageChallengeDetail.detail.statistics.completion": {
     "string": "Finalización "
   },
-  "manageChallengeDetail.detail.statistics.lastModified": {
-    "string": "Última modificación "
+  "manageChallengeDetail.detail.statistics.lastActivity": {
+    "developer_comment": "When a mapper last resolved, skipped or commented on one of its tasks",
+    "string": "Last mapper activity"
+  },
+  "manageChallengeDetail.detail.statistics.never": {
+    "string": "Never"
+  },
+  "manageChallengeDetail.detail.statistics.noActivity": {
+    "string": "None yet"
+  },
+  "manageChallengeDetail.detail.statistics.open": {
+    "developer_comment": "Tasks still waiting for a mapper",
+    "string": "Open"
   },
   "manageChallengeDetail.detail.statistics.taskCountsByStatus": {
     "string": "Recuento de tareas por estado "
+  },
+  "manageChallengeDetail.detail.statistics.tasksUpdated": {
+    "developer_comment": "When the challenge author last uploaded its tasks",
+    "string": "Tasks updated"
   },
   "manageChallengeDetail.detail.viewChallengePage": {
     "string": "View challenge page"
@@ -1291,9 +1311,6 @@
   },
   "manageChallengeDetail.export.description": {
     "string": "Los filtros aplicados actualmente a la tabla de tareas también se aplican a la exportación. "
-  },
-  "manageChallengeDetail.export.docsLink": {
-    "string": "Acerca de las exportaciones de desafíos "
   },
   "manageChallengeDetail.export.failed": {
     "string": "No se pudo exportar este desafío "
@@ -1340,41 +1357,36 @@
   "manageChallengeDetail.recentActivity.loadError": {
     "string": "No se pudo cargar la actividad. "
   },
-  "manageChallengeDetail.statusIndicator.buildingBody": {
-    "string": "Se están generando las tareas. Esta página se actualizará automáticamente para mostrar el progreso. "
+  "manageChallengeDetail.status.archived": {
+    "string": "This challenge is archived. Mappers can't work on it, and it can't be changed."
   },
-  "manageChallengeDetail.statusIndicator.deletingBody": {
-    "string": "Se están eliminando las tareas. Espera un momento... "
+  "manageChallengeDetail.status.cantDelete": {
+    "string": "Mappers have worked on this challenge, so it can't be deleted. Archive it when it's over."
   },
-  "manageChallengeDetail.statusIndicator.deletingTitle": {
-    "string": "Eliminando tareas... "
+  "manageChallengeDetail.status.noTasks": {
+    "string": "This challenge has no tasks. <link>Upload its tasks</link> before making it public."
   },
-  "manageChallengeDetail.statusIndicator.elapsedTimeLabel": {
-    "string": "Tiempo transcurrido: "
+  "manageChallengeDetail.status.pause": {
+    "string": "Pause"
   },
-  "manageChallengeDetail.statusIndicator.failedBody": {
-    "string": "El desafío no pudo construir las tareas. Revisa la configuración del desafío e inténtalo de nuevo. "
+  "manageChallengeDetail.status.public": {
+    "developer_comment": "Visibility of a challenge that is listed in discovery",
+    "string": "Public"
   },
-  "manageChallengeDetail.statusIndicator.failedTitle": {
-    "string": "Error al construir las tareas "
+  "manageChallengeDetail.status.publicDescription": {
+    "string": "Mappers can find it by browsing and searching."
   },
-  "manageChallengeDetail.statusIndicator.partiallyLoadedBody": {
-    "string": "Este desafío está parcialmente cargado. Es posible que algunas tareas aún no estén disponibles. "
+  "manageChallengeDetail.status.resume": {
+    "string": "Resume"
   },
-  "manageChallengeDetail.statusIndicator.partiallyLoadedTitle": {
-    "string": "Desafío parcialmente cargado "
+  "manageChallengeDetail.status.unlistedDescription": {
+    "string": "Not shown when browsing or searching, but anyone with the link can find it."
   },
-  "manageChallengeDetail.statusIndicator.refreshingInLabel": {
-    "string": "Actualizando en: "
+  "manageChallengeDetail.status.visibility": {
+    "string": "Visibility"
   },
-  "manageChallengeDetail.statusIndicator.tasksBuildingTitle": {
-    "string": "Construyendo tareas... "
-  },
-  "manageChallengeDetail.statusIndicator.tasksUpdatingTitle": {
-    "string": "Actualizando tareas... "
-  },
-  "manageChallengeDetail.statusIndicator.updatingBody": {
-    "string": "Se están actualizando los estados de las tareas. Esta página se actualizará automáticamente para mostrar el progreso. "
+  "manageChallengeDetail.tasksExplorer.changeStatusLabel": {
+    "string": "Change status of task {id}"
   },
   "manageChallengeDetail.tasksExplorer.clearAllFiltersTitle": {
     "string": "Clear all filters"
@@ -1392,7 +1404,7 @@
     "string": "Filtros "
   },
   "manageChallengeDetail.tasksExplorer.loadingTasks": {
-    "string": "Cargando tareas… "
+    "string": "Loading tasks..."
   },
   "manageChallengeDetail.tasksExplorer.noTasksMatch": {
     "string": "Ninguna tarea coincide con los filtros actuales. "
@@ -1405,18 +1417,6 @@
   },
   "manageChallengeDetail.tasksExplorer.priorityMedium": {
     "string": "Media"
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterDocsLink": {
-    "string": "Más información "
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterHelp": {
-    "string": "Combina comparaciones de propiedades con AND/OR. Las tareas que cumplan la regla se mostrarán en la tabla y en el mapa. "
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterLabel": {
-    "string": "Filtrar por propiedad "
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterTitle": {
-    "string": "Filtrar tareas por propiedad de la característica "
   },
   "manageChallengeDetail.tasksExplorer.selectAllVisibleLabel": {
     "string": "Seleccionar todas las tareas visibles "
@@ -1436,12 +1436,6 @@
   "manageChallengeEdit.pageTitle": {
     "string": "Editor de desafíos "
   },
-  "manageChallengeNew.challengeForm.additionalKeywordsDescription": {
-    "string": "Opcionalmente, puedes proporcionar palabras clave adicionales que se pueden usar para ayudar a descubrir tu desafío."
-  },
-  "manageChallengeNew.challengeForm.additionalKeywordsLabel": {
-    "string": "Palabras clave de categorización adicionales"
-  },
   "manageChallengeNew.challengeForm.agreementCheckboxLabel": {
     "string": "He leído y comprendo el código de conducta de ediciones automatizadas de OSM"
   },
@@ -1450,42 +1444,6 @@
   },
   "manageChallengeNew.challengeForm.agreementSectionTitle": {
     "string": "Acuerdo del código de conducta de ediciones automatizadas"
-  },
-  "manageChallengeNew.challengeForm.basemapCurrent": {
-    "string": "Keep the current basemap"
-  },
-  "manageChallengeNew.challengeForm.basemapCustom": {
-    "string": "Custom tile layer…"
-  },
-  "manageChallengeNew.challengeForm.basemapDescription": {
-    "string": "Force a base layer for this challenge's maps, overriding the mapper's own choice."
-  },
-  "manageChallengeNew.challengeForm.basemapDocsLink": {
-    "string": "About challenge basemaps"
-  },
-  "manageChallengeNew.challengeForm.basemapLabel": {
-    "string": "Challenge basemap"
-  },
-  "manageChallengeNew.challengeForm.basemapNone": {
-    "string": "Don't override — mappers use their own"
-  },
-  "manageChallengeNew.challengeForm.basemapTitle": {
-    "string": "Mapa base"
-  },
-  "manageChallengeNew.challengeForm.basemapUrlDescription": {
-    "string": "An XYZ tile template. Leave it blank and the challenge falls back to no override."
-  },
-  "manageChallengeNew.challengeForm.basemapUrlLabel": {
-    "string": "Custom basemap URL"
-  },
-  "manageChallengeNew.challengeForm.category.other": {
-    "string": "Otro"
-  },
-  "manageChallengeNew.challengeForm.categoryDescription": {
-    "string": "Seleccionar una categoría apropiada para tu desafío puede ayudar a los usuarios a descubrir desafíos que coincidan con sus intereses. Elige la categoría Otro si ninguna parece apropiada."
-  },
-  "manageChallengeNew.challengeForm.categoryLabel": {
-    "string": "¿Cómo categorizar tu desafío?"
   },
   "manageChallengeNew.challengeForm.changesetSectionDescription": {
     "string": "Pre-filled in the editor when a mapper saves their changes to OpenStreetMap."
@@ -1532,14 +1490,11 @@
   "manageChallengeNew.challengeForm.fieldErrorsTitle": {
     "string": "{count, plural, one {# field needs attention} other {# fields need attention}}"
   },
-  "manageChallengeNew.challengeForm.geoJSONFileDescription": {
-    "string": "Upload a GeoJSON file from your computer. Standard GeoJSON and <docs>line-by-line GeoJSON format</docs> are supported."
+  "manageChallengeNew.challengeForm.fileTaskCount": {
+    "string": "{count, plural, one {# feature from {name}.} other {# features from {name}.}}"
   },
-  "manageChallengeNew.challengeForm.geoJSONFileLabel": {
-    "string": "GeoJSON File"
-  },
-  "manageChallengeNew.challengeForm.geoJSONFileSelected": {
-    "string": "Selected: {name} ({size} KB)"
+  "manageChallengeNew.challengeForm.fileTasksReadOnly": {
+    "string": "The tasks come from a GeoJSON file."
   },
   "manageChallengeNew.challengeForm.instructionsDescription": {
     "string": "Shown to mappers with every task. Instructions support <markdown>Markdown</markdown> and <mustache>mustache tag replacement</mustache> so each task can show details from its own feature properties."
@@ -1547,101 +1502,29 @@
   "manageChallengeNew.challengeForm.instructionsPlaceholder": {
     "string": "Instructions for completing tasks..."
   },
-  "manageChallengeNew.challengeForm.localGeoJSONOptionDescription": {
-    "string": "Upload a GeoJSON file from your computer"
-  },
-  "manageChallengeNew.challengeForm.localGeoJSONOptionTitle": {
-    "string": "Quiero cargar un archivo GeoJSON"
-  },
-  "manageChallengeNew.challengeForm.localGeoJSONReadOnlyBody": {
-    "string": "This challenge was built from an uploaded GeoJSON file, which can't be shown here. To replace it with fresh GeoJSON, use Rebuild Tasks when managing your challenge."
-  },
-  "manageChallengeNew.challengeForm.localGeoJSONReadOnlyLabel": {
-    "string": "Uploaded GeoJSON file"
-  },
   "manageChallengeNew.challengeForm.namePlaceholder": {
     "string": "{user}'s Challenge"
-  },
-  "manageChallengeNew.challengeForm.nameTaken": {
-    "string": "A challenge with this name already exists in this project"
-  },
-  "manageChallengeNew.challengeForm.osmIdPropertyDescription": {
-    "string": "The feature property holding each task's identifier. Leave blank to let MapRoulette detect it."
-  },
-  "manageChallengeNew.challengeForm.osmIdPropertyDocsLink": {
-    "string": "About task identifiers"
-  },
-  "manageChallengeNew.challengeForm.osmIdPropertyLabel": {
-    "string": "Propiedad de ID de OSM/externo"
-  },
-  "manageChallengeNew.challengeForm.overpassOptionDescription": {
-    "string": "Use Overpass QL to automatically generate tasks from OpenStreetMap data"
-  },
-  "manageChallengeNew.challengeForm.overpassOptionTitle": {
-    "string": "Quiero proporcionar una consulta Overpass"
-  },
-  "manageChallengeNew.challengeForm.overpassQLDescription": {
-    "string": "Overpass query language to automatically generate tasks for this challenge. Please see the <docs>docs</docs> for important details and common pitfalls when creating challenges using Overpass queries."
-  },
-  "manageChallengeNew.challengeForm.overpassQLLabel": {
-    "string": "Overpass QL"
-  },
-  "manageChallengeNew.challengeForm.overpassQueryReadOnlyBody": {
-    "string": "Overpass queries cannot be edited here. Use Rebuild Tasks when managing your challenge to re-run the query and refresh your tasks."
   },
   "manageChallengeNew.challengeForm.overpassQueryReadOnlyLabel": {
     "string": "Overpass query"
   },
+  "manageChallengeNew.challengeForm.overpassTaskCount": {
+    "string": "{count, plural, one {# task from your Overpass query.} other {# tasks from your Overpass query.}}"
+  },
+  "manageChallengeNew.challengeForm.projectPicker.clear": {
+    "string": "No project"
+  },
   "manageChallengeNew.challengeForm.projectPicker.description": {
-    "string": "Select the project this challenge belongs to"
+    "string": "Add the challenge to a project if you wish to share control of it with that project's managers."
   },
-  "manageChallengeNew.challengeForm.remoteGeoJSONDescription": {
-    "string": "Provide a URL pointing to a GeoJSON file. The URL should point directly to the raw GeoJSON file, not a page that contains a link to the file."
-  },
-  "manageChallengeNew.challengeForm.remoteGeoJSONDocs": {
-    "string": "<docs>Hosting your GeoJSON in a GitHub gist</docs> is one way to do that."
-  },
-  "manageChallengeNew.challengeForm.remoteGeoJSONOptionDescription": {
-    "string": "Provide a URL pointing to a GeoJSON file"
-  },
-  "manageChallengeNew.challengeForm.remoteGeoJSONOptionTitle": {
-    "string": "Tengo una URL para los datos de GeoJSON"
-  },
-  "manageChallengeNew.challengeForm.remoteGeoJSONReadOnlyBody": {
-    "string": "Remote URLs cannot be edited here. Use Rebuild Tasks when managing your challenge to re-download the GeoJSON and refresh your tasks."
+  "manageChallengeNew.challengeForm.projectPicker.label": {
+    "string": "Project (optional)"
   },
   "manageChallengeNew.challengeForm.saveErrorToast": {
     "string": "Failed to save challenge. Please try again."
   },
-  "manageChallengeNew.challengeForm.taskBundleIdPropertyDescription": {
-    "string": "The feature property to treat as a bundle id. Features sharing a value become a single task with multiple features; features without the property stay as separate tasks. Leave blank for one task per feature."
-  },
-  "manageChallengeNew.challengeForm.taskBundleIdPropertyLabel": {
-    "string": "Task Bundle Id Property"
-  },
-  "manageChallengeNew.challengeForm.taskBundleIdPropertyOverpassWarning": {
-    "string": "Grouping features into one task is not available for Overpass queries. Choose a GeoJSON source to use it."
-  },
-  "manageChallengeNew.challengeForm.taskDataDescription": {
-    "string": "Choose how you want to provide task data for this challenge."
-  },
-  "manageChallengeNew.challengeForm.taskDataReadOnlyDescription": {
-    "string": "The data source is set when the challenge is created. To regenerate tasks from updated data, use Rebuild Tasks when managing the challenge."
-  },
   "manageChallengeNew.challengeForm.taskDataTitle": {
     "string": "Task data"
-  },
-  "manageChallengeNew.challengeForm.taskSettingsDescription": {
-    "string": "How tasks in this challenge are identified and tagged."
-  },
-  "manageChallengeNew.challengeForm.taskSettingsTitle": {
-    "string": "Task settings"
-  },
-  "manageChallengeNew.challengeForm.teamDescription": {
-    "string": "An optional team to own this challenge. Everyone who manages that team can edit it, and the team's image becomes the picture on its card."
-  },
-  "manageChallengeNew.challengeForm.teamNoneAvailable": {
-    "string": "You don't manage any teams yet. Only a team's owners, admins and managers can give it a challenge."
   },
   "manageChallengeNew.challengeForm.updateButton": {
     "string": "Update Challenge"
@@ -1664,155 +1547,162 @@
   "manageChallengeNew.challengeForm.validation.descriptionRequired": {
     "string": "Description is required"
   },
+  "manageChallengeNew.challengeForm.validation.imageryIdRequired": {
+    "string": "Choose a layer"
+  },
+  "manageChallengeNew.challengeForm.validation.imageryNoPlaceholders": {
+    "string": "The URL has no tile or WMS placeholders"
+  },
+  "manageChallengeNew.challengeForm.validation.imageryNotHttps": {
+    "string": "Enter a URL starting with https://, with no spaces"
+  },
+  "manageChallengeNew.challengeForm.validation.imageryUrlRequired": {
+    "string": "Enter the tile URL"
+  },
   "manageChallengeNew.challengeForm.validation.instructionRequired": {
     "string": "Instructions are required"
-  },
-  "manageChallengeNew.challengeForm.validation.localGeoJSONRequired": {
-    "string": "Please upload a GeoJSON file"
   },
   "manageChallengeNew.challengeForm.validation.nameMinLength": {
     "string": "Challenge name must be at least 3 characters"
   },
-  "manageChallengeNew.challengeForm.validation.overpassRequired": {
-    "string": "An Overpass query is required"
+  "manageChallengeNew.details.description": {
+    "string": "Tell mappers what the challenge is about and how to fix each task."
   },
-  "manageChallengeNew.challengeForm.validation.remoteGeoJSONRequired": {
-    "string": "A GeoJSON URL is required"
+  "manageChallengeNew.geojson.description": {
+    "string": "Each feature becomes a task. Give every feature an <code>id</code>, and keep it the same when you update the file, otherwise tasks will lose their statuses. The file can be a GeoJSON FeatureCollection, or be a newline-delimited (NDJSON) file with one GeoJSON Feature per line. <docs>About task files</docs>"
   },
-  "manageChallenges.content.bulkEditingLink": {
-    "string": "Edición masiva de desafíos "
+  "manageChallengeNew.geojson.title": {
+    "string": "Upload a GeoJSON file"
+  },
+  "manageChallengeNew.imagery.catalogFailed": {
+    "string": "Couldn't load the imagery index."
+  },
+  "manageChallengeNew.imagery.custom": {
+    "string": "Use a custom tile URL"
+  },
+  "manageChallengeNew.imagery.description": {
+    "string": "Imagery that is shown by default on the task map and in editors. <docs>About challenge imagery</docs>"
+  },
+  "manageChallengeNew.imagery.index": {
+    "string": "Pick from the imagery index"
+  },
+  "manageChallengeNew.imagery.layerLabel": {
+    "string": "Imagery layer"
+  },
+  "manageChallengeNew.imagery.layerPlaceholder": {
+    "string": "Choose a layer"
+  },
+  "manageChallengeNew.imagery.listLabel": {
+    "string": "Imagery layers"
+  },
+  "manageChallengeNew.imagery.noMatches": {
+    "string": "No layers match."
+  },
+  "manageChallengeNew.imagery.none": {
+    "developer_comment": "Imagery source: no imagery set for the challenge",
+    "string": "None"
+  },
+  "manageChallengeNew.imagery.searchPlaceholder": {
+    "string": "{count, plural, one {Search # layer} other {Search # layers}}"
+  },
+  "manageChallengeNew.imagery.sourceLabel": {
+    "string": "Imagery source"
+  },
+  "manageChallengeNew.imagery.title": {
+    "string": "Imagery"
+  },
+  "manageChallengeNew.imagery.unavailable": {
+    "developer_comment": "After the name of a stored imagery layer that can't be picked now",
+    "string": "unavailable"
+  },
+  "manageChallengeNew.imagery.urlDescription": {
+    "string": "Use '{z}', '{x}' and '{y}' for tiles, or '{bbox}' for WMS."
+  },
+  "manageChallengeNew.imagery.urlLabel": {
+    "string": "Tile URL"
+  },
+  "manageChallengeNew.overpass.description": {
+    "string": "Write a query to find OpenStreetMap elements that need fixing. Each element becomes one MapRoulette task."
+  },
+  "manageChallengeNew.overpass.title": {
+    "string": "Create tasks from an Overpass query"
+  },
+  "manageChallengeNew.previewMap.undrawable": {
+    "string": "Can't preview this imagery"
+  },
+  "manageChallengeNew.source.description": {
+    "string": "Where will the tasks come from?"
+  },
+  "manageChallengeNew.source.geojsonDescription": {
+    "string": "Upload a file you've prepared. Each feature in it becomes a task."
+  },
+  "manageChallengeNew.source.geojsonTitle": {
+    "string": "A GeoJSON file"
+  },
+  "manageChallengeNew.source.guide": {
+    "string": "Is this your first time creating a challenge? The <docs>challenge creation guide</docs> will walk you through the process, and has tips on selecting tasks and writing good instructions."
+  },
+  "manageChallengeNew.source.overpassTitle": {
+    "string": "An Overpass query"
+  },
+  "manageChallengeNew.wizard.step": {
+    "string": "Step {step} of 3"
   },
   "manageChallenges.content.challengeCreationGuideLink": {
-    "string": "Guía de creación de desafíos "
+    "string": "Challenge creation guide"
   },
-  "manageChallenges.content.taskPriorityRulesLink": {
-    "string": "Reglas de prioridad de tareas "
+  "manageChallenges.content.lastActivity": {
+    "developer_comment": "When a mapper last resolved, skipped or commented on one of its tasks",
+    "string": "Last activity {date}"
   },
-  "manageChallengesBulkEdit.confirm.cancel": {
-    "string": "Cancelar edición"
+  "manageChallenges.content.noActivity": {
+    "string": "No activity yet"
   },
-  "manageChallengesBulkEdit.confirm.description": {
-    "string": "{count, plural, one {These values will overwrite the current ones on # challenge.} other {These values will overwrite the current ones on # challenges.}}"
+  "manageChallenges.filters.active": {
+    "developer_comment": "Filter choice: challenges that are not archived",
+    "string": "Active"
   },
-  "manageChallengesBulkEdit.confirm.noRule": {
-    "string": "No rule"
+  "manageChallenges.filters.anyRole": {
+    "developer_comment": "Filter choice: challenges the user has any role on",
+    "string": "Any role"
   },
-  "manageChallengesBulkEdit.confirm.submit": {
-    "string": "Enviar edición masiva"
+  "manageChallenges.filters.anyVisibility": {
+    "developer_comment": "Filter choice: challenges with any visibility",
+    "string": "Any"
   },
-  "manageChallengesBulkEdit.confirm.title": {
-    "string": "Confirm bulk edit"
+  "manageChallenges.filters.archived": {
+    "developer_comment": "Filter choice: challenges that are archived",
+    "string": "Archived"
   },
-  "manageChallengesBulkEdit.context.saveError": {
-    "string": "The challenge could not be saved."
+  "manageChallenges.filters.button": {
+    "string": "Filters"
   },
-  "manageChallengesBulkEdit.context.saveSuccess": {
-    "string": "{count, plural, one {Updated # challenge} other {Updated # challenges}}"
+  "manageChallenges.filters.count": {
+    "string": "{count, number}"
   },
-  "manageChallengesBulkEdit.field.additionalKeywords": {
-    "string": "Additional keywords"
+  "manageChallenges.filters.managed": {
+    "string": "Challenges I manage"
   },
-  "manageChallengesBulkEdit.field.basemap": {
-    "string": "Mapa base"
+  "manageChallenges.filters.public": {
+    "developer_comment": "Filter choice: challenges listed for everyone to find",
+    "string": "Public"
   },
-  "manageChallengesBulkEdit.field.dataOriginDate": {
-    "string": "Data origin date"
+  "manageChallenges.filters.reset": {
+    "string": "Reset filters"
   },
-  "manageChallengesBulkEdit.field.exportableProperties": {
-    "string": "Exportable properties"
+  "manageChallenges.filters.role": {
+    "string": "Your role"
   },
-  "manageChallengesBulkEdit.field.instruction": {
-    "string": "Instrucciones"
+  "manageChallenges.filters.state": {
+    "developer_comment": "Heading for the choice between active and archived challenges",
+    "string": "State"
   },
-  "manageChallengesBulkEdit.field.priorities": {
-    "string": "Prioridades"
+  "manageChallenges.filters.unlisted": {
+    "developer_comment": "Filter choice: challenges reachable only by their link",
+    "string": "Unlisted"
   },
-  "manageChallengesBulkEdit.form.additionalKeywordsDescription": {
-    "string": "Comma-separated. Replaces each challenge's additional keywords; its category is kept."
-  },
-  "manageChallengesBulkEdit.form.backToProject": {
-    "string": "Back to {project}"
-  },
-  "manageChallengesBulkEdit.form.basemapUnchanged": {
-    "string": "Leave each challenge's basemap as it is"
-  },
-  "manageChallengesBulkEdit.form.basemapUrlRequired": {
-    "string": "Enter a tile URL for the custom basemap"
-  },
-  "manageChallengesBulkEdit.form.cancel": {
-    "string": "Cancelar"
-  },
-  "manageChallengesBulkEdit.form.dataOriginDateDescription": {
-    "string": "The date the task data was sourced."
-  },
-  "manageChallengesBulkEdit.form.discoveryTitle": {
-    "string": "Discovery and exports"
-  },
-  "manageChallengesBulkEdit.form.exportablePropertiesDescription": {
-    "string": "Comma-separated task properties to include in CSV and GeoJSON exports."
-  },
-  "manageChallengesBulkEdit.form.failureNoneSaved": {
-    "string": "No challenges were changed."
-  },
-  "manageChallengesBulkEdit.form.failureSaved": {
-    "string": "Saved before the error: {names}. The rest were not changed."
-  },
-  "manageChallengesBulkEdit.form.failureTitle": {
-    "string": "\"{name}\" could not be saved"
-  },
-  "manageChallengesBulkEdit.form.instructionDescription": {
-    "string": "Markdown is supported."
-  },
-  "manageChallengesBulkEdit.form.noChallenges": {
-    "string": "Select at least one challenge to edit"
-  },
-  "manageChallengesBulkEdit.form.noChanges": {
-    "string": "Fill in at least one field to change"
-  },
-  "manageChallengesBulkEdit.form.noneSelected": {
-    "string": "No challenges are selected. Go back to the project and select the challenges to edit."
-  },
-  "manageChallengesBulkEdit.form.removeChallenge": {
-    "string": "Remove {name} from this edit"
-  },
-  "manageChallengesBulkEdit.form.replacePriorities": {
-    "string": "Replace the default priority and all three priority rules. Location bounds are kept."
-  },
-  "manageChallengesBulkEdit.form.review": {
-    "string": "Review changes"
-  },
-  "manageChallengesBulkEdit.form.saving": {
-    "string": "Saving {saved} of {total}"
-  },
-  "manageChallengesBulkEdit.form.selectedTitle": {
-    "string": "{count, plural, one {Editing # challenge} other {Editing # challenges}}"
-  },
-  "manageChallengesBulkEdit.form.warningDescription": {
-    "string": "Any field you fill in replaces that field's current value on every selected challenge, and you can't see here what you are overwriting. Fields you leave blank keep each challenge's own value."
-  },
-  "manageChallengesBulkEdit.form.warningTitle": {
-    "string": "Filled-in fields overwrite each challenge"
-  },
-  "manageChallengesBulkEdit.pageDescription": {
-    "string": "Change several challenges in this project at once"
-  },
-  "manageChallengesBulkEdit.pageTitle": {
-    "string": "Bulk Edit Challenges"
-  },
-  "manageProjectDetail.challengeSelection.clear": {
-    "string": "Borrar selección"
-  },
-  "manageProjectDetail.challengeSelection.editSelected": {
-    "string": "{count, plural, =0 {Edit selected challenges} one {Edit # selected challenge} other {Edit # selected challenges}}"
-  },
-  "manageProjectDetail.challengeSelection.noneSelected": {
-    "string": "Select challenges in the list to edit them together"
-  },
-  "manageProjectDetail.challengeSelection.selectAll": {
-    "string": "Select all challenges"
-  },
-  "manageProjectDetail.challengeSelection.selectChallenge": {
-    "string": "Select {name}"
+  "manageChallenges.filters.visibility": {
+    "string": "Visibility"
   },
   "manageProjectDetail.challengesTable.columnTasksLeft": {
     "string": "Tareas restantes "
@@ -1823,14 +1713,21 @@
   "manageProjectDetail.content.deleteProjectDescription": {
     "string": "Esto eliminará este proyecto y todos sus desafíos y tareas. Esta acción no se puede deshacer. "
   },
-  "manageProjectDetail.content.disableProject": {
-    "string": "Deshabilitar proyecto "
-  },
-  "manageProjectDetail.content.enableProject": {
-    "string": "Habilitar proyecto "
+  "manageProjectDetail.content.hideFromSearch": {
+    "string": "Hide from project search"
   },
   "manageProjectDetail.content.playbookDocsLink": {
     "string": "Abrir documentación de gestión de proyectos "
+  },
+  "manageProjectDetail.content.projectId": {
+    "string": "Project ID"
+  },
+  "manageProjectDetail.content.publicChallenges": {
+    "developer_comment": "How many of the project's challenges are public",
+    "string": "Public"
+  },
+  "manageProjectDetail.content.showInSearch": {
+    "string": "Show in project search"
   },
   "manageProjectDetail.content.viewProjectPage": {
     "string": "Ver página del proyecto "
@@ -1875,7 +1772,10 @@
     "string": "Mi proyecto "
   },
   "manageProjectNew.projectForm.enabledDescription": {
-    "string": "Hacer que este proyecto sea visible y accesible para los usuarios "
+    "string": "Does not affect the visibility of challenges in the project."
+  },
+  "manageProjectNew.projectForm.enabledLabel": {
+    "string": "Show in project search"
   },
   "manageProjectNew.projectForm.featuredDescription": {
     "string": "Destacar este proyecto en la página de inicio "
@@ -1916,77 +1816,8 @@
   "manageProjects.content.deleteProjectDescription": {
     "string": "Esto eliminará el proyecto “{projectName}” y todos sus desafíos y tareas. Esta acción no se puede deshacer. "
   },
-  "manageProjects.content.projectManagement": {
-    "string": "Gestión de proyectos "
-  },
-  "manageTaskEdit.form.geoJSONInvalid": {
-    "string": "GeoJSON must be valid JSON"
-  },
-  "manageTaskEdit.form.geoJSONRequired": {
-    "string": "GeoJSON is required"
-  },
-  "manageTaskEdit.form.geoJsonDescription": {
-    "string": "GeoJSON para esta tarea (punto, línea o polígono). Debe ser un JSON válido. "
-  },
-  "manageTaskEdit.form.instructionsDescription": {
-    "string": "Instrucciones para los usuarios que realizan esta tarea específica "
-  },
-  "manageTaskEdit.form.instructionsPlaceholder": {
-    "string": "Instrucciones para esta tarea (anula las instrucciones del desafío) "
-  },
-  "manageTaskEdit.form.namePlaceholder": {
-    "string": "Nombre de la tarea "
-  },
-  "manageTaskEdit.form.nameTooShort": {
-    "string": "{min, plural, one {Name must be at least # character} other {Name must be at least # characters}}"
-  },
-  "manageTaskEdit.form.statusPlaceholder": {
-    "string": "Seleccionar estado "
-  },
-  "manageTaskEdit.form.updateError": {
-    "string": "Error al guardar la tarea. Inténtalo de nuevo. "
-  },
-  "manageTaskEdit.form.updateSuccess": {
-    "string": "Tarea actualizada correctamente "
-  },
-  "manageTaskEdit.index.accessDeniedDescription": {
-    "string": "Solo los propietarios del desafío y los administradores pueden editar tareas. "
-  },
-  "manageTaskEdit.index.loadErrorDescription": {
-    "string": "This task could not be loaded. It may have been deleted."
-  },
-  "manageTaskEdit.index.loadErrorTitle": {
-    "string": "Task not found"
-  },
-  "manageTaskEdit.index.taskDetailsTitle": {
-    "string": "Detalles de la tarea "
-  },
-  "manageTasksOpen.cardDescription": {
-    "string": "Ingresa un ID de tarea a continuación. Puedes encontrar los ID de tareas cuando trabajas en una (URL o encabezado) o desde tus tareas guardadas/bloqueadas en el panel. "
-  },
-  "manageTasksOpen.description": {
-    "string": "Abre una tarea por su ID para ver sus detalles o editarla (nombre, instrucciones, estado, etc.). "
-  },
-  "manageTasksOpen.findChallenge": {
-    "string": "Or go to <projects>Projects</projects> or <challenges>Challenges</challenges> to find a challenge, then browse it to open a task and get its ID from the URL."
-  },
-  "manageTasksOpen.taskIdLabel": {
-    "string": "ID de tarea "
-  },
-  "manageTasksOpen.taskIdPlaceholder": {
-    "string": "ej. 12345 "
-  },
-  "manageTasksOpen.viewTask": {
-    "string": "Ver tarea "
-  },
-  "managementPages.actionErrors.challengeArchive": {
-    "string": "No se puede actualizar el estado del archivo"
-  },
-  "managementPages.actionErrors.challengeDelete": {
-    "string": "No se puede eliminar el desafío."
-  },
-  "managementPages.actionErrors.challengeSave": {
-    "string": "No se pueden guardar los cambios."
+  "manageProjects.content.guideLink": {
+    "string": "Project management guide"
   },
   "managementPages.actionErrors.projectDelete": {
     "string": "No se puede eliminar el proyecto."
@@ -1994,110 +1825,46 @@
   "managementPages.actionErrors.projectSave": {
     "string": "No se pueden guardar los cambios"
   },
-  "managementPages.bulkActionsToolbar.archive": {
-    "string": "Archivar "
-  },
-  "managementPages.bulkActionsToolbar.archiveError": {
-    "string": "No se pudieron archivar las tareas "
-  },
-  "managementPages.bulkActionsToolbar.archivedToast": {
-    "string": "{count, plural, one {# tarea archivada} many {# tareas archivadas} other {# tareas archivadas}}"
-  },
-  "managementPages.bulkActionsToolbar.changeStatus": {
-    "string": "Cambiar estado "
-  },
-  "managementPages.bulkActionsToolbar.deleteDialog.deleting": {
-    "string": "Eliminando… "
-  },
-  "managementPages.bulkActionsToolbar.deleteDialog.description": {
-    "string": "Esta acción no se puede deshacer. Las tareas y sus comentarios, revisiones y etiquetas se eliminarán de forma permanente. "
-  },
-  "managementPages.bulkActionsToolbar.deleteDialog.title": {
-    "string": "{count, plural, one {¿Eliminar # tarea?} many {¿Eliminar # tareas?} other {¿Eliminar # tareas?}}"
-  },
-  "managementPages.bulkActionsToolbar.deleteError": {
-    "string": "No se pudieron eliminar las tareas "
-  },
-  "managementPages.bulkActionsToolbar.deleteSuccess": {
-    "string": "{count, plural, one {Se eliminó # tarea} many {Se eliminaron # tareas} other {Se eliminaron # tareas}}"
-  },
-  "managementPages.bulkActionsToolbar.deleteWarning": {
-    "string": "{deleted, plural, one {Deleted # task; {denied, number} could not be deleted} other {Deleted # tasks; {denied, number} could not be deleted}}"
-  },
-  "managementPages.bulkActionsToolbar.pickStatus": {
-    "string": "Elige un estado… "
-  },
   "managementPages.bulkActionsToolbar.selectedCount": {
-    "string": "{count} seleccionadas "
+    "developer_comment": "Number of tasks selected in the task table",
+    "string": "{count, number} selected"
   },
-  "managementPages.bulkActionsToolbar.statusDialog.description": {
-    "string": "Actualiza todas las tareas seleccionadas al estado elegido. "
+  "managementPages.challengeState.archive": {
+    "string": "Archive"
   },
-  "managementPages.bulkActionsToolbar.statusDialog.title": {
-    "string": "Cambiar estado de la tarea "
+  "managementPages.challengeState.archiveDescription": {
+    "string": "This makes the challenge read-only. It is permanent and cannot be undone. Are you sure?"
   },
-  "managementPages.bulkActionsToolbar.unarchive": {
-    "string": "Desarchivar "
+  "managementPages.challengeState.archiveError": {
+    "string": "The challenge could not be archived."
   },
-  "managementPages.bulkActionsToolbar.unarchivedToast": {
-    "string": "{count, plural, one {# tarea desarchivada} many {# tareas desarchivadas} other {# tareas desarchivadas}}"
+  "managementPages.challengeState.archiveTitle": {
+    "string": "Archive challenge \"{name}\"?"
   },
-  "managementPages.bulkActionsToolbar.updateError": {
-    "string": "No se pudieron actualizar las tareas "
+  "managementPages.challengeState.deleteDescription": {
+    "string": "This deletes the challenge and all its tasks. It cannot be undone. Are you sure?"
   },
-  "managementPages.bulkActionsToolbar.updatedToast": {
-    "string": "{count, plural, one {# tarea actualizada} many {# tareas actualizadas} other {# tareas actualizadas}}"
+  "managementPages.challengeState.deleteError": {
+    "string": "The challenge could not be deleted."
   },
-  "managementPages.manageInfoPanel.documentation": {
-    "string": "Documentation"
+  "managementPages.challengeState.deleteTitle": {
+    "string": "Delete challenge \"{name}\"?"
   },
-  "managementPages.rebuildTasksDialog.dataOriginDate": {
-    "string": "Fecha de obtención de los datos (opcional) "
+  "managementPages.challengeState.saveError": {
+    "string": "The challenge could not be updated."
   },
-  "managementPages.rebuildTasksDialog.descriptionDefault": {
-    "string": "Reconstruye las tareas del desafío a partir de sus datos de origen. "
+  "managementPages.challengeState.unlisted": {
+    "developer_comment": "A challenge that is not discoverable but still reachable by its URL",
+    "string": "Unlisted"
   },
-  "managementPages.rebuildTasksDialog.introLocal": {
-    "string": "La reconstrucción te permitirá cargar un nuevo archivo local con los últimos datos de GeoJSON y reconstruir las tareas del desafío: "
+  "managementPages.taskStatusDialog.error": {
+    "string": "Some tasks weren't updated"
   },
-  "managementPages.rebuildTasksDialog.introOverpass": {
-    "string": "La reconstrucción volverá a ejecutar la consulta de Overpass y reconstruirá las tareas del desafío con los datos más recientes: "
+  "managementPages.taskStatusDialog.title": {
+    "string": "{count, plural, one {Change task status} other {Change the status of # tasks}}"
   },
-  "managementPages.rebuildTasksDialog.introRemote": {
-    "string": "La reconstrucción volverá a descargar los datos GeoJSON desde la URL remota del desafío y reconstruirá las tareas del desafío con los datos más recientes: "
-  },
-  "managementPages.rebuildTasksDialog.learnMore": {
-    "string": "Más información "
-  },
-  "managementPages.rebuildTasksDialog.listAdded": {
-    "string": "Se agregarán nuevas tareas "
-  },
-  "managementPages.rebuildTasksDialog.listKeepAsIs": {
-    "string": "Si no eliminas primero las tareas incompletas, se dejarán tal como están, lo que podría dejar tareas que ya se resolvieron fuera de MapRoulette "
-  },
-  "managementPages.rebuildTasksDialog.listRemoveIncomplete": {
-    "string": "If you choose to first remove incomplete tasks (below), existing <strong>incomplete</strong> tasks will first be removed"
-  },
-  "managementPages.rebuildTasksDialog.listUpdated": {
-    "string": "Las tareas existentes incluidas en los datos más recientes se actualizarán "
-  },
-  "managementPages.rebuildTasksDialog.newGeoJsonFile": {
-    "string": "Nuevo archivo GeoJSON "
-  },
-  "managementPages.rebuildTasksDialog.proceed": {
-    "string": "Continuar "
-  },
-  "managementPages.rebuildTasksDialog.rebuilding": {
-    "string": "Reconstruyendo… "
-  },
-  "managementPages.rebuildTasksDialog.removeIncomplete": {
-    "string": "Eliminar primero las tareas incompletas "
-  },
-  "managementPages.rebuildTasksDialog.title": {
-    "string": "Reconstruir tareas del desafío "
-  },
-  "managementPages.rebuildTasksDialog.warning": {
-    "string": "Advertencia: la reconstrucción puede provocar la duplicación de tareas si los ID de entidades no están configurados correctamente o si la coincidencia entre datos antiguos y nuevos no es exitosa. Esta operación no se puede deshacer. "
+  "managementPages.taskStatusDialog.updated": {
+    "string": "{count, plural, one {Updated # task} other {Updated # tasks}}"
   },
   "managers.addFailed": {
     "string": "No se pudo agregar a ese administrador "
@@ -2147,6 +1914,9 @@
   "map.controls.zoomOut": {
     "string": "Alejar "
   },
+  "map.featurePopup.noProperties": {
+    "string": "No properties"
+  },
   "map.scaleBar.feet": {
     "string": "{value} ft "
   },
@@ -2171,17 +1941,43 @@
   "map.styleSwitcher.addLayer": {
     "string": "Agregar capa "
   },
+  "map.styleSwitcher.catalogFailed": {
+    "string": "Couldn't load the imagery index."
+  },
+  "map.styleSwitcher.customImagery": {
+    "string": "Custom imagery"
+  },
+  "map.styleSwitcher.listLabel": {
+    "string": "Map styles"
+  },
   "map.styleSwitcher.namePlaceholder": {
     "string": "My imagery"
   },
-  "map.styleSwitcher.typeXyz": {
-    "string": "XYZ tiles"
+  "map.styleSwitcher.noMatches": {
+    "string": "No layers match."
   },
-  "map.styleSwitcher.wmsLayersLabel": {
-    "string": "Capas WMS "
+  "map.styleSwitcher.recommended": {
+    "developer_comment": "After the name of the imagery the challenge's author picked",
+    "string": "recommended"
   },
-  "map.styleSwitcher.wmsUrlLabel": {
-    "string": "Endpoint WMS "
+  "map.styleSwitcher.searchLabel": {
+    "string": "Search map styles"
+  },
+  "map.styleSwitcher.searchPlaceholder": {
+    "string": "{count, plural, one {Search # layer} other {Search # layers}}"
+  },
+  "map.styleSwitcher.unusable": {
+    "developer_comment": "After the name of a mapper's own layer whose URL MapRoulette can't use",
+    "string": "can't be shown"
+  },
+  "map.styleSwitcher.urlDescription": {
+    "string": "Use '{z}', '{x}' and '{y}' for tiles, or '{bbox}' for WMS."
+  },
+  "map.styleSwitcher.urlNoPlaceholders": {
+    "string": "The URL has no tile or WMS placeholders"
+  },
+  "map.styleSwitcher.urlNotHttps": {
+    "string": "Enter a URL starting with https://, with no spaces"
   },
   "map.styleSwitcher.xyzUrlLabel": {
     "string": "URL de mosaicos "
@@ -2309,6 +2105,119 @@
   "notificationsPage.selectedCount": {
     "string": "{count, plural, one {# selected} other {# selected}}"
   },
+  "overpassArea.queryTooLong": {
+    "string": "The Overpass query is too long; shorten it to less than 64 KB."
+  },
+  "overpassWorkbench.area.clearPlace": {
+    "string": "Clear place"
+  },
+  "overpassWorkbench.area.draw": {
+    "string": "Draw box"
+  },
+  "overpassWorkbench.area.drawing": {
+    "string": "Drag on the map"
+  },
+  "overpassWorkbench.area.noPlaces": {
+    "string": "No places with a boundary match that search."
+  },
+  "overpassWorkbench.area.outlineError": {
+    "string": "Failed to load the geometry for the search area"
+  },
+  "overpassWorkbench.area.redraw": {
+    "string": "Redraw box"
+  },
+  "overpassWorkbench.area.removeBox": {
+    "string": "Remove box"
+  },
+  "overpassWorkbench.area.searchAriaLabel": {
+    "string": "Find a place to look in"
+  },
+  "overpassWorkbench.area.searchFailed": {
+    "string": "Couldn't search for places ({error})"
+  },
+  "overpassWorkbench.area.searchPlaceholder": {
+    "string": "Find a place"
+  },
+  "overpassWorkbench.area.tooLarge": {
+    "string": "This area is very large, so the query may time out."
+  },
+  "overpassWorkbench.error.busy": {
+    "string": "The Overpass server is busy. Try again in a minute."
+  },
+  "overpassWorkbench.error.http": {
+    "string": "HTTP error from {url}: {status} {statusText}"
+  },
+  "overpassWorkbench.error.network": {
+    "string": "Couldn't reach the Overpass server at {url}."
+  },
+  "overpassWorkbench.error.outputFormat": {
+    "string": "Remove <code>[out:{format}]</code> from the query. MapRoulette reads results as JSON."
+  },
+  "overpassWorkbench.error.placeholder": {
+    "string": "<code>{placeholder}</code> isn't supported. Use <code>{area}</code> or <code>{bbox}</code>."
+  },
+  "overpassWorkbench.error.rejected": {
+    "string": "Overpass rejected the query:"
+  },
+  "overpassWorkbench.error.runtime": {
+    "string": "The query timed out or ran out of memory. Try a smaller area, or a longer timeout."
+  },
+  "overpassWorkbench.issue.empty": {
+    "string": "The query didn't produce any tasks."
+  },
+  "overpassWorkbench.issue.incomplete": {
+    "string": "{count, plural, one {# task has incomplete geometry. End the query with <code>out geom;</code>.} other {# tasks have incomplete geometry. End the query with <code>out geom;</code>.}}"
+  },
+  "overpassWorkbench.issue.noGeometry": {
+    "string": "{count, plural, one {Skipped # element with no location. End the query with <code>out geom;</code>.} other {Skipped # elements with no location. End the query with <code>out geom;</code>.}}"
+  },
+  "overpassWorkbench.issue.oldData": {
+    "string": "The Overpass server's data is {unit, select, days {{days, plural, one {# day} other {# days}}} other {{hours, plural, one {# hour} other {# hours}}}} behind OpenStreetMap."
+  },
+  "overpassWorkbench.issue.propertiesTooLarge": {
+    "string": "{count, plural, one {# element has too many tags to make a task.} other {# elements have too many tags to make a task.}}"
+  },
+  "overpassWorkbench.issue.tooMany": {
+    "string": "The query produced {count, number} tasks, but a challenge can have at most {max, number}."
+  },
+  "overpassWorkbench.issue.untagged": {
+    "string": "{count, plural, one {# task has no tags.} other {# tasks have no tags.}}"
+  },
+  "overpassWorkbench.issue.wayVertices": {
+    "string": "{count, plural, one {# task is a node in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.} other {# tasks are nodes in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.}}"
+  },
+  "overpassWorkbench.query.areaHint": {
+    "string": "Add <token>{area}</token> to a filter, like <code>nwr[shop]({area})</code>, to only look in the area on the map."
+  },
+  "overpassWorkbench.query.areaKey": {
+    "string": "<token>{name}</token> is {kind, select, view {the map view} box {the box drawn on the map} other {{place}}}"
+  },
+  "overpassWorkbench.query.bboxKey": {
+    "string": "<token>{name}</token> is {kind, select, view {the map view} box {the box drawn on the map} other {the bounding box of {place}}}"
+  },
+  "overpassWorkbench.query.centerLabel": {
+    "string": "Make every task a point"
+  },
+  "overpassWorkbench.query.docs": {
+    "string": "Overpass tips"
+  },
+  "overpassWorkbench.query.label": {
+    "developer_comment": "Label for the box where you type an Overpass query",
+    "string": "Query"
+  },
+  "overpassWorkbench.query.run": {
+    "string": "Run query"
+  },
+  "overpassWorkbench.results.heading": {
+    "developer_comment": "Heading over the map of the tasks an Overpass query would make",
+    "string": "Results"
+  },
+  "overpassWorkbench.running": {
+    "string": "Running query... {seconds, number}s"
+  },
+  "overpassWorkbench.summary": {
+    "string": "<b>{count, plural, one {# task} other {# tasks}}</b> from {elements, plural, one {# element} other {# elements}} in {seconds, number, ::.0}s"
+  },
   "ownerTeam.goToTeams": {
     "string": "Your teams"
   },
@@ -2375,33 +2284,6 @@
   "settings.account.saveSuccess": {
     "string": "User settings updated"
   },
-  "settings.account.title": {
-    "string": "Account"
-  },
-  "settings.general.basemapCustom": {
-    "string": "Custom tile layer…"
-  },
-  "settings.general.basemapDescription": {
-    "string": "Choose the default map background for your tasks."
-  },
-  "settings.general.basemapDocsLink": {
-    "string": "Learn about base layers"
-  },
-  "settings.general.basemapKeepCurrent": {
-    "string": "Keep current basemap"
-  },
-  "settings.general.basemapLabel": {
-    "string": "Mapa base predeterminado"
-  },
-  "settings.general.basemapPlaceholder": {
-    "string": "Select a default basemap"
-  },
-  "settings.general.customBasemapLabel": {
-    "string": "Custom Basemap URL"
-  },
-  "settings.general.customBasemapRequired": {
-    "string": "Enter a tile URL for your custom basemap"
-  },
   "settings.general.editorDescription": {
     "string": "Choose your preferred editor for mapping tasks."
   },
@@ -2413,9 +2295,6 @@
   },
   "settings.general.editorPlaceholder": {
     "string": "Select a default editor"
-  },
-  "settings.general.invalidBasemap": {
-    "string": "Invalid basemap option"
   },
   "settings.general.invalidEditor": {
     "string": "Invalid editor option"
@@ -2431,6 +2310,12 @@
   },
   "settings.general.languagePlaceholder": {
     "string": "Select a default language"
+  },
+  "settings.general.overpassUrlDescription": {
+    "string": "MapRoulette sends your Overpass queries here when you create or update challenges."
+  },
+  "settings.general.overpassUrlLabel": {
+    "string": "Overpass server"
   },
   "settings.general.title": {
     "string": "General"
@@ -2522,6 +2407,118 @@
   "settings.submit.saveChanges": {
     "string": "Guardar cambios"
   },
+  "settings.title": {
+    "string": "Settings"
+  },
+  "settings.tokens.copyNowDescription": {
+    "string": "You won't be able to see it again. Keep it secret; anyone who has it can act as you."
+  },
+  "settings.tokens.copyNowTitle": {
+    "string": "Copy your token now"
+  },
+  "settings.tokens.create": {
+    "string": "New token"
+  },
+  "settings.tokens.createError": {
+    "string": "Failed to create the token"
+  },
+  "settings.tokens.createSubmit": {
+    "string": "Create token"
+  },
+  "settings.tokens.createTitle": {
+    "string": "New access token"
+  },
+  "settings.tokens.createdColumn": {
+    "string": "Created"
+  },
+  "settings.tokens.createdTitle": {
+    "string": "Token created"
+  },
+  "settings.tokens.description": {
+    "string": "Tokens let you use the MapRoulette API from scripts. They only work with <code>/api/v3/</code> endpoints. To use one, send it in an <code>Authorization: Bearer</code> header."
+  },
+  "settings.tokens.done": {
+    "string": "Done"
+  },
+  "settings.tokens.empty": {
+    "string": "No active tokens"
+  },
+  "settings.tokens.expiresColumn": {
+    "string": "Expires"
+  },
+  "settings.tokens.expiresNever": {
+    "developer_comment": "A personal access token has no expiration date",
+    "string": "Never"
+  },
+  "settings.tokens.expiryDays": {
+    "string": "{days, plural, one {# day} other {# days}}"
+  },
+  "settings.tokens.expiryDescription": {
+    "string": "Tokens expire automatically if they have not been used for 90 days."
+  },
+  "settings.tokens.expiryLabel": {
+    "string": "Expiration"
+  },
+  "settings.tokens.expiryNever": {
+    "string": "No expiration"
+  },
+  "settings.tokens.lastUsedColumn": {
+    "string": "Last used"
+  },
+  "settings.tokens.loadError": {
+    "string": "Failed to load your tokens"
+  },
+  "settings.tokens.nameColumn": {
+    "developer_comment": "Column heading for the name of a personal access token",
+    "string": "Name"
+  },
+  "settings.tokens.nameDescription": {
+    "string": "A label to help you remember what the token is used for"
+  },
+  "settings.tokens.nameLabel": {
+    "developer_comment": "Label for the name of a personal access token",
+    "string": "Name"
+  },
+  "settings.tokens.revoke": {
+    "developer_comment": "Button that permanently disables a personal access token",
+    "string": "Revoke"
+  },
+  "settings.tokens.revokeConfirm": {
+    "string": "Revoke token"
+  },
+  "settings.tokens.revokeDescription": {
+    "string": "It will stop working immediately. This cannot be undone."
+  },
+  "settings.tokens.revokeError": {
+    "string": "Failed to revoke the token"
+  },
+  "settings.tokens.revokeTitle": {
+    "string": "Revoke token \"{name}\"?"
+  },
+  "settings.tokens.revoked": {
+    "string": "Token revoked"
+  },
+  "settings.tokens.scope.challengesReadDescription": {
+    "string": "List and read your challenges, and their activity feeds."
+  },
+  "settings.tokens.scope.challengesWriteDescription": {
+    "string": "Create, edit, rebuild, archive, and delete challenges."
+  },
+  "settings.tokens.scopesColumn": {
+    "string": "Scopes"
+  },
+  "settings.tokens.scopesLabel": {
+    "string": "Scopes"
+  },
+  "settings.tokens.tab": {
+    "string": "Access tokens"
+  },
+  "settings.tokens.title": {
+    "string": "Personal access tokens"
+  },
+  "settings.tokens.tokenLabel": {
+    "string": "Access token"
+  },
   "shareLink.popover.hideQr": {
     "string": "Ocultar QR "
   },
@@ -2535,7 +2532,7 @@
     "string": "URL para compartir "
   },
   "shareLink.popover.shareVia": {
-    "string": "Compartir mediante… "
+    "string": "Share via..."
   },
   "shareLink.popover.title": {
     "string": "Comparte este enlace "
@@ -2582,17 +2579,18 @@
   "shared.sectionHeader.createCapitalized": {
     "string": "Crear "
   },
-  "shared.sectionHeader.entityTasks": {
-    "string": "Tareas"
-  },
   "shared.signIn.description": {
     "string": "Debes iniciar sesión para administrar tu cuenta. "
   },
   "shared.signIn.title": {
     "string": "Inicia sesión "
   },
-  "shared.statusBadge.notDiscoverable": {
-    "string": "No visible "
+  "shared.staleBadge.description": {
+    "string": "Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date."
+  },
+  "shared.staleBadge.label": {
+    "developer_comment": "A challenge whose tasks have probably gone out of date",
+    "string": "Stale"
   },
   "statusBreakdownBar.status.alreadyFixed": {
     "string": "Ya estaba corregido"
@@ -2726,12 +2724,6 @@
   "taskEditPage.descriptionPanel.noChallengeDescription": {
     "string": "Este desafío no tiene descripción. "
   },
-  "taskEditPage.descriptionPanel.noProjectDescription": {
-    "string": "Este proyecto no tiene descripción. "
-  },
-  "taskEditPage.descriptionPanel.projectTitle": {
-    "string": "Acerca de este proyecto "
-  },
   "taskEditPage.idEditor.closeEditor": {
     "string": "Cerrar editor "
   },
@@ -2796,7 +2788,7 @@
     "string": "bloqueada {time} "
   },
   "taskEditPage.lockConflictDialog.switching": {
-    "string": "Cambiando… "
+    "string": "Switching..."
   },
   "taskEditPage.lockConflictModal.bundleNote": {
     "string": "{count, plural, one {Esto también liberará # tarea agrupada.} many {Esto también liberará # tareas agrupadas.} other {Esto también liberará # tareas agrupadas.}}"
@@ -2814,7 +2806,7 @@
     "string": "Ya tienes una tarea bloqueada "
   },
   "taskEditPage.lockConflictModal.unlocking": {
-    "string": "Desbloqueando… "
+    "string": "Unlocking..."
   },
   "taskEditPage.lockFailedDialog.genericLockFailure": {
     "string": "No se pudo adquirir el bloqueo de la tarea"
@@ -2924,14 +2916,8 @@
   "taskEditPage.taskActions.editorButton.defaultUpdated": {
     "string": "Editor predeterminado actualizado "
   },
-  "taskEditPage.taskActions.editorButton.editorFallback": {
-    "string": "editor"
-  },
   "taskEditPage.taskActions.editorButton.josmNoResponse": {
     "string": "El control remoto OSM no respondió. ¿Tienes JOSM ejecutándose con el control remoto habilitado?"
-  },
-  "taskEditPage.taskActions.editorButton.noBounds": {
-    "string": "Los límites de la tarea no están disponibles "
   },
   "taskEditPage.taskActions.editorButton.noOsmFeatures": {
     "string": "La tarea no tiene ID de elementos OSM para cargar "
@@ -2949,16 +2935,10 @@
     "string": "Abriendo tarea en {editor} "
   },
   "taskEditPage.taskActions.editorButton.sendingTaskTo": {
-    "string": "Sending task to {editor}…"
+    "string": "Sending task to {editor}..."
   },
   "taskEditPage.taskActions.editorButton.setDefaultEditor": {
     "string": "Establecer editor predeterminado: "
-  },
-  "taskEditPage.taskActions.editorButton.short.id": {
-    "string": "iD "
-  },
-  "taskEditPage.taskActions.editorButton.short.josm": {
-    "string": "JOSM "
   },
   "taskEditPage.taskActions.editorButton.short.josmFeatures": {
     "string": "Elementos de JOSM "
@@ -2966,11 +2946,8 @@
   "taskEditPage.taskActions.editorButton.short.josmLayer": {
     "string": "Capa de JOSM "
   },
-  "taskEditPage.taskActions.editorButton.short.level0": {
-    "string": "Level0 "
-  },
-  "taskEditPage.taskActions.editorButton.short.rapid": {
-    "string": "Rapid "
+  "taskEditPage.taskActions.lockButton.archivedMessage": {
+    "string": "This challenge is archived, so its tasks can't be locked."
   },
   "taskEditPage.taskActions.lockButton.lock": {
     "string": "Bloquear "
@@ -3013,9 +2990,6 @@
   },
   "taskEditPage.taskActions.main.markNotAnIssueTitle": {
     "string": "Mark as Not an Issue"
-  },
-  "taskEditPage.taskActions.main.pausedMessage": {
-    "string": "Este desafío está actualmente en pausa. No se pueden completar tareas hasta que se reanude. "
   },
   "taskEditPage.taskActions.main.submitTask": {
     "string": "Submit Task"
@@ -3068,9 +3042,6 @@
   "taskEditPage.taskInfoHeader.noChallengeDescription": {
     "string": "Este desafío no tiene descripción "
   },
-  "taskEditPage.taskInfoHeader.noProjectDescription": {
-    "string": "Este proyecto no tiene descripción "
-  },
   "taskEditPage.taskInfoHeader.readChallengeDescription": {
     "string": "Asegúrate de haber leído la descripción del desafío, ya que podría tener información importante que no se menciona en las instrucciones de la tarea "
   },
@@ -3079,9 +3050,6 @@
   },
   "taskEditPage.taskInfoHeader.viewChallengeDescription": {
     "string": "Ver descripción del desafío "
-  },
-  "taskEditPage.taskInfoHeader.viewProjectDescription": {
-    "string": "Ver descripción del proyecto "
   },
   "taskEditPage.taskMap.editInId": {
     "string": "Editar en iD (integrado) "
@@ -3362,138 +3330,6 @@
   "taskMap.shortcuts.toggleMarkers": {
     "string": "Alternar visibilidad de todos los marcadores "
   },
-  "taskPrioritizationPage.boundsDrawControl.clearAll": {
-    "string": "Borrar todo "
-  },
-  "taskPrioritizationPage.boundsDrawControl.clearAllTitle": {
-    "string": "Quitar todas las formas de este nivel "
-  },
-  "taskPrioritizationPage.boundsDrawControl.deleteSelected": {
-    "string": "Eliminar seleccionada "
-  },
-  "taskPrioritizationPage.boundsDrawControl.deleteSelectedTitle": {
-    "string": "Eliminar la forma seleccionada actualmente "
-  },
-  "taskPrioritizationPage.boundsDrawControl.drawPolygonAriaLabel": {
-    "string": "Dibujar polígono para prioridad {tier} "
-  },
-  "taskPrioritizationPage.boundsDrawControl.drawRectangleAriaLabel": {
-    "string": "Dibujar rectángulo para prioridad {tier} "
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpIdle": {
-    "string": "Desplázate y acerca el mapa. Elige una herramienta para dibujar o editar los límites de este nivel. "
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpPolygon": {
-    "string": "Haz clic para colocar cada vértice; haz doble clic o presiona Enter para terminar. Usa esto para cualquier área no rectangular. "
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpRectangle": {
-    "string": "Haz clic y arrastra para dibujar un rectángulo alineado a los ejes. "
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpSelect": {
-    "string": "Haz clic en una forma para seleccionarla; luego arrastra un vértice para remodelar, un punto medio para insertar un nuevo vértice, o toda la forma para moverla. Haz clic derecho en un vértice para eliminarlo. "
-  },
-  "taskPrioritizationPage.boundsDrawControl.pan": {
-    "string": "Desplazar "
-  },
-  "taskPrioritizationPage.boundsDrawControl.panAriaLabel": {
-    "string": "Modo de desplazamiento (sin herramienta activa) "
-  },
-  "taskPrioritizationPage.boundsDrawControl.panTitle": {
-    "string": "Desplazar el mapa sin ninguna herramienta de dibujo activa "
-  },
-  "taskPrioritizationPage.boundsDrawControl.polygon": {
-    "string": "Polígono "
-  },
-  "taskPrioritizationPage.boundsDrawControl.rectangle": {
-    "string": "Rectángulo "
-  },
-  "taskPrioritizationPage.boundsDrawControl.select": {
-    "string": "Seleccionar "
-  },
-  "taskPrioritizationPage.boundsDrawControl.selectAriaLabel": {
-    "string": "Seleccionar y editar una forma existente "
-  },
-  "taskPrioritizationPage.content.discard": {
-    "string": "Descartar "
-  },
-  "taskPrioritizationPage.content.docsLink": {
-    "string": "Cómo funcionan las reglas de prioridad "
-  },
-  "taskPrioritizationPage.content.rulesHint": {
-    "string": "{name} — rules run top-down; the first tier to match wins."
-  },
-  "taskPrioritizationPage.content.saveError": {
-    "string": "No se pudieron guardar las prioridades "
-  },
-  "taskPrioritizationPage.content.saveSuccess": {
-    "string": "Prioridades guardadas "
-  },
-  "taskPrioritizationPage.defaultPrioritySelect.label": {
-    "string": "Prioridad predeterminada "
-  },
-  "taskPrioritizationPage.index.loadError": {
-    "string": "No se pudo cargar el desafío. "
-  },
-  "taskPrioritizationPage.previewMap.updatingPreview": {
-    "string": "Actualizando vista previa… "
-  },
-  "taskPrioritizationPage.tierWarningBadges.matchesAll": {
-    "string": "Coincide con todo "
-  },
-  "taskPrioritizationPage.tierWarningBadges.noMatches": {
-    "string": "Sin coincidencias "
-  },
-  "taskPrioritizationPage.warnings.allMatch": {
-    "string": "Every task matches — lower tiers become unreachable."
-  },
-  "taskPrioritizationPage.warnings.deadRule": {
-    "string": "No tasks match these rules — the tier is unreachable."
-  },
-  "taskPrioritizationPage.warnings.noRules": {
-    "string": "No rules configured — every task will use the default priority."
-  },
-  "taskPropertyQueryBuilder.ruleGroup.addGroup": {
-    "string": "Grupo "
-  },
-  "taskPropertyQueryBuilder.ruleGroup.addRule": {
-    "string": "Regla "
-  },
-  "taskPropertyQueryBuilder.ruleGroup.and": {
-    "string": "AND "
-  },
-  "taskPropertyQueryBuilder.ruleGroup.or": {
-    "string": "OR "
-  },
-  "taskPropertyQueryBuilder.ruleGroup.removeGroup": {
-    "string": "Quitar grupo "
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.commaSeparate": {
-    "string": "Valores separados por comas "
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.propertyPlaceholder": {
-    "string": "propiedad "
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.removeRule": {
-    "string": "Quitar regla "
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeDouble": {
-    "string": "double"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeInteger": {
-    "string": "integer"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeLong": {
-    "string": "long"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeNumber": {
-    "string": "número "
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeString": {
-    "string": "texto "
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.valuePlaceholder": {
-    "string": "valor "
-  },
   "teamImages.currentHeading": {
     "string": "In use"
   },
@@ -3679,9 +3515,6 @@
   },
   "teams.form.detailsSectionTitle": {
     "string": "Detalles del equipo "
-  },
-  "teams.form.invalidUrl": {
-    "string": "Must be a valid URL"
   },
   "teams.form.nameDescription": {
     "string": "El nombre único del equipo "
