@@ -9,8 +9,10 @@ export const Challenges = () => {
     <ExploreChallengesSearchContextProvider>
       <ChallengeResultsContextProvider>
         <DrawerPortalProvider>
-          <div className="flex h-full flex-col gap-4 px-4">
-            <FilterBar />
+          <div className="flex h-full flex-col gap-4">
+            <div className="px-4">
+              <FilterBar />
+            </div>
             <ExploreChallengesResults />
           </div>
         </DrawerPortalProvider>

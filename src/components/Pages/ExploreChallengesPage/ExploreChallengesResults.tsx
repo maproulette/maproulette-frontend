@@ -4,6 +4,7 @@ import { DrawerPortalTarget } from '@/components/TaskInfoPanel/DrawerPortalConte
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/Resizable'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/Tabs'
 import { useIntl } from '@/i18n'
+import { cn } from '@/lib/utils'
 import { ChallengeList } from './ChallengeList'
 import { useExploreChallengesSearchContext } from './contexts/ExploreChallengesSearchContext'
 import { ExploreChallengesMap } from './ExploreChallengesMap'
@@ -38,13 +39,13 @@ export const ExploreChallengesResults = () => {
               </TabsList>
             </div>
           </Tabs>
-          <div className="relative h-full">
+          <div className={cn('relative h-full', mobileTab === 'list' ? 'pl-4' : 'px-4')}>
             {mobileTab === 'list' ? <ChallengeList /> : <ExploreChallengesMap />}
           </div>
         </div>
 
         {/* Desktop: resizable panels */}
-        <div className="hidden min-h-0 flex-1 md:block">
+        <div className="hidden min-h-0 flex-1 px-4 md:block">
           <ResizablePanelGroup direction="horizontal" className="h-full">
             <ResizablePanel defaultSize={30} minSize={20} maxSize={55}>
               <div className="relative h-full overflow-hidden">
@@ -65,7 +66,7 @@ export const ExploreChallengesResults = () => {
   }
 
   return (
-    <div className="relative min-h-0 flex-1">
+    <div className="relative min-h-0 flex-1 pl-4">
       <ChallengeList />
     </div>
   )
