@@ -242,8 +242,14 @@
   "browsedChallengePage.challengeModals.comments.characterCount": {
     "string": "{max, plural, one {{count, number}/# teken} other {{count, number}/# tekens}}"
   },
+  "browsedChallengePage.challengeModals.comments.deleted": {
+    "string": "Comment deleted"
+  },
   "browsedChallengePage.challengeModals.comments.empty": {
     "string": "Nog geen opmerkingen. Maak de eerste opmerking!"
+  },
+  "browsedChallengePage.challengeModals.comments.loadFailed": {
+    "string": "Couldn't load the comments."
   },
   "browsedChallengePage.challengeModals.comments.owner": {
     "string": "Eigenaar"
@@ -257,11 +263,18 @@
   "browsedChallengePage.challengeModals.comments.sending": {
     "string": "Verzenden…"
   },
+  "browsedChallengePage.challengeModals.comments.showMore": {
+    "developer_comment": "Loads the next, newer page of comments",
+    "string": "Show more"
+  },
   "browsedChallengePage.challengeModals.comments.showTaskComments": {
     "string": "Opmerkingen taak weergeven"
   },
   "browsedChallengePage.challengeModals.comments.signInRequired": {
     "string": "Aanmelden om opmerkingen te kunnen toevoegen"
+  },
+  "browsedChallengePage.challengeModals.comments.unknownUser": {
+    "string": "Unknown mapper"
   },
   "browsedChallengePage.challengeModals.commentsModal.title": {
     "string": "Opmerkingen uitdaging"
@@ -332,9 +345,6 @@
   "browsedChallengePage.challengeModals.reportModal.textPlaceholder": {
     "string": "Voer hier tekst in"
   },
-  "browsedChallengePage.footer.challengePausedMessage": {
-    "string": "Deze uitdaging is momenteel gepauzeerd. Nieuwe taken kunnen niet worden gestart totdat die weer wordt voortgezet."
-  },
   "browsedChallengePage.footer.failedToLoadTask": {
     "string": "Laden van taak mislukt"
   },
@@ -389,9 +399,6 @@
   "browsedChallengePage.header.signInToSave": {
     "string": "Aanmelden om uitdagingen te kunnen opslaan"
   },
-  "browsedChallengePage.header.taxonomy.undiscoverable": {
-    "string": "Niet zichtbaar"
-  },
   "browsedChallengePage.map.tasksAll": {
     "string": "All"
   },
@@ -403,9 +410,6 @@
   },
   "browsedChallengePage.map.tasksShown": {
     "string": "Tasks shown"
-  },
-  "browsedChallengePage.progress.avgTimeSpent": {
-    "string": "Average time spent"
   },
   "browsedChallengePage.progress.completedOf": {
     "string": "{total, plural, one {{completed, number} of # task completed} other {{completed, number} of # tasks completed}}"
@@ -443,14 +447,78 @@
   "challengeCard.progress": {
     "string": "{count, plural, one {<b>{count, number}</b> taak · <b>{percent, number, percent}</b> voltooid} other {<b>{count, number}</b> taken · <b>{percent, number, percent}</b> voltooid}}"
   },
-  "challengeForm.errors.projectIdRequired": {
-    "string": "Project-ID is vereist om een uitdaging te kunnen maken"
+  "challengeForm.moveFailed": {
+    "string": "The challenge was created, but it couldn't be added to the project."
+  },
+  "challengeForm.publishFailed": {
+    "string": "The challenge was created, but it couldn't be made public."
+  },
+  "challengeForm.uploadFailed": {
+    "string": "The challenge was created, but its tasks couldn't be uploaded. It stays unlisted until you make it public."
   },
   "challengeProgress.segmentTitle": {
     "string": "{status}: {count, number}"
   },
-  "common.accessDenied": {
-    "string": "Toegang geweigerd"
+  "challengeTasks.loadError": {
+    "string": "Could not load challenge."
+  },
+  "challengeTasks.openCount": {
+    "string": "{count, plural, one {# open task} other {# open tasks}}"
+  },
+  "challengeTasks.overpassDescription": {
+    "string": "Each element is matched to its task, so tasks keep their statuses. New elements make new tasks, and tasks whose elements are no longer found are closed."
+  },
+  "challengeTasks.picker.choose": {
+    "string": "Choose a GeoJSON file"
+  },
+  "challengeTasks.picker.chooseAnother": {
+    "string": "Choose a different file"
+  },
+  "challengeTasks.picker.count": {
+    "string": "{count, plural, one {# feature, {size}} other {# features, {size}}}"
+  },
+  "challengeTasks.picker.drop": {
+    "string": "or drop it here"
+  },
+  "challengeTasks.picker.reading": {
+    "string": "Reading the file..."
+  },
+  "challengeTasks.priorities.file": {
+    "string": "This challenge's tasks have priorities, but this file doesn't set any. To keep them, give every feature an <code>mr:priority</code> property of <code>high</code>, <code>medium</code> or <code>low</code>."
+  },
+  "challengeTasks.priorities.overpass": {
+    "string": "This challenge's tasks have priorities, but tasks built from an Overpass query don't. Updating will remove all priorities from existing tasks."
+  },
+  "challengeTasks.priorities.title": {
+    "string": "This update will remove task priorities"
+  },
+  "challengeTasks.querySaveError": {
+    "string": "The tasks were uploaded, but the new query couldn't be saved."
+  },
+  "challengeTasks.remote.description": {
+    "string": "This challenge's tasks came from <link>{url}</link>. Download that file, or a newer one, and upload it here."
+  },
+  "challengeTasks.remote.title": {
+    "string": "MapRoulette no longer downloads tasks from a URL"
+  },
+  "challengeTasks.title": {
+    "developer_comment": "Heading of the page where a challenge's tasks are replaced",
+    "string": "Update tasks"
+  },
+  "challengeTasks.uploadDescription": {
+    "string": "Each feature's <code>id</code> is matched to a task. New ids create new tasks, and tasks whose ids are missing are closed. Changed features update their tasks' definitions (but statuses are preserved). The file can be a GeoJSON FeatureCollection, or be a newline-delimited (NDJSON) file with one GeoJSON Feature per line. <docs>About task files</docs>"
+  },
+  "challengeTasks.uploadError.line": {
+    "string": "Line {line}"
+  },
+  "challengeTasks.uploadError.title": {
+    "string": "The tasks couldn't be uploaded"
+  },
+  "challengeTasks.uploadSuccess": {
+    "string": "Tasks uploaded: {created, number} created, {updated, number} updated, {unchanged, number} unchanged, {reopened, number} reopened and {closed, number} closed. {open, plural, one {# task is} other {# tasks are}} open now."
+  },
+  "challengeTasks.uploading": {
+    "string": "Uploading..."
   },
   "common.actions": {
     "string": "Acties"
@@ -461,6 +529,9 @@
   "common.addChallenge": {
     "string": "Uitdaging toevoegen"
   },
+  "common.addTasks": {
+    "string": "Add tasks"
+  },
   "common.all": {
     "string": "Alle ({count})"
   },
@@ -469,9 +540,6 @@
   },
   "common.answered": {
     "string": "Beantwoord"
-  },
-  "common.apply": {
-    "string": "Toepassen"
   },
   "common.archiveChallenge": {
     "string": "Uitdaging archiveren"
@@ -484,6 +552,9 @@
   },
   "common.available": {
     "string": "Beschikbaar"
+  },
+  "common.back": {
+    "string": "Back"
   },
   "common.browseChallenge": {
     "string": "Door de uitdaging bladeren"
@@ -500,32 +571,17 @@
   "common.cantComplete": {
     "string": "Kan niet voltooien"
   },
-  "common.category.buildings": {
-    "string": "Gebouwen"
+  "common.challengeArchivedDescription": {
+    "string": "This challenge is archived, so its tasks can't be worked on."
   },
-  "common.category.landUse": {
-    "string": "Landgebruik / Administratieve grenzen"
-  },
-  "common.category.navigation": {
-    "string": "Wegen / Wandelpaden / Fietspaden"
-  },
-  "common.category.pointsOfInterest": {
-    "string": "Interessante punten en gebieden"
-  },
-  "common.category.transit": {
-    "string": "Openbaar vervoer"
-  },
-  "common.category.water": {
-    "string": "Water"
-  },
-  "common.challengePausedDescription": {
-    "string": "Deze uitdaging is momenteel gepauzeerd"
+  "common.challengeArchivedTitle": {
+    "string": "Challenge archived"
   },
   "common.challengePausedTitle": {
     "string": "Uitdaging gepauzeerd"
   },
-  "common.challengeWithChallengeId": {
-    "string": "Uitdaging #{challengeId}"
+  "common.challengePausedWorkDescription": {
+    "string": "This challenge is paused. Its tasks can't be worked on until it's resumed."
   },
   "common.challenges": {
     "string": "Uitdagingen"
@@ -533,8 +589,15 @@
   "common.challenges2": {
     "string": "uitdagingen"
   },
+  "common.changeStatus": {
+    "developer_comment": "Opens a dialog to set a task's status",
+    "string": "Change status"
+  },
   "common.clear": {
     "string": "Leegmaken"
+  },
+  "common.clearSelection": {
+    "string": "Clear selection"
   },
   "common.cloneChallenge": {
     "string": "Uitdaging klonen"
@@ -572,9 +635,6 @@
   "common.copyUrl": {
     "string": "URL kopiëren"
   },
-  "common.couldNotUpdateVisibility": {
-    "string": "Kon zichtbaarheid niet bijwerken"
-  },
   "common.createChallenge": {
     "string": "Uitdaging maken"
   },
@@ -605,12 +665,6 @@
   "common.deleteChallenge": {
     "string": "Uitdaging verwijderen"
   },
-  "common.deleteChallenge2": {
-    "string": "Uitdaging verwijderen?"
-  },
-  "common.deleteChallengeWarning": {
-    "string": "Dit zal deze uitdaging en al zijn taken verwijderen. Deze actie kan niet ongedaan gemaakt worden."
-  },
   "common.deleteProject": {
     "string": "Project verwijderen"
   },
@@ -626,14 +680,8 @@
   "common.difficulty": {
     "string": "Moeilijkheid"
   },
-  "common.disableChallenge": {
-    "string": "Uitdaging uitschakelen"
-  },
   "common.disabled": {
     "string": "Uitgeschakeld"
-  },
-  "common.discoverable": {
-    "string": "Zichtbaar"
   },
   "common.easy": {
     "string": "Gemakkelijk"
@@ -647,17 +695,8 @@
   "common.editProject": {
     "string": "Project bewerken"
   },
-  "common.editTask": {
-    "string": "Taak bewerken"
-  },
   "common.email": {
     "string": "E-mail"
-  },
-  "common.enableChallenge": {
-    "string": "Uitdaging uitschakelen"
-  },
-  "common.enabled": {
-    "string": "Ingeschakeld"
   },
   "common.error": {
     "string": "Er ging iets mis"
@@ -683,17 +722,11 @@
   "common.geojson": {
     "string": "GeoJSON"
   },
-  "common.geojsonUrl": {
-    "string": "URL GeoJSON"
-  },
   "common.global": {
     "string": "Globaal"
   },
   "common.gridView": {
     "string": "Rasterweergave"
-  },
-  "common.hidePanel": {
-    "string": "Paneel verbergen"
   },
   "common.id": {
     "string": "ID"
@@ -703,6 +736,9 @@
   },
   "common.instructions": {
     "string": "Instructies"
+  },
+  "common.invalidUrl": {
+    "string": "Must be a valid URL"
   },
   "common.invited": {
     "string": "Uitgenodigd"
@@ -723,19 +759,13 @@
     "string": "Meer laden"
   },
   "common.loading": {
-    "string": "Laden…"
+    "string": "Loading..."
   },
   "common.loading2": {
     "string": "Laden…"
   },
   "common.loadingChallenges": {
     "string": "Uitdagingen laden…"
-  },
-  "common.makeDiscoverable": {
-    "string": "Zichtbaar maken"
-  },
-  "common.makeNotDiscoverable": {
-    "string": "Onzichtbaar maken"
   },
   "common.manage": {
     "string": "Beheren"
@@ -761,8 +791,8 @@
   "common.name": {
     "string": "Naam"
   },
-  "common.newest": {
-    "string": "Nieuwste"
+  "common.next": {
+    "string": "Next"
   },
   "common.noChallengesFound": {
     "string": "Geen uitdagingen gevonden"
@@ -791,9 +821,6 @@
   "common.openMenu": {
     "string": "Menu Openen"
   },
-  "common.openTaskById": {
-    "string": "Taak op ID openen"
-  },
   "common.overpassQuery": {
     "string": "Overpass-query"
   },
@@ -809,26 +836,11 @@
   "common.paused": {
     "string": "Gepauzeerd"
   },
-  "common.pinChallenge": {
-    "string": "Uitdaging vastzetten"
-  },
-  "common.pinProject": {
-    "string": "Project vastzetten"
-  },
-  "common.pinned": {
-    "string": "Vastgezet"
-  },
   "common.pleaseEnterAComment": {
     "string": "Voer een opmerking in"
   },
-  "common.pleaseSelectAProject": {
-    "string": "Selecteer een project"
-  },
   "common.plugins": {
     "string": "Plug-ins"
-  },
-  "common.popular": {
-    "string": "Populair"
   },
   "common.preview": {
     "string": "Voorbeeld"
@@ -839,9 +851,6 @@
   "common.priority": {
     "string": "Prioriteit"
   },
-  "common.project": {
-    "string": "Project"
-  },
   "common.projectWithId": {
     "string": "Project #{id}"
   },
@@ -850,12 +859,6 @@
   },
   "common.projects2": {
     "string": "projecten"
-  },
-  "common.rebuildTasks": {
-    "string": "Taken opnieuw samenstellen"
-  },
-  "common.rebuildTasksFailed": {
-    "string": "Kon taken niet opnieuw bouwen."
   },
   "common.recentActivity": {
     "string": "Recente activiteit"
@@ -884,9 +887,6 @@
   "common.save": {
     "string": "Opslaan"
   },
-  "common.saving": {
-    "string": "Opslaan…"
-  },
   "common.saving2": {
     "string": "Opslaan…"
   },
@@ -894,7 +894,7 @@
     "string": "Scroll naar bovenaan"
   },
   "common.searchChallenges": {
-    "string": "Uitdagingen zoeken…"
+    "string": "Search challenges..."
   },
   "common.searchChallenges2": {
     "string": "Uitdagingen zoeken…"
@@ -913,9 +913,6 @@
   },
   "common.shareTask": {
     "string": "Taak delen "
-  },
-  "common.showPanel": {
-    "string": "Paneel weergeven"
   },
   "common.shown": {
     "string": "Weergegeven"
@@ -956,9 +953,6 @@
   "common.tasks": {
     "string": "Taken"
   },
-  "common.tasksRebuilt": {
-    "string": "Taken opnieuw bouwen"
-  },
   "common.tasksRemaining": {
     "string": "Resterende taken"
   },
@@ -980,9 +974,6 @@
   "common.type": {
     "string": "Type"
   },
-  "common.unarchiveChallenge": {
-    "string": "Uitdaging uit archief halen"
-  },
   "common.unarchiveProject": {
     "string": "Project uit archief halen"
   },
@@ -992,14 +983,11 @@
   "common.unknown": {
     "string": "Onbekend"
   },
-  "common.unpinChallenge": {
-    "string": "Uitdaging losmaken"
-  },
-  "common.unpinProject": {
-    "string": "Project losmaken"
-  },
   "common.unread": {
     "string": "Ongelezen ({count})"
+  },
+  "common.updateTasks": {
+    "string": "Update tasks"
   },
   "common.users": {
     "string": "Gebruikers"
@@ -1016,17 +1004,11 @@
   "common.viewChallenge": {
     "string": "Uitdaging weergeven"
   },
-  "common.viewChallenges": {
-    "string": "Uitdagingen weergeven"
-  },
   "common.viewOnOsm": {
     "string": "Weergeven op OSM"
   },
   "common.viewProject": {
     "string": "Project weergeven"
-  },
-  "common.viewProjects": {
-    "string": "Projecten weergeven"
   },
   "common.write": {
     "string": "Schrijven"
@@ -1109,6 +1091,25 @@
   "dynamicPluginRoute.loading": {
     "string": "Pagina van plug-in laden…"
   },
+  "editors.id.label": {
+    "string": "Edit in iD"
+  },
+  "editors.josm.label": {
+    "string": "Edit in JOSM"
+  },
+  "editors.josmFeatures.label": {
+    "developer_comment": "Load only the task features into JOSM, without the surrounding map data",
+    "string": "Edit just features in JOSM"
+  },
+  "editors.josmLayer.label": {
+    "string": "Edit in new JOSM layer"
+  },
+  "editors.level0.label": {
+    "string": "Edit in Level0"
+  },
+  "editors.rapid.label": {
+    "string": "Edit in Rapid"
+  },
   "errorBoundary.actions.goHome": {
     "string": "Ga naar Home"
   },
@@ -1151,14 +1152,12 @@
   "exploreChallenges.challengeList.table.lastUpdated": {
     "string": "Laatst bijgewerkt"
   },
+  "exploreChallenges.challengeList.table.owner": {
+    "developer_comment": "Column of the user who a challenge belongs to",
+    "string": "Owner"
+  },
   "exploreChallenges.challengeList.table.percentMapped": {
     "string": "Percentage in kaart gebracht"
-  },
-  "exploreChallenges.filterBar.clearFilters": {
-    "string": "Filters leegmaken"
-  },
-  "exploreChallenges.filterBar.difficulty.any": {
-    "string": "Elke"
   },
   "exploreChallenges.filterBar.filtersToggle": {
     "string": "{count, plural, =0 {Filters} one {Filters (#)} other {Filters (#)}}"
@@ -1190,26 +1189,31 @@
   "exploreChallenges.filterBar.location.suggestionsAriaLabel": {
     "string": "Suggesties locatie"
   },
+  "exploreChallenges.filterBar.sortBy.active": {
+    "developer_comment": "Sort order: challenges mappers worked on most recently first",
+    "string": "Recently active"
+  },
+  "exploreChallenges.filterBar.sortBy.difficulty": {
+    "developer_comment": "Sort order: easiest challenges first",
+    "string": "Difficulty"
+  },
   "exploreChallenges.filterBar.sortBy.label": {
     "string": "Sorteren op"
   },
-  "exploreChallenges.filterBar.sortBy.oldest": {
-    "string": "Oudste"
+  "exploreChallenges.filterBar.sortBy.name": {
+    "developer_comment": "Sort order: alphabetical by challenge name",
+    "string": "Name"
   },
-  "exploreChallenges.filterBar.sortBy.recommended": {
-    "string": "Recommended"
+  "exploreChallenges.filterBar.sortBy.newest": {
+    "developer_comment": "Sort order: the most recently created challenges first",
+    "string": "Newest"
   },
-  "exploreChallenges.filterBar.title": {
-    "string": "Filters lijst uitdagingen"
+  "exploreChallenges.filterBar.sortBy.popular": {
+    "developer_comment": "Sort order: challenges the most mappers have worked on lately first",
+    "string": "Popular"
   },
   "exploreChallenges.filterBar.viewMode.gridMap": {
     "string": "Raster met kaartweergave"
-  },
-  "exploreChallenges.filterBar.workOn.anything": {
-    "string": "Willekeurig"
-  },
-  "exploreChallenges.filterBar.workOn.label": {
-    "string": "Werk aan"
   },
   "exploreChallenges.map.locationIndicator.recenter": {
     "string": "Recenter voor het betrokken gebied: {name}"
@@ -1232,9 +1236,6 @@
   "keyboardShortcuts.category.taskActions": {
     "string": "Acties taken"
   },
-  "keyboardShortcuts.docsLink": {
-    "string": "Bekijk de volledige lijst met sneltoetsen voor het toetsenbord"
-  },
   "keyboardShortcuts.showShortcuts": {
     "string": "Geef deze lijst met sneltoetsen voor het toetsenbord weer"
   },
@@ -1243,6 +1244,9 @@
   },
   "keyboardShortcuts.unavailable.alreadyDrawing": {
     "string": "Altijd tekenen"
+  },
+  "keyboardShortcuts.unavailable.archived": {
+    "string": "This challenge is archived"
   },
   "keyboardShortcuts.unavailable.noSelection": {
     "string": "Eerst meer dan een taak selecteren"
@@ -1259,26 +1263,42 @@
   "keyboardShortcuts.unavailable.statusNotAllowed": {
     "string": "Niet beschikbaar voor deze taak."
   },
-  "manageChallengeDetail.detail.configurePrioritization": {
-    "string": "Prioriteiten configureren "
-  },
-  "manageChallengeDetail.detail.featuredError": {
-    "string": "Kon uitgelichte status niet bijwerken"
+  "manageChallengeDetail.detail.challengeId": {
+    "string": "Challenge ID"
   },
   "manageChallengeDetail.detail.managersLabel": {
     "string": "Beheerders"
   },
-  "manageChallengeDetail.detail.pausedError": {
-    "string": "Kon gepauzeerde status niet bijwerken"
+  "manageChallengeDetail.detail.staleDescription": {
+    "string": "Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date. Update its tasks, or archive it if it's over."
+  },
+  "manageChallengeDetail.detail.statistics.closed": {
+    "developer_comment": "Tasks the challenge author took out of the queue",
+    "string": "Closed"
   },
   "manageChallengeDetail.detail.statistics.completion": {
     "string": "Voltooiing"
   },
-  "manageChallengeDetail.detail.statistics.lastModified": {
-    "string": "Laatst aangepast"
+  "manageChallengeDetail.detail.statistics.lastActivity": {
+    "developer_comment": "When a mapper last resolved, skipped or commented on one of its tasks",
+    "string": "Last mapper activity"
+  },
+  "manageChallengeDetail.detail.statistics.never": {
+    "string": "Never"
+  },
+  "manageChallengeDetail.detail.statistics.noActivity": {
+    "string": "None yet"
+  },
+  "manageChallengeDetail.detail.statistics.open": {
+    "developer_comment": "Tasks still waiting for a mapper",
+    "string": "Open"
   },
   "manageChallengeDetail.detail.statistics.taskCountsByStatus": {
     "string": "Tellingen van taken op status"
+  },
+  "manageChallengeDetail.detail.statistics.tasksUpdated": {
+    "developer_comment": "When the challenge author last uploaded its tasks",
+    "string": "Tasks updated"
   },
   "manageChallengeDetail.detail.viewChallengePage": {
     "string": "View challenge page"
@@ -1291,9 +1311,6 @@
   },
   "manageChallengeDetail.export.description": {
     "string": "De filters, die momenteel worden toegepast op de tabel met taken, worden ook bij het exporteren toegepast."
-  },
-  "manageChallengeDetail.export.docsLink": {
-    "string": "Over exporteren van uitdagingen"
   },
   "manageChallengeDetail.export.failed": {
     "string": "Kon deze uitdaging niet exporteren"
@@ -1340,41 +1357,36 @@
   "manageChallengeDetail.recentActivity.loadError": {
     "string": "Kon activiteit niet laden."
   },
-  "manageChallengeDetail.statusIndicator.buildingBody": {
-    "string": "Taken worden gemaakt. Deze pagina zal automatisch worden vernieuwd om de voortgang weer te geven."
+  "manageChallengeDetail.status.archived": {
+    "string": "This challenge is archived. Mappers can't work on it, and it can't be changed."
   },
-  "manageChallengeDetail.statusIndicator.deletingBody": {
-    "string": "Taken worden verwijderd. Even wachten…"
+  "manageChallengeDetail.status.cantDelete": {
+    "string": "Mappers have worked on this challenge, so it can't be deleted. Archive it when it's over."
   },
-  "manageChallengeDetail.statusIndicator.deletingTitle": {
-    "string": "Taken verwijderen…"
+  "manageChallengeDetail.status.noTasks": {
+    "string": "This challenge has no tasks. <link>Upload its tasks</link> before making it public."
   },
-  "manageChallengeDetail.statusIndicator.elapsedTimeLabel": {
-    "string": "Verstreken tijd:"
+  "manageChallengeDetail.status.pause": {
+    "string": "Pause"
   },
-  "manageChallengeDetail.statusIndicator.failedBody": {
-    "string": "Samenstellen van taken voor uitdaging mislukt. Controleer de configuratie voor de uitdaging en probeer het opnieuw."
+  "manageChallengeDetail.status.public": {
+    "developer_comment": "Visibility of a challenge that is listed in discovery",
+    "string": "Public"
   },
-  "manageChallengeDetail.statusIndicator.failedTitle": {
-    "string": "Taken die niet konden worden samengesteld"
+  "manageChallengeDetail.status.publicDescription": {
+    "string": "Mappers can find it by browsing and searching."
   },
-  "manageChallengeDetail.statusIndicator.partiallyLoadedBody": {
-    "string": "Deze uitdaging is gedeeltelijk geladen. Sommige taken zouden nog niet beschikbaar kunnen zijn."
+  "manageChallengeDetail.status.resume": {
+    "string": "Resume"
   },
-  "manageChallengeDetail.statusIndicator.partiallyLoadedTitle": {
-    "string": "Uitdaging gedeeltelijk geladen"
+  "manageChallengeDetail.status.unlistedDescription": {
+    "string": "Not shown when browsing or searching, but anyone with the link can find it."
   },
-  "manageChallengeDetail.statusIndicator.refreshingInLabel": {
-    "string": "Vernieuwen in:"
+  "manageChallengeDetail.status.visibility": {
+    "string": "Visibility"
   },
-  "manageChallengeDetail.statusIndicator.tasksBuildingTitle": {
-    "string": "Taken worden samengesteld…"
-  },
-  "manageChallengeDetail.statusIndicator.tasksUpdatingTitle": {
-    "string": "Taken updaten..."
-  },
-  "manageChallengeDetail.statusIndicator.updatingBody": {
-    "string": "Statussen voor taken worden bijgewerkt. Deze pagina zal automatisch worden vernieuwd om de voortgang weer te geven."
+  "manageChallengeDetail.tasksExplorer.changeStatusLabel": {
+    "string": "Change status of task {id}"
   },
   "manageChallengeDetail.tasksExplorer.clearAllFiltersTitle": {
     "string": "Clear all filters"
@@ -1392,7 +1404,7 @@
     "string": "Filters"
   },
   "manageChallengeDetail.tasksExplorer.loadingTasks": {
-    "string": "Taken laden…"
+    "string": "Loading tasks..."
   },
   "manageChallengeDetail.tasksExplorer.noTasksMatch": {
     "string": "Er komen geen taken overeen met de huidige filters."
@@ -1405,18 +1417,6 @@
   },
   "manageChallengeDetail.tasksExplorer.priorityMedium": {
     "string": "Medium"
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterDocsLink": {
-    "string": "Leer meer"
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterHelp": {
-    "string": "Combineer vergelijkingen van eigenschappen met AND/OR. Taken die overeenkomen met de regel worden weergegeven in de tabel en op de kaart."
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterLabel": {
-    "string": "Filteren op eigenschap"
-  },
-  "manageChallengeDetail.tasksExplorer.propertyFilterTitle": {
-    "string": "Taklen filteren op eigenschap object"
   },
   "manageChallengeDetail.tasksExplorer.selectAllVisibleLabel": {
     "string": "Alle zichtbare taken selecteren "
@@ -1436,12 +1436,6 @@
   "manageChallengeEdit.pageTitle": {
     "string": "Uitdagingsbewerker"
   },
-  "manageChallengeNew.challengeForm.additionalKeywordsDescription": {
-    "string": "U kunt optioneel aanvullende sleutelwoorden opgeven die kunnen worden gebruikt om te helpen bij het vinden van uw missie."
-  },
-  "manageChallengeNew.challengeForm.additionalKeywordsLabel": {
-    "string": "Aanvullende gecategoriseerde sleutelwoorden"
-  },
   "manageChallengeNew.challengeForm.agreementCheckboxLabel": {
     "string": "Ik heb de gedragslijn OSM Automatische bewerkingen (Automated Edits) gelezen en begrepen"
   },
@@ -1450,42 +1444,6 @@
   },
   "manageChallengeNew.challengeForm.agreementSectionTitle": {
     "string": "Overeenkomst gedragslijn Automatische bewerkingen"
-  },
-  "manageChallengeNew.challengeForm.basemapCurrent": {
-    "string": "De huidige basiskaart behouden"
-  },
-  "manageChallengeNew.challengeForm.basemapCustom": {
-    "string": "Aangepaste tegellaag…"
-  },
-  "manageChallengeNew.challengeForm.basemapDescription": {
-    "string": "Forceer een basislaag voor de kaarten van deze uitdaging, wat de eigen keuze van de mapper overschrijft."
-  },
-  "manageChallengeNew.challengeForm.basemapDocsLink": {
-    "string": "Over basiskaarten van uitdagingen"
-  },
-  "manageChallengeNew.challengeForm.basemapLabel": {
-    "string": "Basiskaart voor de uitdaging"
-  },
-  "manageChallengeNew.challengeForm.basemapNone": {
-    "string": "Niet overschrijven — mappers gebruiken hun eigen"
-  },
-  "manageChallengeNew.challengeForm.basemapTitle": {
-    "string": "Basiskaart"
-  },
-  "manageChallengeNew.challengeForm.basemapUrlDescription": {
-    "string": "Een sjabloon voor een XYZ-tegel. Laat leeg en de uitdaging valt terug naar Niet overschrijven."
-  },
-  "manageChallengeNew.challengeForm.basemapUrlLabel": {
-    "string": "URL voor aangepaste basiskaart"
-  },
-  "manageChallengeNew.challengeForm.category.other": {
-    "string": "Anders"
-  },
-  "manageChallengeNew.challengeForm.categoryDescription": {
-    "string": "Selecteren van een toepasselijke categorie voor uw missie kan gebruikers helpen missies te vinden die overeenkomen met hun interesses. Kies Anders als er geen toepasselijke categorie lijkt te zijn."
-  },
-  "manageChallengeNew.challengeForm.categoryLabel": {
-    "string": "Hoe zou uw missie moeten worden gecategoriseerd?"
   },
   "manageChallengeNew.challengeForm.changesetSectionDescription": {
     "string": "Vooraf ingevuld in de bewerker als een mapper de wijzigingen opslaat in OpenStreetMap."
@@ -1532,14 +1490,11 @@
   "manageChallengeNew.challengeForm.fieldErrorsTitle": {
     "string": "{count, plural, one {# veld heeft aandacht nodig} other {# velden hebben aandacht nodig}}"
   },
-  "manageChallengeNew.challengeForm.geoJSONFileDescription": {
-    "string": "Upload een bestand GeoJSON vanaf uw computer. Standaard GeoJSON en de <docs>indeling GEOJSON regel-per-regel</docs> worden ondersteund."
+  "manageChallengeNew.challengeForm.fileTaskCount": {
+    "string": "{count, plural, one {# feature from {name}.} other {# features from {name}.}}"
   },
-  "manageChallengeNew.challengeForm.geoJSONFileLabel": {
-    "string": "GeoJSON-bestand"
-  },
-  "manageChallengeNew.challengeForm.geoJSONFileSelected": {
-    "string": "Geselecteerd: {name} ({size} KB)"
+  "manageChallengeNew.challengeForm.fileTasksReadOnly": {
+    "string": "The tasks come from a GeoJSON file."
   },
   "manageChallengeNew.challengeForm.instructionsDescription": {
     "string": "Weergegeven aan mappers bij elke taak. Instructies ondersteunen <markdown>Markdown</markdown> en <mustache>vervangen van snortags</mustache>, dus elke taak kan details weergeven uit zijn eigen eigenschappen van de objecten."
@@ -1547,101 +1502,29 @@
   "manageChallengeNew.challengeForm.instructionsPlaceholder": {
     "string": "Instructies voor het voltooien van taken…"
   },
-  "manageChallengeNew.challengeForm.localGeoJSONOptionDescription": {
-    "string": "Upload een bestand GeoJSON vanaf uw computer."
-  },
-  "manageChallengeNew.challengeForm.localGeoJSONOptionTitle": {
-    "string": "Ik wil een bestand GeoJSON uploaden"
-  },
-  "manageChallengeNew.challengeForm.localGeoJSONReadOnlyBody": {
-    "string": "Deze uitdaging werd gebouwd uit een geüpload bestand GeoJSON, dat hier niet kan worden weergegeven. Gebruik Taken opnieuw samenstellen bij het beheren van uw uitdaging om het te vervangen door een verse GeoJSON."
-  },
-  "manageChallengeNew.challengeForm.localGeoJSONReadOnlyLabel": {
-    "string": "Geüpload bestand GeoJSON"
-  },
   "manageChallengeNew.challengeForm.namePlaceholder": {
     "string": "{user}'s uitdaging"
-  },
-  "manageChallengeNew.challengeForm.nameTaken": {
-    "string": "Er bestaat al een uitdaging met deze naam in dit project"
-  },
-  "manageChallengeNew.challengeForm.osmIdPropertyDescription": {
-    "string": "De eigenschap van het object die de identificatie voor de taak bevat. Laat leeg om MapRoulette het te laten detecteren."
-  },
-  "manageChallengeNew.challengeForm.osmIdPropertyDocsLink": {
-    "string": "Over identificatie voor taken "
-  },
-  "manageChallengeNew.challengeForm.osmIdPropertyLabel": {
-    "string": "OSM/Externe ID-eigenschap"
-  },
-  "manageChallengeNew.challengeForm.overpassOptionDescription": {
-    "string": "Gebruik Overpass QL om automatisch taken te maken uit gegevens van OpenStreetMap"
-  },
-  "manageChallengeNew.challengeForm.overpassOptionTitle": {
-    "string": "Ik wil een query voor Overpass opgeven"
-  },
-  "manageChallengeNew.challengeForm.overpassQLDescription": {
-    "string": "Querytaal Overpass om automatisch taken voor deze uitdaging te maken. Bekijk de [documentatie](https://learn.maproulette.org/documentation/using-overpass-to-create-challenges/) voor belangrijke details en algemene valkuilen bij het maken van missies met Overpass query's."
-  },
-  "manageChallengeNew.challengeForm.overpassQLLabel": {
-    "string": "Overpass QL"
-  },
-  "manageChallengeNew.challengeForm.overpassQueryReadOnlyBody": {
-    "string": "Overpass query's kunnen niet worden aangepast, maar u kunt Taken opnieuw samenstellen kiezen bij het beheren van uw uitdaging om de query opnieuw uit te voeren en de taken te verversen."
   },
   "manageChallengeNew.challengeForm.overpassQueryReadOnlyLabel": {
     "string": "Overpass-query"
   },
+  "manageChallengeNew.challengeForm.overpassTaskCount": {
+    "string": "{count, plural, one {# task from your Overpass query.} other {# tasks from your Overpass query.}}"
+  },
+  "manageChallengeNew.challengeForm.projectPicker.clear": {
+    "string": "No project"
+  },
   "manageChallengeNew.challengeForm.projectPicker.description": {
-    "string": "Selecteer het project waartoe deze uitdaging behoort"
+    "string": "Add the challenge to a project if you wish to share control of it with that project's managers."
   },
-  "manageChallengeNew.challengeForm.remoteGeoJSONDescription": {
-    "string": "Geef een URL op die wijst naar een bestand GeoJSON. De URL zou direct naar het ruwe bestand van GeoJSON moeten wijzen, niet naar een pagina die een link naar het bestand bevat."
-  },
-  "manageChallengeNew.challengeForm.remoteGeoJSONDocs": {
-    "string": "<docs>Hosten van uw GeoJSON in een gist van GitHub</docs>is een manier om dat te doen."
-  },
-  "manageChallengeNew.challengeForm.remoteGeoJSONOptionDescription": {
-    "string": "Geef een URL op die wijst naar een bestand GeoJSON"
-  },
-  "manageChallengeNew.challengeForm.remoteGeoJSONOptionTitle": {
-    "string": "Ik heb een URL voor de gegevens van GeoJSON"
-  },
-  "manageChallengeNew.challengeForm.remoteGeoJSONReadOnlyBody": {
-    "string": "URL's voor locaties op afstand kunnen hier niet worden bewerkt. Gebruik Taken opnieuw samenstellen bij het beheren van uw uitdaging om het bestand GEO-JSON opnieuw te downloaden en uw taken te verversen."
+  "manageChallengeNew.challengeForm.projectPicker.label": {
+    "string": "Project (optional)"
   },
   "manageChallengeNew.challengeForm.saveErrorToast": {
     "string": "Bewaren van uitdaging mislukt. Probeer het opnieuw."
   },
-  "manageChallengeNew.challengeForm.taskBundleIdPropertyDescription": {
-    "string": "De objecteigenschap die als een als een bundel-ID moet worden gebruikt. Objecten die een waarde delen krijgen een enkele taak met meerdere objecten; objecten zonder de eigenschap blijven afzonderlijke taken. Laat leeg voor een taak per object."
-  },
-  "manageChallengeNew.challengeForm.taskBundleIdPropertyLabel": {
-    "string": "Taak-eigenschap bundel-ID"
-  },
-  "manageChallengeNew.challengeForm.taskBundleIdPropertyOverpassWarning": {
-    "string": "Groeperen van objecten in een taak is niet beschikbaar voor query's van Overpass. Kies een GeoJSON-bron om het te gebruiken."
-  },
-  "manageChallengeNew.challengeForm.taskDataDescription": {
-    "string": "Kies hoe u gegevens voor taken wilt opgeven voor deze uitdaging."
-  },
-  "manageChallengeNew.challengeForm.taskDataReadOnlyDescription": {
-    "string": "De gegevensbron wordt ingesteld als de uitdaging wordt gemaakt. Gebruik Taken opnieuw samenstellen bij het beheren van uw uitdaging om taken opnieuw samen te stellen met bijgewerkte gegevens."
-  },
   "manageChallengeNew.challengeForm.taskDataTitle": {
     "string": "Gegevens voor taken"
-  },
-  "manageChallengeNew.challengeForm.taskSettingsDescription": {
-    "string": "Hoe taken in deze uitdaging worden geïdentificeerd en getagd."
-  },
-  "manageChallengeNew.challengeForm.taskSettingsTitle": {
-    "string": "Instellingen voor taken"
-  },
-  "manageChallengeNew.challengeForm.teamDescription": {
-    "string": "Een optioneel team als eigenaar van deze uitdaging. Iedereen die dat team beheert, mag het bewerken en de afbeelding van het team wordt de afbeelding op zijn kaart."
-  },
-  "manageChallengeNew.challengeForm.teamNoneAvailable": {
-    "string": "U beheert nog geen teams. Alleen de eigenaren van een team, systeembeheerders en beheerders kunnen het een uitdaging geven."
   },
   "manageChallengeNew.challengeForm.updateButton": {
     "string": "Uitdaging bijwerken"
@@ -1664,155 +1547,162 @@
   "manageChallengeNew.challengeForm.validation.descriptionRequired": {
     "string": "Omschrijving is vereist"
   },
+  "manageChallengeNew.challengeForm.validation.imageryIdRequired": {
+    "string": "Choose a layer"
+  },
+  "manageChallengeNew.challengeForm.validation.imageryNoPlaceholders": {
+    "string": "The URL has no tile or WMS placeholders"
+  },
+  "manageChallengeNew.challengeForm.validation.imageryNotHttps": {
+    "string": "Enter a URL starting with https://, with no spaces"
+  },
+  "manageChallengeNew.challengeForm.validation.imageryUrlRequired": {
+    "string": "Enter the tile URL"
+  },
   "manageChallengeNew.challengeForm.validation.instructionRequired": {
     "string": "Instructies zijn vereist"
-  },
-  "manageChallengeNew.challengeForm.validation.localGeoJSONRequired": {
-    "string": "Upload een bestand GeoJSON"
   },
   "manageChallengeNew.challengeForm.validation.nameMinLength": {
     "string": "Naam van de uitdaging moet ten minste 3 tekens zijn"
   },
-  "manageChallengeNew.challengeForm.validation.overpassRequired": {
-    "string": "Een Overpass-query is vereist"
+  "manageChallengeNew.details.description": {
+    "string": "Tell mappers what the challenge is about and how to fix each task."
   },
-  "manageChallengeNew.challengeForm.validation.remoteGeoJSONRequired": {
-    "string": "Een URL voor GeoJSON is vereist"
+  "manageChallengeNew.geojson.description": {
+    "string": "Each feature becomes a task. Give every feature an <code>id</code>, and keep it the same when you update the file, otherwise tasks will lose their statuses. The file can be a GeoJSON FeatureCollection, or be a newline-delimited (NDJSON) file with one GeoJSON Feature per line. <docs>About task files</docs>"
   },
-  "manageChallenges.content.bulkEditingLink": {
-    "string": "Uitdagingen in bulk bewerken"
+  "manageChallengeNew.geojson.title": {
+    "string": "Upload a GeoJSON file"
+  },
+  "manageChallengeNew.imagery.catalogFailed": {
+    "string": "Couldn't load the imagery index."
+  },
+  "manageChallengeNew.imagery.custom": {
+    "string": "Use a custom tile URL"
+  },
+  "manageChallengeNew.imagery.description": {
+    "string": "Imagery that is shown by default on the task map and in editors. <docs>About challenge imagery</docs>"
+  },
+  "manageChallengeNew.imagery.index": {
+    "string": "Pick from the imagery index"
+  },
+  "manageChallengeNew.imagery.layerLabel": {
+    "string": "Imagery layer"
+  },
+  "manageChallengeNew.imagery.layerPlaceholder": {
+    "string": "Choose a layer"
+  },
+  "manageChallengeNew.imagery.listLabel": {
+    "string": "Imagery layers"
+  },
+  "manageChallengeNew.imagery.noMatches": {
+    "string": "No layers match."
+  },
+  "manageChallengeNew.imagery.none": {
+    "developer_comment": "Imagery source: no imagery set for the challenge",
+    "string": "None"
+  },
+  "manageChallengeNew.imagery.searchPlaceholder": {
+    "string": "{count, plural, one {Search # layer} other {Search # layers}}"
+  },
+  "manageChallengeNew.imagery.sourceLabel": {
+    "string": "Imagery source"
+  },
+  "manageChallengeNew.imagery.title": {
+    "string": "Imagery"
+  },
+  "manageChallengeNew.imagery.unavailable": {
+    "developer_comment": "After the name of a stored imagery layer that can't be picked now",
+    "string": "unavailable"
+  },
+  "manageChallengeNew.imagery.urlDescription": {
+    "string": "Use '{z}', '{x}' and '{y}' for tiles, or '{bbox}' for WMS."
+  },
+  "manageChallengeNew.imagery.urlLabel": {
+    "string": "Tile URL"
+  },
+  "manageChallengeNew.overpass.description": {
+    "string": "Write a query to find OpenStreetMap elements that need fixing. Each element becomes one MapRoulette task."
+  },
+  "manageChallengeNew.overpass.title": {
+    "string": "Create tasks from an Overpass query"
+  },
+  "manageChallengeNew.previewMap.undrawable": {
+    "string": "Can't preview this imagery"
+  },
+  "manageChallengeNew.source.description": {
+    "string": "Where will the tasks come from?"
+  },
+  "manageChallengeNew.source.geojsonDescription": {
+    "string": "Upload a file you've prepared. Each feature in it becomes a task."
+  },
+  "manageChallengeNew.source.geojsonTitle": {
+    "string": "A GeoJSON file"
+  },
+  "manageChallengeNew.source.guide": {
+    "string": "Is this your first time creating a challenge? The <docs>challenge creation guide</docs> will walk you through the process, and has tips on selecting tasks and writing good instructions."
+  },
+  "manageChallengeNew.source.overpassTitle": {
+    "string": "An Overpass query"
+  },
+  "manageChallengeNew.wizard.step": {
+    "string": "Step {step} of 3"
   },
   "manageChallenges.content.challengeCreationGuideLink": {
-    "string": "Richtlijn aanmaken uitdaging"
+    "string": "Challenge creation guide"
   },
-  "manageChallenges.content.taskPriorityRulesLink": {
-    "string": "Regels voor prioriteit van taken"
+  "manageChallenges.content.lastActivity": {
+    "developer_comment": "When a mapper last resolved, skipped or commented on one of its tasks",
+    "string": "Last activity {date}"
   },
-  "manageChallengesBulkEdit.confirm.cancel": {
-    "string": "Bewerking annuleren"
+  "manageChallenges.content.noActivity": {
+    "string": "No activity yet"
   },
-  "manageChallengesBulkEdit.confirm.description": {
-    "string": "{count, plural, one {Deze waarden zullen de huidige overschrijven in # uitdaging.} other {Deze waarden zullen de huidige overschrijven in # uitdagingen.}}"
+  "manageChallenges.filters.active": {
+    "developer_comment": "Filter choice: challenges that are not archived",
+    "string": "Active"
   },
-  "manageChallengesBulkEdit.confirm.noRule": {
-    "string": "Geen regel"
+  "manageChallenges.filters.anyRole": {
+    "developer_comment": "Filter choice: challenges the user has any role on",
+    "string": "Any role"
   },
-  "manageChallengesBulkEdit.confirm.submit": {
-    "string": "Bulk-verwerking indienen"
+  "manageChallenges.filters.anyVisibility": {
+    "developer_comment": "Filter choice: challenges with any visibility",
+    "string": "Any"
   },
-  "manageChallengesBulkEdit.confirm.title": {
-    "string": "Bulk-verwerking bevestigen"
+  "manageChallenges.filters.archived": {
+    "developer_comment": "Filter choice: challenges that are archived",
+    "string": "Archived"
   },
-  "manageChallengesBulkEdit.context.saveError": {
-    "string": "De uitdaging kon niet worden opgeslagen."
+  "manageChallenges.filters.button": {
+    "string": "Filters"
   },
-  "manageChallengesBulkEdit.context.saveSuccess": {
-    "string": "{count, plural, one {# uitdaging bijgewerkt} other {# uitdagingen bijgewerkt}}"
+  "manageChallenges.filters.count": {
+    "string": "{count, number}"
   },
-  "manageChallengesBulkEdit.field.additionalKeywords": {
-    "string": "Aanvullende sleutelwoorden"
+  "manageChallenges.filters.managed": {
+    "string": "Challenges I manage"
   },
-  "manageChallengesBulkEdit.field.basemap": {
-    "string": "Basiskaart"
+  "manageChallenges.filters.public": {
+    "developer_comment": "Filter choice: challenges listed for everyone to find",
+    "string": "Public"
   },
-  "manageChallengesBulkEdit.field.dataOriginDate": {
-    "string": "Gegevens datum van origine"
+  "manageChallenges.filters.reset": {
+    "string": "Reset filters"
   },
-  "manageChallengesBulkEdit.field.exportableProperties": {
-    "string": "Te exporteren eigenschappen"
+  "manageChallenges.filters.role": {
+    "string": "Your role"
   },
-  "manageChallengesBulkEdit.field.instruction": {
-    "string": "Instructies"
+  "manageChallenges.filters.state": {
+    "developer_comment": "Heading for the choice between active and archived challenges",
+    "string": "State"
   },
-  "manageChallengesBulkEdit.field.priorities": {
-    "string": "Prioriteiten"
+  "manageChallenges.filters.unlisted": {
+    "developer_comment": "Filter choice: challenges reachable only by their link",
+    "string": "Unlisted"
   },
-  "manageChallengesBulkEdit.form.additionalKeywordsDescription": {
-    "string": "Kommagescheiden. Vervangt de aanvullende sleutelwoorden van elke uitdaging; zijn categorie wordt behouden."
-  },
-  "manageChallengesBulkEdit.form.backToProject": {
-    "string": "Terug naar {project}"
-  },
-  "manageChallengesBulkEdit.form.basemapUnchanged": {
-    "string": "Laat de basiskaart van elke uitdaging zoals die is"
-  },
-  "manageChallengesBulkEdit.form.basemapUrlRequired": {
-    "string": "Voer een URL in voor de tegel van de aangepaste basiskaart"
-  },
-  "manageChallengesBulkEdit.form.cancel": {
-    "string": "Annuleren"
-  },
-  "manageChallengesBulkEdit.form.dataOriginDateDescription": {
-    "string": "De datum waarop de taakgegevens werden verkregen"
-  },
-  "manageChallengesBulkEdit.form.discoveryTitle": {
-    "string": "Ontdekken en exporteren"
-  },
-  "manageChallengesBulkEdit.form.exportablePropertiesDescription": {
-    "string": "Kommagescheiden taakeigenschappen om op te nemen bij exporteren van CSV en GeoJSON."
-  },
-  "manageChallengesBulkEdit.form.failureNoneSaved": {
-    "string": "Geen uitdagingen werden gewijzigd."
-  },
-  "manageChallengesBulkEdit.form.failureSaved": {
-    "string": "Opgeslagen voor de fout: {names}. De rest werd niet gewijzigd."
-  },
-  "manageChallengesBulkEdit.form.failureTitle": {
-    "string": "\"{name}\" kon niet worden opgeslagen"
-  },
-  "manageChallengesBulkEdit.form.instructionDescription": {
-    "string": "Markdown wordt ondersteund."
-  },
-  "manageChallengesBulkEdit.form.noChallenges": {
-    "string": "Selecteer ten minste een uitdaging om te bewerken"
-  },
-  "manageChallengesBulkEdit.form.noChanges": {
-    "string": "Vul ten minste een te wijzigen veld"
-  },
-  "manageChallengesBulkEdit.form.noneSelected": {
-    "string": "Geen uitdagingen geselecteerd. Ga terug naar het project en selecteer de te bewerken uitdagingen."
-  },
-  "manageChallengesBulkEdit.form.removeChallenge": {
-    "string": "Verwijder {name} uit deze bewerking"
-  },
-  "manageChallengesBulkEdit.form.replacePriorities": {
-    "string": "Vervang de standaardprioriteit en alle drie regels voor prioriteit. Grenzen voor locaties worden behouden."
-  },
-  "manageChallengesBulkEdit.form.review": {
-    "string": "Wijzigingen beoordelen"
-  },
-  "manageChallengesBulkEdit.form.saving": {
-    "string": "Opslaan {saved} van {total}"
-  },
-  "manageChallengesBulkEdit.form.selectedTitle": {
-    "string": "{count, plural, one {# uitdaging bewerken} other {# uitdagingen bewerken}}"
-  },
-  "manageChallengesBulkEdit.form.warningDescription": {
-    "string": "Elk veld dat u invult vervangt de huidige waarde van het veld voor elke geselecteerde uitdaging, en u kunt hier niet zien wat u overschrijft. Velden die u leeg laat, behouden de eigen waarde van de uitdaging."
-  },
-  "manageChallengesBulkEdit.form.warningTitle": {
-    "string": "Ingevulden velden overschrijven elke uitdaging"
-  },
-  "manageChallengesBulkEdit.pageDescription": {
-    "string": "Verscheidene uitdagingen in dit project in een keer wijzigen"
-  },
-  "manageChallengesBulkEdit.pageTitle": {
-    "string": "Uitdagingen in bulk bewerken"
-  },
-  "manageProjectDetail.challengeSelection.clear": {
-    "string": "Selectie leegmaken"
-  },
-  "manageProjectDetail.challengeSelection.editSelected": {
-    "string": "{count, plural, =0 {Edit selected challenges} one {Edit # selected challenge} other {Edit # selected challenges}}"
-  },
-  "manageProjectDetail.challengeSelection.noneSelected": {
-    "string": "Selecteer uitdagingen in de lijst om ze tegelijkertijd te bewerken"
-  },
-  "manageProjectDetail.challengeSelection.selectAll": {
-    "string": "Selecteer alle uitdagingen"
-  },
-  "manageProjectDetail.challengeSelection.selectChallenge": {
-    "string": "Selecteer {name}"
+  "manageChallenges.filters.visibility": {
+    "string": "Visibility"
   },
   "manageProjectDetail.challengesTable.columnTasksLeft": {
     "string": "Resterende taken"
@@ -1823,14 +1713,21 @@
   "manageProjectDetail.content.deleteProjectDescription": {
     "string": "Dit zal dit project en al zijn uitdagingen en taken verwijderen. Deze actie kan niet ongedaan gemaakt worden."
   },
-  "manageProjectDetail.content.disableProject": {
-    "string": "Project uitschakelen"
-  },
-  "manageProjectDetail.content.enableProject": {
-    "string": "Project inschakelen"
+  "manageProjectDetail.content.hideFromSearch": {
+    "string": "Hide from project search"
   },
   "manageProjectDetail.content.playbookDocsLink": {
     "string": "Documenten voor beheren van projecten openen"
+  },
+  "manageProjectDetail.content.projectId": {
+    "string": "Project ID"
+  },
+  "manageProjectDetail.content.publicChallenges": {
+    "developer_comment": "How many of the project's challenges are public",
+    "string": "Public"
+  },
+  "manageProjectDetail.content.showInSearch": {
+    "string": "Show in project search"
   },
   "manageProjectDetail.content.viewProjectPage": {
     "string": "Projectpagina bekijken"
@@ -1875,7 +1772,10 @@
     "string": "Mijn project"
   },
   "manageProjectNew.projectForm.enabledDescription": {
-    "string": "Maak dit project zichtbaar en toegankelijk voor gebruikers"
+    "string": "Does not affect the visibility of challenges in the project."
+  },
+  "manageProjectNew.projectForm.enabledLabel": {
+    "string": "Show in project search"
   },
   "manageProjectNew.projectForm.featuredDescription": {
     "string": "Licht dit project uit op de thuispagina"
@@ -1916,77 +1816,8 @@
   "manageProjects.content.deleteProjectDescription": {
     "string": "Dit zal het project \"{projectName}\"  en al zijn uitdagingen en taken verwijderen. Deze actie kan niet ongedaan gemaakt worden."
   },
-  "manageProjects.content.projectManagement": {
-    "string": "Projectbeheer"
-  },
-  "manageTaskEdit.form.geoJSONInvalid": {
-    "string": "GeoJSON moet geldige JSON zijn"
-  },
-  "manageTaskEdit.form.geoJSONRequired": {
-    "string": "GeoJSON is vereist"
-  },
-  "manageTaskEdit.form.geoJsonDescription": {
-    "string": "GeoJSON voor deze taak (punt, lijn of polygoon). Moet geldige JSON zijn."
-  },
-  "manageTaskEdit.form.instructionsDescription": {
-    "string": "Instructies voor gebruikers die deze specifieke taak uitvoeren"
-  },
-  "manageTaskEdit.form.instructionsPlaceholder": {
-    "string": "Instructies voor deze taak (overschrijft de instructies voor de uitdaging)"
-  },
-  "manageTaskEdit.form.namePlaceholder": {
-    "string": "Naam taak"
-  },
-  "manageTaskEdit.form.nameTooShort": {
-    "string": "{min, plural, one {Naam moet ten minste # teken bevatten} other {Naam moet ten minste # tekens bevatten}}"
-  },
-  "manageTaskEdit.form.statusPlaceholder": {
-    "string": "Status selecteren"
-  },
-  "manageTaskEdit.form.updateError": {
-    "string": "Bewaren van taak mislukt. Probeer het opnieuw."
-  },
-  "manageTaskEdit.form.updateSuccess": {
-    "string": "Taak met succes bijgewerkt"
-  },
-  "manageTaskEdit.index.accessDeniedDescription": {
-    "string": "Alleen eigenaren en beheerders van uitdagingen kunnen taken bewerken."
-  },
-  "manageTaskEdit.index.loadErrorDescription": {
-    "string": "This task could not be loaded. It may have been deleted."
-  },
-  "manageTaskEdit.index.loadErrorTitle": {
-    "string": "Task not found"
-  },
-  "manageTaskEdit.index.taskDetailsTitle": {
-    "string": "Details taak"
-  },
-  "manageTasksOpen.cardDescription": {
-    "string": "Voer hieronder een taak-ID in. U kunt zoeken naar taak-ID's bij het werken aan een taak (URL of header) of uit uw bewaarde/vergrendelde taken op het dashboard."
-  },
-  "manageTasksOpen.description": {
-    "string": "Open een taak op ID om details te bekijken of hem te bewerken (naam, instructies, status, etc.)."
-  },
-  "manageTasksOpen.findChallenge": {
-    "string": "Of ga naar <projects>Projecten</projects> of <challenges>Uitdagingen</challenges> om een uitdaging te zoeken, en blader daar dan in om een taak te openen en de ID ervan uit de URL te verkrijgen."
-  },
-  "manageTasksOpen.taskIdLabel": {
-    "string": "ID taak"
-  },
-  "manageTasksOpen.taskIdPlaceholder": {
-    "string": "bijv. 12345"
-  },
-  "manageTasksOpen.viewTask": {
-    "string": "Taak bekijken"
-  },
-  "managementPages.actionErrors.challengeArchive": {
-    "string": "Kan status van archief niet bijwerken"
-  },
-  "managementPages.actionErrors.challengeDelete": {
-    "string": "Kan missie niet verwijderen."
-  },
-  "managementPages.actionErrors.challengeSave": {
-    "string": "Kan uw wijzigingen niet opslaan."
+  "manageProjects.content.guideLink": {
+    "string": "Project management guide"
   },
   "managementPages.actionErrors.projectDelete": {
     "string": "Kan project niet verwijderen."
@@ -1994,110 +1825,46 @@
   "managementPages.actionErrors.projectSave": {
     "string": "Kan uw wijzigingen niet opslaan"
   },
-  "managementPages.bulkActionsToolbar.archive": {
-    "string": "Archiveren"
-  },
-  "managementPages.bulkActionsToolbar.archiveError": {
-    "string": "Kon taken niet archiveren"
-  },
-  "managementPages.bulkActionsToolbar.archivedToast": {
-    "string": "{count, plural, one {Gearchiveerde # taak} other {Gearchiveerde # taken}}"
-  },
-  "managementPages.bulkActionsToolbar.changeStatus": {
-    "string": "Status wijzigen"
-  },
-  "managementPages.bulkActionsToolbar.deleteDialog.deleting": {
-    "string": "Verwijderen…"
-  },
-  "managementPages.bulkActionsToolbar.deleteDialog.description": {
-    "string": "Dit kan niet ongedaan worden gemaakt. Taken en hun opmerkingen, beoordelingen en tags worden permanent verwijderd."
-  },
-  "managementPages.bulkActionsToolbar.deleteDialog.title": {
-    "string": "{count, plural, one {# taak verwijderen?} other {# taken verwijderen?}}"
-  },
-  "managementPages.bulkActionsToolbar.deleteError": {
-    "string": "Kon taken niet verwijderen."
-  },
-  "managementPages.bulkActionsToolbar.deleteSuccess": {
-    "string": "{count, plural, one {# taak verwijderd?} other {# taken verwijderd?}}"
-  },
-  "managementPages.bulkActionsToolbar.deleteWarning": {
-    "string": "{deleted, plural, one {# taak verwijderd; {denied, number} kon niet worden verwijderd} other {# taken verwijderd; {denied, number} konden niet worden verwijderd}}"
-  },
-  "managementPages.bulkActionsToolbar.pickStatus": {
-    "string": "Kies een status…"
-  },
   "managementPages.bulkActionsToolbar.selectedCount": {
-    "string": "{count} geselecteerd"
+    "developer_comment": "Number of tasks selected in the task table",
+    "string": "{count, number} selected"
   },
-  "managementPages.bulkActionsToolbar.statusDialog.description": {
-    "string": "Werkt elke geselecteerde taak bij naar de gekozen status."
+  "managementPages.challengeState.archive": {
+    "string": "Archive"
   },
-  "managementPages.bulkActionsToolbar.statusDialog.title": {
-    "string": "Status taak wijzigen"
+  "managementPages.challengeState.archiveDescription": {
+    "string": "This makes the challenge read-only. It is permanent and cannot be undone. Are you sure?"
   },
-  "managementPages.bulkActionsToolbar.unarchive": {
-    "string": "Uit archief halen"
+  "managementPages.challengeState.archiveError": {
+    "string": "The challenge could not be archived."
   },
-  "managementPages.bulkActionsToolbar.unarchivedToast": {
-    "string": "{count, plural, one {# taak uit archief gehaald} other {# taken uit archief gehaald}}"
+  "managementPages.challengeState.archiveTitle": {
+    "string": "Archive challenge \"{name}\"?"
   },
-  "managementPages.bulkActionsToolbar.updateError": {
-    "string": "Kon taken niet bijwerken"
+  "managementPages.challengeState.deleteDescription": {
+    "string": "This deletes the challenge and all its tasks. It cannot be undone. Are you sure?"
   },
-  "managementPages.bulkActionsToolbar.updatedToast": {
-    "string": "{count, plural, one {# taak bijgewerkt} other {# taken bijgewerkt}}"
+  "managementPages.challengeState.deleteError": {
+    "string": "The challenge could not be deleted."
   },
-  "managementPages.manageInfoPanel.documentation": {
-    "string": "Documentation"
+  "managementPages.challengeState.deleteTitle": {
+    "string": "Delete challenge \"{name}\"?"
   },
-  "managementPages.rebuildTasksDialog.dataOriginDate": {
-    "string": "Datum waarop de gegevens werden verkregen (optioneel)"
+  "managementPages.challengeState.saveError": {
+    "string": "The challenge could not be updated."
   },
-  "managementPages.rebuildTasksDialog.descriptionDefault": {
-    "string": "Stel de taken voor de uitdaging opnieuw samen uit de brongegevens."
+  "managementPages.challengeState.unlisted": {
+    "developer_comment": "A challenge that is not discoverable but still reachable by its URL",
+    "string": "Unlisted"
   },
-  "managementPages.rebuildTasksDialog.introLocal": {
-    "string": "Opnieuw samenstellen geeft de mogelijkheid opnieuw een lokaal bestand met de laatste GeoJSON data te uploaden en zal de taken voor de missie opnieuw samenstellen:"
+  "managementPages.taskStatusDialog.error": {
+    "string": "Some tasks weren't updated"
   },
-  "managementPages.rebuildTasksDialog.introOverpass": {
-    "string": "Opnieuw samenstellen zal de Overpass query opnieuw uitvoeren en zal de taken voor de missie opnieuw samenstellen met de nieuwste gegevens:"
+  "managementPages.taskStatusDialog.title": {
+    "string": "{count, plural, one {Change task status} other {Change the status of # tasks}}"
   },
-  "managementPages.rebuildTasksDialog.introRemote": {
-    "string": "Opnieuw samenstellen zal de GeoJSON-gegevens opnieuw downloaden vanaf de URL op afstand voor de uitdaging en zal de taken voor de uitdaging opnieuw samenstellen met de laatste gegevens:"
-  },
-  "managementPages.rebuildTasksDialog.learnMore": {
-    "string": "Leer meer"
-  },
-  "managementPages.rebuildTasksDialog.listAdded": {
-    "string": "Nieuwe taken zullen worden toegevoegd"
-  },
-  "managementPages.rebuildTasksDialog.listKeepAsIs": {
-    "string": "Als u niet eerst onvolledige taken verwijdert, zullen die blijven zoals ze zijn, mogelijk taken behouden die al zijn verwerkt buiten MapRoulette"
-  },
-  "managementPages.rebuildTasksDialog.listRemoveIncomplete": {
-    "string": "Als u ervoor kiest om eerst onvolledige taken te verwijderen (hieronder), zullen bestaande <strong>onvolledige</strong> taken eerst worden verwijderd"
-  },
-  "managementPages.rebuildTasksDialog.listUpdated": {
-    "string": "Bestaande taken, opgenomen in de laatste gegevens, zullen worden bijgewerkt"
-  },
-  "managementPages.rebuildTasksDialog.newGeoJsonFile": {
-    "string": "Nieuw bestand GeoJSON"
-  },
-  "managementPages.rebuildTasksDialog.proceed": {
-    "string": "Doorgaan"
-  },
-  "managementPages.rebuildTasksDialog.rebuilding": {
-    "string": "Taken opnieuw samenstellen…"
-  },
-  "managementPages.rebuildTasksDialog.removeIncomplete": {
-    "string": "Verwijder eerst niet voltooide taken"
-  },
-  "managementPages.rebuildTasksDialog.title": {
-    "string": "Taken van de missie opnieuw samenstellen"
-  },
-  "managementPages.rebuildTasksDialog.warning": {
-    "string": "Waarschuwing: Het opnieuw samenstellen kan leiden tot dubbele taken wanneer de sleutels voor objecten niet correct zijn ingesteld of wanneer oude gegevens niet kunnen worden gecombineerd met nieuwe gegevens. Deze bewerking kan niet ongedaan worden gemaakt!"
+  "managementPages.taskStatusDialog.updated": {
+    "string": "{count, plural, one {Updated # task} other {Updated # tasks}}"
   },
   "managers.addFailed": {
     "string": "Kon die beheerder niet toevoegen"
@@ -2147,6 +1914,9 @@
   "map.controls.zoomOut": {
     "string": "Uitzoomen"
   },
+  "map.featurePopup.noProperties": {
+    "string": "No properties"
+  },
   "map.scaleBar.feet": {
     "string": "{value} ft"
   },
@@ -2171,17 +1941,43 @@
   "map.styleSwitcher.addLayer": {
     "string": "Laag toevoegen"
   },
+  "map.styleSwitcher.catalogFailed": {
+    "string": "Couldn't load the imagery index."
+  },
+  "map.styleSwitcher.customImagery": {
+    "string": "Custom imagery"
+  },
+  "map.styleSwitcher.listLabel": {
+    "string": "Map styles"
+  },
   "map.styleSwitcher.namePlaceholder": {
     "string": "Mijn afbeeldingen"
   },
-  "map.styleSwitcher.typeXyz": {
-    "string": "XYZ-tegels"
+  "map.styleSwitcher.noMatches": {
+    "string": "No layers match."
   },
-  "map.styleSwitcher.wmsLayersLabel": {
-    "string": "WMS-lagen"
+  "map.styleSwitcher.recommended": {
+    "developer_comment": "After the name of the imagery the challenge's author picked",
+    "string": "recommended"
   },
-  "map.styleSwitcher.wmsUrlLabel": {
-    "string": "WMS-eindpunt"
+  "map.styleSwitcher.searchLabel": {
+    "string": "Search map styles"
+  },
+  "map.styleSwitcher.searchPlaceholder": {
+    "string": "{count, plural, one {Search # layer} other {Search # layers}}"
+  },
+  "map.styleSwitcher.unusable": {
+    "developer_comment": "After the name of a mapper's own layer whose URL MapRoulette can't use",
+    "string": "can't be shown"
+  },
+  "map.styleSwitcher.urlDescription": {
+    "string": "Use '{z}', '{x}' and '{y}' for tiles, or '{bbox}' for WMS."
+  },
+  "map.styleSwitcher.urlNoPlaceholders": {
+    "string": "The URL has no tile or WMS placeholders"
+  },
+  "map.styleSwitcher.urlNotHttps": {
+    "string": "Enter a URL starting with https://, with no spaces"
   },
   "map.styleSwitcher.xyzUrlLabel": {
     "string": "URL tegel"
@@ -2309,6 +2105,119 @@
   "notificationsPage.selectedCount": {
     "string": "{count, plural, one {# selected} other {# selected}}"
   },
+  "overpassArea.queryTooLong": {
+    "string": "The Overpass query is too long; shorten it to less than 64 KB."
+  },
+  "overpassWorkbench.area.clearPlace": {
+    "string": "Clear place"
+  },
+  "overpassWorkbench.area.draw": {
+    "string": "Draw box"
+  },
+  "overpassWorkbench.area.drawing": {
+    "string": "Drag on the map"
+  },
+  "overpassWorkbench.area.noPlaces": {
+    "string": "No places with a boundary match that search."
+  },
+  "overpassWorkbench.area.outlineError": {
+    "string": "Failed to load the geometry for the search area"
+  },
+  "overpassWorkbench.area.redraw": {
+    "string": "Redraw box"
+  },
+  "overpassWorkbench.area.removeBox": {
+    "string": "Remove box"
+  },
+  "overpassWorkbench.area.searchAriaLabel": {
+    "string": "Find a place to look in"
+  },
+  "overpassWorkbench.area.searchFailed": {
+    "string": "Couldn't search for places ({error})"
+  },
+  "overpassWorkbench.area.searchPlaceholder": {
+    "string": "Find a place"
+  },
+  "overpassWorkbench.area.tooLarge": {
+    "string": "This area is very large, so the query may time out."
+  },
+  "overpassWorkbench.error.busy": {
+    "string": "The Overpass server is busy. Try again in a minute."
+  },
+  "overpassWorkbench.error.http": {
+    "string": "HTTP error from {url}: {status} {statusText}"
+  },
+  "overpassWorkbench.error.network": {
+    "string": "Couldn't reach the Overpass server at {url}."
+  },
+  "overpassWorkbench.error.outputFormat": {
+    "string": "Remove <code>[out:{format}]</code> from the query. MapRoulette reads results as JSON."
+  },
+  "overpassWorkbench.error.placeholder": {
+    "string": "<code>{placeholder}</code> isn't supported. Use <code>{area}</code> or <code>{bbox}</code>."
+  },
+  "overpassWorkbench.error.rejected": {
+    "string": "Overpass rejected the query:"
+  },
+  "overpassWorkbench.error.runtime": {
+    "string": "The query timed out or ran out of memory. Try a smaller area, or a longer timeout."
+  },
+  "overpassWorkbench.issue.empty": {
+    "string": "The query didn't produce any tasks."
+  },
+  "overpassWorkbench.issue.incomplete": {
+    "string": "{count, plural, one {# task has incomplete geometry. End the query with <code>out geom;</code>.} other {# tasks have incomplete geometry. End the query with <code>out geom;</code>.}}"
+  },
+  "overpassWorkbench.issue.noGeometry": {
+    "string": "{count, plural, one {Skipped # element with no location. End the query with <code>out geom;</code>.} other {Skipped # elements with no location. End the query with <code>out geom;</code>.}}"
+  },
+  "overpassWorkbench.issue.oldData": {
+    "string": "The Overpass server's data is {unit, select, days {{days, plural, one {# day} other {# days}}} other {{hours, plural, one {# hour} other {# hours}}}} behind OpenStreetMap."
+  },
+  "overpassWorkbench.issue.propertiesTooLarge": {
+    "string": "{count, plural, one {# element has too many tags to make a task.} other {# elements have too many tags to make a task.}}"
+  },
+  "overpassWorkbench.issue.tooMany": {
+    "string": "The query produced {count, number} tasks, but a challenge can have at most {max, number}."
+  },
+  "overpassWorkbench.issue.untagged": {
+    "string": "{count, plural, one {# task has no tags.} other {# tasks have no tags.}}"
+  },
+  "overpassWorkbench.issue.wayVertices": {
+    "string": "{count, plural, one {# task is a node in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.} other {# tasks are nodes in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.}}"
+  },
+  "overpassWorkbench.query.areaHint": {
+    "string": "Add <token>{area}</token> to a filter, like <code>nwr[shop]({area})</code>, to only look in the area on the map."
+  },
+  "overpassWorkbench.query.areaKey": {
+    "string": "<token>{name}</token> is {kind, select, view {the map view} box {the box drawn on the map} other {{place}}}"
+  },
+  "overpassWorkbench.query.bboxKey": {
+    "string": "<token>{name}</token> is {kind, select, view {the map view} box {the box drawn on the map} other {the bounding box of {place}}}"
+  },
+  "overpassWorkbench.query.centerLabel": {
+    "string": "Make every task a point"
+  },
+  "overpassWorkbench.query.docs": {
+    "string": "Overpass tips"
+  },
+  "overpassWorkbench.query.label": {
+    "developer_comment": "Label for the box where you type an Overpass query",
+    "string": "Query"
+  },
+  "overpassWorkbench.query.run": {
+    "string": "Run query"
+  },
+  "overpassWorkbench.results.heading": {
+    "developer_comment": "Heading over the map of the tasks an Overpass query would make",
+    "string": "Results"
+  },
+  "overpassWorkbench.running": {
+    "string": "Running query... {seconds, number}s"
+  },
+  "overpassWorkbench.summary": {
+    "string": "<b>{count, plural, one {# task} other {# tasks}}</b> from {elements, plural, one {# element} other {# elements}} in {seconds, number, ::.0}s"
+  },
   "ownerTeam.goToTeams": {
     "string": "Uw teams"
   },
@@ -2375,33 +2284,6 @@
   "settings.account.saveSuccess": {
     "string": "Gebruikersinstellingen bijgewerkt"
   },
-  "settings.account.title": {
-    "string": "Account"
-  },
-  "settings.general.basemapCustom": {
-    "string": "Aangepaste tegellaag…"
-  },
-  "settings.general.basemapDescription": {
-    "string": "Kies de standaard kaartachtergrond voor uw taken."
-  },
-  "settings.general.basemapDocsLink": {
-    "string": "Meer leren over basislagen"
-  },
-  "settings.general.basemapKeepCurrent": {
-    "string": "Huidige basiskaart behouden"
-  },
-  "settings.general.basemapLabel": {
-    "string": "Standaard basiskaart"
-  },
-  "settings.general.basemapPlaceholder": {
-    "string": "Een standaard basiskaart selecteren"
-  },
-  "settings.general.customBasemapLabel": {
-    "string": "URL voor aangepaste basiskaart"
-  },
-  "settings.general.customBasemapRequired": {
-    "string": "Voer een URL in voor de tegel van uw aangepaste basiskaart"
-  },
   "settings.general.editorDescription": {
     "string": "Kies de bewerker van uw voorkeur voor het in kaart brengen van taken."
   },
@@ -2413,9 +2295,6 @@
   },
   "settings.general.editorPlaceholder": {
     "string": "Een standaard bewerker selecteren"
-  },
-  "settings.general.invalidBasemap": {
-    "string": "Ongeldige optie basiskaart"
   },
   "settings.general.invalidEditor": {
     "string": "Ongeldige optie bewerker"
@@ -2431,6 +2310,12 @@
   },
   "settings.general.languagePlaceholder": {
     "string": "Een standaardtaal selecteren"
+  },
+  "settings.general.overpassUrlDescription": {
+    "string": "MapRoulette sends your Overpass queries here when you create or update challenges."
+  },
+  "settings.general.overpassUrlLabel": {
+    "string": "Overpass server"
   },
   "settings.general.title": {
     "string": "Algemeen"
@@ -2522,6 +2407,118 @@
   "settings.submit.saveChanges": {
     "string": "Wijzigingen opslaan"
   },
+  "settings.title": {
+    "string": "Settings"
+  },
+  "settings.tokens.copyNowDescription": {
+    "string": "You won't be able to see it again. Keep it secret; anyone who has it can act as you."
+  },
+  "settings.tokens.copyNowTitle": {
+    "string": "Copy your token now"
+  },
+  "settings.tokens.create": {
+    "string": "New token"
+  },
+  "settings.tokens.createError": {
+    "string": "Failed to create the token"
+  },
+  "settings.tokens.createSubmit": {
+    "string": "Create token"
+  },
+  "settings.tokens.createTitle": {
+    "string": "New access token"
+  },
+  "settings.tokens.createdColumn": {
+    "string": "Created"
+  },
+  "settings.tokens.createdTitle": {
+    "string": "Token created"
+  },
+  "settings.tokens.description": {
+    "string": "Tokens let you use the MapRoulette API from scripts. They only work with <code>/api/v3/</code> endpoints. To use one, send it in an <code>Authorization: Bearer</code> header."
+  },
+  "settings.tokens.done": {
+    "string": "Done"
+  },
+  "settings.tokens.empty": {
+    "string": "No active tokens"
+  },
+  "settings.tokens.expiresColumn": {
+    "string": "Expires"
+  },
+  "settings.tokens.expiresNever": {
+    "developer_comment": "A personal access token has no expiration date",
+    "string": "Never"
+  },
+  "settings.tokens.expiryDays": {
+    "string": "{days, plural, one {# day} other {# days}}"
+  },
+  "settings.tokens.expiryDescription": {
+    "string": "Tokens expire automatically if they have not been used for 90 days."
+  },
+  "settings.tokens.expiryLabel": {
+    "string": "Expiration"
+  },
+  "settings.tokens.expiryNever": {
+    "string": "No expiration"
+  },
+  "settings.tokens.lastUsedColumn": {
+    "string": "Last used"
+  },
+  "settings.tokens.loadError": {
+    "string": "Failed to load your tokens"
+  },
+  "settings.tokens.nameColumn": {
+    "developer_comment": "Column heading for the name of a personal access token",
+    "string": "Name"
+  },
+  "settings.tokens.nameDescription": {
+    "string": "A label to help you remember what the token is used for"
+  },
+  "settings.tokens.nameLabel": {
+    "developer_comment": "Label for the name of a personal access token",
+    "string": "Name"
+  },
+  "settings.tokens.revoke": {
+    "developer_comment": "Button that permanently disables a personal access token",
+    "string": "Revoke"
+  },
+  "settings.tokens.revokeConfirm": {
+    "string": "Revoke token"
+  },
+  "settings.tokens.revokeDescription": {
+    "string": "It will stop working immediately. This cannot be undone."
+  },
+  "settings.tokens.revokeError": {
+    "string": "Failed to revoke the token"
+  },
+  "settings.tokens.revokeTitle": {
+    "string": "Revoke token \"{name}\"?"
+  },
+  "settings.tokens.revoked": {
+    "string": "Token revoked"
+  },
+  "settings.tokens.scope.challengesReadDescription": {
+    "string": "List and read your challenges, and their activity feeds."
+  },
+  "settings.tokens.scope.challengesWriteDescription": {
+    "string": "Create, edit, rebuild, archive, and delete challenges."
+  },
+  "settings.tokens.scopesColumn": {
+    "string": "Scopes"
+  },
+  "settings.tokens.scopesLabel": {
+    "string": "Scopes"
+  },
+  "settings.tokens.tab": {
+    "string": "Access tokens"
+  },
+  "settings.tokens.title": {
+    "string": "Personal access tokens"
+  },
+  "settings.tokens.tokenLabel": {
+    "string": "Access token"
+  },
   "shareLink.popover.hideQr": {
     "string": "QR verbergen"
   },
@@ -2535,7 +2532,7 @@
     "string": "URL delen"
   },
   "shareLink.popover.shareVia": {
-    "string": "Delen via…"
+    "string": "Share via..."
   },
   "shareLink.popover.title": {
     "string": "Deel deze link"
@@ -2582,17 +2579,18 @@
   "shared.sectionHeader.createCapitalized": {
     "string": "Maken"
   },
-  "shared.sectionHeader.entityTasks": {
-    "string": "taken"
-  },
   "shared.signIn.description": {
     "string": "U moet aangemeld zijn om uw account te kunnen beheren."
   },
   "shared.signIn.title": {
     "string": "Meld u aan"
   },
-  "shared.statusBadge.notDiscoverable": {
-    "string": "Onzichtbaar"
+  "shared.staleBadge.description": {
+    "string": "Nobody has worked on this challenge or updated its task data in over 6 months; many of its tasks may already be fixed or out of date."
+  },
+  "shared.staleBadge.label": {
+    "developer_comment": "A challenge whose tasks have probably gone out of date",
+    "string": "Stale"
   },
   "statusBreakdownBar.status.alreadyFixed": {
     "string": "Al gerepareerd"
@@ -2726,12 +2724,6 @@
   "taskEditPage.descriptionPanel.noChallengeDescription": {
     "string": "Deze uitdaging heeft geen omschrijving."
   },
-  "taskEditPage.descriptionPanel.noProjectDescription": {
-    "string": "Dit project heeft geen omschrijving."
-  },
-  "taskEditPage.descriptionPanel.projectTitle": {
-    "string": "Over dit project"
-  },
   "taskEditPage.idEditor.closeEditor": {
     "string": "Bewerker sluiten"
   },
@@ -2796,7 +2788,7 @@
     "string": "vergrendeld {time}"
   },
   "taskEditPage.lockConflictDialog.switching": {
-    "string": "Schakelen…"
+    "string": "Switching..."
   },
   "taskEditPage.lockConflictModal.bundleNote": {
     "string": "{count, plural, one {Dit zal ook # gebundelde taak losmaken.} other {Dit zal ook # gebundelde taken losmaken.}}"
@@ -2814,7 +2806,7 @@
     "string": "U hebt al een taak vergrendeld"
   },
   "taskEditPage.lockConflictModal.unlocking": {
-    "string": "Losmaken…"
+    "string": "Unlocking..."
   },
   "taskEditPage.lockFailedDialog.genericLockFailure": {
     "string": "Taak kon niet worden vergrendeld"
@@ -2924,14 +2916,8 @@
   "taskEditPage.taskActions.editorButton.defaultUpdated": {
     "string": "Standaardbewerker bijgewerkt"
   },
-  "taskEditPage.taskActions.editorButton.editorFallback": {
-    "string": "bewerker"
-  },
   "taskEditPage.taskActions.editorButton.josmNoResponse": {
     "string": "Afstandsbediening van OSM reageerde niet. Wordt JOSM uitgevoerd terwijl Afstandsbediening ingeschakeld is?"
-  },
-  "taskEditPage.taskActions.editorButton.noBounds": {
-    "string": "Grenzen voor taken niet beschikbaar"
   },
   "taskEditPage.taskActions.editorButton.noOsmFeatures": {
     "string": "Taak heeft geen ID's van OSM-objecten om te laden"
@@ -2949,16 +2935,10 @@
     "string": "Taak openen in {editor}"
   },
   "taskEditPage.taskActions.editorButton.sendingTaskTo": {
-    "string": "Sending task to {editor}…"
+    "string": "Sending task to {editor}..."
   },
   "taskEditPage.taskActions.editorButton.setDefaultEditor": {
     "string": "Standaard bewerker instellen"
-  },
-  "taskEditPage.taskActions.editorButton.short.id": {
-    "string": "iD"
-  },
-  "taskEditPage.taskActions.editorButton.short.josm": {
-    "string": "JOSM"
   },
   "taskEditPage.taskActions.editorButton.short.josmFeatures": {
     "string": "JOSM-objecten"
@@ -2966,11 +2946,8 @@
   "taskEditPage.taskActions.editorButton.short.josmLayer": {
     "string": "JOSM-laag"
   },
-  "taskEditPage.taskActions.editorButton.short.level0": {
-    "string": "Level0"
-  },
-  "taskEditPage.taskActions.editorButton.short.rapid": {
-    "string": "Snel"
+  "taskEditPage.taskActions.lockButton.archivedMessage": {
+    "string": "This challenge is archived, so its tasks can't be locked."
   },
   "taskEditPage.taskActions.lockButton.lock": {
     "string": "Vergrendeling"
@@ -3013,9 +2990,6 @@
   },
   "taskEditPage.taskActions.main.markNotAnIssueTitle": {
     "string": "Markeren als Geen probleem"
-  },
-  "taskEditPage.taskActions.main.pausedMessage": {
-    "string": "Deze uitdaging is momenteel gepauzeerd. Taken kunnen niet worden voltooid totdat die weer is voortgezet."
   },
   "taskEditPage.taskActions.main.submitTask": {
     "string": "Submit Task"
@@ -3068,9 +3042,6 @@
   "taskEditPage.taskInfoHeader.noChallengeDescription": {
     "string": "Deze uitdaging heeft geen omschrijving"
   },
-  "taskEditPage.taskInfoHeader.noProjectDescription": {
-    "string": "Dit project heeft geen omschrijving"
-  },
   "taskEditPage.taskInfoHeader.readChallengeDescription": {
     "string": "Zorg ervoor dat u de omschrijving van de uitdaging hebt gelezen, omdat die belangrijke informatie kan bevatten die niet wordt vermeld in de instructies voor de taak"
   },
@@ -3079,9 +3050,6 @@
   },
   "taskEditPage.taskInfoHeader.viewChallengeDescription": {
     "string": "Omschrijving van uitdaging bekijken"
-  },
-  "taskEditPage.taskInfoHeader.viewProjectDescription": {
-    "string": "Omschrijving van project bekijken"
   },
   "taskEditPage.taskMap.editInId": {
     "string": "Bewerken in iD (inline)"
@@ -3362,138 +3330,6 @@
   "taskMap.shortcuts.toggleMarkers": {
     "string": "Zichtbaarheid van alle markeringen schakelen"
   },
-  "taskPrioritizationPage.boundsDrawControl.clearAll": {
-    "string": "Alles leegmaken"
-  },
-  "taskPrioritizationPage.boundsDrawControl.clearAllTitle": {
-    "string": "Elke vorm in deze ronde verwijderen"
-  },
-  "taskPrioritizationPage.boundsDrawControl.deleteSelected": {
-    "string": "Geselecteerde verwijderen"
-  },
-  "taskPrioritizationPage.boundsDrawControl.deleteSelectedTitle": {
-    "string": "De momenteel geselecteerde vorm verwijderen"
-  },
-  "taskPrioritizationPage.boundsDrawControl.drawPolygonAriaLabel": {
-    "string": "Polygoon tekenen voor prioriteit {tier}"
-  },
-  "taskPrioritizationPage.boundsDrawControl.drawRectangleAriaLabel": {
-    "string": "Rechthoek tekenen voor prioriteit {tier}"
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpIdle": {
-    "string": "De kaart verschuiven en zoomen. Kies een gereedschap om te tekenen of bewerk de grenzen van deze ronde."
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpPolygon": {
-    "string": "Klik om elk punt neer te zetten; dubbelklik of druk op Enter om te voltooien. Gebruik dit voor elk niet-rechthoekig gebied."
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpRectangle": {
-    "string": "Klik en sleep om een aan de as uitgelijnde rechthoek te tekenen."
-  },
-  "taskPrioritizationPage.boundsDrawControl.helpSelect": {
-    "string": "Klik op een vorm om die te selecteren, en sleep dan een punt om de vorm te veranderen, een middelpunt om een nieuw punt in te voegen, of de gehele vorm om die te verplaatsen. Klik met rechts op een punt om dat te verwijderen."
-  },
-  "taskPrioritizationPage.boundsDrawControl.pan": {
-    "string": "Verschuiven"
-  },
-  "taskPrioritizationPage.boundsDrawControl.panAriaLabel": {
-    "string": "Modus Verschuiven (geen gereedschap actief)"
-  },
-  "taskPrioritizationPage.boundsDrawControl.panTitle": {
-    "string": "Verschuif de kaart zonder een actief tekengereedschap"
-  },
-  "taskPrioritizationPage.boundsDrawControl.polygon": {
-    "string": "Polygoon"
-  },
-  "taskPrioritizationPage.boundsDrawControl.rectangle": {
-    "string": "Rechthoek"
-  },
-  "taskPrioritizationPage.boundsDrawControl.select": {
-    "string": "Selecteren"
-  },
-  "taskPrioritizationPage.boundsDrawControl.selectAriaLabel": {
-    "string": "Een bestaande vorm selecteren en bewerken"
-  },
-  "taskPrioritizationPage.content.discard": {
-    "string": "Negeren"
-  },
-  "taskPrioritizationPage.content.docsLink": {
-    "string": "Hoe regels voor prioriteit werken"
-  },
-  "taskPrioritizationPage.content.rulesHint": {
-    "string": "{name} — regels van boven naar beneden; de eerste vermelding voor overeenkomst wint."
-  },
-  "taskPrioritizationPage.content.saveError": {
-    "string": "Kon prioriteiten niet bewaren"
-  },
-  "taskPrioritizationPage.content.saveSuccess": {
-    "string": "Prioriteiten bewaard"
-  },
-  "taskPrioritizationPage.defaultPrioritySelect.label": {
-    "string": "Standaardprioriteit"
-  },
-  "taskPrioritizationPage.index.loadError": {
-    "string": "Kon de uitdaging niet laden."
-  },
-  "taskPrioritizationPage.previewMap.updatingPreview": {
-    "string": "Voorbeeld bijwerken…"
-  },
-  "taskPrioritizationPage.tierWarningBadges.matchesAll": {
-    "string": "Komt overeen met alles"
-  },
-  "taskPrioritizationPage.tierWarningBadges.noMatches": {
-    "string": "Geen overeenkomsten"
-  },
-  "taskPrioritizationPage.warnings.allMatch": {
-    "string": "Elke taak overeenkomen — lagere vermeldingen worden onbereikbaar."
-  },
-  "taskPrioritizationPage.warnings.deadRule": {
-    "string": "Taken komen niet overeen met deze regels — vermelding is onbereikbaar."
-  },
-  "taskPrioritizationPage.warnings.noRules": {
-    "string": "Geen regels geconfigureerd — elk taak zal de standaardprioriteit gebruiken."
-  },
-  "taskPropertyQueryBuilder.ruleGroup.addGroup": {
-    "string": "Groep"
-  },
-  "taskPropertyQueryBuilder.ruleGroup.addRule": {
-    "string": "Regel"
-  },
-  "taskPropertyQueryBuilder.ruleGroup.and": {
-    "string": "EN"
-  },
-  "taskPropertyQueryBuilder.ruleGroup.or": {
-    "string": "OF"
-  },
-  "taskPropertyQueryBuilder.ruleGroup.removeGroup": {
-    "string": "Groep verwijderen"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.commaSeparate": {
-    "string": "Kommagescheiden waarden"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.propertyPlaceholder": {
-    "string": "eigenschap"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.removeRule": {
-    "string": "Regel verwijderen"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeDouble": {
-    "string": "double"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeInteger": {
-    "string": "integer"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeLong": {
-    "string": "long"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeNumber": {
-    "string": "getal"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.typeString": {
-    "string": "tekenreeks"
-  },
-  "taskPropertyQueryBuilder.ruleLeaf.valuePlaceholder": {
-    "string": "waarde"
-  },
   "teamImages.currentHeading": {
     "string": "In gebruik"
   },
@@ -3679,9 +3515,6 @@
   },
   "teams.form.detailsSectionTitle": {
     "string": "Teamdetails"
-  },
-  "teams.form.invalidUrl": {
-    "string": "Moet een geldige URL zijn"
   },
   "teams.form.nameDescription": {
     "string": "De unieke naam van het team"
