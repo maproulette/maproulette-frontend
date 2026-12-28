@@ -738,7 +738,7 @@
     "string": "Instructions"
   },
   "common.invalidUrl": {
-    "string": "Must be a valid URL"
+    "string": "L'URL doit être valide"
   },
   "common.invited": {
     "string": "Invité"
@@ -759,7 +759,7 @@
     "string": "Charger plus"
   },
   "common.loading": {
-    "string": "Loading..."
+    "string": "Chargement..."
   },
   "common.loading2": {
     "string": "Chargement…"
@@ -792,7 +792,7 @@
     "string": "Nom"
   },
   "common.next": {
-    "string": "Next"
+    "string": "Suivant"
   },
   "common.noChallengesFound": {
     "string": "Aucun défi trouvé"
@@ -894,7 +894,7 @@
     "string": "Défiler jusqu'en haut"
   },
   "common.searchChallenges": {
-    "string": "Search challenges..."
+    "string": "Recherche des défis…"
   },
   "common.searchChallenges2": {
     "string": "Rechercher des défis"
@@ -987,7 +987,7 @@
     "string": "Non lue ({count})"
   },
   "common.updateTasks": {
-    "string": "Update tasks"
+    "string": "Mise à jour des tâches"
   },
   "common.users": {
     "string": "Utilisateurs"
@@ -1092,23 +1092,23 @@
     "string": "Chargement de la page des plugins…"
   },
   "editors.id.label": {
-    "string": "Edit in iD"
+    "string": "Modifier avec iD"
   },
   "editors.josm.label": {
-    "string": "Edit in JOSM"
+    "string": "Modifier avec JOSM"
   },
   "editors.josmFeatures.label": {
     "developer_comment": "Load only the task features into JOSM, without the surrounding map data",
-    "string": "Edit just features in JOSM"
+    "string": "Modifier uniquement les éléments avec JOSM"
   },
   "editors.josmLayer.label": {
-    "string": "Edit in new JOSM layer"
+    "string": "Modifier dans un nouveau calque JOSM"
   },
   "editors.level0.label": {
-    "string": "Edit in Level0"
+    "string": "Modifier avec Level0"
   },
   "editors.rapid.label": {
-    "string": "Edit in Rapid"
+    "string": "Modifier avec RapiD"
   },
   "errorBoundary.actions.goHome": {
     "string": "Aller à la page d'accueil"
@@ -1154,7 +1154,7 @@
   },
   "exploreChallenges.challengeList.table.owner": {
     "developer_comment": "Column of the user who a challenge belongs to",
-    "string": "Owner"
+    "string": "Propriétaire"
   },
   "exploreChallenges.challengeList.table.percentMapped": {
     "string": "Pourcentage cartographié"
@@ -1191,26 +1191,26 @@
   },
   "exploreChallenges.filterBar.sortBy.active": {
     "developer_comment": "Sort order: challenges mappers worked on most recently first",
-    "string": "Recently active"
+    "string": "Récemment actif"
   },
   "exploreChallenges.filterBar.sortBy.difficulty": {
     "developer_comment": "Sort order: easiest challenges first",
-    "string": "Difficulty"
+    "string": "Difficulté"
   },
   "exploreChallenges.filterBar.sortBy.label": {
     "string": "Trier par"
   },
   "exploreChallenges.filterBar.sortBy.name": {
     "developer_comment": "Sort order: alphabetical by challenge name",
-    "string": "Name"
+    "string": "Nom"
   },
   "exploreChallenges.filterBar.sortBy.newest": {
     "developer_comment": "Sort order: the most recently created challenges first",
-    "string": "Newest"
+    "string": "Les plus récents"
   },
   "exploreChallenges.filterBar.sortBy.popular": {
     "developer_comment": "Sort order: challenges the most mappers have worked on lately first",
-    "string": "Popular"
+    "string": "Populaire"
   },
   "exploreChallenges.filterBar.viewMode.gridMap": {
     "string": "Vue avec la carte"
@@ -1246,7 +1246,7 @@
     "string": "Déjà dessiné"
   },
   "keyboardShortcuts.unavailable.archived": {
-    "string": "This challenge is archived"
+    "string": "Ce défi est archivé"
   },
   "keyboardShortcuts.unavailable.noSelection": {
     "string": "Sélectionnez d'abord plus d'une tâche"
@@ -1264,7 +1264,7 @@
     "string": "Non disponible pour cette tâche"
   },
   "manageChallengeDetail.detail.challengeId": {
-    "string": "Challenge ID"
+    "string": "ID du défi"
   },
   "manageChallengeDetail.detail.managersLabel": {
     "string": "Gestionnaires"
@@ -1711,7 +1711,7 @@
     "string": "Créer un défi"
   },
   "manageProjectDetail.content.deleteProjectDescription": {
-    "string": "Cela va supprimer le projet et tous ses défis et ses tâches. Cette action ne peut pas être annulée."
+    "string": "Cela va supprimer le projet et tous ses défis et ses tâches. Cette action ne pourra pas être annulée."
   },
   "manageProjectDetail.content.hideFromSearch": {
     "string": "Hide from project search"
@@ -1814,7 +1814,7 @@
     "string": "Visibilité"
   },
   "manageProjects.content.deleteProjectDescription": {
-    "string": "Le projet \"{projectName}\" et tous ses défis et ses tâches vont être supprimés. Cette action est définitive."
+    "string": "Le projet \"{projectName}\" et tous ses défis et ses tâches vont être supprimés. Cette action ne pourra pas être annulée."
   },
   "manageProjects.content.guideLink": {
     "string": "Project management guide"
@@ -1833,7 +1833,7 @@
     "string": "Archive"
   },
   "managementPages.challengeState.archiveDescription": {
-    "string": "This makes the challenge read-only. It is permanent and cannot be undone. Are you sure?"
+    "string": "Cela rendra le challenge en lecture seule. Cela sera permanent et ne pourra pas être annulé. Êtes-vous sûr ?"
   },
   "managementPages.challengeState.archiveError": {
     "string": "The challenge could not be archived."
@@ -1842,7 +1842,7 @@
     "string": "Archive challenge \"{name}\"?"
   },
   "managementPages.challengeState.deleteDescription": {
-    "string": "This deletes the challenge and all its tasks. It cannot be undone. Are you sure?"
+    "string": "Cela supprimera le défi et toutes ses tâches. Cela ne pourra pas être annulé. Êtes-vous sûr ?"
   },
   "managementPages.challengeState.deleteError": {
     "string": "The challenge could not be deleted."
@@ -2079,7 +2079,7 @@
     "string": "Impossible de marquer les notifications comme non lues : {message}"
   },
   "notificationsPage.deleteConfirm.description": {
-    "string": "Cette action est définitive."
+    "string": "Cela ne pourra pas être annulé."
   },
   "notificationsPage.deleteConfirm.title": {
     "string": "{count, plural, one {Supprimer # notification ?} many {Supprimer # notifications ?} other {Supprimer # notifications ?}}"
@@ -2454,13 +2454,13 @@
     "string": "{days, plural, one {# day} other {# days}}"
   },
   "settings.tokens.expiryDescription": {
-    "string": "Tokens expire automatically if they have not been used for 90 days."
+    "string": "Les tokens expirent automatiquement s'ils n'ont pas été utilisé pendant 90 jours."
   },
   "settings.tokens.expiryLabel": {
     "string": "Expiration"
   },
   "settings.tokens.expiryNever": {
-    "string": "No expiration"
+    "string": "Aucune expiration"
   },
   "settings.tokens.lastUsedColumn": {
     "string": "Last used"
@@ -2487,7 +2487,7 @@
     "string": "Revoke token"
   },
   "settings.tokens.revokeDescription": {
-    "string": "It will stop working immediately. This cannot be undone."
+    "string": "Il cessera de fonctionner immédiatement. Cela ne pourra pas être annulé."
   },
   "settings.tokens.revokeError": {
     "string": "Failed to revoke the token"
@@ -3253,7 +3253,7 @@
     "string": "Supprimer le regroupement"
   },
   "taskMap.clearBundleDialog.description": {
-    "string": "{taskCount, plural, one {Cela dégroupera # tâche. La tâche en elle-mêmes ne sera pas supprimée, seulement dégroupée. Cette action est irréversible.} many {Cela dégroupera toutes les # tâches. Les tâches en elles-mêmes ne seront pas supprimées, seulement dégroupées. Cette action est irréversible.} other {Cela dégroupera toutes les # tâches. Les tâches en elles-mêmes ne seront pas supprimées, seulement dégroupées. Cette action est irréversible.}}"
+    "string": "{taskCount, plural, one {Cela dégroupera # tâche. La tâche en elle-mêmes ne sera pas supprimée, seulement dégroupée. Cette action est irréversible.} many {Cela dégroupera toutes les # tâches. Les tâches en elles-mêmes ne seront pas supprimées, seulement dégroupées. Cette action est irréversible.} other {Cela dégroupera toutes les # tâches. Les tâches en elles-mêmes ne seront pas supprimées, seulement dégroupées. Cette action ne pourra pas être annulée.}}"
   },
   "taskMap.clearBundleDialog.title": {
     "string": "Réinitialiser le regroupement de tâches ?"
@@ -3421,7 +3421,7 @@
     "string": "Supprimer l'équipe"
   },
   "teams.detail.deleteConfirmDescription": {
-    "string": "Cette action est définitive. Tous les membres vont perdre leur accès."
+    "string": "Cela ne pourra pas être annulé. Tous les membres vont perdre leur accès."
   },
   "teams.detail.deleteConfirmTitle": {
     "string": "Supprimer cette équipe ?"
