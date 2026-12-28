@@ -243,13 +243,13 @@
     "string": "{max, plural, one {{count, number}/# caractère} many {{count, number}/# caractères} other {{count, number}/# caractères}}"
   },
   "browsedChallengePage.challengeModals.comments.deleted": {
-    "string": "Comment deleted"
+    "string": "Commentaire supprimé"
   },
   "browsedChallengePage.challengeModals.comments.empty": {
     "string": "Aucun commentaire"
   },
   "browsedChallengePage.challengeModals.comments.loadFailed": {
-    "string": "Couldn't load the comments."
+    "string": "Impossible de charger les commentaires."
   },
   "browsedChallengePage.challengeModals.comments.owner": {
     "string": "Propriétaire"
@@ -265,7 +265,7 @@
   },
   "browsedChallengePage.challengeModals.comments.showMore": {
     "developer_comment": "Loads the next, newer page of comments",
-    "string": "Show more"
+    "string": "Afficher plus"
   },
   "browsedChallengePage.challengeModals.comments.showTaskComments": {
     "string": "Afficher les commentaires de la tâche"
@@ -274,7 +274,7 @@
     "string": "Veuillez vous connecter pour ajouter des commentaires"
   },
   "browsedChallengePage.challengeModals.comments.unknownUser": {
-    "string": "Unknown mapper"
+    "string": "Cartographe inconnu"
   },
   "browsedChallengePage.challengeModals.commentsModal.title": {
     "string": "Commentaires du défi"
@@ -448,40 +448,40 @@
     "string": "{count, plural, one {1{count, number}1 tâche · 2{percent, number, percent}2 terminée} many {1{count, number}1 tâches · 2{percent, number, percent}2 terminées} other {<b>{count, number}</b> tâches · <b>{percent, number, percent}</b> terminées}}"
   },
   "challengeForm.moveFailed": {
-    "string": "The challenge was created, but it couldn't be added to the project."
+    "string": "Le défi a été créé, mais impossible de l'ajouter au projet."
   },
   "challengeForm.publishFailed": {
-    "string": "The challenge was created, but it couldn't be made public."
+    "string": "Le défi a été créé, mais impossible de le rendre publique."
   },
   "challengeForm.uploadFailed": {
-    "string": "The challenge was created, but its tasks couldn't be uploaded. It stays unlisted until you make it public."
+    "string": "Le défi a été créé, mais impossible de mettre à jour les tâches. Il reste non visible jusqu'à ce que vous le rendiez public."
   },
   "challengeProgress.segmentTitle": {
     "string": "{status} : {count, number}"
   },
   "challengeTasks.loadError": {
-    "string": "Could not load challenge."
+    "string": "Impossible de charger le défi."
   },
   "challengeTasks.openCount": {
-    "string": "{count, plural, one {# open task} other {# open tasks}}"
+    "string": "{count, plural, one {# tâche ouverte} many {# tâches ouvertes} other {# tâches ouvertes}}"
   },
   "challengeTasks.overpassDescription": {
     "string": "Each element is matched to its task, so tasks keep their statuses. New elements make new tasks, and tasks whose elements are no longer found are closed."
   },
   "challengeTasks.picker.choose": {
-    "string": "Choose a GeoJSON file"
+    "string": "Choisissez une fichier GeoJSON"
   },
   "challengeTasks.picker.chooseAnother": {
-    "string": "Choose a different file"
+    "string": "Choisissez un autre fichier"
   },
   "challengeTasks.picker.count": {
-    "string": "{count, plural, one {# feature, {size}} other {# features, {size}}}"
+    "string": "{count, plural, one {# élément, {size}} many {# éléments, {size}} other {# éléments, {size}}}"
   },
   "challengeTasks.picker.drop": {
-    "string": "or drop it here"
+    "string": "ou déposez le ici"
   },
   "challengeTasks.picker.reading": {
-    "string": "Reading the file..."
+    "string": "Lecture du fichier..."
   },
   "challengeTasks.priorities.file": {
     "string": "This challenge's tasks have priorities, but this file doesn't set any. To keep them, give every feature an <code>mr:priority</code> property of <code>high</code>, <code>medium</code> or <code>low</code>."
@@ -490,35 +490,35 @@
     "string": "This challenge's tasks have priorities, but tasks built from an Overpass query don't. Updating will remove all priorities from existing tasks."
   },
   "challengeTasks.priorities.title": {
-    "string": "This update will remove task priorities"
+    "string": "La mise à jour va enlever les priorités aux tâches."
   },
   "challengeTasks.querySaveError": {
-    "string": "The tasks were uploaded, but the new query couldn't be saved."
+    "string": "Les tâches ont été mise à jour, mais impossible de sauvegarder la nouvelle requête."
   },
   "challengeTasks.remote.description": {
     "string": "This challenge's tasks came from <link>{url}</link>. Download that file, or a newer one, and upload it here."
   },
   "challengeTasks.remote.title": {
-    "string": "MapRoulette no longer downloads tasks from a URL"
+    "string": "MapRoulette ne télécharge plus de tâches depuis une URL"
   },
   "challengeTasks.title": {
     "developer_comment": "Heading of the page where a challenge's tasks are replaced",
-    "string": "Update tasks"
+    "string": "Mise à jour de tâches"
   },
   "challengeTasks.uploadDescription": {
     "string": "Each feature's <code>id</code> is matched to a task. New ids create new tasks, and tasks whose ids are missing are closed. Changed features update their tasks' definitions (but statuses are preserved). The file can be a GeoJSON FeatureCollection, or be a newline-delimited (NDJSON) file with one GeoJSON Feature per line. <docs>About task files</docs>"
   },
   "challengeTasks.uploadError.line": {
-    "string": "Line {line}"
+    "string": "Ligne {line}"
   },
   "challengeTasks.uploadError.title": {
-    "string": "The tasks couldn't be uploaded"
+    "string": "Les tâches n'ont pas pu être mises à jour."
   },
   "challengeTasks.uploadSuccess": {
     "string": "Tasks uploaded: {created, number} created, {updated, number} updated, {unchanged, number} unchanged, {reopened, number} reopened and {closed, number} closed. {open, plural, one {# task is} other {# tasks are}} open now."
   },
   "challengeTasks.uploading": {
-    "string": "Uploading..."
+    "string": "Mise à jour..."
   },
   "common.actions": {
     "string": "Actions"
@@ -530,7 +530,7 @@
     "string": "Ajouter un défi"
   },
   "common.addTasks": {
-    "string": "Add tasks"
+    "string": "Ajouter des tâches"
   },
   "common.all": {
     "string": "All ({count})"
@@ -554,7 +554,7 @@
     "string": "Disponible"
   },
   "common.back": {
-    "string": "Back"
+    "string": "Retour"
   },
   "common.browseChallenge": {
     "string": "Parcourir le défi"
@@ -572,16 +572,16 @@
     "string": "Impossible à résoudre"
   },
   "common.challengeArchivedDescription": {
-    "string": "This challenge is archived, so its tasks can't be worked on."
+    "string": "Ce défi est archivé, vous ne pouvez pas travailler sur ces tâches."
   },
   "common.challengeArchivedTitle": {
-    "string": "Challenge archived"
+    "string": "Défi archivé"
   },
   "common.challengePausedTitle": {
     "string": "Défi mis en pause"
   },
   "common.challengePausedWorkDescription": {
-    "string": "This challenge is paused. Its tasks can't be worked on until it's resumed."
+    "string": "Ce défi est en pause. Vous ne pouvez pas travailler sur ces tâches tant qu'il n'est pas relancé."
   },
   "common.challenges": {
     "string": "Défis"
@@ -591,13 +591,13 @@
   },
   "common.changeStatus": {
     "developer_comment": "Opens a dialog to set a task's status",
-    "string": "Change status"
+    "string": "Changer le statut"
   },
   "common.clear": {
     "string": "Effacer"
   },
   "common.clearSelection": {
-    "string": "Clear selection"
+    "string": "Effacer la sélection"
   },
   "common.cloneChallenge": {
     "string": "Dupliquer le défi"
@@ -879,7 +879,7 @@
     "string": "Recentrer la vue sur la localisation de la tâche"
   },
   "common.resumeChallenge": {
-    "string": "Continuer le défi"
+    "string": "Relancer le défi"
   },
   "common.role": {
     "string": "Rôle"
@@ -1377,7 +1377,7 @@
     "string": "Mappers can find it by browsing and searching."
   },
   "manageChallengeDetail.status.resume": {
-    "string": "Resume"
+    "string": "Relancer"
   },
   "manageChallengeDetail.status.unlistedDescription": {
     "string": "Not shown when browsing or searching, but anyone with the link can find it."
@@ -1575,7 +1575,7 @@
     "string": "Upload a GeoJSON file"
   },
   "manageChallengeNew.imagery.catalogFailed": {
-    "string": "Couldn't load the imagery index."
+    "string": "Impossible de charger l'index des imageries."
   },
   "manageChallengeNew.imagery.custom": {
     "string": "Use a custom tile URL"
@@ -1942,7 +1942,7 @@
     "string": "Ajouter la couche"
   },
   "map.styleSwitcher.catalogFailed": {
-    "string": "Couldn't load the imagery index."
+    "string": "Impossible de charger l'index des imageries."
   },
   "map.styleSwitcher.customImagery": {
     "string": "Custom imagery"
@@ -2118,7 +2118,7 @@
     "string": "Drag on the map"
   },
   "overpassWorkbench.area.noPlaces": {
-    "string": "No places with a boundary match that search."
+    "string": "Aucun lieu avec des frontières correspond avec votre recherche."
   },
   "overpassWorkbench.area.outlineError": {
     "string": "Failed to load the geometry for the search area"
@@ -2133,7 +2133,7 @@
     "string": "Find a place to look in"
   },
   "overpassWorkbench.area.searchFailed": {
-    "string": "Couldn't search for places ({error})"
+    "string": "Impossible de chercher les lieux ({error})"
   },
   "overpassWorkbench.area.searchPlaceholder": {
     "string": "Find a place"
@@ -2148,13 +2148,13 @@
     "string": "HTTP error from {url}: {status} {statusText}"
   },
   "overpassWorkbench.error.network": {
-    "string": "Couldn't reach the Overpass server at {url}."
+    "string": "Impossible d'atteindre le serveur Overpass à l'adresse {url}."
   },
   "overpassWorkbench.error.outputFormat": {
     "string": "Remove <code>[out:{format}]</code> from the query. MapRoulette reads results as JSON."
   },
   "overpassWorkbench.error.placeholder": {
-    "string": "<code>{placeholder}</code> isn't supported. Use <code>{area}</code> or <code>{bbox}</code>."
+    "string": "<code>{placeholder}</code> n'est pas supporté. Utilisez <code>{area}</code> ou <code>{bbox}</code>."
   },
   "overpassWorkbench.error.rejected": {
     "string": "Overpass rejected the query:"
@@ -2181,7 +2181,7 @@
     "string": "The query produced {count, number} tasks, but a challenge can have at most {max, number}."
   },
   "overpassWorkbench.issue.untagged": {
-    "string": "{count, plural, one {# task has no tags.} other {# tasks have no tags.}}"
+    "string": "{count, plural, one {# tâche n'a pas de tags.} many {# tâches n'ont pas de tags.} other {# tâches n'ont pas de tags.}}"
   },
   "overpassWorkbench.issue.wayVertices": {
     "string": "{count, plural, one {# task is a node in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.} other {# tasks are nodes in ways. To leave them out, use <code>out geom;</code> instead of <code>>;</code>.}}"
@@ -2414,7 +2414,7 @@
     "string": "You won't be able to see it again. Keep it secret; anyone who has it can act as you."
   },
   "settings.tokens.copyNowTitle": {
-    "string": "Copy your token now"
+    "string": "Copiez votre token maintenant"
   },
   "settings.tokens.create": {
     "string": "New token"
@@ -2441,7 +2441,7 @@
     "string": "Done"
   },
   "settings.tokens.empty": {
-    "string": "No active tokens"
+    "string": "Aucun token actif"
   },
   "settings.tokens.expiresColumn": {
     "string": "Expires"
