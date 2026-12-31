@@ -1274,31 +1274,31 @@
   },
   "manageChallengeDetail.detail.statistics.closed": {
     "developer_comment": "Tasks the challenge author took out of the queue",
-    "string": "Closed"
+    "string": "Fermée"
   },
   "manageChallengeDetail.detail.statistics.completion": {
     "string": "Avancement"
   },
   "manageChallengeDetail.detail.statistics.lastActivity": {
     "developer_comment": "When a mapper last resolved, skipped or commented on one of its tasks",
-    "string": "Last mapper activity"
+    "string": "Dernière activité"
   },
   "manageChallengeDetail.detail.statistics.never": {
-    "string": "Never"
+    "string": "Jamais"
   },
   "manageChallengeDetail.detail.statistics.noActivity": {
-    "string": "None yet"
+    "string": "Rien pour l'instant"
   },
   "manageChallengeDetail.detail.statistics.open": {
     "developer_comment": "Tasks still waiting for a mapper",
-    "string": "Open"
+    "string": "Ouverte"
   },
   "manageChallengeDetail.detail.statistics.taskCountsByStatus": {
     "string": "Nombre de tâches par statut"
   },
   "manageChallengeDetail.detail.statistics.tasksUpdated": {
     "developer_comment": "When the challenge author last uploaded its tasks",
-    "string": "Tasks updated"
+    "string": "Tâches mises à jour"
   },
   "manageChallengeDetail.detail.viewChallengePage": {
     "string": "Voir la page du défi"
@@ -1383,7 +1383,7 @@
     "string": "Not shown when browsing or searching, but anyone with the link can find it."
   },
   "manageChallengeDetail.status.visibility": {
-    "string": "Visibility"
+    "string": "Visibilité"
   },
   "manageChallengeDetail.tasksExplorer.changeStatusLabel": {
     "string": "Change status of task {id}"
@@ -1404,7 +1404,7 @@
     "string": "Filtres"
   },
   "manageChallengeDetail.tasksExplorer.loadingTasks": {
-    "string": "Loading tasks..."
+    "string": "Chargement des tâches..."
   },
   "manageChallengeDetail.tasksExplorer.noTasksMatch": {
     "string": "Aucune tâche ne correspond aux filtres appliqués."
@@ -1512,13 +1512,13 @@
     "string": "{count, plural, one {# task from your Overpass query.} other {# tasks from your Overpass query.}}"
   },
   "manageChallengeNew.challengeForm.projectPicker.clear": {
-    "string": "No project"
+    "string": "Aucun projet"
   },
   "manageChallengeNew.challengeForm.projectPicker.description": {
     "string": "Add the challenge to a project if you wish to share control of it with that project's managers."
   },
   "manageChallengeNew.challengeForm.projectPicker.label": {
-    "string": "Project (optional)"
+    "string": "Projet (optionnel)"
   },
   "manageChallengeNew.challengeForm.saveErrorToast": {
     "string": "Échec de l'enregistrement du défi. Veuillez réessayer"
@@ -1649,14 +1649,14 @@
     "string": "Step {step} of 3"
   },
   "manageChallenges.content.challengeCreationGuideLink": {
-    "string": "Challenge creation guide"
+    "string": "Guide de création des défis"
   },
   "manageChallenges.content.lastActivity": {
     "developer_comment": "When a mapper last resolved, skipped or commented on one of its tasks",
     "string": "Last activity {date}"
   },
   "manageChallenges.content.noActivity": {
-    "string": "No activity yet"
+    "string": "Aucune activité pour l'instant"
   },
   "manageChallenges.filters.active": {
     "developer_comment": "Filter choice: challenges that are not archived",
@@ -1672,10 +1672,10 @@
   },
   "manageChallenges.filters.archived": {
     "developer_comment": "Filter choice: challenges that are archived",
-    "string": "Archived"
+    "string": "Archivé"
   },
   "manageChallenges.filters.button": {
-    "string": "Filters"
+    "string": "Filtres"
   },
   "manageChallenges.filters.count": {
     "string": "{count, number}"
@@ -1702,7 +1702,7 @@
     "string": "Unlisted"
   },
   "manageChallenges.filters.visibility": {
-    "string": "Visibility"
+    "string": "Visibilité"
   },
   "manageProjectDetail.challengesTable.columnTasksLeft": {
     "string": "Tâches restantes"
@@ -1827,19 +1827,19 @@
   },
   "managementPages.bulkActionsToolbar.selectedCount": {
     "developer_comment": "Number of tasks selected in the task table",
-    "string": "{count, number} selected"
+    "string": "{count, number} sélectionnés"
   },
   "managementPages.challengeState.archive": {
-    "string": "Archive"
+    "string": "Archiver"
   },
   "managementPages.challengeState.archiveDescription": {
     "string": "Cela rendra le challenge en lecture seule. Cela sera permanent et ne pourra pas être annulé. Êtes-vous sûr ?"
   },
   "managementPages.challengeState.archiveError": {
-    "string": "The challenge could not be archived."
+    "string": "Le défi n'a pas pu être archivé."
   },
   "managementPages.challengeState.archiveTitle": {
-    "string": "Archive challenge \"{name}\"?"
+    "string": "Archiver le défi \"{name}\" ?"
   },
   "managementPages.challengeState.deleteDescription": {
     "string": "Cela supprimera le défi et toutes ses tâches. Cela ne pourra pas être annulé. Êtes-vous sûr ?"
@@ -2199,18 +2199,18 @@
     "string": "Make every task a point"
   },
   "overpassWorkbench.query.docs": {
-    "string": "Overpass tips"
+    "string": "Astuces Overpass"
   },
   "overpassWorkbench.query.label": {
     "developer_comment": "Label for the box where you type an Overpass query",
-    "string": "Query"
+    "string": "Requête"
   },
   "overpassWorkbench.query.run": {
-    "string": "Run query"
+    "string": "Lancer la requête"
   },
   "overpassWorkbench.results.heading": {
     "developer_comment": "Heading over the map of the tasks an Overpass query would make",
-    "string": "Results"
+    "string": "Résultats"
   },
   "overpassWorkbench.running": {
     "string": "Running query... {seconds, number}s"
@@ -2315,7 +2315,7 @@
     "string": "MapRoulette sends your Overpass queries here when you create or update challenges."
   },
   "settings.general.overpassUrlLabel": {
-    "string": "Overpass server"
+    "string": "Serveur Overpass"
   },
   "settings.general.title": {
     "string": "Général"
@@ -2408,7 +2408,7 @@
     "string": "Enregistrer les modifications"
   },
   "settings.title": {
-    "string": "Settings"
+    "string": "Paramètres"
   },
   "settings.tokens.copyNowDescription": {
     "string": "You won't be able to see it again. Keep it secret; anyone who has it can act as you."
@@ -2532,7 +2532,7 @@
     "string": "Partager l'URL"
   },
   "shareLink.popover.shareVia": {
-    "string": "Share via..."
+    "string": "Partager via..."
   },
   "shareLink.popover.title": {
     "string": "Partagez ce lien"
@@ -2788,7 +2788,7 @@
     "string": "(verrouillé {time})"
   },
   "taskEditPage.lockConflictDialog.switching": {
-    "string": "Switching..."
+    "string": "Changement..."
   },
   "taskEditPage.lockConflictModal.bundleNote": {
     "string": "{count, plural, one {Cela libérera également # tâche groupée} many {Cela libérera également # tâches groupées} other {Cela libérera également # tâches groupées}}"
@@ -2806,7 +2806,7 @@
     "string": "Vous avez déjà une tâche verrouillée."
   },
   "taskEditPage.lockConflictModal.unlocking": {
-    "string": "Unlocking..."
+    "string": "Déverrouillage..."
   },
   "taskEditPage.lockFailedDialog.genericLockFailure": {
     "string": "Le verrouillage de la tâche n'a pas pu être réalisé"
@@ -2935,7 +2935,7 @@
     "string": "Ouverture de la tâche dans {editor}"
   },
   "taskEditPage.taskActions.editorButton.sendingTaskTo": {
-    "string": "Sending task to {editor}..."
+    "string": "Envoi de la tâche dans {editor}..."
   },
   "taskEditPage.taskActions.editorButton.setDefaultEditor": {
     "string": "Définir l'éditeur par défaut :"
